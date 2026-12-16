@@ -8,9 +8,8 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="MójPortfel" />
-  <title>MójPortfel 4.0 — Wersja Czysta (Android & iOS)</title>
+  <title>MójPortfel 4.1 — Tracker Inwestycji</title>
 
-  <!-- Dynamic PWA Manifest & iOS Touch Icon -->
   <link id="pwa-manifest" rel="manifest" href="" />
   <link id="ios-icon" rel="apple-touch-icon" href="" />
 
@@ -37,27 +36,17 @@
     };
   </script>
 
-  <!-- Lucide Icons, Chart.js 4.x, SheetJS 0.18.5 -->
+  <!-- Lucide Icons, Chart.js 4.x, SheetJS 0.20.1 -->
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
 
   <style>
     * { -webkit-tap-highlight-color: transparent; }
-    html, body {
-      font-family: 'Inter', system-ui, sans-serif;
-      overscroll-behavior-y: none;
-    }
-    /* Safe Area support for iOS Notch / Dynamic Island & Home Indicator */
-    .safe-top {
-      padding-top: env(safe-area-inset-top, 0px);
-    }
-    .safe-bottom {
-      padding-bottom: env(safe-area-inset-bottom, 0px);
-    }
-    .main-pad-bottom {
-      padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
-    }
+    html, body { font-family: 'Inter', system-ui, sans-serif; overscroll-behavior-y: none; }
+    .safe-top { padding-top: env(safe-area-inset-top, 0px); }
+    .safe-bottom { padding-bottom: env(safe-area-inset-bottom, 0px); }
+    .main-pad-bottom { padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px)); }
     .tabular-nums { font-variant-numeric: tabular-nums; }
     .hide-scrollbar::-webkit-scrollbar { display: none; }
     .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
@@ -71,7 +60,7 @@
   <!-- ================= STICKY TOP HEADER ================= -->
   <header class="sticky top-0 z-40 safe-top backdrop-blur-xl bg-white/90 dark:bg-[#0b1120]/90 border-b border-slate-200/80 dark:border-slate-800/80">
     <div class="max-w-4xl mx-auto px-3.5 sm:px-4 h-14 flex items-center justify-between gap-2">
-      <!-- Brand + USD/PLN -->
+      <!-- Brand + USD/PLN Pill -->
       <div class="flex items-center gap-2.5">
         <div onclick="switchTab('pulpit')" class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-blue-500/20 cursor-pointer shrink-0">
           <i data-lucide="trending-up" class="w-5 h-5 text-white"></i>
@@ -79,7 +68,7 @@
         <div class="flex flex-col">
           <div class="flex items-center gap-1.5">
             <span onclick="switchTab('pulpit')" class="font-extrabold text-sm sm:text-base tracking-tight cursor-pointer">MójPortfel</span>
-            <span class="px-1.5 py-0.5 rounded-md text-[10px] font-extrabold bg-blue-600 text-white leading-none">4.0</span>
+            <span class="px-1.5 py-0.5 rounded-md text-[10px] font-extrabold bg-blue-600 text-white leading-none">4.1</span>
             <span id="header-usd-pill" onclick="openSettingsDrawer()" class="ml-0.5 px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-blue-600 dark:text-blue-400 border border-slate-200 dark:border-slate-700 tabular-nums cursor-pointer">
               USD 4,13 zł
             </span>
@@ -88,9 +77,9 @@
         </div>
       </div>
 
-      <!-- Right Controls: Refresh, Privacy, Settings -->
+      <!-- Right Controls: Refresh Live, Privacy, Settings -->
       <div class="flex items-center gap-1.5">
-        <button onclick="refreshAllLive(true)" class="p-2.5 rounded-xl bg-slate-100 dark:bg-[#162033] border border-slate-200 dark:border-slate-800 hover:border-blue-500/60 text-blue-600 dark:text-blue-400 transition active:scale-95" title="Odśwież kursy (NBP + Worker)">
+        <button onclick="refreshAllLive(true)" id="btn-refresh-live" class="p-2.5 rounded-xl bg-slate-100 dark:bg-[#162033] border border-slate-200 dark:border-slate-800 hover:border-blue-500/60 text-blue-600 dark:text-blue-400 transition active:scale-95" title="Odśwież kursy na żywo (NBP + Cloudflare Worker)">
           <i data-lucide="refresh-cw" id="icon-live-refresh" class="w-4 h-4"></i>
         </button>
         <button onclick="togglePrivacy()" id="btn-privacy-top" class="p-2.5 rounded-xl bg-slate-100 dark:bg-[#162033] border border-slate-200 dark:border-slate-800 hover:border-blue-500/60 text-slate-600 dark:text-slate-300 transition active:scale-95" title="Tryb prywatny">
@@ -109,45 +98,35 @@
     <!-- ==================== TAB 1: PULPIT ==================== -->
     <section id="view-pulpit" class="tab-view space-y-4">
 
-      <!-- EMPTY STATE: Quick Start in 3 Steps (Hidden automatically once user adds data) -->
-      <div id="pulpit-onboarding" class="rounded-3xl p-5 sm:p-6 bg-gradient-to-br from-blue-950 via-[#111827] to-slate-900 text-white border border-blue-500/30 shadow-xl space-y-5">
-        <div class="flex items-start justify-between gap-3">
-          <div>
-            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blue-500/20 text-blue-300 text-[11px] font-bold mb-2">
-              <i data-lucide="rocket" class="w-3.5 h-3.5"></i> Czysta aplikacja • 100% lokalna
-            </span>
-            <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">Szybki start w 3 krokach</h2>
-            <p class="text-xs text-slate-300 mt-1">Wszystkie dane zapisują się wyłącznie w pamięci Twojego telefonu (Android / iPhone).</p>
+      <!-- Onboarding Card (Visible when portfolio is empty) -->
+      <div id="pulpit-onboarding" class="rounded-3xl p-5 sm:p-6 bg-gradient-to-br from-blue-950 via-[#111827] to-slate-900 text-white border border-blue-500/30 shadow-xl space-y-4">
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blue-500/20 text-blue-300 text-[11px] font-bold mb-2">
+            <i data-lucide="rocket" class="w-3.5 h-3.5"></i> Czysta wersja 4.1 • 100% lokalna
+          </span>
+          <h2 class="text-xl font-extrabold tracking-tight">Szybki start w 3 krokach</h2>
+          <p class="text-xs text-slate-300 mt-1">Twoje dane zapisują się wyłącznie w pamięci telefonu. Nic nie trafia na serwer.</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+          <div class="p-3 rounded-2xl bg-white/5 border border-white/10">
+            <p class="font-bold text-blue-400 mb-1">1. Wgraj pliki XTB (.xlsx)</p>
+            <p class="text-slate-300">Parser odczyta bieżące kursy, zysk zrealizowany, dywidendy, XIRR i zbuduje wykres historii.</p>
+          </div>
+          <div class="p-3 rounded-2xl bg-white/5 border border-white/10">
+            <p class="font-bold text-emerald-400 mb-1">2. Podepnij kursy Live</p>
+            <p class="text-slate-300">Wklej URL swojego Cloudflare Workera w Ustawieniach ⚙️ i kliknij 🔄.</p>
+          </div>
+          <div class="p-3 rounded-2xl bg-white/5 border border-white/10">
+            <p class="font-bold text-indigo-400 mb-1">3. Dodaj obligacje i gotówkę</p>
+            <p class="text-slate-300">Uzupełnij obligacje skarbowe (TOS/ROD/EDO) i wolną gotówkę w banku.</p>
           </div>
         </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-          <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 space-y-1.5">
-            <span class="w-6 h-6 rounded-lg bg-blue-600 text-white font-extrabold flex items-center justify-center text-xs">1</span>
-            <h3 class="font-bold text-sm">Wgraj pliki z XTB</h3>
-            <p class="text-slate-300 leading-relaxed">Wygeneruj raporty <strong>.xlsx</strong> (IKE, PLN, USD) za cały okres i wgraj je naraz.</p>
-          </div>
-          <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 space-y-1.5">
-            <span class="w-6 h-6 rounded-lg bg-emerald-600 text-white font-extrabold flex items-center justify-center text-xs">2</span>
-            <h3 class="font-bold text-sm">Dodaj obligacje i gotówkę</h3>
-            <p class="text-slate-300 leading-relaxed">Uzupełnij swoje obligacje skarbowe (TOS/ROD/EDO) oraz gotówkę w banku (i OKI_25).</p>
-          </div>
-          <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 space-y-1.5">
-            <span class="w-6 h-6 rounded-lg bg-indigo-600 text-white font-extrabold flex items-center justify-center text-xs">3</span>
-            <h3 class="font-bold text-sm">Zapisz Snapshot</h3>
-            <p class="text-slate-300 leading-relaxed">Buduj wykres historii, porównuj się z WIG / S&amp;P 500 i korzystaj z Newsów AI.</p>
-          </div>
-        </div>
-
-        <div class="flex flex-wrap gap-2.5 pt-1">
-          <button onclick="openSettingsDrawer('xtb')" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-bold shadow-lg shadow-blue-600/25 transition">
-            <i data-lucide="upload-cloud" class="w-4 h-4"></i> Wgraj raporty XTB (.xlsx)
+        <div class="flex flex-wrap gap-2">
+          <button onclick="openSettingsDrawer()" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold shadow-lg transition">
+            <i data-lucide="upload-cloud" class="w-4 h-4"></i> Wgraj pliki XTB (.xlsx)
           </button>
-          <button onclick="switchTab('aktywa'); openAssetModal();" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs sm:text-sm font-semibold border border-white/15 transition">
-            <i data-lucide="plus" class="w-4 h-4"></i> Dodaj pozycję / gotówkę
-          </button>
-          <button onclick="loadDemoData()" class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-3.5 py-3 rounded-xl bg-transparent hover:bg-white/5 text-slate-300 text-xs font-semibold border border-white/10 transition">
-            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-400"></i> Przetestuj na danych Demo
+          <button onclick="switchTab('aktywa'); openAssetModal();" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-semibold border border-white/15 transition">
+            <i data-lucide="plus" class="w-4 h-4"></i> Dodaj pozycję ręcznie
           </button>
         </div>
       </div>
@@ -195,7 +174,7 @@
             <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-500"></i>
           </div>
           <p id="kpi-realized" class="text-base sm:text-lg font-extrabold tabular-nums">0,00 zł</p>
-          <p id="kpi-realized-sub" class="text-[10px] text-slate-400 mt-0.5">Zamknięte pozycje XTB</p>
+          <p class="text-[10px] text-slate-400 mt-0.5">Zamknięte pozycje XTB</p>
         </div>
         <div class="rounded-2xl p-3.5 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 shadow-sm">
           <div class="flex items-center justify-between mb-1">
@@ -203,7 +182,7 @@
             <i data-lucide="coins" class="w-3.5 h-3.5 text-amber-500"></i>
           </div>
           <p id="kpi-income" class="text-base sm:text-lg font-extrabold text-emerald-500 tabular-nums">0,00 zł</p>
-          <p id="kpi-income-sub" class="text-[10px] text-slate-400 mt-0.5">XTB netto + Obligacje</p>
+          <p class="text-[10px] text-slate-400 mt-0.5">XTB netto + Obligacje</p>
         </div>
         <div class="rounded-2xl p-3.5 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 shadow-sm">
           <div class="flex items-center justify-between mb-1">
@@ -215,22 +194,22 @@
         </div>
         <div class="rounded-2xl p-3.5 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 shadow-sm">
           <div class="flex items-center justify-between mb-1">
-            <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Część bezpieczna</span>
-            <i data-lucide="shield" class="w-3.5 h-3.5 text-teal-500"></i>
+            <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Stopa XIRR (r/r)</span>
+            <i data-lucide="percent" class="w-3.5 h-3.5 text-indigo-500"></i>
           </div>
-          <p id="kpi-safe" class="text-base sm:text-lg font-extrabold tabular-nums">0,00 zł</p>
-          <p id="kpi-safe-sub" class="text-[10px] text-slate-400 mt-0.5">Obligacje + Gotówka</p>
+          <p id="kpi-xirr" class="text-base sm:text-lg font-extrabold text-blue-500 tabular-nums">0,00%</p>
+          <p id="kpi-xirr-sub" class="text-[10px] text-slate-400 mt-0.5">Ważona kapitałem</p>
         </div>
       </div>
 
-      <!-- Allocation & Top 5 Concentration -->
+      <!-- Doughnut & Concentration -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div class="rounded-2xl p-4 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 shadow-sm">
           <div class="flex items-center justify-between mb-3">
             <h3 class="font-bold text-sm">Alokacja klas aktywów</h3>
             <span class="text-[11px] text-slate-400">Cały majątek</span>
           </div>
-          <div id="alloc-empty" class="py-8 text-center text-xs text-slate-400">Dodaj pierwsze aktywa, aby zobaczyć wykres.</div>
+          <div id="alloc-empty" class="py-8 text-center text-xs text-slate-400">Wgraj pliki XTB lub dodaj aktywa.</div>
           <div id="alloc-wrap" class="hidden flex items-center gap-4">
             <div class="w-36 h-36 shrink-0"><canvas id="chart-alloc"></canvas></div>
             <div id="alloc-legend" class="w-full space-y-1.5 text-xs"></div>
@@ -246,11 +225,11 @@
         </div>
       </div>
 
-      <!-- Accounts Summary Grid -->
+      <!-- Account Tiles -->
       <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2" id="pulpit-accounts"></div>
     </section>
 
-    <!-- ==================== TAB 2: HISTORIA (4 POD-ZAKŁADKI) ==================== -->
+    <!-- ==================== TAB 2: HISTORIA ==================== -->
     <section id="view-historia" class="tab-view hidden space-y-4">
       <div class="grid grid-cols-4 p-1 rounded-2xl bg-slate-200/70 dark:bg-[#111827] border border-slate-200 dark:border-slate-800" id="hist-subnav">
         <button onclick="setHistSub('benchmarks')" data-hsub="benchmarks" class="py-2 rounded-xl text-xs font-bold transition">Benchmarki</button>
@@ -259,7 +238,7 @@
         <button onclick="setHistSub('dividends')" data-hsub="dividends" class="py-2 rounded-xl text-xs font-bold transition">Dywidendy</button>
       </div>
 
-      <!-- Range + Snapshot & Manual Entry -->
+      <!-- Range + Actions -->
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="inline-flex p-1 rounded-xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800" id="hist-range-bar">
           <button onclick="setHistRange('3M')" data-hr="3M" class="px-2.5 py-1 rounded-lg text-xs font-bold transition">3M</button>
@@ -268,23 +247,19 @@
           <button onclick="setHistRange('ALL')" data-hr="ALL" class="px-2.5 py-1 rounded-lg text-xs font-bold transition">Wszystko</button>
         </div>
         <div class="flex items-center gap-1.5">
-          <button onclick="openHistEntryModal()" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 text-xs font-semibold hover:border-blue-500 transition">
-            + Wpis ręczny
-          </button>
-          <button onclick="saveTodaySnapshot(true)" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-sm transition">
-            📸 Snapshot
-          </button>
+          <button onclick="openHistEntryModal()" class="px-2.5 py-1.5 rounded-xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 text-xs font-semibold hover:border-blue-500 transition">+ Wpis ręczny</button>
+          <button onclick="saveTodaySnapshot(true)" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-sm transition">📸 Snapshot</button>
         </div>
       </div>
 
       <!-- 4 Record Cards -->
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5" id="hist-records-grid"></div>
 
-      <!-- Empty History Banner -->
-      <div id="hist-empty-box" class="hidden rounded-2xl p-6 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 text-center space-y-2.5">
+      <!-- Empty History State -->
+      <div id="hist-empty-box" class="hidden rounded-2xl p-6 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 text-center space-y-2">
         <i data-lucide="line-chart" class="w-8 h-8 text-blue-500 mx-auto"></i>
-        <h3 class="font-bold text-sm">Brak zapisanej historii</h3>
-        <p class="text-xs text-slate-500 max-w-md mx-auto">Wgraj raporty XTB lub kliknij <strong>📸 Snapshot</strong> powyżej, aby zapisać pierwszy punkt na wykresie. Możesz też dodać historyczne punkty ręcznie.</p>
+        <h3 class="font-bold text-sm">Brak historii</h3>
+        <p class="text-xs text-slate-500 max-w-md mx-auto">Wgraj raporty <strong>.xlsx z XTB</strong> w Ustawieniach ⚙️ — aplikacja sama odtworzy miesięczną historię portfela od pierwszej wpłaty do dziś!</p>
       </div>
 
       <!-- SUB 1: BENCHMARKI -->
@@ -352,7 +327,7 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 3: AKTYWA (2 POD-ZAKŁADKI) ==================== -->
+    <!-- ==================== TAB 3: AKTYWA ==================== -->
     <section id="view-aktywa" class="tab-view hidden space-y-4">
       <div class="grid grid-cols-2 p-1 rounded-2xl bg-slate-200/70 dark:bg-[#111827] border border-slate-200 dark:border-slate-800" id="akt-subnav">
         <button onclick="setAktSub('stocks')" data-asub="stocks" class="py-2 rounded-xl text-xs font-bold transition">Akcje i ETF</button>
@@ -387,7 +362,7 @@
         <div class="flex items-center justify-between">
           <div>
             <h3 class="font-bold text-base">Obligacje Skarbowe</h3>
-            <p class="text-xs text-slate-500">TOS, ROD, EDO, COI, ROR, ROS, OTS — z automatycznym naliczaniem odsetek</p>
+            <p class="text-xs text-slate-500">TOS, ROD, EDO, COI, ROR — z opcją OKI PKO BP</p>
           </div>
           <button onclick="openBondModal()" class="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition">
             <i data-lucide="plus" class="w-3.5 h-3.5"></i> Dodaj serię
@@ -396,7 +371,7 @@
 
         <div class="grid grid-cols-3 gap-2.5" id="bonds-summary-grid"></div>
 
-        <!-- Bank & Broker Cash Editor -->
+        <!-- Cash Editor -->
         <div class="rounded-2xl p-4 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 space-y-3">
           <h4 class="font-bold text-sm flex items-center gap-2"><i data-lucide="wallet" class="w-4 h-4 text-amber-500"></i> Gotówka bankowa i maklerska</h4>
           <div class="grid grid-cols-2 gap-2.5 text-xs">
@@ -409,7 +384,7 @@
               <input type="number" step="100" id="inp-cash-oki-bank" onchange="saveCashInputs()" class="w-full mt-1 px-2.5 py-1.5 rounded-lg bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-700 font-bold tabular-nums outline-none" />
             </div>
             <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-800">
-              <label class="text-slate-500 font-semibold">Wolne XTB IKE / PLN (zł)</label>
+              <label class="text-slate-500 font-semibold">Wolne XTB IKE/PLN (zł)</label>
               <input type="number" step="10" id="inp-cash-xtb-pln" onchange="saveCashInputs()" class="w-full mt-1 px-2.5 py-1.5 rounded-lg bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-700 font-bold tabular-nums outline-none" />
             </div>
             <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-800">
@@ -423,7 +398,7 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 4: PLAN & OKI (3 POD-ZAKŁADKI) ==================== -->
+    <!-- ==================== TAB 4: PLAN & OKI ==================== -->
     <section id="view-plan" class="tab-view hidden space-y-4">
       <div class="grid grid-cols-3 p-1 rounded-2xl bg-slate-200/70 dark:bg-[#111827] border border-slate-200 dark:border-slate-800" id="plan-subnav">
         <button onclick="setPlanSub('limits')" data-psub="limits" class="py-2 rounded-xl text-xs font-bold transition">Limity IKE &amp; OKI</button>
@@ -431,18 +406,16 @@
         <button onclick="setPlanSub('sim')" data-psub="sim" class="py-2 rounded-xl text-xs font-bold transition">Symulator 10L</button>
       </div>
 
-      <!-- SUB 1: LIMITY -->
       <div id="psec-limits" class="space-y-4">
         <div id="limits-cards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
       </div>
 
-      <!-- SUB 2: ASYSTENT WPŁATY -->
       <div id="psec-assistant" class="hidden space-y-4">
         <div class="rounded-2xl p-4 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h3 class="font-bold text-sm">Asystent kolejnej wpłaty</h3>
-              <p class="text-[11px] text-slate-500">Kolejność optymalna: IKE → OKI_25 → OKI_100 → USD</p>
+              <p class="text-[11px] text-slate-500">Priorytet: IKE 2027 → OKI_25 → OKI_100 → USD</p>
             </div>
             <div class="flex items-center gap-1.5">
               <input type="number" id="asst-amount" value="5000" step="100" oninput="renderAssistant()" class="w-28 px-3 py-1.5 rounded-xl text-right font-extrabold tabular-nums text-sm bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-700 outline-none" />
@@ -460,7 +433,7 @@
               <input type="range" id="tw-pl" min="10" max="80" value="30" oninput="adjustTargetWeights('pl')" class="w-full" />
             </div>
             <div class="p-3 rounded-xl bg-slate-50 dark:bg-[#0b1120]">
-              <div class="flex justify-between mb-1"><span>Obligacje / Gotówka</span><strong id="tw-safe-lbl" class="text-emerald-500 tabular-nums">20%</strong></div>
+              <div class="flex justify-between mb-1"><span>Bezpieczne</span><strong id="tw-safe-lbl" class="text-emerald-500 tabular-nums">20%</strong></div>
               <input type="range" id="tw-safe" min="5" max="60" value="20" oninput="adjustTargetWeights('safe')" class="w-full" />
             </div>
           </div>
@@ -468,7 +441,6 @@
         <div id="asst-plan-cards" class="space-y-3"></div>
       </div>
 
-      <!-- SUB 3: SYMULATOR 10L -->
       <div id="psec-sim" class="hidden space-y-4">
         <div class="rounded-2xl p-4 sm:p-5 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
@@ -493,25 +465,34 @@
 
     <!-- ==================== TAB 5: NEWSY AI ==================== -->
     <section id="view-newsy" class="tab-view hidden space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <h2 class="text-lg font-extrabold flex items-center gap-1.5"><i data-lucide="sparkles" class="w-5 h-5 text-blue-500"></i> Newsy AI</h2>
-          <p class="text-[11px] text-slate-500">Ocena wpływu wydarzeń na kurs (1–10) przez Gemini AI</p>
-        </div>
-        <button onclick="fetchRssNews()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition">
-          <i data-lucide="refresh-cw" id="icon-rss-spin" class="w-3.5 h-3.5"></i> Pobierz RSS
-        </button>
+      <div>
+        <h2 class="text-lg font-extrabold flex items-center gap-1.5"><i data-lucide="sparkles" class="w-5 h-5 text-blue-500"></i> Newsy AI</h2>
+        <p class="text-[11px] text-slate-500">Dodawaj wydarzenia dla spółek w portfelu z oceną wpływu na kurs</p>
       </div>
 
-      <!-- Custom AI Analyzer (Always accessible even on empty portfolio) -->
       <div class="rounded-2xl p-4 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 space-y-3 text-xs">
-        <p class="font-bold text-blue-500 flex items-center gap-1.5"><i data-lucide="sparkles" class="w-4 h-4"></i> Wklej news lub komunikat ESPI do analizy AI</p>
+        <p class="font-bold text-blue-500 flex items-center gap-1.5"><i data-lucide="plus-circle" class="w-4 h-4"></i> Dodaj i oceń news / komunikat ESPI</p>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-          <input type="text" id="custom-news-ticker" placeholder="Spółka / Ticker (np. XTB.PL)" class="px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-700 outline-none font-semibold" />
+          <input type="text" id="custom-news-ticker" placeholder="Ticker (np. XTB.PL)" class="px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-700 outline-none font-semibold uppercase" />
           <input type="text" id="custom-news-input" placeholder="Wklej nagłówek lub treść wydarzenia..." class="sm:col-span-2 px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-700 outline-none focus:border-blue-500" />
         </div>
-        <button onclick="analyzeCustomNews()" id="btn-analyze-custom" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold transition">
-          ✨ Oceń wpływ przez AI i dodaj
+        <div class="grid grid-cols-2 gap-2">
+          <select id="custom-news-sent" class="px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-700 outline-none">
+            <option value="POS">🟢 Pozytywny wpływ</option>
+            <option value="NEU">🟡 Neutralny</option>
+            <option value="NEG">🔴 Ostrzeżenie / Ryzyko</option>
+          </select>
+          <select id="custom-news-score" class="px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-700 outline-none">
+            <option value="9">Ocena: 9/10 (Bardzo mocny)</option>
+            <option value="8">Ocena: 8/10 (Mocny)</option>
+            <option value="7">Ocena: 7/10 (Dobry)</option>
+            <option value="5" selected>Ocena: 5/10 (Neutralny)</option>
+            <option value="3">Ocena: 3/10 (Ryzyko)</option>
+            <option value="1">Ocena: 1/10 (Krytyczny)</option>
+          </select>
+        </div>
+        <button onclick="addCustomNews()" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold transition">
+          Zapisz wydarzenie w dzienniku Newsów
         </button>
       </div>
 
@@ -520,7 +501,7 @@
 
   </main>
 
-  <!-- ================= BOTTOM NAVIGATION (5 TABS + iOS SAFE AREA) ================= -->
+  <!-- ================= BOTTOM NAVIGATION ================= -->
   <nav class="fixed bottom-0 left-0 right-0 z-40 safe-bottom bg-white/95 dark:bg-[#0b1120]/95 backdrop-blur-xl border-t border-slate-200 dark:border-slate-800/80">
     <div class="max-w-4xl mx-auto grid grid-cols-5 h-16 px-1">
       <button onclick="switchTab('pulpit')" data-nav="pulpit" class="bnav flex flex-col items-center justify-center gap-1 text-[10px] font-semibold">
@@ -549,10 +530,10 @@
         <button onclick="closeModal('settings-drawer')" class="p-2 rounded-xl bg-slate-200/70 dark:bg-slate-800"><i data-lucide="x" class="w-4 h-4"></i></button>
       </div>
 
-      <!-- 1. XTB Import -->
+      <!-- 1. XTB .xlsx Import -->
       <div class="rounded-2xl p-4 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 space-y-3">
         <h3 class="font-bold text-xs uppercase tracking-wider text-blue-500">1. Import raportów XTB (.xlsx)</h3>
-        <p class="text-[11px] text-slate-500">Wybierz pliki za cały okres (IKE, PLN, USD). Parser czyta Open/Closed/Cash bez duplikatów, liczy XIRR, dywidendy i zapisuje snapshot.</p>
+        <p class="text-[11px] text-slate-500">Wgraj pliki za cały okres (IKE, PLN, USD). Parser czyta bieżące kursy z lotów, zysk zrealizowany, dywidendy, XIRR i automatycznie odtwarza wykres Historii.</p>
         <label for="xtb-file-inp" class="flex flex-col items-center justify-center p-5 rounded-xl border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-blue-500 bg-slate-50 dark:bg-[#0b1120] cursor-pointer transition text-center">
           <i data-lucide="upload-cloud" class="w-7 h-7 text-blue-500 mb-1.5"></i>
           <span class="text-xs font-bold">Wybierz 1 lub więcej plików .xlsx z XTB</span>
@@ -561,15 +542,69 @@
         <div id="xtb-preview" class="hidden rounded-xl p-3 bg-blue-500/10 border border-blue-500/30 space-y-2 text-xs">
           <div id="xtb-preview-body" class="space-y-1"></div>
           <div class="flex gap-2">
-            <button onclick="applyXtbUpload()" class="flex-1 py-2 rounded-lg bg-blue-600 text-white font-bold">Zastosuj i przelicz</button>
+            <button onclick="applyXtbUpload()" class="flex-1 py-2 rounded-lg bg-blue-600 text-white font-bold">Zastosuj, przelicz i zbuduj historię</button>
             <button onclick="cancelXtbUpload()" class="px-3 py-2 rounded-lg bg-slate-200 dark:bg-slate-800 font-semibold">Anuluj</button>
           </div>
         </div>
       </div>
 
-      <!-- 2. Wygląd i parametry -->
+      <!-- 2. Cloudflare Worker (FIXED /?tickers=...) -->
       <div class="rounded-2xl p-4 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 space-y-3 text-xs">
-        <h3 class="font-bold uppercase tracking-wider text-slate-500">2. Wygląd i parametry</h3>
+        <h3 class="font-bold uppercase tracking-wider text-emerald-500">2. Kursy na żywo (Cloudflare Worker)</h3>
+        <div>
+          <label class="text-slate-500">URL Twojego Cloudflare Workera:</label>
+          <input type="url" id="set-worker-url" placeholder="https://moj-portfel-api.twojnick.workers.dev" class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-700 outline-none focus:border-blue-500" />
+        </div>
+        <button onclick="saveWorkerSettings()" class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold transition">Zapisz URL Workera</button>
+
+        <details class="rounded-xl bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-800">
+          <summary class="p-3 font-bold cursor-pointer text-blue-500 flex justify-between list-none">
+            <span>📋 Gotowy kod worker.js</span><span>▼</span>
+          </summary>
+          <div class="p-3 pt-0 space-y-2 border-t border-slate-200 dark:border-slate-800">
+            <button onclick="copyWorkerCode()" class="w-full mt-2 py-1.5 rounded-lg bg-indigo-600 text-white font-bold">Kopiuj kod worker.js</button>
+            <pre id="worker-code-pre" class="p-2.5 rounded-lg bg-slate-900 text-slate-200 text-[10px] overflow-x-auto max-h-40">export default {
+  async fetch(request) {
+    const cors = {
+      "Access-Control-Allow-Origin": "*",
+      "Access-Control-Allow-Methods": "GET, OPTIONS",
+      "Content-Type": "application/json"
+    };
+    if (request.method === "OPTIONS") return new Response(null, { headers: cors });
+
+    const url = new URL(request.url);
+    const tickersParam = url.searchParams.get("tickers");
+
+    if (tickersParam) {
+      const list = tickersParam.split(",").map(t => t.trim()).filter(Boolean);
+      const prices = {};
+      await Promise.all(list.map(async (t) => {
+        let sym = t;
+        if (t.endsWith(".PL")) sym = t.replace(".PL", ".WA");
+        else if (t.endsWith(".UK")) sym = t.replace(".UK", ".L");
+        else if (t.endsWith(".US")) sym = t.replace(".US", "");
+        try {
+          const r = await fetch(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(sym)}?interval=1d&range=1d`, {
+            headers: { "User-Agent": "Mozilla/5.0" }
+          });
+          const j = await r.json();
+          const price = j?.chart?.result?.[0]?.meta?.regularMarketPrice;
+          if (price) prices[t] = price;
+        } catch (e) {}
+      }));
+      return new Response(JSON.stringify({ prices }), { headers: cors });
+    }
+
+    return new Response(JSON.stringify({ status: "OK", message: "MojPortfel API dziala" }), { headers: cors });
+  }
+};</pre>
+          </div>
+        </details>
+      </div>
+
+      <!-- 3. Wygląd i parametry -->
+      <div class="rounded-2xl p-4 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 space-y-3 text-xs">
+        <h3 class="font-bold uppercase tracking-wider text-slate-500">3. Wygląd i parametry</h3>
         <div class="grid grid-cols-2 gap-2">
           <button onclick="setTheme('dark')" id="btn-th-dark" class="py-2.5 rounded-xl border-2 font-bold">🌙 Ciemny</button>
           <button onclick="setTheme('light')" id="btn-th-light" class="py-2.5 rounded-xl border-2 font-bold">☀️ Jasny</button>
@@ -587,93 +622,31 @@
         </div>
       </div>
 
-      <!-- 3. Cloudflare Worker & Gemini API -->
+      <!-- 4. Backup & Reset -->
       <div class="rounded-2xl p-4 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 space-y-3 text-xs">
-        <h3 class="font-bold uppercase tracking-wider text-emerald-500">3. Kursy Live &amp; Newsy AI (0 zł)</h3>
-        <div>
-          <label class="text-slate-500">URL Cloudflare Workera:</label>
-          <input type="url" id="set-worker-url" placeholder="https://mojportfel.twojnick.workers.dev" class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-700 outline-none" />
-        </div>
-        <div>
-          <label class="text-slate-500">Opcjonalny klucz Gemini API:</label>
-          <input type="password" id="set-gemini-key" placeholder="AIzaSy... (opcjonalnie)" class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-700 outline-none" />
-        </div>
-        <button onclick="saveWorkerSettings()" class="w-full py-2 rounded-xl bg-blue-600 text-white font-bold">Zapisz konfigurację</button>
-
-        <details class="rounded-xl bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-800">
-          <summary class="p-3 font-bold cursor-pointer text-blue-500 flex justify-between list-none">
-            <span>📋 Gotowy kod worker.js</span><span>▼</span>
-          </summary>
-          <div class="p-3 pt-0 space-y-2 border-t border-slate-200 dark:border-slate-800">
-            <button onclick="copyWorkerCode()" class="w-full mt-2 py-1.5 rounded-lg bg-indigo-600 text-white font-bold">Kopiuj kod worker.js</button>
-            <pre id="worker-code-pre" class="p-2.5 rounded-lg bg-slate-900 text-slate-200 text-[10px] overflow-x-auto max-h-40">export default {
-  async fetch(request) {
-    const cors = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'GET, OPTIONS', 'Content-Type': 'application/json' };
-    if (request.method === 'OPTIONS') return new Response(null, { headers: cors });
-    const url = new URL(request.url);
-
-    if (url.pathname.endsWith('/quotes')) {
-      const syms = (url.searchParams.get('symbols') || '').split(',').filter(Boolean);
-      const quotes = {};
-      const toYahoo = s => s.endsWith('.PL') ? s.replace('.PL', '.WA') : (s.endsWith('.UK') ? s.replace('.UK', '.L') : s.replace('.US', ''));
-      await Promise.all(syms.map(async s => {
-        try {
-          const r = await fetch(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(toYahoo(s))}?interval=1d&range=1d`, { headers: { 'User-Agent': 'Mozilla/5.0' } });
-          const j = await r.json();
-          const p = j?.chart?.result?.[0]?.meta?.regularMarketPrice;
-          if (p) quotes[s] = p;
-        } catch (e) {}
-      }));
-      return new Response(JSON.stringify({ quotes }), { headers: cors });
-    }
-
-    if (url.pathname.endsWith('/news')) {
-      const q = url.searchParams.get('q') || 'GPW akcje';
-      const r = await fetch(`https://news.google.com/rss/search?q=${encodeURIComponent(q)}&hl=pl&gl=PL&ceid=PL:pl`);
-      const xml = await r.text();
-      const items = [];
-      const regex = /&lt;item&gt;[\s\S]*?&lt;title&gt;([\s\S]*?)&lt;\/title&gt;[\s\S]*?&lt;pubDate&gt;([\s\S]*?)&lt;\/pubDate&gt;/g;
-      let m;
-      while ((m = regex.exec(xml)) !== null && items.length < 5) {
-        items.push({ title: m[1].replace(/&lt;!\[CDATA\[|\]\]&gt;/g, '').trim(), date: new Date(m[2]).toISOString().slice(0, 10) });
-      }
-      return new Response(JSON.stringify({ items }), { headers: cors });
-    }
-    return new Response(JSON.stringify({ ok: true }), { headers: cors });
-  }
-};</pre>
-          </div>
-        </details>
-      </div>
-
-      <!-- 4. Kopia zapasowa JSON (Android <-> iOS), Demo & Reset -->
-      <div class="rounded-2xl p-4 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 space-y-3 text-xs">
-        <h3 class="font-bold uppercase tracking-wider text-slate-500">4. Kopia JSON (Android ↔ iOS) i Reset</h3>
-        <div class="grid grid-cols-2 gap-2">
-          <button onclick="exportJson()" class="py-2.5 rounded-xl bg-slate-100 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-700 font-semibold">Eksportuj .json</button>
+        <h3 class="font-bold uppercase tracking-wider text-slate-500">4. Kopia JSON i Reset</h3>
+        <div class="grid grid-cols-3 gap-2">
+          <button onclick="exportJson()" class="py-2.5 rounded-xl bg-slate-100 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-700 font-semibold">Eksport JSON</button>
           <label class="py-2.5 rounded-xl bg-slate-100 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-700 font-semibold text-center cursor-pointer">
-            Wgraj .json<input type="file" accept=".json" class="hidden" onchange="importJson(event)" />
+            Import JSON<input type="file" accept=".json" class="hidden" onchange="importJson(event)" />
           </label>
-        </div>
-        <div class="grid grid-cols-2 gap-2 pt-1">
-          <button onclick="loadDemoData()" class="py-2.5 rounded-xl bg-indigo-500/15 text-indigo-500 font-bold">Załaduj dane Demo</button>
-          <button onclick="openResetModal()" class="py-2.5 rounded-xl bg-rose-500/15 text-rose-500 font-bold">Wyczyść do zera</button>
+          <button onclick="openResetModal()" class="py-2.5 rounded-xl bg-rose-500/15 text-rose-500 font-bold">Reset 0</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ================= MODALS (ASSET, BOND, HISTORY ENTRY, RESET) ================= -->
+  <!-- ================= MODALS ================= -->
   <!-- Asset Modal -->
   <div id="asset-modal" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="w-full max-w-md rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 p-5 space-y-3 shadow-2xl max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between">
-        <h3 id="am-title" class="font-bold text-base">Pozycja akcyjna / ETF</h3>
+        <h3 id="am-title" class="font-bold text-base">Pozycja</h3>
         <button onclick="closeModal('asset-modal')" class="p-1 text-slate-400"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <input type="hidden" id="am-id" />
       <div id="am-oki-warn" class="hidden p-2.5 rounded-xl bg-amber-500/15 border border-amber-500/30 text-[11px] text-amber-500 font-semibold">
-        ⚠️ OKI_0: Zagraniczny walor na OKI (XTB) podlega podatkowi 0,85% rocznie.
+        ⚠️ OKI_0: Zagraniczny walor na OKI podlega podatkowi 0,85% rocznie.
       </div>
       <div class="grid grid-cols-2 gap-2.5 text-xs">
         <div>
@@ -684,14 +657,14 @@
         </div>
         <div>
           <label class="text-slate-500">Ticker</label>
-          <input type="text" id="am-ticker" oninput="checkOkiWarn()" placeholder="np. XTB.PL" class="w-full mt-1 px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-700 uppercase" />
+          <input type="text" id="am-ticker" oninput="checkOkiWarn()" placeholder="XTB.PL" class="w-full mt-1 px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-700 uppercase" />
         </div>
         <div class="col-span-2">
           <label class="text-slate-500">Nazwa</label>
-          <input type="text" id="am-name" placeholder="np. XTB S.A." class="w-full mt-1 px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-700" />
+          <input type="text" id="am-name" class="w-full mt-1 px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-700" />
         </div>
         <div>
-          <label class="text-slate-500">Kategoria</label>
+          <label class="text-slate-500">Typ</label>
           <select id="am-type" class="w-full mt-1 px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-700">
             <option value="STOCK">Akcja</option><option value="ETF">ETF</option>
           </select>
@@ -715,8 +688,8 @@
           <input type="number" step="any" id="am-avg" class="w-full mt-1 px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-700 tabular-nums" />
         </div>
         <div class="col-span-2">
-          <label class="text-slate-500 font-semibold">📝 Teza inwestycyjna (dlaczego kupiłem / kiedy sprzedam)</label>
-          <textarea id="am-thesis" rows="2" class="w-full mt-1 p-2.5 rounded-xl bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-700 outline-none"></textarea>
+          <label class="text-slate-500 font-semibold">📝 Dziennik tezy inwestycyjnej</label>
+          <textarea id="am-thesis" rows="2" placeholder="Dlaczego kupiłem? Kiedy sprzedam?" class="w-full mt-1 p-2.5 rounded-xl bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-700 outline-none"></textarea>
         </div>
       </div>
       <div class="flex gap-2 pt-1">
@@ -730,23 +703,23 @@
   <div id="bond-modal" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="w-full max-w-md rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 p-5 space-y-3 shadow-2xl">
       <div class="flex items-center justify-between">
-        <h3 id="bm-title" class="font-bold text-base">Seria obligacji skarbowych</h3>
+        <h3 id="bm-title" class="font-bold text-base">Seria obligacji</h3>
         <button onclick="closeModal('bond-modal')" class="p-1 text-slate-400"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <input type="hidden" id="bm-id" />
       <div class="grid grid-cols-2 gap-2.5 text-xs">
         <div>
-          <label class="text-slate-500">Seria (np. EDO0137)</label>
+          <label class="text-slate-500">Seria (np. TOS0528)</label>
           <input type="text" id="bm-series" class="w-full mt-1 px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-700 uppercase" />
         </div>
         <div>
           <label class="text-slate-500">Typ</label>
           <select id="bm-type" class="w-full mt-1 px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-700">
-            <option value="EDO">EDO (10L)</option><option value="ROD">ROD (12L)</option><option value="TOS">TOS (3L)</option><option value="COI">COI (4L)</option><option value="ROR">ROR (1R)</option><option value="ROS">ROS (6L)</option><option value="OTS">OTS (3M)</option>
+            <option value="EDO">EDO (10L)</option><option value="ROD">ROD (12L)</option><option value="TOS">TOS (3L)</option><option value="COI">COI (4L)</option><option value="ROR">ROR (1R)</option>
           </select>
         </div>
         <div>
-          <label class="text-slate-500">Liczba sztuk (1 szt = 100 zł)</label>
+          <label class="text-slate-500">Liczba sztuk (100 zł)</label>
           <input type="number" id="bm-qty" class="w-full mt-1 px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-700 tabular-nums" />
         </div>
         <div>
@@ -754,12 +727,12 @@
           <input type="number" step="0.05" id="bm-rate" class="w-full mt-1 px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-700 tabular-nums" />
         </div>
         <div class="col-span-2">
-          <label class="text-slate-500">Data zakupu (do automatycznego naliczania odsetek)</label>
+          <label class="text-slate-500">Data zakupu</label>
           <input type="date" id="bm-buydate" class="w-full mt-1 px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-700" />
         </div>
         <label class="col-span-2 flex items-center gap-2 p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/25 cursor-pointer">
           <input type="checkbox" id="bm-oki" class="w-4 h-4 accent-emerald-500 rounded" />
-          <span class="font-bold text-emerald-500">W ramach OKI (PKO BP) — 0% podatku Belki</span>
+          <span class="font-bold text-emerald-500">W ramach OKI PKO BP (0% Belki)</span>
         </label>
       </div>
       <div class="flex gap-2 pt-1">
@@ -769,7 +742,7 @@
     </div>
   </div>
 
-  <!-- Manual History Entry Modal -->
+  <!-- Manual History Modal -->
   <div id="hist-modal" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="w-full max-w-sm rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 p-5 space-y-3 shadow-2xl">
       <div class="flex items-center justify-between">
@@ -777,18 +750,9 @@
         <button onclick="closeModal('hist-modal')" class="p-1 text-slate-400"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <div class="space-y-2.5 text-xs">
-        <div>
-          <label class="text-slate-500">Data</label>
-          <input type="date" id="hm-date" class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-700" />
-        </div>
-        <div>
-          <label class="text-slate-500">Wpłacony kapitał narastająco (PLN)</label>
-          <input type="number" step="0.01" id="hm-cap" class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-700 tabular-nums" />
-        </div>
-        <div>
-          <label class="text-slate-500">Łączna wartość portfela (PLN)</label>
-          <input type="number" step="0.01" id="hm-val" class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-700 tabular-nums" />
-        </div>
+        <div><label class="text-slate-500">Data</label><input type="date" id="hm-date" class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-700" /></div>
+        <div><label class="text-slate-500">Kapitał wpłacony (PLN)</label><input type="number" step="0.01" id="hm-cap" class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-700 tabular-nums" /></div>
+        <div><label class="text-slate-500">Wartość portfela (PLN)</label><input type="number" step="0.01" id="hm-val" class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-700 tabular-nums" /></div>
       </div>
       <button onclick="saveManualHistEntry()" class="w-full py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-bold">Dodaj do historii</button>
     </div>
@@ -798,10 +762,10 @@
   <div id="reset-modal" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="w-full max-w-sm rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 p-5 space-y-4 shadow-2xl">
       <h3 class="font-bold text-base text-rose-500">Wyczyścić wszystko do zera?</h3>
-      <p class="text-xs text-slate-500">Wszystkie pozycje, obligacje, historia i gotówka zostaną usunięte. Zrób najpierw kopię zapasową JSON, jeśli chcesz je zachować.</p>
+      <p class="text-xs text-slate-500">Wszystkie lokalne dane zostaną usunięte.</p>
       <div class="flex gap-2">
         <button onclick="closeModal('reset-modal')" class="flex-1 py-2 rounded-xl bg-slate-100 dark:bg-[#0b1120] text-xs font-semibold">Anuluj</button>
-        <button onclick="confirmCleanReset()" class="flex-1 py-2 rounded-xl bg-rose-600 text-white text-xs font-semibold">Wyczyść wszystko</button>
+        <button onclick="confirmCleanReset()" class="flex-1 py-2 rounded-xl bg-rose-600 text-white text-xs font-semibold">Wyczyść</button>
       </div>
     </div>
   </div>
@@ -811,19 +775,40 @@
 
   <!-- ================= APPLICATION LOGIC ================= -->
   <script>
-    const STORAGE_KEY = 'mojportfel_clean_v4';
+    const STORAGE_KEY = 'mojportfel_clean_v4_1';
 
-    // Completely CLEAN initial state (0 positions, 0 bonds, 0 cash, empty history)
+    // Reference market benchmark cumulative returns (%) by YYYY-MM (public market data, PLN-adjusted)
+    const REF_BENCHMARKS = {
+      '2025-05': { bAcwi: 3.85, bSpx: 3.76, bWig: 1.20, bBonds: 0.36, b8020: 3.15 },
+      '2025-06': { bAcwi: 5.24, bSpx: 5.52, bWig: 3.50, bBonds: 0.81, b8020: 4.35 },
+      '2025-07': { bAcwi: 6.97, bSpx: 7.62, bWig: 6.80, bBonds: 1.26, b8020: 5.83 },
+      '2025-08': { bAcwi: 9.94, bSpx: 10.70, bWig: 8.10, bBonds: 1.71, b8020: 8.30 },
+      '2025-09': { bAcwi: 13.52, bSpx: 14.73, bWig: 7.40, bBonds: 2.16, b8020: 11.25 },
+      '2025-10': { bAcwi: 16.82, bSpx: 17.78, bWig: 9.90, bBonds: 2.62, b8020: 13.98 },
+      '2025-11': { bAcwi: 17.49, bSpx: 18.70, bWig: 10.80, bBonds: 3.08, b8020: 14.61 },
+      '2025-12': { bAcwi: 16.85, bSpx: 16.17, bWig: 12.00, bBonds: 3.54, b8020: 14.19 },
+      '2026-01': { bAcwi: 18.49, bSpx: 16.90, bWig: 16.50, bBonds: 4.00, b8020: 15.59 },
+      '2026-02': { bAcwi: 20.74, bSpx: 16.65, bWig: 21.20, bBonds: 4.47, b8020: 17.49 },
+      '2026-03': { bAcwi: 14.77, bSpx: 14.23, bWig: 17.40, bBonds: 4.94, b8020: 12.80 },
+      '2026-04': { bAcwi: 23.98, bSpx: 23.19, bWig: 24.80, bBonds: 5.41, b8020: 20.27 },
+      '2026-05': { bAcwi: 32.59, bSpx: 31.47, bWig: 30.50, bBonds: 5.88, b8020: 27.25 },
+      '2026-06': { bAcwi: 33.58, bSpx: 32.34, bWig: 31.80, bBonds: 6.35, b8020: 28.13 },
+      '2026-07': { bAcwi: 33.78, bSpx: 33.38, bWig: 33.20, bBonds: 6.83, b8020: 28.39 },
+      '2026-08': { bAcwi: 39.52, bSpx: 37.02, bWig: 37.40, bBonds: 7.30, b8020: 33.07 },
+      '2026-09': { bAcwi: 40.80, bSpx: 39.83, bWig: 38.90, bBonds: 7.78, b8020: 34.20 },
+      '2026-10': { bAcwi: 41.78, bSpx: 42.65, bWig: 40.60, bBonds: 8.27, b8020: 35.08 },
+      '2026-11': { bAcwi: 35.80, bSpx: 43.28, bWig: 41.00, bBonds: 8.75, b8020: 30.39 },
+      '2026-12': { bAcwi: 37.54, bSpx: 38.23, bWig: 41.90, bBonds: 9.24, b8020: 31.88 }
+    };
+
     function createEmptyState() {
       return {
         usdPln: 4.1349,
-        valuationDate: new Date().toISOString().slice(0, 10),
         lastSyncText: 'Gotowy do startu',
         theme: 'dark',
         privacy: false,
         globalMaxWeight: 15,
         workerUrl: '',
-        geminiKey: '',
         xtbCash: { IKE: 0, PLN: 0, USD: 0, OKI_XTB: 0 },
         bankCashOutsideOKI: 0,
         okiBankCash: 0,
@@ -852,7 +837,10 @@
     let pendingXtb = null;
 
     function loadState() {
-      try { const r = localStorage.getItem(STORAGE_KEY); if (r) return JSON.parse(r); } catch (e) {}
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('mojportfel_clean_v4');
+        if (raw) return { ...createEmptyState(), ...JSON.parse(raw) };
+      } catch (e) {}
       return createEmptyState();
     }
     function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} }
@@ -876,23 +864,20 @@
     function showToast(msg) {
       const el = document.getElementById('toast');
       el.textContent = msg; el.classList.remove('hidden');
-      clearTimeout(window._t); window._t = setTimeout(() => el.classList.add('hidden'), 3200);
+      clearTimeout(window._t); window._t = setTimeout(() => el.classList.add('hidden'), 3600);
     }
 
-    // --- Bond Accrued Interest Calculator (to today's date) ---
+    // --- Calculations ---
     function calcBondValue(b) {
       const nom = (Number(b.qty) || 0) * 100;
       const rate = (Number(b.rate) || 0) / 100;
       if (!b.buyDate || nom <= 0) return { nom, val: nom, gross: 0, net: 0 };
       const days = Math.max(0, (Date.now() - new Date(b.buyDate).getTime()) / 86400000);
-      const years = days / 365.25;
-      const val = nom * Math.pow(1 + rate, years);
+      const val = nom * Math.pow(1 + rate, days / 365.25);
       const gross = val - nom;
-      const net = b.oki ? gross : gross * 0.81;
-      return { nom, val, gross, net };
+      return { nom, val, gross, net: b.oki ? gross : gross * 0.81 };
     }
 
-    // --- XIRR Solver ---
     function calcXIRR(cfs) {
       if (!cfs || cfs.length < 2) return 0;
       const t0 = new Date(cfs[0].date).getTime();
@@ -909,8 +894,7 @@
     }
 
     function calcPos(p) {
-      const fx = state.usdPln;
-      const mult = p.curr === 'USD' ? fx : 1;
+      const mult = p.curr === 'USD' ? state.usdPln : 1;
       const valPLN = p.vol * p.price * mult;
       const costPLN = p.vol * p.avg * mult;
       const pnlPLN = valPLN - costPLN;
@@ -937,7 +921,7 @@
       const fx = state.usdPln;
       let accPos = { IKE: 0, PLN: 0, USD: 0, OKI_XTB: 0 };
       let byClass = { 'Akcje PL': 0, 'ETF': 0, 'Akcje USA': 0, 'Obligacje': 0, 'Gotówka': 0 };
-      let unrealized = 0, okiXtbQual = 0, okiZero = 0;
+      let unrealized = 0, okiXtbQual = 0;
 
       state.positions.forEach(p => {
         const m = calcPos(p);
@@ -945,10 +929,7 @@
         accPos[p.account] = (accPos[p.account] || 0) + m.valPLN;
         const cls = p.type === 'ETF' ? 'ETF' : (p.ticker.endsWith('.PL') ? 'Akcje PL' : 'Akcje USA');
         byClass[cls] += m.valPLN;
-        if (p.account === 'OKI_XTB') {
-          if (p.ticker.endsWith('.PL')) okiXtbQual += m.valPLN;
-          else okiZero += m.valPLN;
-        }
+        if (p.account === 'OKI_XTB' && p.ticker.endsWith('.PL')) okiXtbQual += m.valPLN;
       });
 
       const cIke = state.xtbCash.IKE || 0, cPln = state.xtbCash.PLN || 0, cUsd = (state.xtbCash.USD || 0) * fx, cOkiXtb = state.xtbCash.OKI_XTB || 0;
@@ -1000,11 +981,332 @@
         twrLatest: lastH ? (lastH.twrPct || 0) : 0, byClass, risky, safe,
         riskyPct: totalWealth > 0 ? (risky / totalWealth) * 100 : 0,
         safePct: totalWealth > 0 ? (safe / totalWealth) * 100 : 0,
-        oki25Used, oki100Used, okiZero, equitiesPL: byClass['Akcje PL'], equitiesGlobal: byClass['ETF'] + byClass['Akcje USA']
+        oki25Used, oki100Used, equitiesPL: byClass['Akcje PL'], equitiesGlobal: byClass['ETF'] + byClass['Akcje USA']
       };
     }
 
-    // --- Navigation ---
+    // ==================== 1. FIXED LIVE PRICES (NBP + CLOUDFLARE WORKER /?tickers=...) ====================
+    async function refreshAllLive(notify = false) {
+      const ic = document.getElementById('icon-live-refresh');
+      ic.classList.add('animate-spin');
+
+      let nbpOk = false;
+      let workerErr = '';
+      let updatedTickers = 0;
+      const uniqueTickers = [...new Set(state.positions.map(p => (p.ticker || '').trim()).filter(Boolean))];
+
+      // a) Fetch USD/PLN from NBP API
+      try {
+        const r = await fetch('https://api.nbp.pl/api/exchangerates/rates/a/usd/?format=json');
+        if (r.ok) {
+          const data = await r.json();
+          if (data?.rates?.[0]?.mid) {
+            state.usdPln = Number(data.rates[0].mid);
+            nbpOk = true;
+          }
+        }
+      } catch (e) { console.warn('NBP error:', e); }
+
+      // b) Fetch live equity prices from Cloudflare Worker (GET ${workerUrl}/?tickers=...)
+      const cleanUrl = (state.workerUrl || '').trim().replace(/\/+$/, '');
+      if (cleanUrl && uniqueTickers.length > 0) {
+        try {
+          const reqUrl = `${cleanUrl}/?tickers=${encodeURIComponent(uniqueTickers.join(','))}`;
+          const res = await fetch(reqUrl);
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          const rawPrices = data.prices || data.quotes || {};
+
+          // Case-insensitive + trimmed lookup map
+          const priceMap = {};
+          Object.entries(rawPrices).forEach(([k, v]) => {
+            const num = Number(v);
+            if (!isNaN(num) && num > 0) priceMap[k.trim().toUpperCase()] = num;
+          });
+
+          const matchedSet = new Set();
+          state.positions.forEach(p => {
+            const key = (p.ticker || '').trim().toUpperCase();
+            if (priceMap[key] !== undefined) {
+              p.price = priceMap[key];
+              matchedSet.add(key);
+            }
+          });
+          updatedTickers = matchedSet.size;
+        } catch (err) {
+          workerErr = err.message || 'Błąd sieci/CORS';
+        }
+      }
+
+      if (nbpOk || updatedTickers > 0) {
+        state.lastSyncText = `Odświeżono: ${new Date().toTimeString().slice(0, 5)}`;
+        saveState();
+        renderCurrentTab();
+      }
+
+      if (notify) {
+        if (workerErr) {
+          showToast(`Błąd Workera (${workerErr}) • USD: ${fmtNum(state.usdPln, 2)} zł`);
+        } else if (cleanUrl && uniqueTickers.length > 0) {
+          showToast(`Zaktualizowano kursy: ${updatedTickers}/${uniqueTickers.length} spółek • USD: ${fmtNum(state.usdPln, 2)} zł`);
+        } else if (nbpOk) {
+          showToast(`Kurs USD z NBP: ${fmtNum(state.usdPln, 2)} zł (dodaj URL Workera w ⚙️ dla akcji)`);
+        } else {
+          showToast('Nie udało się odświeżyć kursów. Sprawdź połączenie.');
+        }
+      }
+
+      ic.classList.remove('animate-spin');
+    }
+
+    // ==================== 2. FIXED XTB .XLSX PARSER + AUTO HISTORY BUILDER ====================
+    async function handleXtbUpload(e) {
+      const files = Array.from(e.target.files);
+      if (!files.length) return;
+      pendingXtb = { accounts: {}, newCashflows: null, divMonthly: {}, divPayers: {}, closedByMonth: {} };
+      let html = '';
+
+      for (const f of files) {
+        try {
+          const wb = XLSX.read(await f.arrayBuffer(), { type: 'array' });
+          const fn = f.name.toUpperCase();
+          const acc = fn.includes('IKE') ? 'IKE' : (fn.includes('USD') ? 'USD' : (fn.includes('OKI') ? 'OKI_XTB' : 'PLN'));
+          const pos = [];
+          let realized = 0, income = 0, cashBal = null;
+
+          // --- Sheet 1: Open Positions (CRITICAL FIX: read Current price from BUY lot rows or Value/Volume) ---
+          const openS = wb.SheetNames.find(n => n.toLowerCase().includes('open'));
+          if (openS) {
+            const rows = XLSX.utils.sheet_to_json(wb.Sheets[openS], { header: 1, defval: '' });
+            const hIdx = rows.findIndex(r => r.some(c => String(c).toLowerCase().includes('instrument') || String(c).toLowerCase().includes('symbol')));
+            if (hIdx > -1) {
+              const h = rows[hIdx].map(c => String(c).toLowerCase().trim());
+              const iT = h.findIndex(c => c.includes('ticker') || c.includes('symbol'));
+              const iN = h.findIndex(c => c.includes('instrument'));
+              const iCat = h.findIndex(c => c.includes('category'));
+              const iType = h.findIndex(c => c === 'type');
+              const iVol = h.findIndex(c => c.includes('volume') || c.includes('qty'));
+              const iOpen = h.findIndex(c => c.includes('open price'));
+              const iCurr = h.findIndex(c => c.includes('current price') || c.includes('market price'));
+              const iVal = h.findIndex(c => c === 'value' || c.includes('market value'));
+
+              // Pass 1: Build map of real Current prices from BUY lot rows
+              const lotPrices = {};
+              let currentTickerCtx = '';
+              for (let i = hIdx + 1; i < rows.length; i++) {
+                const r = rows[i];
+                const rowTick = String(r[iT > -1 ? iT : iN] || '').trim().toUpperCase();
+                const cat = iCat > -1 ? String(r[iCat] || '').trim().toUpperCase() : '';
+                const typ = iType > -1 ? String(r[iType] || '').trim().toUpperCase() : '';
+                if (rowTick && (cat === 'STOCK' || cat === 'ETF' || cat === 'STC')) currentTickerCtx = rowTick;
+                const cp = parseFloat(r[iCurr]);
+                if (!isNaN(cp) && cp > 0) {
+                  if (rowTick) lotPrices[rowTick] = cp;
+                  if (typ === 'BUY' && currentTickerCtx && !lotPrices[currentTickerCtx]) lotPrices[currentTickerCtx] = cp;
+                }
+              }
+
+              // Pass 2: Extract summary rows (STOCK / ETF) and assign real Current price
+              for (let i = hIdx + 1; i < rows.length; i++) {
+                const r = rows[i];
+                const cat = iCat > -1 ? String(r[iCat] || '').trim().toUpperCase() : '';
+                const tick = String(r[iT > -1 ? iT : iN] || '').trim().toUpperCase();
+                const vol = parseFloat(r[iVol]);
+                if (tick && (cat === 'STOCK' || cat === 'ETF' || cat === 'STC') && !isNaN(vol) && vol > 0) {
+                  const openP = parseFloat(r[iOpen]) || 0;
+                  let currP = parseFloat(r[iCurr]);
+                  if (isNaN(currP) || currP <= 0) currP = lotPrices[tick];
+                  if ((!currP || isNaN(currP)) && iVal > -1) {
+                    const mv = parseFloat(r[iVal]);
+                    if (!isNaN(mv) && mv > 0) currP = mv / vol;
+                  }
+                  if (!currP || isNaN(currP)) currP = openP;
+
+                  const old = state.positions.find(x => x.ticker.toUpperCase() === tick && x.account === acc);
+                  pos.push({
+                    id: `imp_${acc}_${tick}_${i}`,
+                    account: acc,
+                    ticker: tick,
+                    name: iN > -1 && r[iN] ? String(r[iN]).trim() : tick.split('.')[0],
+                    type: (cat.includes('ETF') || tick.endsWith('.UK')) ? 'ETF' : 'STOCK',
+                    vol,
+                    avg: openP || currP,
+                    price: currP,
+                    curr: (acc === 'USD' || tick.endsWith('.US')) ? 'USD' : 'PLN',
+                    thesis: old?.thesis || ''
+                  });
+                }
+              }
+            }
+          }
+
+          // --- Sheet 2: Closed Positions ---
+          const closedS = wb.SheetNames.find(n => n.toLowerCase().includes('closed'));
+          if (closedS) {
+            const rows = XLSX.utils.sheet_to_json(wb.Sheets[closedS], { header: 1, defval: '' });
+            const hIdx = rows.findIndex(r => r.some(c => String(c).toLowerCase().includes('profit')));
+            if (hIdx > -1) {
+              const h = rows[hIdx].map(c => String(c).toLowerCase());
+              const iP = h.findIndex(c => c.includes('profit'));
+              const iT = h.findIndex(c => c.includes('ticker') || c.includes('symbol') || c.includes('instrument'));
+              const iTm = h.findIndex(c => c.includes('close time') || c.includes('time'));
+              const fxMul = acc === 'USD' ? state.usdPln : 1;
+              for (let i = hIdx + 1; i < rows.length; i++) {
+                const r = rows[i];
+                const lbl = String(r[iT] || '').toLowerCase().trim();
+                const pnl = parseFloat(r[iP]);
+                if (!lbl || lbl.includes('profit/loss') || lbl.includes('total') || isNaN(pnl)) continue;
+                realized += pnl;
+                if (iTm > -1 && r[iTm]) {
+                  let dStr = typeof r[iTm] === 'number' ? new Date((r[iTm] - 25569) * 86400000).toISOString().slice(0, 7) : String(r[iTm]).slice(0, 7);
+                  if (dStr.length === 7) pendingXtb.closedByMonth[dStr] = (pendingXtb.closedByMonth[dStr] || 0) + pnl * fxMul;
+                }
+              }
+            }
+          }
+
+          // --- Sheet 3: Cash Operations ---
+          const cashS = wb.SheetNames.find(n => n.toLowerCase().includes('cash'));
+          if (cashS) {
+            const rows = XLSX.utils.sheet_to_json(wb.Sheets[cashS], { header: 1, defval: '' });
+            const hIdx = rows.findIndex(r => r.some(c => String(c).toLowerCase() === 'type') && r.some(c => String(c).toLowerCase() === 'amount'));
+            if (hIdx > -1) {
+              const h = rows[hIdx].map(c => String(c).toLowerCase());
+              const iTy = h.findIndex(c => c === 'type'), iA = h.findIndex(c => c === 'amount'), iTm = h.findIndex(c => c.includes('time') || c.includes('date')), iSym = h.findIndex(c => c.includes('symbol') || c.includes('ticker'));
+              let sum = 0;
+              const depMap = {};
+              const fxMul = acc === 'USD' ? state.usdPln : 1;
+
+              for (let i = hIdx + 1; i < rows.length; i++) {
+                const r = rows[i], ty = String(r[iTy] || '').trim(), amt = parseFloat(r[iA]);
+                if (ty.toLowerCase() === 'total' && !isNaN(amt)) { cashBal = amt; continue; }
+                if (isNaN(amt)) continue;
+                sum += amt;
+                let dStr = typeof r[iTm] === 'number' ? new Date((r[iTm] - 25569) * 86400000).toISOString().slice(0, 10) : String(r[iTm] || '').slice(0, 10);
+
+                if (ty.includes('Dividend') || ty === 'Withholding tax') {
+                  income += amt;
+                  if (dStr.length >= 7) pendingXtb.divMonthly[dStr.slice(0, 7)] = (pendingXtb.divMonthly[dStr.slice(0, 7)] || 0) + amt * fxMul;
+                  const sym = iSym > -1 && r[iSym] ? String(r[iSym]).trim() : 'Inne';
+                  pendingXtb.divPayers[sym] = (pendingXtb.divPayers[sym] || 0) + amt * fxMul;
+                } else if (ty.includes('Free funds interest') || ty === 'SEC fee') {
+                  income += amt;
+                } else if (acc === 'PLN' && ty === 'Deposit' && amt > 0 && dStr.length === 10) {
+                  depMap[dStr] = (depMap[dStr] || 0) + amt;
+                }
+              }
+              if (cashBal === null) cashBal = sum;
+              if (acc === 'PLN' && Object.keys(depMap).length) {
+                pendingXtb.newCashflows = Object.entries(depMap).map(([d, a]) => ({ d, a: Number(a.toFixed(2)) })).sort((a, b) => a.d.localeCompare(b.d));
+              }
+            }
+          }
+
+          pendingXtb.accounts[acc] = { pos, realized, income, cashBal };
+          html += `<div><strong>${acc}</strong>: ${pos.length} pozycji • Zreal.: ${fmtNum(realized, 2)} • Dyw./Ods.: ${fmtNum(income, 2)}</div>`;
+        } catch (err) {
+          html += `<div class="text-rose-500">Błąd ${f.name}: ${err.message}</div>`;
+        }
+      }
+
+      document.getElementById('xtb-preview-body').innerHTML = html;
+      document.getElementById('xtb-preview').classList.remove('hidden');
+      e.target.value = '';
+    }
+
+    function cancelXtbUpload() { pendingXtb = null; document.getElementById('xtb-preview').classList.add('hidden'); }
+
+    // Automatically reconstruct monthly history from XTB cashflows + closed P&L + current valuation
+    function rebuildHistoryFromXtb(closedByMonth, divMonthly) {
+      if (!state.xtbCashflows.length) { saveTodaySnapshot(false); return; }
+      const s = computeSummary();
+      const firstYm = state.xtbCashflows[0].d.slice(0, 7);
+      const todayStr = new Date().toISOString().slice(0, 10);
+      const lastYm = todayStr.slice(0, 7);
+
+      // Generate list of YYYY-MM from first deposit to current month
+      const months = [];
+      let [y, m] = firstYm.split('-').map(Number);
+      const [ly, lm] = lastYm.split('-').map(Number);
+      while (y < ly || (y === ly && m <= lm)) {
+        months.push(`${y}-${String(m).padStart(2, '0')}`);
+        m++; if (m > 12) { m = 1; y++; }
+      }
+
+      const hist = [];
+      let cumCap = 0, cumRealized = 0, cumDiv = 0, cumTwr = 1.0;
+      const totalUnrealized = s.totalProfit - (s.realizedPLN + s.xtbIncomePLN + s.bondsGross);
+
+      months.forEach((ym, idx) => {
+        const mDep = state.xtbCashflows.filter(f => f.d.startsWith(ym)).reduce((acc, f) => acc + f.a, 0);
+        cumCap += mDep;
+        cumRealized += (closedByMonth[ym] || 0);
+        cumDiv += (divMonthly[ym] || 0);
+
+        const progress = months.length > 1 ? idx / (months.length - 1) : 1;
+        const estUnrealized = totalUnrealized * progress;
+        const isLast = idx === months.length - 1;
+
+        const cap = isLast ? s.totalCap : cumCap;
+        const val = isLast ? s.invested : Math.max(0, cumCap + cumRealized + cumDiv + estUnrealized);
+        const prof = val - cap;
+        const roi = cap > 0 ? (prof / cap) * 100 : 0;
+
+        if (idx === 0) {
+          cumTwr *= (1 + (cap > 0 ? prof / cap : 0));
+        } else {
+          const prev = hist[idx - 1];
+          const cf = cap - prev.capital;
+          const denom = prev.totalPortfolio + 0.5 * cf;
+          const r = denom > 0 ? (val - prev.totalPortfolio - cf) / denom : 0;
+          cumTwr *= (1 + r);
+        }
+
+        const ref = REF_BENCHMARKS[ym] || REF_BENCHMARKS['2026-12'];
+        hist.push({
+          date: isLast ? todayStr : `${ym}-28`,
+          label: ym,
+          capital: Number(cap.toFixed(2)),
+          totalPortfolio: Number(val.toFixed(2)),
+          equitiesTotal: Number((isLast ? s.risky : val).toFixed(2)),
+          bonds: Number((isLast ? s.bondsVal : 0).toFixed(2)),
+          profit: Number(prof.toFixed(2)),
+          roiPct: Number(roi.toFixed(2)),
+          twrPct: Number(((cumTwr - 1) * 100).toFixed(2)),
+          bAcwi: ref.bAcwi, bSpx: ref.bSpx, bWig: ref.bWig, b8020: ref.b8020, bBonds: ref.bBonds
+        });
+      });
+
+      state.history = hist;
+    }
+
+    function applyXtbUpload() {
+      if (!pendingXtb) return;
+      Object.entries(pendingXtb.accounts).forEach(([acc, d]) => {
+        if (d.pos.length) state.positions = state.positions.filter(p => p.account !== acc).concat(d.pos);
+        if (d.cashBal !== null) state.xtbCash[acc] = Number(d.cashBal.toFixed(2));
+        state.realizedStats[acc] = Number(d.realized.toFixed(2));
+        state.incomeStats[acc] = Number(d.income.toFixed(2));
+      });
+      if (pendingXtb.newCashflows) {
+        state.xtbCashflows = pendingXtb.newCashflows;
+        state.totalXtbExternalDeposits = pendingXtb.newCashflows.reduce((s, x) => s + x.a, 0);
+      }
+      const dm = Object.entries(pendingXtb.divMonthly).map(([ym, val]) => ({ ym, val: Number(val.toFixed(2)) })).sort((a, b) => a.ym.localeCompare(b.ym));
+      if (dm.length) state.dividendsMonthly = dm;
+      const dp = Object.entries(pendingXtb.divPayers).map(([name, val]) => ({ name, val: Number(val.toFixed(2)) })).filter(x => x.val > 0).sort((a, b) => b.val - a.val);
+      if (dp.length) state.dividendPayers = dp;
+
+      rebuildHistoryFromXtb(pendingXtb.closedByMonth, pendingXtb.divMonthly);
+      state.lastSyncText = 'Import XTB: ' + new Date().toLocaleDateString('pl-PL');
+      saveState();
+      cancelXtbUpload();
+      closeModal('settings-drawer');
+      renderCurrentTab();
+      showToast('Zaimportowano XTB, zaktualizowano kursy i zbudowano wykres Historii!');
+    }
+
+    // ==================== NAVIGATION & RENDERING ====================
     function switchTab(t) {
       activeTab = t;
       document.querySelectorAll('.tab-view').forEach(el => el.classList.add('hidden'));
@@ -1034,7 +1336,7 @@
     function destroyChart(k) { if (charts[k]) { charts[k].destroy(); charts[k] = null; } }
     function getChartColors() { const d = document.documentElement.classList.contains('dark'); return { grid: d ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)', text: d ? '#94A3B8' : '#64748B' }; }
 
-    // ==================== TAB 1: PULPIT ====================
+    // --- TAB 1: PULPIT ---
     function renderPulpit() {
       const s = computeSummary();
       document.getElementById('pulpit-onboarding').classList.toggle('hidden', !s.isEmpty);
@@ -1051,11 +1353,12 @@
 
       document.getElementById('kpi-realized').textContent = fmtPLN(s.realizedPLN, true);
       document.getElementById('kpi-income').textContent = fmtPLN(s.xtbIncomePLN + s.bondsNet, true);
-      document.getElementById('kpi-unrealized').textContent = fmtPLN(s.unrealized, true);
+      const ku = document.getElementById('kpi-unrealized');
+      ku.textContent = fmtPLN(s.unrealized, true);
+      ku.className = `text-base sm:text-lg font-extrabold tabular-nums ${s.unrealized >= 0 ? 'text-emerald-500' : 'text-rose-500'}`;
       document.getElementById('kpi-unrealized-sub').textContent = `${state.positions.length} otwartych pozycji`;
-      document.getElementById('kpi-safe').textContent = fmtPLN(s.safe);
+      document.getElementById('kpi-xirr').textContent = `${fmtPct(s.xirr, true)}`;
 
-      // Allocation
       if (s.totalWealth <= 0) {
         document.getElementById('alloc-empty').classList.remove('hidden');
         document.getElementById('alloc-wrap').classList.add('hidden');
@@ -1076,16 +1379,14 @@
         `).join('');
       }
 
-      // Concentration
       document.getElementById('conc-limit-badge').textContent = `Limit > ${state.globalMaxWeight}%`;
       const top5 = getMergedPositions().sort((a, b) => b.valPLN - a.valPLN).slice(0, 5);
       document.getElementById('conc-list').innerHTML = top5.length ? top5.map(it => {
         const pct = s.totalWealth > 0 ? (it.valPLN / s.totalWealth) * 100 : 0;
         const over = it.type === 'STOCK' && pct > state.globalMaxWeight;
         return `<div><div class="flex justify-between text-xs mb-1"><span class="font-bold">${it.name} ${over ? '⚠️' : ''}</span><span class="font-bold tabular-nums ${over ? 'text-amber-500' : ''}">${fmtPct(pct, false, 1)}</span></div><div class="h-2 rounded-full bg-slate-100 dark:bg-[#0b1120] overflow-hidden"><div class="h-full ${over ? 'bg-amber-500' : 'bg-blue-500'}" style="width:${Math.min(pct * 3, 100)}%"></div></div></div>`;
-      }).join('') : `<p class="text-xs text-slate-400 text-center py-6">Brak otwartych pozycji.</p>`;
+      }).join('') : `<p class="text-xs text-slate-400 text-center py-6">Brak pozycji.</p>`;
 
-      // Accounts
       const accs = [
         { n: 'IKE', v: s.ikeTotal, c: 'text-emerald-500' }, { n: 'PLN', v: s.plnTotal, c: 'text-indigo-500' },
         { n: 'USD', v: s.usdTotal, c: 'text-blue-500' }, { n: 'OKI XTB', v: s.okiXtbTotal, c: 'text-cyan-500' },
@@ -1093,14 +1394,14 @@
         { n: 'Bank PLN', v: s.bankTotal, c: 'text-amber-500' }
       ];
       document.getElementById('pulpit-accounts').innerHTML = accs.map(a => `
-        <div onclick="switchTab('aktywa'); setAktSub('bonds');" class="rounded-xl p-2.5 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 cursor-pointer hover:border-blue-500/50 transition">
+        <div onclick="switchTab('aktywa'); setAktSub('bonds');" class="rounded-xl p-2.5 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 cursor-pointer">
           <p class="text-[10px] font-bold uppercase ${a.c}">${a.n}</p>
           <p class="text-xs sm:text-sm font-extrabold tabular-nums mt-0.5">${fmtShort(a.v)}</p>
         </div>
       `).join('');
     }
 
-    // ==================== TAB 2: HISTORIA ====================
+    // --- TAB 2: HISTORIA ---
     function setHistSub(s) { histSub = s; renderHistoria(); }
     function setHistRange(r) { histRange = r; renderHistoria(); }
     function setBenchMeasure(m) { benchMeasure = m; renderHistoria(); }
@@ -1131,7 +1432,6 @@
       else if (histRange === '6M') data = sorted.slice(-7);
       else if (histRange === '1R') data = sorted.slice(-13);
 
-      // 4 Record Cards
       if (hasHist) {
         const maxP = data.reduce((b, r) => r.profit > b.profit ? r : b, data[0]);
         const maxRoi = data.reduce((b, r) => r.roiPct > b.roiPct ? r : b, data[0]);
@@ -1143,12 +1443,9 @@
           { l: 'Stopa TWR %', v: fmtPct(maxTwr.twrPct, true), s: maxTwr.label, c: 'text-indigo-500' },
           { l: 'Maks. Drawdown', v: fmtPct(minDd, true), s: 'W okresie', c: 'text-rose-500' }
         ].map(k => `<div class="rounded-2xl p-3 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800"><p class="text-[10px] text-slate-500">${k.l}</p><p class="text-sm font-extrabold ${k.c} tabular-nums mt-0.5">${k.v}</p><p class="text-[10px] text-slate-400">${k.s}</p></div>`).join('');
-      } else {
-        document.getElementById('hist-records-grid').innerHTML = '';
-      }
+      } else document.getElementById('hist-records-grid').innerHTML = '';
 
-      const cc = getChartColors();
-      const labels = data.map(d => d.label);
+      const cc = getChartColors(), labels = data.map(d => d.label);
 
       if (histSub === 'benchmarks' && hasHist) {
         document.getElementById('btn-bm-twr').className = `px-2.5 py-1 rounded-md text-[11px] font-bold ${benchMeasure === 'twr' ? 'bg-blue-600 text-white' : 'text-slate-500'}`;
@@ -1170,8 +1467,7 @@
 
         const pSer = histRange === 'ALL' ? data.map(d => benchMeasure === 'twr' ? d.twrPct : d.roiPct) : rebaseSeries(data, benchMeasure === 'twr' ? 'twrPct' : 'roiPct');
         const ds = [{ label: 'Twój portfel', data: pSer, borderColor: '#3B82F6', backgroundColor: 'rgba(59,130,246,0.1)', fill: true, tension: 0.25, borderWidth: 3 }];
-        const rows = [];
-        const pEnd = pSer[pSer.length - 1] || 0;
+        const rows = [], pEnd = pSer[pSer.length - 1] || 0;
 
         bDefs.forEach(b => {
           if (!benchToggles[b.k]) return;
@@ -1209,7 +1505,7 @@
       if (histSub === 'drawdown' && hasHist) {
         destroyChart('dd');
         charts.dd = new Chart(document.getElementById('chart-drawdown').getContext('2d'), {
-          type: 'line', data: { labels, datasets: [{ label: 'Portfel Drawdown %', data: calcDD(data, 'twrPct'), borderColor: '#EF4444', backgroundColor: 'rgba(239,68,68,0.15)', fill: true, tension: 0.25, borderWidth: 2 }] },
+          type: 'line', data: { labels, datasets: [{ label: 'Drawdown %', data: calcDD(data, 'twrPct'), borderColor: '#EF4444', backgroundColor: 'rgba(239,68,68,0.15)', fill: true, tension: 0.25, borderWidth: 2 }] },
           options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { grid: { display: false }, ticks: { color: cc.text } }, y: { max: 0, grid: { color: cc.grid }, ticks: { color: cc.text, callback: v => v + '%' } } } }
         });
       }
@@ -1227,26 +1523,25 @@
         });
         document.getElementById('div-payers-list').innerHTML = state.dividendPayers.length ? state.dividendPayers.map(p => `
           <div class="flex justify-between text-xs"><span class="font-semibold">${p.name}</span><span class="font-bold text-emerald-500 tabular-nums">${fmtPLN(p.val)}</span></div>
-        `).join('') : `<p class="text-xs text-slate-400">Brak dywidend — wczytaj pliki z XTB, aby zobaczyć historię wypłat.</p>`;
+        `).join('') : `<p class="text-xs text-slate-400">Brak dywidend — wgraj pliki z XTB.</p>`;
       }
     }
 
     function saveTodaySnapshot(notify = true) {
-      const s = computeSummary();
-      const today = new Date().toISOString().slice(0, 10);
+      const s = computeSummary(), today = new Date().toISOString().slice(0, 10), ym = today.slice(0, 7);
       const prev = state.history[state.history.length - 1];
       let twr = s.totalProfitPct;
       if (prev && prev.date !== today) {
-        const cf = s.totalCap - prev.capital;
-        const denom = prev.totalPortfolio + 0.5 * cf;
+        const cf = s.totalCap - prev.capital, denom = prev.totalPortfolio + 0.5 * cf;
         const r = denom > 0 ? (s.invested - prev.totalPortfolio - cf) / denom : 0;
         twr = ((1 + (prev.twrPct || 0) / 100) * (1 + r) - 1) * 100;
       }
+      const ref = REF_BENCHMARKS[ym] || REF_BENCHMARKS['2026-12'];
       const snap = {
-        date: today, label: today.slice(0, 7), capital: Number(s.totalCap.toFixed(2)), totalPortfolio: Number(s.invested.toFixed(2)),
+        date: today, label: ym, capital: Number(s.totalCap.toFixed(2)), totalPortfolio: Number(s.invested.toFixed(2)),
         equitiesTotal: Number(s.risky.toFixed(2)), bonds: Number(s.bondsVal.toFixed(2)), profit: Number(s.totalProfit.toFixed(2)),
         roiPct: Number(s.totalProfitPct.toFixed(2)), twrPct: Number(twr.toFixed(2)),
-        bAcwi: prev ? prev.bAcwi : 0, bSpx: prev ? prev.bSpx : 0, bWig: prev ? prev.bWig : 0, b8020: prev ? prev.b8020 : 0, bBonds: prev ? prev.bBonds : 0
+        bAcwi: ref.bAcwi, bSpx: ref.bSpx, bWig: ref.bWig, b8020: ref.b8020, bBonds: ref.bBonds
       };
       const idx = state.history.findIndex(h => h.date === today);
       if (idx > -1) state.history[idx] = snap; else state.history.push(snap);
@@ -1255,23 +1550,16 @@
       if (notify) showToast(`Zapisano snapshot (${today})`);
     }
 
-    function openHistEntryModal() {
-      document.getElementById('hm-date').value = new Date().toISOString().slice(0, 10);
-      document.getElementById('hm-cap').value = '';
-      document.getElementById('hm-val').value = '';
-      document.getElementById('hist-modal').classList.remove('hidden');
-    }
+    function openHistEntryModal() { document.getElementById('hm-date').value = new Date().toISOString().slice(0, 10); document.getElementById('hm-cap').value = ''; document.getElementById('hm-val').value = ''; document.getElementById('hist-modal').classList.remove('hidden'); }
     function saveManualHistEntry() {
-      const d = document.getElementById('hm-date').value;
-      const cap = parseFloat(document.getElementById('hm-cap').value) || 0;
-      const val = parseFloat(document.getElementById('hm-val').value) || 0;
-      if (!d || val <= 0) return showToast('Podaj poprawną datę i wartość');
-      const prof = val - cap, roi = cap > 0 ? (prof / cap) * 100 : 0;
-      state.history.push({ date: d, label: d.slice(0, 7), capital: cap, totalPortfolio: val, equitiesTotal: val, bonds: 0, profit: prof, roiPct: Number(roi.toFixed(2)), twrPct: Number(roi.toFixed(2)), bAcwi: 0, bSpx: 0, bWig: 0, b8020: 0, bBonds: 0 });
+      const d = document.getElementById('hm-date').value, cap = parseFloat(document.getElementById('hm-cap').value) || 0, val = parseFloat(document.getElementById('hm-val').value) || 0;
+      if (!d || val <= 0) return showToast('Podaj datę i wartość');
+      const prof = val - cap, roi = cap > 0 ? (prof / cap) * 100 : 0, ref = REF_BENCHMARKS[d.slice(0, 7)] || REF_BENCHMARKS['2026-12'];
+      state.history.push({ date: d, label: d.slice(0, 7), capital: cap, totalPortfolio: val, equitiesTotal: val, bonds: 0, profit: prof, roiPct: Number(roi.toFixed(2)), twrPct: Number(roi.toFixed(2)), ...ref });
       saveState(); closeModal('hist-modal'); renderHistoria(); showToast('Dodano wpis historyczny');
     }
 
-    // ==================== TAB 3: AKTYWA ====================
+    // --- TAB 3: AKTYWA ---
     function setAktSub(s) { aktSub = s; renderAktywa(); }
     function setAssetView(v) { assetView = v; renderStocks(); }
     function setAssetFilter(f) { assetFilter = f; renderStocks(); }
@@ -1301,7 +1589,6 @@
       document.getElementById('stocks-grid').innerHTML = list.length ? list.map(it => {
         const pct = s.totalWealth > 0 ? (it.valPLN / s.totalWealth) * 100 : 0;
         const over = it.type === 'STOCK' && pct > state.globalMaxWeight;
-        const oki0 = it.accounts.includes('OKI_XTB') && !it.ticker.endsWith('.PL');
         const cid = assetView === 'accounts' ? it.id : it.rawIds[0];
         return `
           <div onclick="openAssetModal('${cid}')" class="rounded-2xl p-3.5 bg-white dark:bg-[#111827] border ${over ? 'border-amber-500/50' : 'border-slate-200 dark:border-slate-800'} hover:border-blue-500/60 cursor-pointer shadow-sm">
@@ -1313,7 +1600,6 @@
                   ${it.thesis ? '📝' : ''}${over ? '⚠️' : ''}
                 </div>
                 <h4 class="font-bold text-sm mt-1">${it.name}</h4>
-                ${oki0 ? `<p class="text-[10px] text-amber-500 font-semibold">OKI_0: podatek 0,85%/rok</p>` : ''}
               </div>
               <div class="text-right tabular-nums">
                 <p class="font-extrabold text-sm">${fmtPLN(it.valPLN)}</p>
@@ -1326,7 +1612,7 @@
               <span>Waga: ${fmtPct(pct, false, 1)}</span>
             </div>
           </div>`;
-      }).join('') : `<div class="md:col-span-2 p-8 text-center rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 text-xs text-slate-400">Brak pozycji. Kliknij <strong>+ Dodaj pozycję</strong> lub wgraj pliki .xlsx w Ustawieniach (⚙️).</div>`;
+      }).join('') : `<div class="md:col-span-2 p-8 text-center rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 text-xs text-slate-400">Brak pozycji. Wgraj pliki .xlsx z XTB w Ustawieniach (⚙️).</div>`;
     }
 
     function renderBondsSec() {
@@ -1364,7 +1650,7 @@
       saveState(); showToast('Zapisano gotówkę');
     }
 
-    // ==================== TAB 4: PLAN & OKI ====================
+    // --- TAB 4: PLAN & OKI ---
     function setPlanSub(s) { planSub = s; renderPlan(); }
     function renderPlan() {
       document.querySelectorAll('#plan-subnav button').forEach(b => b.className = `py-2 rounded-xl text-xs font-bold transition ${b.dataset.psub === planSub ? 'bg-white dark:bg-blue-600 text-blue-600 dark:text-white shadow-sm' : 'text-slate-500'}`);
@@ -1377,9 +1663,9 @@
     function renderLimits() {
       const s = computeSummary();
       const cards = [
-        { title: 'IKE 2027 (Limit roczny)', used: state.ikeUsed2027, max: 30099, desc: '0% Belki i 0% podatku OKI (idealne pod ETF-y)', color: 'bg-blue-500', edit: true },
-        { title: 'OKI_25 (Część oszczędnościowa)', used: s.oki25Used, max: 25000, desc: 'Obligacje i gotówka oznaczone jako OKI (PKO BP)', color: 'bg-cyan-500', edit: false },
-        { title: 'OKI_100 (Limit łączny 2027)', used: s.oki100Used, max: 100000, desc: 'OKI_25 + Polskie akcje i Beta ETF na OKI (XTB)', color: 'bg-indigo-500', edit: false }
+        { title: 'IKE 2027 (Limit roczny)', used: state.ikeUsed2027, max: 30099, desc: '0% Belki i 0% OKI (idealne pod ETF-y)', color: 'bg-blue-500', edit: true },
+        { title: 'OKI_25 (Oszczędnościowe)', used: s.oki25Used, max: 25000, desc: 'Obligacje i gotówka oznaczone jako OKI PKO BP', color: 'bg-cyan-500', edit: false },
+        { title: 'OKI_100 (Limit łączny 2027)', used: s.oki100Used, max: 100000, desc: 'OKI_25 + Polskie akcje i ETF na OKI XTB', color: 'bg-indigo-500', edit: false }
       ];
       document.getElementById('limits-cards-grid').innerHTML = cards.map(c => {
         const pct = Math.min((c.used / c.max) * 100, 100);
@@ -1447,91 +1733,38 @@
       });
     }
 
-    // ==================== TAB 5: NEWSY AI ====================
+    // --- TAB 5: NEWSY AI ---
     function renderNewsy() {
       document.getElementById('news-feed').innerHTML = state.news.length ? state.news.map(n => {
         const badge = n.sentiment === 'POS' ? 'bg-emerald-500/15 text-emerald-500' : (n.sentiment === 'NEG' ? 'bg-rose-500/15 text-rose-500' : 'bg-amber-500/15 text-amber-500');
         const lbl = n.sentiment === 'POS' ? 'Pozytywny' : (n.sentiment === 'NEG' ? 'Ryzyko' : 'Neutralny');
         return `
           <article class="rounded-2xl p-4 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 shadow-sm space-y-2">
-            <div class="flex justify-between items-center"><div class="flex items-center gap-1.5"><span class="px-2 py-0.5 rounded text-[10px] font-extrabold bg-blue-500/15 text-blue-500">${n.ticker}</span><span class="px-2 py-0.5 rounded text-[10px] font-bold ${badge}">${lbl}</span><span class="text-[10px] text-slate-400">${n.date}</span></div><span class="text-xs font-extrabold tabular-nums">AI: ${n.score}/10</span></div>
-            <h3 class="font-bold text-sm">${n.title}</h3>
-            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${n.summary}</p>
+            <div class="flex justify-between items-center">
+              <div class="flex items-center gap-1.5"><span class="px-2 py-0.5 rounded text-[10px] font-extrabold bg-blue-500/15 text-blue-500">${n.ticker}</span><span class="px-2 py-0.5 rounded text-[10px] font-bold ${badge}">${lbl}</span><span class="text-[10px] text-slate-400">${n.date}</span></div>
+              <span class="text-xs font-extrabold tabular-nums">Ocena: ${n.score}/10</span>
+            </div>
+            <p class="text-xs text-slate-700 dark:text-slate-200 leading-relaxed font-medium">${n.title}</p>
           </article>`;
-      }).join('') : `<div class="p-8 text-center rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 text-xs text-slate-400">Brak newsów. Wklej dowolny nagłówek powyżej, aby przetestować ocenę AI, lub podepnij Cloudflare Worker RSS w Ustawieniach (⚙️).</div>`;
+      }).join('') : `<div class="p-8 text-center rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 text-xs text-slate-400">Brak zapisanych wydarzeń. Dodaj pierwszy news powyżej.</div>`;
     }
 
-    async function callGemini(prompt, schema = null) {
-      const apiKey = (state.geminiKey || '').trim();
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
-      const payload = { contents: [{ parts: [{ text: prompt }] }], systemInstruction: { parts: [{ text: 'Jesteś zwięzłym analitykiem giełdowym. Odpowiadaj po polsku.' }] } };
-      if (schema) payload.generationConfig = { responseMimeType: 'application/json', responseSchema: schema };
-      const delays = [1000, 2000, 4000];
-      for (let i = 0; i <= delays.length; i++) {
-        try {
-          const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
-          if (r.ok) { const j = await r.json(); const t = j?.candidates?.[0]?.content?.parts?.[0]?.text; if (t) return t; }
-          if (r.status === 400 || r.status === 403) break;
-        } catch (e) {}
-        if (i < delays.length) await new Promise(res => setTimeout(res, delays[i]));
-      }
-      return null;
-    }
-
-    async function analyzeCustomNews() {
+    function addCustomNews() {
       const ticker = (document.getElementById('custom-news-ticker').value || 'RYNEK').trim().toUpperCase();
-      const txt = (document.getElementById('custom-news-input').value || '').trim();
-      if (!txt) return showToast('Wklej treść newsa');
-      const btn = document.getElementById('btn-analyze-custom');
-      btn.disabled = true; btn.textContent = 'AI analizuje...';
-      const schema = { type: 'OBJECT', properties: { title: { type: 'STRING' }, summary: { type: 'STRING' }, score: { type: 'INTEGER' }, sentiment: { type: 'STRING', enum: ['POS', 'NEU', 'NEG'] } }, required: ['title', 'summary', 'score', 'sentiment'] };
-      const res = await callGemini(`Oceń wpływ tego newsa na kurs ${ticker}: "${txt}". Podaj krótki tytuł, 2-zdaniowy opis, ocenę 1-10 i sentyment.`, schema);
-      let item;
-      try { item = { id: 'n_' + Date.now(), ticker, date: new Date().toISOString().slice(0, 10), ...JSON.parse(res) }; }
-      catch (e) { item = { id: 'n_' + Date.now(), ticker, date: new Date().toISOString().slice(0, 10), title: txt.slice(0, 80), summary: 'Dodano lokalnie (dodaj darmowy klucz Gemini API w Ustawieniach ⚙️, aby włączyć ocenę AI na telefonie).', score: 5, sentiment: 'NEU' }; }
-      state.news.unshift(item); saveState();
+      const title = (document.getElementById('custom-news-input').value || '').trim();
+      if (!title) return showToast('Wpisz treść newsa');
+      state.news.unshift({
+        id: 'n_' + Date.now(), ticker, title, date: new Date().toISOString().slice(0, 10),
+        sentiment: document.getElementById('custom-news-sent').value,
+        score: parseInt(document.getElementById('custom-news-score').value, 10) || 5
+      });
+      saveState();
       document.getElementById('custom-news-input').value = '';
-      btn.disabled = false; btn.textContent = '✨ Oceń wpływ przez AI i dodaj';
-      renderNewsy(); showToast('Dodano news!');
+      renderNewsy();
+      showToast('Dodano wydarzenie!');
     }
 
-    async function fetchRssNews() {
-      if (!state.workerUrl) return showToast('Dodaj URL Cloudflare Workera w Ustawieniach (⚙️).');
-      const ic = document.getElementById('icon-rss-spin'); ic.classList.add('animate-spin');
-      const q = state.positions.length ? [...new Set(state.positions.map(p => p.name))].slice(0, 4).join(' OR ') : 'GPW akcje';
-      try {
-        const r = await fetch(`${state.workerUrl}/news?q=${encodeURIComponent(q)}`);
-        if (r.ok) {
-          const d = await r.json();
-          (d.items || []).forEach(it => {
-            if (!state.news.some(n => n.title === it.title)) state.news.unshift({ id: 'rss_' + Date.now() + Math.random(), ticker: 'RSS', date: it.date, sentiment: 'NEU', score: 6, title: it.title, summary: 'Nagłówek pobrany z Google News RSS.' });
-          });
-          saveState(); renderNewsy(); showToast('Zaktualizowano newsy RSS!');
-        }
-      } catch (e) { showToast('Błąd pobierania RSS.'); }
-      ic.classList.remove('animate-spin');
-    }
-
-    // ==================== LIVE REFRESH, SETTINGS & XTB PARSER ====================
-    async function refreshAllLive(notify = false) {
-      const ic = document.getElementById('icon-live-refresh'); ic.classList.add('animate-spin');
-      let nbpOk = false, qCount = 0;
-      try { const r = await fetch('https://api.nbp.pl/api/exchangerates/rates/a/usd/?format=json'); if (r.ok) { state.usdPln = (await r.json()).rates[0].mid; nbpOk = true; } } catch (e) {}
-      if (state.workerUrl && state.positions.length) {
-        try {
-          const syms = [...new Set(state.positions.map(p => p.ticker))].join(',');
-          const r = await fetch(`${state.workerUrl}/quotes?symbols=${encodeURIComponent(syms)}`);
-          if (r.ok) { const d = await r.json(); if (d.quotes) state.positions.forEach(p => { if (d.quotes[p.ticker]) { p.price = Number(d.quotes[p.ticker]); qCount++; } }); }
-        } catch (e) {}
-      }
-      if (nbpOk || qCount) {
-        state.lastSyncText = `Odświeżono: ${new Date().toTimeString().slice(0, 5)}`;
-        saveState(); renderCurrentTab();
-        if (notify) showToast(qCount ? `NBP + ${qCount} kursów live!` : `Kurs USD/PLN z NBP: ${fmtNum(state.usdPln, 4)} zł`);
-      } else if (notify) showToast('Brak połączenia z NBP.');
-      ic.classList.remove('animate-spin');
-    }
-
+    // --- SETTINGS & MODALS ---
     function openSettingsDrawer() { syncSettingsInputs(); document.getElementById('settings-drawer').classList.remove('hidden'); lucide.createIcons(); }
     function syncSettingsInputs() {
       const d = state.theme === 'dark';
@@ -1540,123 +1773,19 @@
       document.getElementById('set-global-limit').value = state.globalMaxWeight;
       document.getElementById('set-fx-inp').value = state.usdPln;
       document.getElementById('set-worker-url').value = state.workerUrl || '';
-      document.getElementById('set-gemini-key').value = state.geminiKey || '';
     }
     function saveGlobalLimit() { state.globalMaxWeight = Math.max(5, parseInt(document.getElementById('set-global-limit').value, 10) || 15); saveState(); renderCurrentTab(); showToast('Zapisano limit'); }
     function saveManualFx() { const v = parseFloat(document.getElementById('set-fx-inp').value); if (v > 0) { state.usdPln = v; saveState(); renderCurrentTab(); showToast('Zapisano kurs USD/PLN'); } }
-    function saveWorkerSettings() { state.workerUrl = (document.getElementById('set-worker-url').value || '').trim().replace(/\/$/, ''); state.geminiKey = (document.getElementById('set-gemini-key').value || '').trim(); saveState(); showToast('Zapisano konfigurację!'); }
+    function saveWorkerSettings() {
+      state.workerUrl = (document.getElementById('set-worker-url').value || '').trim().replace(/\/+$/, '');
+      document.getElementById('set-worker-url').value = state.workerUrl;
+      saveState();
+      showToast('Zapisano URL Cloudflare Workera!');
+    }
     function copyWorkerCode() { const ta = document.createElement('textarea'); ta.value = document.getElementById('worker-code-pre').textContent; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); showToast('Skopiowano worker.js!'); }
 
-    // 3-Sheet XTB Parser (No duplicates)
-    async function handleXtbUpload(e) {
-      const files = Array.from(e.target.files); if (!files.length) return;
-      pendingXtb = { accounts: {}, newCashflows: null, divMonthly: {}, divPayers: {} };
-      let html = '';
-      for (const f of files) {
-        try {
-          const wb = XLSX.read(await f.arrayBuffer(), { type: 'array' });
-          const fn = f.name.toUpperCase();
-          const acc = fn.includes('IKE') ? 'IKE' : (fn.includes('USD') ? 'USD' : (fn.includes('OKI') ? 'OKI_XTB' : 'PLN'));
-          const pos = []; let realized = 0, income = 0, cashBal = null;
-
-          const openS = wb.SheetNames.find(n => n.toLowerCase().includes('open'));
-          if (openS) {
-            const rows = XLSX.utils.sheet_to_json(wb.Sheets[openS], { header: 1, defval: '' });
-            const hIdx = rows.findIndex(r => r.some(c => String(c).toLowerCase().includes('instrument') || String(c).toLowerCase().includes('symbol')));
-            if (hIdx > -1) {
-              const h = rows[hIdx].map(c => String(c).toLowerCase());
-              const iT = h.findIndex(c => c.includes('ticker') || c.includes('symbol')), iN = h.findIndex(c => c.includes('instrument')), iC = h.findIndex(c => c.includes('category')), iV = h.findIndex(c => c.includes('volume') || c.includes('qty')), iO = h.findIndex(c => c.includes('open price')), iM = h.findIndex(c => c.includes('current price') || c.includes('market price'));
-              for (let i = hIdx + 1; i < rows.length; i++) {
-                const r = rows[i], cat = iC > -1 ? String(r[iC] || '').trim() : '', tick = String(r[iT > -1 ? iT : iN] || '').trim(), vol = parseFloat(r[iV]);
-                if (tick && cat && !isNaN(vol) && vol > 0) {
-                  const pr = parseFloat(r[iM]) || parseFloat(r[iO]) || 0, av = parseFloat(r[iO]) || pr;
-                  pos.push({ id: `imp_${acc}_${tick}_${i}`, account: acc, ticker: tick, name: iN > -1 && r[iN] ? String(r[iN]).trim() : tick.split('.')[0], type: (cat.toUpperCase().includes('ETF') || tick.endsWith('.UK')) ? 'ETF' : 'STOCK', vol, avg: av, price: pr, curr: (acc === 'USD' || tick.endsWith('.US')) ? 'USD' : 'PLN', thesis: '' });
-                }
-              }
-            }
-          }
-
-          const closedS = wb.SheetNames.find(n => n.toLowerCase().includes('closed'));
-          if (closedS) {
-            const rows = XLSX.utils.sheet_to_json(wb.Sheets[closedS], { header: 1, defval: '' });
-            const hIdx = rows.findIndex(r => r.some(c => String(c).toLowerCase().includes('profit')));
-            if (hIdx > -1) {
-              const h = rows[hIdx].map(c => String(c).toLowerCase());
-              const iP = h.findIndex(c => c.includes('profit')), iT = h.findIndex(c => c.includes('ticker') || c.includes('symbol') || c.includes('instrument'));
-              for (let i = hIdx + 1; i < rows.length; i++) {
-                const r = rows[i], lbl = String(r[iT] || '').toLowerCase(), pnl = parseFloat(r[iP]);
-                if (lbl && !lbl.includes('total') && !lbl.includes('profit') && !isNaN(pnl)) realized += pnl;
-              }
-            }
-          }
-
-          const cashS = wb.SheetNames.find(n => n.toLowerCase().includes('cash'));
-          if (cashS) {
-            const rows = XLSX.utils.sheet_to_json(wb.Sheets[cashS], { header: 1, defval: '' });
-            const hIdx = rows.findIndex(r => r.some(c => String(c).toLowerCase() === 'type') && r.some(c => String(c).toLowerCase() === 'amount'));
-            if (hIdx > -1) {
-              const h = rows[hIdx].map(c => String(c).toLowerCase());
-              const iTy = h.findIndex(c => c === 'type'), iA = h.findIndex(c => c === 'amount'), iTm = h.findIndex(c => c.includes('time') || c.includes('date')), iSym = h.findIndex(c => c.includes('symbol') || c.includes('ticker'));
-              let sum = 0; const depMap = {};
-              const fxMul = acc === 'USD' ? state.usdPln : 1;
-              for (let i = hIdx + 1; i < rows.length; i++) {
-                const r = rows[i], ty = String(r[iTy] || '').trim(), amt = parseFloat(r[iA]);
-                if (ty.toLowerCase() === 'total' && !isNaN(amt)) { cashBal = amt; continue; }
-                if (isNaN(amt)) continue;
-                sum += amt;
-                let dStr = typeof r[iTm] === 'number' ? new Date((r[iTm] - 25569) * 86400000).toISOString().slice(0, 10) : String(r[iTm] || '').slice(0, 10);
-                if (ty.includes('Dividend') || ty === 'Withholding tax') {
-                  income += amt;
-                  if (dStr.length >= 7) pendingXtb.divMonthly[dStr.slice(0, 7)] = (pendingXtb.divMonthly[dStr.slice(0, 7)] || 0) + amt * fxMul;
-                  const sym = iSym > -1 && r[iSym] ? String(r[iSym]).trim() : 'Inne';
-                  pendingXtb.divPayers[sym] = (pendingXtb.divPayers[sym] || 0) + amt * fxMul;
-                } else if (ty.includes('Free funds interest') || ty === 'SEC fee') {
-                  income += amt;
-                } else if (acc === 'PLN' && ty === 'Deposit' && amt > 0 && dStr.length === 10) {
-                  depMap[dStr] = (depMap[dStr] || 0) + amt;
-                }
-              }
-              if (cashBal === null) cashBal = sum;
-              if (acc === 'PLN' && Object.keys(depMap).length) pendingXtb.newCashflows = Object.entries(depMap).map(([d, a]) => ({ d, a: Number(a.toFixed(2)) })).sort((a, b) => a.d.localeCompare(b.d));
-            }
-          }
-          pendingXtb.accounts[acc] = { pos, realized, income, cashBal };
-          html += `<div><strong>${acc}</strong>: ${pos.length} pozycji • Zreal.: ${fmtNum(realized, 2)} • Dyw./Ods.: ${fmtNum(income, 2)}</div>`;
-        } catch (err) { html += `<div class="text-rose-500">Błąd ${f.name}: ${err.message}</div>`; }
-      }
-      document.getElementById('xtb-preview-body').innerHTML = html;
-      document.getElementById('xtb-preview').classList.remove('hidden');
-      e.target.value = '';
-    }
-    function cancelXtbUpload() { pendingXtb = null; document.getElementById('xtb-preview').classList.add('hidden'); }
-    function applyXtbUpload() {
-      if (!pendingXtb) return;
-      Object.entries(pendingXtb.accounts).forEach(([acc, d]) => {
-        if (d.pos.length) state.positions = state.positions.filter(p => p.account !== acc).concat(d.pos);
-        if (d.cashBal !== null) state.xtbCash[acc] = Number(d.cashBal.toFixed(2));
-        state.realizedStats[acc] = Number(d.realized.toFixed(2));
-        state.incomeStats[acc] = Number(d.income.toFixed(2));
-      });
-      if (pendingXtb.newCashflows) {
-        state.xtbCashflows = pendingXtb.newCashflows;
-        state.totalXtbExternalDeposits = pendingXtb.newCashflows.reduce((s, x) => s + x.a, 0);
-      }
-      const dm = Object.entries(pendingXtb.divMonthly).map(([ym, val]) => ({ ym, val: Number(val.toFixed(2)) })).sort((a, b) => a.ym.localeCompare(b.ym));
-      if (dm.length) state.dividendsMonthly = dm;
-      const dp = Object.entries(pendingXtb.divPayers).map(([name, val]) => ({ name, val: Number(val.toFixed(2)) })).filter(x => x.val > 0).sort((a, b) => b.val - a.val);
-      if (dp.length) state.dividendPayers = dp;
-
-      state.lastSyncText = 'Import XTB: ' + new Date().toLocaleDateString('pl-PL');
-      saveTodaySnapshot(false); saveState(); cancelXtbUpload(); closeModal('settings-drawer');
-      renderCurrentTab(); showToast('Zaimportowano XTB, przeliczono XIRR i zapisano snapshot!');
-    }
-
-    // --- Modals CRUD ---
     function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
-    function checkOkiWarn() {
-      const a = document.getElementById('am-acc').value, t = (document.getElementById('am-ticker').value || '').trim().toUpperCase();
-      document.getElementById('am-oki-warn').classList.toggle('hidden', !(a === 'OKI_XTB' && t && !t.endsWith('.PL')));
-    }
+    function checkOkiWarn() { const a = document.getElementById('am-acc').value, t = (document.getElementById('am-ticker').value || '').trim().toUpperCase(); document.getElementById('am-oki-warn').classList.toggle('hidden', !(a === 'OKI_XTB' && t && !t.endsWith('.PL'))); }
     function openAssetModal(id = null) {
       const p = id ? state.positions.find(x => x.id === id) : null;
       document.getElementById('am-title').textContent = p ? `Edytuj: ${p.name}` : 'Dodaj pozycję';
@@ -1694,7 +1823,7 @@
 
     function openBondModal(id = null) {
       const b = id ? state.bonds.find(x => x.id === id) : null;
-      document.getElementById('bm-title').textContent = b ? `Edytuj: ${b.series}` : 'Dodaj serię obligacji';
+      document.getElementById('bm-title').textContent = b ? `Edytuj: ${b.series}` : 'Dodaj obligacje';
       document.getElementById('bm-id').value = b ? b.id : '';
       document.getElementById('bm-series').value = b ? b.series : '';
       document.getElementById('bm-type').value = b ? b.type : 'EDO';
@@ -1720,50 +1849,26 @@
     }
     function deleteBond() { state.bonds = state.bonds.filter(x => x.id !== document.getElementById('bm-id').value); saveState(); closeModal('bond-modal'); renderCurrentTab(); showToast('Usunięto serię'); }
 
-    // --- Demo Data, JSON Backup & Clean Reset ---
-    function loadDemoData() {
-      state = createEmptyState();
-      state.bankCashOutsideOKI = 10000; state.okiBankCash = 10000; state.ikeUsed2027 = 12000;
-      state.positions = [
-        { id: 'd1', account: 'IKE', ticker: 'ISAC.UK', name: 'iShares MSCI ACWI', type: 'ETF', curr: 'USD', vol: 20, avg: 105, price: 112, thesis: 'Globalny rdzeń portfela.' },
-        { id: 'd2', account: 'IKE', ticker: 'XTB.PL', name: 'XTB', type: 'STOCK', curr: 'PLN', vol: 100, avg: 95, price: 117, thesis: 'Spółka dywidendowa na IKE.' },
-        { id: 'd3', account: 'OKI_XTB', ticker: 'ACP.PL', name: 'Asseco Poland', type: 'STOCK', curr: 'PLN', vol: 30, avg: 200, price: 245, thesis: 'Stabilne IT na OKI_100.' }
-      ];
-      state.bonds = [{ id: 'db1', series: 'EDO0136', type: 'EDO', qty: 100, rate: 5.5, buyDate: '2026-01-15', oki: true }];
-      state.history = [
-        { date: '2026-06-30', label: '2026-06', capital: 25000, totalPortfolio: 26200, equitiesTotal: 16200, bonds: 10000, profit: 1200, roiPct: 4.8, twrPct: 4.8, bAcwi: 4.1, bSpx: 4.5, bWig: 5.2, b8020: 3.6, bBonds: 2.5 },
-        { date: '2026-09-30', label: '2026-09', capital: 30000, totalPortfolio: 33400, equitiesTotal: 23200, bonds: 10200, profit: 3400, roiPct: 11.3, twrPct: 12.6, bAcwi: 9.8, bSpx: 10.4, bWig: 11.1, b8020: 8.5, bBonds: 4.0 },
-        { date: '2026-12-15', label: '2026-12', capital: 35000, totalPortfolio: 40100, equitiesTotal: 29600, bonds: 10500, profit: 5100, roiPct: 14.6, twrPct: 16.4, bAcwi: 13.5, bSpx: 14.1, bWig: 15.2, b8020: 11.8, bBonds: 5.4 }
-      ];
-      state.dividendsMonthly = [{ ym: '2026-05', val: 420 }, { ym: '2026-06', val: 680 }];
-      state.dividendPayers = [{ name: 'XTB.PL', val: 680 }, { name: 'ACP.PL', val: 420 }];
-      state.lastSyncText = 'Tryb Demo';
-      saveState(); closeModal('settings-drawer'); switchTab('pulpit'); showToast('Załadowano przykładowe dane Demo!');
-    }
-
     function exportJson() {
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
       const u = URL.createObjectURL(blob), a = document.createElement('a');
-      a.href = u; a.download = `mojportfel_backup_${new Date().toISOString().slice(0, 10)}.json`; a.click(); URL.revokeObjectURL(u);
+      a.href = u; a.download = `mojportfel_v4_1_${new Date().toISOString().slice(0, 10)}.json`; a.click(); URL.revokeObjectURL(u);
       showToast('Pobrano kopię zapasową .json');
     }
     function importJson(e) {
       const f = e.target.files[0]; if (!f) return;
       const r = new FileReader();
-      r.onload = ev => { try { const p = JSON.parse(ev.target.result); if (p.positions && p.bonds) { state = p; saveState(); closeModal('settings-drawer'); switchTab('pulpit'); showToast('Przywrócono dane z kopii JSON!'); } } catch (err) { showToast('Nieprawidłowy plik JSON'); } };
+      r.onload = ev => { try { const p = JSON.parse(ev.target.result); if (p.positions && p.bonds) { state = { ...createEmptyState(), ...p }; saveState(); closeModal('settings-drawer'); switchTab('pulpit'); showToast('Przywrócono dane z kopii JSON!'); } } catch (err) { showToast('Nieprawidłowy plik JSON'); } };
       r.readAsText(f); e.target.value = '';
     }
     function openResetModal() { document.getElementById('reset-modal').classList.remove('hidden'); }
-    function confirmCleanReset() {
-      state = createEmptyState(); saveState(); closeModal('reset-modal'); closeModal('settings-drawer');
-      document.documentElement.classList.add('dark'); switchTab('pulpit'); showToast('Wyczyszczono wszystkie dane do zera');
-    }
+    function confirmCleanReset() { state = createEmptyState(); saveState(); closeModal('reset-modal'); closeModal('settings-drawer'); switchTab('pulpit'); showToast('Wyczyszczono wszystko do zera'); }
 
-    // --- Init PWA Manifest & Boot ---
+    // --- Init PWA ---
     window.onload = () => {
       const svgIcon = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180"><rect width="180" height="180" rx="40" fill="#2563EB"/><path d="M40 120 L78 82 L106 102 L144 54" stroke="white" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>');
       document.getElementById('ios-icon').setAttribute('href', svgIcon);
-      const manifest = { name: 'MójPortfel 4.0', short_name: 'MójPortfel', start_url: '.', display: 'standalone', background_color: '#0b1120', theme_color: '#0b1120', icons: [{ src: svgIcon, sizes: '192x192', type: 'image/svg+xml' }] };
+      const manifest = { name: 'MójPortfel 4.1', short_name: 'MójPortfel', start_url: '.', display: 'standalone', background_color: '#0b1120', theme_color: '#0b1120', icons: [{ src: svgIcon, sizes: '192x192', type: 'image/svg+xml' }] };
       document.getElementById('pwa-manifest').setAttribute('href', 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifest)));
       document.documentElement.classList.toggle('dark', state.theme !== 'light');
       switchTab('pulpit');
