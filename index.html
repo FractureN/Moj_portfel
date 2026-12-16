@@ -8,8 +8,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="MójPortfel" />
-  <title>MójPortfel 4.1 — Tracker Inwestycji</title>
+  <title>MójPortfel 4.2 — Fintech Tracker</title>
 
+  <!-- Dynamic PWA Manifest & iOS Icon -->
   <link id="pwa-manifest" rel="manifest" href="" />
   <link id="ios-icon" rel="apple-touch-icon" href="" />
 
@@ -36,7 +37,7 @@
     };
   </script>
 
-  <!-- Lucide Icons, Chart.js 4.x, SheetJS 0.20.1 -->
+  <!-- Lucide Icons, Chart.js 4.x, SheetJS -->
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
@@ -50,7 +51,7 @@
     .tabular-nums { font-variant-numeric: tabular-nums; }
     .hide-scrollbar::-webkit-scrollbar { display: none; }
     .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    .tab-view { animation: fadeIn 0.16s ease-out; }
+    .tab-view { animation: fadeIn 0.15s ease-out; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
     input[type="range"] { accent-color: #3B82F6; }
   </style>
@@ -60,7 +61,7 @@
   <!-- ================= STICKY TOP HEADER ================= -->
   <header class="sticky top-0 z-40 safe-top backdrop-blur-xl bg-white/90 dark:bg-[#0b1120]/90 border-b border-slate-200/80 dark:border-slate-800/80">
     <div class="max-w-4xl mx-auto px-3.5 sm:px-4 h-14 flex items-center justify-between gap-2">
-      <!-- Brand + USD/PLN Pill -->
+      <!-- Left: Logo + 4.2 + USD/PLN Pill -->
       <div class="flex items-center gap-2.5">
         <div onclick="switchTab('pulpit')" class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-blue-500/20 cursor-pointer shrink-0">
           <i data-lucide="trending-up" class="w-5 h-5 text-white"></i>
@@ -68,21 +69,21 @@
         <div class="flex flex-col">
           <div class="flex items-center gap-1.5">
             <span onclick="switchTab('pulpit')" class="font-extrabold text-sm sm:text-base tracking-tight cursor-pointer">MójPortfel</span>
-            <span class="px-1.5 py-0.5 rounded-md text-[10px] font-extrabold bg-blue-600 text-white leading-none">4.1</span>
-            <span id="header-usd-pill" onclick="openSettingsDrawer()" class="ml-0.5 px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-blue-600 dark:text-blue-400 border border-slate-200 dark:border-slate-700 tabular-nums cursor-pointer">
+            <span class="px-1.5 py-0.5 rounded-md text-[10px] font-extrabold bg-blue-600 text-white leading-none">4.2</span>
+            <button onclick="fetchNbpOnly(true)" id="header-usd-pill" class="ml-0.5 px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-blue-600 dark:text-blue-400 border border-slate-200 dark:border-slate-700 tabular-nums hover:border-blue-500 transition" title="Kliknij, aby odświeżyć kurs USD/PLN z NBP">
               USD 4,13 zł
-            </span>
+            </button>
           </div>
           <span id="header-sync-lbl" class="text-[10px] text-slate-500 dark:text-slate-400 leading-none mt-1">Gotowy do startu</span>
         </div>
       </div>
 
-      <!-- Right Controls: Refresh Live, Privacy, Settings -->
+      <!-- Right: 3 Icon Buttons (Refresh, Privacy, Settings) -->
       <div class="flex items-center gap-1.5">
-        <button onclick="refreshAllLive(true)" id="btn-refresh-live" class="p-2.5 rounded-xl bg-slate-100 dark:bg-[#162033] border border-slate-200 dark:border-slate-800 hover:border-blue-500/60 text-blue-600 dark:text-blue-400 transition active:scale-95" title="Odśwież kursy na żywo (NBP + Cloudflare Worker)">
+        <button onclick="refreshAllLive(true)" class="p-2.5 rounded-xl bg-slate-100 dark:bg-[#162033] border border-slate-200 dark:border-slate-800 hover:border-blue-500/60 text-blue-600 dark:text-blue-400 transition active:scale-95" title="Odśwież kursy na żywo (NBP + Cloudflare Worker)">
           <i data-lucide="refresh-cw" id="icon-live-refresh" class="w-4 h-4"></i>
         </button>
-        <button onclick="togglePrivacy()" id="btn-privacy-top" class="p-2.5 rounded-xl bg-slate-100 dark:bg-[#162033] border border-slate-200 dark:border-slate-800 hover:border-blue-500/60 text-slate-600 dark:text-slate-300 transition active:scale-95" title="Tryb prywatny">
+        <button onclick="togglePrivacy()" id="btn-privacy-top" class="p-2.5 rounded-xl bg-slate-100 dark:bg-[#162033] border border-slate-200 dark:border-slate-800 hover:border-blue-500/60 text-slate-600 dark:text-slate-300 transition active:scale-95" title="Tryb prywatny (ukryj kwoty)">
           <i data-lucide="eye" id="icon-privacy-eye" class="w-4 h-4"></i>
         </button>
         <button onclick="openSettingsDrawer()" class="p-2.5 rounded-xl bg-slate-100 dark:bg-[#162033] border border-slate-200 dark:border-slate-800 hover:border-blue-500/60 text-slate-700 dark:text-slate-200 transition active:scale-95" title="Ustawienia i Import XTB">
@@ -98,35 +99,21 @@
     <!-- ==================== TAB 1: PULPIT ==================== -->
     <section id="view-pulpit" class="tab-view space-y-4">
 
-      <!-- Onboarding Card (Visible when portfolio is empty) -->
+      <!-- Clean Onboarding Card (shown only when portfolio is empty) -->
       <div id="pulpit-onboarding" class="rounded-3xl p-5 sm:p-6 bg-gradient-to-br from-blue-950 via-[#111827] to-slate-900 text-white border border-blue-500/30 shadow-xl space-y-4">
         <div>
           <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blue-500/20 text-blue-300 text-[11px] font-bold mb-2">
-            <i data-lucide="rocket" class="w-3.5 h-3.5"></i> Czysta wersja 4.1 • 100% lokalna
+            <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Czysta wersja 4.2 • 100% lokalna
           </span>
-          <h2 class="text-xl font-extrabold tracking-tight">Szybki start w 3 krokach</h2>
-          <p class="text-xs text-slate-300 mt-1">Twoje dane zapisują się wyłącznie w pamięci telefonu. Nic nie trafia na serwer.</p>
+          <h2 class="text-xl font-extrabold tracking-tight">Witaj w MójPortfel 4.2</h2>
+          <p class="text-xs text-slate-300 mt-1">Wszystkie Twoje dane finansowe zapisują się wyłącznie w pamięci tego urządzenia. Zacznij od wgrania raportów XTB lub dodania pierwszej pozycji.</p>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
-          <div class="p-3 rounded-2xl bg-white/5 border border-white/10">
-            <p class="font-bold text-blue-400 mb-1">1. Wgraj pliki XTB (.xlsx)</p>
-            <p class="text-slate-300">Parser odczyta bieżące kursy, zysk zrealizowany, dywidendy, XIRR i zbuduje wykres historii.</p>
-          </div>
-          <div class="p-3 rounded-2xl bg-white/5 border border-white/10">
-            <p class="font-bold text-emerald-400 mb-1">2. Podepnij kursy Live</p>
-            <p class="text-slate-300">Wklej URL swojego Cloudflare Workera w Ustawieniach ⚙️ i kliknij 🔄.</p>
-          </div>
-          <div class="p-3 rounded-2xl bg-white/5 border border-white/10">
-            <p class="font-bold text-indigo-400 mb-1">3. Dodaj obligacje i gotówkę</p>
-            <p class="text-slate-300">Uzupełnij obligacje skarbowe (TOS/ROD/EDO) i wolną gotówkę w banku.</p>
-          </div>
-        </div>
-        <div class="flex flex-wrap gap-2">
-          <button onclick="openSettingsDrawer()" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold shadow-lg transition">
-            <i data-lucide="upload-cloud" class="w-4 h-4"></i> Wgraj pliki XTB (.xlsx)
+        <div class="flex flex-wrap gap-2.5">
+          <button onclick="openSettingsDrawer()" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-bold shadow-lg transition">
+            <i data-lucide="upload-cloud" class="w-4 h-4"></i> Wgraj pliki z XTB (.xlsx)
           </button>
-          <button onclick="switchTab('aktywa'); openAssetModal();" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-semibold border border-white/15 transition">
-            <i data-lucide="plus" class="w-4 h-4"></i> Dodaj pozycję ręcznie
+          <button onclick="switchTab('aktywa'); openAssetModal();" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs sm:text-sm font-semibold border border-white/15 transition">
+            <i data-lucide="plus" class="w-4 h-4"></i> + Dodaj pozycję / obligację ręcznie
           </button>
         </div>
       </div>
@@ -156,8 +143,8 @@
         <!-- Risk Bar -->
         <div class="mt-4 pt-3.5 border-t border-white/10">
           <div class="flex justify-between text-[11px] mb-1.5">
-            <span class="text-slate-300">Akcje i ETF <strong id="bar-risky-pct" class="text-blue-400 tabular-nums">0,0%</strong></span>
-            <span class="text-slate-300">Bezpieczne (Obligacje + Gotówka) <strong id="bar-safe-pct" class="text-emerald-400 tabular-nums">0,0%</strong></span>
+            <span class="text-slate-300">Część akcyjna <strong id="bar-risky-pct" class="text-blue-400 tabular-nums">0,0%</strong></span>
+            <span class="text-slate-300">Część bezpieczna (Obligacje + Gotówka) <strong id="bar-safe-pct" class="text-emerald-400 tabular-nums">0,0%</strong></span>
           </div>
           <div class="h-2 rounded-full bg-slate-800 overflow-hidden flex">
             <div id="bar-risky-fill" class="bg-blue-500 h-full transition-all duration-500" style="width: 0%"></div>
@@ -178,7 +165,7 @@
         </div>
         <div class="rounded-2xl p-3.5 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 shadow-sm">
           <div class="flex items-center justify-between mb-1">
-            <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Dywidendy i odsetki</span>
+            <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Dywidendy i odsetki netto</span>
             <i data-lucide="coins" class="w-3.5 h-3.5 text-amber-500"></i>
           </div>
           <p id="kpi-income" class="text-base sm:text-lg font-extrabold text-emerald-500 tabular-nums">0,00 zł</p>
@@ -186,7 +173,7 @@
         </div>
         <div class="rounded-2xl p-3.5 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 shadow-sm">
           <div class="flex items-center justify-between mb-1">
-            <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Otwarte pozycje</span>
+            <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Wynik otwartych pozycji</span>
             <i data-lucide="activity" class="w-3.5 h-3.5 text-blue-500"></i>
           </div>
           <p id="kpi-unrealized" class="text-base sm:text-lg font-extrabold tabular-nums">0,00 zł</p>
@@ -198,15 +185,15 @@
             <i data-lucide="percent" class="w-3.5 h-3.5 text-indigo-500"></i>
           </div>
           <p id="kpi-xirr" class="text-base sm:text-lg font-extrabold text-blue-500 tabular-nums">0,00%</p>
-          <p id="kpi-xirr-sub" class="text-[10px] text-slate-400 mt-0.5">Ważona kapitałem</p>
+          <p class="text-[10px] text-slate-400 mt-0.5">Ważona przepływami</p>
         </div>
       </div>
 
-      <!-- Doughnut & Concentration -->
+      <!-- Doughnut & Top 5 Concentration -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div class="rounded-2xl p-4 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 shadow-sm">
           <div class="flex items-center justify-between mb-3">
-            <h3 class="font-bold text-sm">Alokacja klas aktywów</h3>
+            <h3 class="font-bold text-sm">Struktura klas aktywów</h3>
             <span class="text-[11px] text-slate-400">Cały majątek</span>
           </div>
           <div id="alloc-empty" class="py-8 text-center text-xs text-slate-400">Wgraj pliki XTB lub dodaj aktywa.</div>
@@ -218,18 +205,18 @@
 
         <div class="rounded-2xl p-4 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 shadow-sm">
           <div class="flex items-center justify-between mb-3">
-            <h3 class="font-bold text-sm">Monitor koncentracji (Top 5)</h3>
+            <h3 class="font-bold text-sm">Top 5 Koncentracja</h3>
             <span id="conc-limit-badge" class="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-500 font-bold">Limit &gt; 15%</span>
           </div>
           <div id="conc-list" class="space-y-3"></div>
         </div>
       </div>
 
-      <!-- Account Tiles -->
-      <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2" id="pulpit-accounts"></div>
+      <!-- Account Summary Tiles -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5" id="pulpit-accounts"></div>
     </section>
 
-    <!-- ==================== TAB 2: HISTORIA ==================== -->
+    <!-- ==================== TAB 2: HISTORIA (4 SUB-TABS) ==================== -->
     <section id="view-historia" class="tab-view hidden space-y-4">
       <div class="grid grid-cols-4 p-1 rounded-2xl bg-slate-200/70 dark:bg-[#111827] border border-slate-200 dark:border-slate-800" id="hist-subnav">
         <button onclick="setHistSub('benchmarks')" data-hsub="benchmarks" class="py-2 rounded-xl text-xs font-bold transition">Benchmarki</button>
@@ -238,7 +225,7 @@
         <button onclick="setHistSub('dividends')" data-hsub="dividends" class="py-2 rounded-xl text-xs font-bold transition">Dywidendy</button>
       </div>
 
-      <!-- Range + Actions -->
+      <!-- Range + Manual Entry + Snapshot -->
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="inline-flex p-1 rounded-xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800" id="hist-range-bar">
           <button onclick="setHistRange('3M')" data-hr="3M" class="px-2.5 py-1 rounded-lg text-xs font-bold transition">3M</button>
@@ -252,28 +239,28 @@
         </div>
       </div>
 
-      <!-- 4 Record Cards -->
+      <!-- 4 Record KPI Cards -->
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5" id="hist-records-grid"></div>
 
-      <!-- Empty History State -->
+      <!-- Empty History Box -->
       <div id="hist-empty-box" class="hidden rounded-2xl p-6 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 text-center space-y-2">
         <i data-lucide="line-chart" class="w-8 h-8 text-blue-500 mx-auto"></i>
-        <h3 class="font-bold text-sm">Brak historii</h3>
-        <p class="text-xs text-slate-500 max-w-md mx-auto">Wgraj raporty <strong>.xlsx z XTB</strong> w Ustawieniach ⚙️ — aplikacja sama odtworzy miesięczną historię portfela od pierwszej wpłaty do dziś!</p>
+        <h3 class="font-bold text-sm">Brak zapisanej historii</h3>
+        <p class="text-xs text-slate-500 max-w-md mx-auto">Wgraj raporty <strong>.xlsx z XTB</strong> w Ustawieniach ⚙️ — aplikacja sama odtworzy miesięczną historię portfela wraz z benchmarkami!</p>
       </div>
 
-      <!-- SUB 1: BENCHMARKI -->
+      <!-- SUB 2A: BENCHMARKI -->
       <div id="hsec-benchmarks" class="space-y-4">
         <div class="rounded-2xl p-4 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="text-xs font-bold text-slate-500">Porównanie stopy zwrotu (rebasowane do 0%)</span>
+            <span class="text-xs font-bold text-slate-500">Porównanie stopy zwrotu (rebasowane do 0,0%)</span>
             <div class="inline-flex p-0.5 rounded-lg bg-slate-100 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-800">
               <button onclick="setBenchMeasure('twr')" id="btn-bm-twr" class="px-2.5 py-1 rounded-md text-[11px] font-bold">TWR %</button>
               <button onclick="setBenchMeasure('roi')" id="btn-bm-roi" class="px-2.5 py-1 rounded-md text-[11px] font-bold">ROI %</button>
             </div>
           </div>
           <div class="flex flex-wrap gap-1.5" id="bench-chips"></div>
-          <div class="h-64 w-full"><canvas id="chart-bench"></canvas></div>
+          <div class="h-64 sm:h-72 w-full"><canvas id="chart-bench"></canvas></div>
         </div>
 
         <div class="rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
@@ -286,9 +273,9 @@
               <thead class="bg-slate-50 dark:bg-[#0b1120] text-[10px] text-slate-500 uppercase">
                 <tr>
                   <th class="px-4 py-2">Benchmark</th>
-                  <th class="px-3 py-2 text-right">Portfel</th>
+                  <th class="px-3 py-2 text-right">Twój Portfel</th>
                   <th class="px-3 py-2 text-right">Indeks</th>
-                  <th class="px-4 py-2 text-right">Alpha</th>
+                  <th class="px-4 py-2 text-right">Alpha (p.p.)</th>
                 </tr>
               </thead>
               <tbody id="alpha-body" class="divide-y divide-slate-100 dark:divide-slate-800 tabular-nums"></tbody>
@@ -297,53 +284,75 @@
         </div>
       </div>
 
-      <!-- SUB 2: WARTOŚĆ -->
+      <!-- SUB 2B: WARTOŚĆ (+ MIESIĘCZNE WPŁATY) -->
       <div id="hsec-value" class="hidden space-y-4">
         <div class="rounded-2xl p-4 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
           <div class="flex flex-wrap gap-1.5" id="val-chips"></div>
-          <div class="h-64 w-full"><canvas id="chart-value"></canvas></div>
+          <div class="h-64 sm:h-72 w-full"><canvas id="chart-value"></canvas></div>
+        </div>
+        <div class="rounded-2xl p-4 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+          <h3 class="font-bold text-xs uppercase tracking-wider text-slate-500">Miesięczne wpłaty netto (PLN)</h3>
+          <div class="h-52 w-full"><canvas id="chart-deposits"></canvas></div>
         </div>
       </div>
 
-      <!-- SUB 3: DRAWDOWN -->
+      <!-- SUB 2C: DRAWDOWN (+ S&P 500 TOGGLE) -->
       <div id="hsec-drawdown" class="hidden space-y-4">
         <div class="rounded-2xl p-4 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
-          <p class="text-xs font-bold text-slate-500">Obsunięcie od szczytu (Drawdown %)</p>
-          <div class="h-64 w-full"><canvas id="chart-drawdown"></canvas></div>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <p class="text-xs font-bold text-slate-500">Obsunięcie od szczytu (Drawdown %)</p>
+            <label class="inline-flex items-center gap-1.5 text-xs font-semibold cursor-pointer">
+              <input type="checkbox" id="dd-spx-toggle" checked onchange="renderHistoria()" class="w-3.5 h-3.5 accent-amber-500 rounded" />
+              <span class="text-amber-500">Porównaj z S&amp;P 500</span>
+            </label>
+          </div>
+          <div class="h-64 sm:h-72 w-full"><canvas id="chart-drawdown"></canvas></div>
         </div>
       </div>
 
-      <!-- SUB 4: DYWIDENDY -->
+      <!-- SUB 2D: DYWIDENDY -->
       <div id="hsec-dividends" class="hidden space-y-4">
-        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5" id="div-kpis"></div>
+        <div class="grid grid-cols-3 gap-2.5" id="div-kpis"></div>
         <div class="rounded-2xl p-4 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
-          <h3 class="font-bold text-xs uppercase tracking-wider text-slate-500">Dywidendy netto miesięcznie</h3>
+          <h3 class="font-bold text-xs uppercase tracking-wider text-slate-500">Dywidendy netto miesiąc po miesiącu (PLN)</h3>
           <div class="h-56 w-full"><canvas id="chart-dividends"></canvas></div>
         </div>
         <div class="rounded-2xl p-4 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 shadow-sm space-y-2.5">
-          <h3 class="font-bold text-xs uppercase tracking-wider text-slate-500">Top płatnicy dywidend</h3>
-          <div id="div-payers-list" class="space-y-2"></div>
+          <h3 class="font-bold text-xs uppercase tracking-wider text-slate-500">Top 10 płatników dywidend</h3>
+          <div id="div-payers-list" class="space-y-2.5"></div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== TAB 3: AKTYWA ==================== -->
+    <!-- ==================== TAB 3: AKTYWA (2 SUB-TABS) ==================== -->
     <section id="view-aktywa" class="tab-view hidden space-y-4">
       <div class="grid grid-cols-2 p-1 rounded-2xl bg-slate-200/70 dark:bg-[#111827] border border-slate-200 dark:border-slate-800" id="akt-subnav">
         <button onclick="setAktSub('stocks')" data-asub="stocks" class="py-2 rounded-xl text-xs font-bold transition">Akcje i ETF</button>
         <button onclick="setAktSub('bonds')" data-asub="bonds" class="py-2 rounded-xl text-xs font-bold transition">Obligacje i Gotówka</button>
       </div>
 
-      <!-- SUB 1: AKCJE I ETF -->
+      <!-- SUB 3A: AKCJE I ETF -->
       <div id="asec-stocks" class="space-y-3.5">
-        <div class="flex items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="inline-flex p-1 rounded-xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800">
             <button onclick="setAssetView('merged')" id="btn-av-merged" class="px-3 py-1 rounded-lg text-xs font-bold">Scalony</button>
             <button onclick="setAssetView('accounts')" id="btn-av-accounts" class="px-3 py-1 rounded-lg text-xs font-bold">Wg kont</button>
           </div>
-          <button onclick="openAssetModal()" class="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition">
-            <i data-lucide="plus" class="w-3.5 h-3.5"></i> Dodaj pozycję
-          </button>
+          <div class="flex items-center gap-2">
+            <!-- FULL 7-OPTION SORT DROPDOWN -->
+            <select id="asset-sort" onchange="renderStocks()" class="px-2.5 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 outline-none focus:border-blue-500">
+              <option value="val_desc">Wartość (malejąco)</option>
+              <option value="pnl_pct_desc">Zysk % (malejąco)</option>
+              <option value="pnl_pct_asc">Zysk % (rosnąco)</option>
+              <option value="pnl_pln_desc">Zysk PLN (malejąco)</option>
+              <option value="pnl_pln_asc">Zysk PLN (rosnąco)</option>
+              <option value="weight_desc">Waga % (malejąco)</option>
+              <option value="name_asc">Nazwa (A–Z)</option>
+            </select>
+            <button onclick="openAssetModal()" class="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition shrink-0">
+              <i data-lucide="plus" class="w-3.5 h-3.5"></i> Dodaj
+            </button>
+          </div>
         </div>
 
         <div class="flex flex-col sm:flex-row gap-2">
@@ -357,12 +366,12 @@
         <div id="stocks-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
       </div>
 
-      <!-- SUB 2: OBLIGACJE I GOTÓWKA -->
+      <!-- SUB 3B: OBLIGACJE I GOTÓWKA -->
       <div id="asec-bonds" class="hidden space-y-4">
         <div class="flex items-center justify-between">
           <div>
-            <h3 class="font-bold text-base">Obligacje Skarbowe</h3>
-            <p class="text-xs text-slate-500">TOS, ROD, EDO, COI, ROR — z opcją OKI PKO BP</p>
+            <h3 class="font-bold text-base">Obligacje Skarbowe i Gotówka</h3>
+            <p class="text-xs text-slate-500">TOS, ROD, EDO, COI, ROR — 0% Belki na OKI PKO</p>
           </div>
           <button onclick="openBondModal()" class="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition">
             <i data-lucide="plus" class="w-3.5 h-3.5"></i> Dodaj serię
@@ -371,16 +380,16 @@
 
         <div class="grid grid-cols-3 gap-2.5" id="bonds-summary-grid"></div>
 
-        <!-- Cash Editor -->
-        <div class="rounded-2xl p-4 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 space-y-3">
-          <h4 class="font-bold text-sm flex items-center gap-2"><i data-lucide="wallet" class="w-4 h-4 text-amber-500"></i> Gotówka bankowa i maklerska</h4>
+        <!-- Bank Cash & Emergency Fund Slider -->
+        <div class="rounded-2xl p-4 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 space-y-3.5">
+          <h4 class="font-bold text-sm flex items-center gap-2"><i data-lucide="wallet" class="w-4 h-4 text-amber-500"></i> Gotówka bankowa i poduszka bezpieczeństwa</h4>
           <div class="grid grid-cols-2 gap-2.5 text-xs">
             <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-800">
               <label class="text-slate-500 font-semibold">Bank zwykły (PLN)</label>
               <input type="number" step="100" id="inp-cash-bank" onchange="saveCashInputs()" class="w-full mt-1 px-2.5 py-1.5 rounded-lg bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-700 font-bold tabular-nums outline-none" />
             </div>
             <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-[#0b1120] border border-emerald-500/30">
-              <label class="text-emerald-500 font-semibold">Gotówka OKI_25 (PKO BP)</label>
+              <label class="text-emerald-500 font-semibold">Gotówka OKI_25 (PKO)</label>
               <input type="number" step="100" id="inp-cash-oki-bank" onchange="saveCashInputs()" class="w-full mt-1 px-2.5 py-1.5 rounded-lg bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-700 font-bold tabular-nums outline-none" />
             </div>
             <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-800">
@@ -392,6 +401,13 @@
               <input type="number" step="10" id="inp-cash-xtb-usd" onchange="saveCashInputs()" class="w-full mt-1 px-2.5 py-1.5 rounded-lg bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-700 font-bold tabular-nums outline-none" />
             </div>
           </div>
+          <div class="pt-2 border-t border-slate-100 dark:border-slate-800">
+            <div class="flex justify-between text-xs mb-1">
+              <span class="text-slate-500">Poduszka bezpieczeństwa: <strong id="em-target-lbl" class="text-slate-700 dark:text-slate-200 tabular-nums">10 000 zł</strong></span>
+              <span id="em-surplus-lbl" class="font-bold text-emerald-500 tabular-nums">Nadwyżka: 0 zł</span>
+            </div>
+            <input type="range" id="em-slider" min="0" max="50000" step="1000" value="10000" oninput="updateEmergency(this.value)" class="w-full" />
+          </div>
         </div>
 
         <div id="bonds-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
@@ -399,109 +415,98 @@
     </section>
 
     <!-- ==================== TAB 4: PLAN & OKI ==================== -->
-    <section id="view-plan" class="tab-view hidden space-y-4">
-      <div class="grid grid-cols-3 p-1 rounded-2xl bg-slate-200/70 dark:bg-[#111827] border border-slate-200 dark:border-slate-800" id="plan-subnav">
-        <button onclick="setPlanSub('limits')" data-psub="limits" class="py-2 rounded-xl text-xs font-bold transition">Limity IKE &amp; OKI</button>
-        <button onclick="setPlanSub('assistant')" data-psub="assistant" class="py-2 rounded-xl text-xs font-bold transition">Asystent wpłaty</button>
-        <button onclick="setPlanSub('sim')" data-psub="sim" class="py-2 rounded-xl text-xs font-bold transition">Symulator 10L</button>
+    <section id="view-plan" class="tab-view hidden space-y-5">
+      <!-- 1. Dynamic 2027 Tax Limits -->
+      <div class="space-y-3">
+        <h2 class="text-base font-extrabold">Limity Podatkowe 2027 (IKE &amp; OKI)</h2>
+        <div id="limits-cards-grid" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
       </div>
 
-      <div id="psec-limits" class="space-y-4">
-        <div id="limits-cards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
-      </div>
-
-      <div id="psec-assistant" class="hidden space-y-4">
-        <div class="rounded-2xl p-4 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h3 class="font-bold text-sm">Asystent kolejnej wpłaty</h3>
-              <p class="text-[11px] text-slate-500">Priorytet: IKE 2027 → OKI_25 → OKI_100 → USD</p>
-            </div>
-            <div class="flex items-center gap-1.5">
-              <input type="number" id="asst-amount" value="5000" step="100" oninput="renderAssistant()" class="w-28 px-3 py-1.5 rounded-xl text-right font-extrabold tabular-nums text-sm bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-700 outline-none" />
-              <span class="text-xs font-bold text-slate-500">zł</span>
-            </div>
+      <!-- 2. Next Deposit Assistant -->
+      <div class="rounded-2xl p-4 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="font-bold text-sm">Asystent kolejnej wpłaty („Gdzie wrzucić gotówkę?”)</h3>
+            <p class="text-[11px] text-slate-500">Rebalancing nowymi wpłatami bez sprzedaży (IKE → OKI → USD)</p>
           </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-slate-100 dark:border-slate-800 text-xs">
-            <div class="p-3 rounded-xl bg-slate-50 dark:bg-[#0b1120]">
-              <div class="flex justify-between mb-1"><span>Globalne ETF</span><strong id="tw-etf-lbl" class="text-blue-500 tabular-nums">50%</strong></div>
-              <input type="range" id="tw-etf" min="10" max="80" value="50" oninput="adjustTargetWeights('etf')" class="w-full" />
-            </div>
-            <div class="p-3 rounded-xl bg-slate-50 dark:bg-[#0b1120]">
-              <div class="flex justify-between mb-1"><span>Akcje GPW</span><strong id="tw-pl-lbl" class="text-indigo-500 tabular-nums">30%</strong></div>
-              <input type="range" id="tw-pl" min="10" max="80" value="30" oninput="adjustTargetWeights('pl')" class="w-full" />
-            </div>
-            <div class="p-3 rounded-xl bg-slate-50 dark:bg-[#0b1120]">
-              <div class="flex justify-between mb-1"><span>Bezpieczne</span><strong id="tw-safe-lbl" class="text-emerald-500 tabular-nums">20%</strong></div>
-              <input type="range" id="tw-safe" min="5" max="60" value="20" oninput="adjustTargetWeights('safe')" class="w-full" />
-            </div>
+          <div class="flex items-center gap-1.5">
+            <input type="number" id="asst-amount" value="5000" step="100" oninput="renderAssistant()" class="w-28 px-3 py-1.5 rounded-xl text-right font-extrabold tabular-nums text-sm bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-700 outline-none" />
+            <span class="text-xs font-bold text-slate-500">zł</span>
           </div>
         </div>
-        <div id="asst-plan-cards" class="space-y-3"></div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-[#0b1120]">
+            <div class="flex justify-between mb-1"><span>Global ETF</span><strong id="tw-etf-lbl" class="text-blue-500 tabular-nums">50%</strong></div>
+            <input type="range" id="tw-etf" min="10" max="80" value="50" oninput="adjustTargetWeights('etf')" class="w-full" />
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-[#0b1120]">
+            <div class="flex justify-between mb-1"><span>Polskie Akcje</span><strong id="tw-pl-lbl" class="text-indigo-500 tabular-nums">30%</strong></div>
+            <input type="range" id="tw-pl" min="10" max="80" value="30" oninput="adjustTargetWeights('pl')" class="w-full" />
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-[#0b1120]">
+            <div class="flex justify-between mb-1"><span>Obligacje / Bezp.</span><strong id="tw-safe-lbl" class="text-emerald-500 tabular-nums">20%</strong></div>
+            <input type="range" id="tw-safe" min="5" max="60" value="20" oninput="adjustTargetWeights('safe')" class="w-full" />
+          </div>
+        </div>
+        <div id="asst-plan-cards" class="space-y-2.5"></div>
       </div>
 
-      <div id="psec-sim" class="hidden space-y-4">
-        <div class="rounded-2xl p-4 sm:p-5 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-            <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-[#0b1120]">
-              <div class="flex justify-between mb-1"><span>Dopłata/m</span><strong id="sim-m-lbl" class="text-blue-500 tabular-nums">3 000 zł</strong></div>
-              <input type="range" id="sim-m" min="500" max="15000" step="100" value="3000" oninput="renderSimulator()" class="w-full" />
-            </div>
-            <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-[#0b1120]">
-              <div class="flex justify-between mb-1"><span>Zwrot r/r</span><strong id="sim-r-lbl" class="text-emerald-500 tabular-nums">8,0%</strong></div>
-              <input type="range" id="sim-r" min="4" max="12" step="0.5" value="8" oninput="renderSimulator()" class="w-full" />
-            </div>
-            <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-[#0b1120]">
-              <div class="flex justify-between mb-1"><span>Inflacja r/r</span><strong id="sim-i-lbl" class="text-amber-500 tabular-nums">3,0%</strong></div>
-              <input type="range" id="sim-i" min="1" max="7" step="0.5" value="3" oninput="renderSimulator()" class="w-full" />
-            </div>
-          </div>
-          <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 text-center" id="sim-kpis"></div>
-          <div class="h-64 w-full"><canvas id="chart-sim"></canvas></div>
+      <!-- 3. Interactive Compound Simulator (5-20 years) -->
+      <div class="rounded-2xl p-4 sm:p-5 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+        <div>
+          <h3 class="font-bold text-sm">Symulator Procentu Składanego</h3>
+          <p class="text-[11px] text-slate-500">Wartość nominalna, realna (dzisiejsze zł), czas do 1 mln zł i dochód pasywny (reguła 4%)</p>
         </div>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-[#0b1120]">
+            <div class="flex justify-between mb-1"><span>Dopłata/m</span><strong id="sim-m-lbl" class="text-blue-500 tabular-nums">3 000 zł</strong></div>
+            <input type="range" id="sim-m" min="500" max="15000" step="100" value="3000" oninput="renderSimulator()" class="w-full" />
+          </div>
+          <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-[#0b1120]">
+            <div class="flex justify-between mb-1"><span>Zwrot r/r</span><strong id="sim-r-lbl" class="text-emerald-500 tabular-nums">8,0%</strong></div>
+            <input type="range" id="sim-r" min="4" max="12" step="0.5" value="8" oninput="renderSimulator()" class="w-full" />
+          </div>
+          <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-[#0b1120]">
+            <div class="flex justify-between mb-1"><span>Inflacja r/r</span><strong id="sim-i-lbl" class="text-amber-500 tabular-nums">3,0%</strong></div>
+            <input type="range" id="sim-i" min="1" max="7" step="0.5" value="3" oninput="renderSimulator()" class="w-full" />
+          </div>
+          <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-[#0b1120]">
+            <div class="flex justify-between mb-1"><span>Horyzont</span><strong id="sim-y-lbl" class="text-indigo-500 tabular-nums">10 lat</strong></div>
+            <input type="range" id="sim-y" min="5" max="20" step="1" value="10" oninput="renderSimulator()" class="w-full" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 text-center" id="sim-kpis"></div>
+        <div class="h-64 w-full"><canvas id="chart-sim"></canvas></div>
       </div>
     </section>
 
     <!-- ==================== TAB 5: NEWSY AI ==================== -->
     <section id="view-newsy" class="tab-view hidden space-y-4">
-      <div>
-        <h2 class="text-lg font-extrabold flex items-center gap-1.5"><i data-lucide="sparkles" class="w-5 h-5 text-blue-500"></i> Newsy AI</h2>
-        <p class="text-[11px] text-slate-500">Dodawaj wydarzenia dla spółek w portfelu z oceną wpływu na kurs</p>
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-lg font-extrabold flex items-center gap-1.5"><i data-lucide="sparkles" class="w-5 h-5 text-blue-500"></i> Newsy AI</h2>
+          <p class="text-[11px] text-slate-500">Analiza wydarzeń dla spółek w portfelu z oceną 1–10</p>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button onclick="fetchRssNews()" class="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 text-xs font-semibold hover:border-blue-500 transition">
+            <i data-lucide="refresh-cw" id="icon-rss-spin" class="w-3.5 h-3.5 text-blue-500"></i> Nagłówki (Worker)
+          </button>
+          <button onclick="openNewsModal()" class="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition">
+            + Analizuj news AI
+          </button>
+        </div>
       </div>
 
-      <div class="rounded-2xl p-4 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 space-y-3 text-xs">
-        <p class="font-bold text-blue-500 flex items-center gap-1.5"><i data-lucide="plus-circle" class="w-4 h-4"></i> Dodaj i oceń news / komunikat ESPI</p>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-          <input type="text" id="custom-news-ticker" placeholder="Ticker (np. XTB.PL)" class="px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-700 outline-none font-semibold uppercase" />
-          <input type="text" id="custom-news-input" placeholder="Wklej nagłówek lub treść wydarzenia..." class="sm:col-span-2 px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-700 outline-none focus:border-blue-500" />
-        </div>
-        <div class="grid grid-cols-2 gap-2">
-          <select id="custom-news-sent" class="px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-700 outline-none">
-            <option value="POS">🟢 Pozytywny wpływ</option>
-            <option value="NEU">🟡 Neutralny</option>
-            <option value="NEG">🔴 Ostrzeżenie / Ryzyko</option>
-          </select>
-          <select id="custom-news-score" class="px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-700 outline-none">
-            <option value="9">Ocena: 9/10 (Bardzo mocny)</option>
-            <option value="8">Ocena: 8/10 (Mocny)</option>
-            <option value="7">Ocena: 7/10 (Dobry)</option>
-            <option value="5" selected>Ocena: 5/10 (Neutralny)</option>
-            <option value="3">Ocena: 3/10 (Ryzyko)</option>
-            <option value="1">Ocena: 1/10 (Krytyczny)</option>
-          </select>
-        </div>
-        <button onclick="addCustomNews()" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold transition">
-          Zapisz wydarzenie w dzienniku Newsów
-        </button>
-      </div>
+      <!-- Portfolio Ticker Filter Bar -->
+      <div class="flex items-center gap-1.5 overflow-x-auto hide-scrollbar pb-0.5" id="news-ticker-bar"></div>
 
+      <!-- News Cards Feed -->
       <div id="news-feed" class="space-y-3"></div>
     </section>
 
   </main>
 
-  <!-- ================= BOTTOM NAVIGATION ================= -->
+  <!-- ================= BOTTOM NAVIGATION (5 TABS) ================= -->
   <nav class="fixed bottom-0 left-0 right-0 z-40 safe-bottom bg-white/95 dark:bg-[#0b1120]/95 backdrop-blur-xl border-t border-slate-200 dark:border-slate-800/80">
     <div class="max-w-4xl mx-auto grid grid-cols-5 h-16 px-1">
       <button onclick="switchTab('pulpit')" data-nav="pulpit" class="bnav flex flex-col items-center justify-center gap-1 text-[10px] font-semibold">
@@ -530,10 +535,10 @@
         <button onclick="closeModal('settings-drawer')" class="p-2 rounded-xl bg-slate-200/70 dark:bg-slate-800"><i data-lucide="x" class="w-4 h-4"></i></button>
       </div>
 
-      <!-- 1. XTB .xlsx Import -->
+      <!-- 1. XTB 3-Sheet Import -->
       <div class="rounded-2xl p-4 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 space-y-3">
-        <h3 class="font-bold text-xs uppercase tracking-wider text-blue-500">1. Import raportów XTB (.xlsx)</h3>
-        <p class="text-[11px] text-slate-500">Wgraj pliki za cały okres (IKE, PLN, USD). Parser czyta bieżące kursy z lotów, zysk zrealizowany, dywidendy, XIRR i automatycznie odtwarza wykres Historii.</p>
+        <h3 class="font-bold text-xs uppercase tracking-wider text-blue-500">1. Import z XTB (.xlsx) — bez duplikatów</h3>
+        <p class="text-[11px] text-slate-500">Wgraj pliki za cały okres (IKE, PLN, USD). Parser czyta realne bieżące kursy z lotów, zysk zrealizowany, dywidendy, XIRR i automatycznie odtwarza historię.</p>
         <label for="xtb-file-inp" class="flex flex-col items-center justify-center p-5 rounded-xl border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-blue-500 bg-slate-50 dark:bg-[#0b1120] cursor-pointer transition text-center">
           <i data-lucide="upload-cloud" class="w-7 h-7 text-blue-500 mb-1.5"></i>
           <span class="text-xs font-bold">Wybierz 1 lub więcej plików .xlsx z XTB</span>
@@ -548,7 +553,7 @@
         </div>
       </div>
 
-      <!-- 2. Cloudflare Worker (FIXED /?tickers=...) -->
+      <!-- 2. Cloudflare Worker Live Prices -->
       <div class="rounded-2xl p-4 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 space-y-3 text-xs">
         <h3 class="font-bold uppercase tracking-wider text-emerald-500">2. Kursy na żywo (Cloudflare Worker)</h3>
         <div>
@@ -559,11 +564,11 @@
 
         <details class="rounded-xl bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-800">
           <summary class="p-3 font-bold cursor-pointer text-blue-500 flex justify-between list-none">
-            <span>📋 Gotowy kod worker.js</span><span>▼</span>
+            <span>📋 Gotowy kod worker.js (35 linii, bez błędów)</span><span>▼</span>
           </summary>
           <div class="p-3 pt-0 space-y-2 border-t border-slate-200 dark:border-slate-800">
             <button onclick="copyWorkerCode()" class="w-full mt-2 py-1.5 rounded-lg bg-indigo-600 text-white font-bold">Kopiuj kod worker.js</button>
-            <pre id="worker-code-pre" class="p-2.5 rounded-lg bg-slate-900 text-slate-200 text-[10px] overflow-x-auto max-h-40">export default {
+            <pre id="worker-code-pre" class="p-2.5 rounded-lg bg-slate-900 text-slate-200 text-[10px] overflow-x-auto max-h-44">export default {
   async fetch(request) {
     const cors = {
       "Access-Control-Allow-Origin": "*",
@@ -602,57 +607,53 @@
         </details>
       </div>
 
-      <!-- 3. Wygląd i parametry -->
+      <!-- 3. Wygląd i Personalizacja -->
       <div class="rounded-2xl p-4 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 space-y-3 text-xs">
-        <h3 class="font-bold uppercase tracking-wider text-slate-500">3. Wygląd i parametry</h3>
+        <h3 class="font-bold uppercase tracking-wider text-slate-500">3. Wygląd i Personalizacja</h3>
         <div class="grid grid-cols-2 gap-2">
-          <button onclick="setTheme('dark')" id="btn-th-dark" class="py-2.5 rounded-xl border-2 font-bold">🌙 Ciemny</button>
-          <button onclick="setTheme('light')" id="btn-th-light" class="py-2.5 rounded-xl border-2 font-bold">☀️ Jasny</button>
+          <button onclick="setTheme('dark')" id="btn-th-dark" class="py-2.5 rounded-xl border-2 font-bold">🌙 Tryb Ciemny</button>
+          <button onclick="setTheme('light')" id="btn-th-light" class="py-2.5 rounded-xl border-2 font-bold">☀️ Tryb Jasny</button>
         </div>
-        <div class="flex items-center justify-between pt-1">
-          <span class="font-semibold">Limit koncentracji spółki (%):</span>
-          <input type="number" id="set-global-limit" min="5" max="50" onchange="saveGlobalLimit()" class="w-16 px-2 py-1 rounded-lg bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-700 text-right font-bold tabular-nums" />
-        </div>
-        <div class="flex items-center justify-between pt-1">
-          <span class="font-semibold">Kurs USD/PLN:</span>
-          <div class="flex items-center gap-1.5">
-            <input type="number" step="0.0001" id="set-fx-inp" class="w-24 px-2 py-1 rounded-lg bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-700 text-right font-bold tabular-nums" />
-            <button onclick="saveManualFx()" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-semibold">OK</button>
+        <div class="pt-1">
+          <div class="flex justify-between mb-1">
+            <span class="font-semibold">Limit koncentracji spółki:</span>
+            <strong id="set-limit-lbl" class="text-amber-500 tabular-nums">15%</strong>
           </div>
+          <input type="range" id="set-global-limit" min="5" max="40" step="1" value="15" oninput="saveGlobalLimit(this.value)" class="w-full" />
         </div>
       </div>
 
-      <!-- 4. Backup & Reset -->
+      <!-- 4. Kopia zapasowa JSON & Reset -->
       <div class="rounded-2xl p-4 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 space-y-3 text-xs">
-        <h3 class="font-bold uppercase tracking-wider text-slate-500">4. Kopia JSON i Reset</h3>
-        <div class="grid grid-cols-3 gap-2">
-          <button onclick="exportJson()" class="py-2.5 rounded-xl bg-slate-100 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-700 font-semibold">Eksport JSON</button>
+        <h3 class="font-bold uppercase tracking-wider text-slate-500">4. Kopia zapasowa (JSON) i Reset</h3>
+        <div class="grid grid-cols-2 gap-2">
+          <button onclick="exportJson()" class="py-2.5 rounded-xl bg-slate-100 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-700 font-semibold">Eksportuj .json</button>
           <label class="py-2.5 rounded-xl bg-slate-100 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-700 font-semibold text-center cursor-pointer">
-            Import JSON<input type="file" accept=".json" class="hidden" onchange="importJson(event)" />
+            Wgraj .json<input type="file" accept=".json" class="hidden" onchange="importJson(event)" />
           </label>
-          <button onclick="openResetModal()" class="py-2.5 rounded-xl bg-rose-500/15 text-rose-500 font-bold">Reset 0</button>
         </div>
+        <button onclick="openResetModal()" class="w-full py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-500 font-bold transition">Wyczyść wszystkie dane</button>
       </div>
     </div>
   </div>
 
   <!-- ================= MODALS ================= -->
-  <!-- Asset Modal -->
+  <!-- Asset Edit Modal (with Dziennik Tezy Inwestycyjnej) -->
   <div id="asset-modal" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="w-full max-w-md rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 p-5 space-y-3 shadow-2xl max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between">
-        <h3 id="am-title" class="font-bold text-base">Pozycja</h3>
+        <h3 id="am-title" class="font-bold text-base">Edytuj pozycję</h3>
         <button onclick="closeModal('asset-modal')" class="p-1 text-slate-400"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <input type="hidden" id="am-id" />
       <div id="am-oki-warn" class="hidden p-2.5 rounded-xl bg-amber-500/15 border border-amber-500/30 text-[11px] text-amber-500 font-semibold">
-        ⚠️ OKI_0: Zagraniczny walor na OKI podlega podatkowi 0,85% rocznie.
+        ⚠️ OKI_0: 0,85%/rok — zagraniczny walor na koncie OKI nie korzysta ze zwolnienia podatkowego.
       </div>
       <div class="grid grid-cols-2 gap-2.5 text-xs">
         <div>
           <label class="text-slate-500">Konto</label>
           <select id="am-acc" onchange="checkOkiWarn()" class="w-full mt-1 px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-700">
-            <option value="IKE">IKE</option><option value="OKI_XTB">OKI (XTB)</option><option value="PLN">PLN</option><option value="USD">USD</option>
+            <option value="IKE">IKE</option><option value="OKI">OKI (XTB)</option><option value="PLN">PLN</option><option value="USD">USD</option>
           </select>
         </div>
         <div>
@@ -661,22 +662,22 @@
         </div>
         <div class="col-span-2">
           <label class="text-slate-500">Nazwa</label>
-          <input type="text" id="am-name" class="w-full mt-1 px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-700" />
+          <input type="text" id="am-name" placeholder="np. XTB S.A." class="w-full mt-1 px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-700" />
         </div>
         <div>
-          <label class="text-slate-500">Typ</label>
+          <label class="text-slate-500">Kategoria</label>
           <select id="am-type" class="w-full mt-1 px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-700">
-            <option value="STOCK">Akcja</option><option value="ETF">ETF</option>
+            <option value="STOCK">STOCK (Akcja)</option><option value="ETF">ETF</option>
           </select>
         </div>
         <div>
           <label class="text-slate-500">Waluta</label>
           <select id="am-curr" class="w-full mt-1 px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-700">
-            <option value="PLN">PLN</option><option value="USD">USD</option>
+            <option value="PLN">PLN</option><option value="USD">USD</option><option value="EUR">EUR</option>
           </select>
         </div>
         <div>
-          <label class="text-slate-500">Ilość</label>
+          <label class="text-slate-500">Ilość (Volume)</label>
           <input type="number" step="any" id="am-vol" class="w-full mt-1 px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-700 tabular-nums" />
         </div>
         <div>
@@ -684,12 +685,12 @@
           <input type="number" step="any" id="am-price" class="w-full mt-1 px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-700 tabular-nums" />
         </div>
         <div class="col-span-2">
-          <label class="text-slate-500">Średnia cena zakupu</label>
+          <label class="text-slate-500">Średnia cena zakupu (Open Price)</label>
           <input type="number" step="any" id="am-avg" class="w-full mt-1 px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-700 tabular-nums" />
         </div>
         <div class="col-span-2">
-          <label class="text-slate-500 font-semibold">📝 Dziennik tezy inwestycyjnej</label>
-          <textarea id="am-thesis" rows="2" placeholder="Dlaczego kupiłem? Kiedy sprzedam?" class="w-full mt-1 p-2.5 rounded-xl bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-700 outline-none"></textarea>
+          <label class="text-slate-500 font-semibold">📝 Dziennik Tezy Inwestycyjnej (Dlaczego kupiłem / kiedy sprzedam?)</label>
+          <textarea id="am-thesis" rows="3" placeholder="Zapisz swoją tezę inwestycyjną..." class="w-full mt-1 p-2.5 rounded-xl bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-700 outline-none focus:border-blue-500"></textarea>
         </div>
       </div>
       <div class="flex gap-2 pt-1">
@@ -715,7 +716,13 @@
         <div>
           <label class="text-slate-500">Typ</label>
           <select id="bm-type" class="w-full mt-1 px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-700">
-            <option value="EDO">EDO (10L)</option><option value="ROD">ROD (12L)</option><option value="TOS">TOS (3L)</option><option value="COI">COI (4L)</option><option value="ROR">ROR (1R)</option>
+            <option value="TOS">TOS (3L)</option><option value="ROD">ROD (12L)</option><option value="EDO">EDO (10L)</option><option value="COI">COI (4L)</option><option value="ROR">ROR (1R)</option>
+          </select>
+        </div>
+        <div>
+          <label class="text-slate-500">Konto</label>
+          <select id="bm-acc" class="w-full mt-1 px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-700">
+            <option value="PKO">Zwykłe PKO (19% Belki)</option><option value="OKI_PKO">OKI PKO (0% Belki)</option>
           </select>
         </div>
         <div>
@@ -726,19 +733,44 @@
           <label class="text-slate-500">Oprocentowanie (%)</label>
           <input type="number" step="0.05" id="bm-rate" class="w-full mt-1 px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-700 tabular-nums" />
         </div>
-        <div class="col-span-2">
+        <div>
+          <label class="text-slate-500">Wartość ręczna (opcj.)</label>
+          <input type="number" step="0.01" id="bm-manual-val" placeholder="Auto" class="w-full mt-1 px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-700 tabular-nums" />
+        </div>
+        <div>
           <label class="text-slate-500">Data zakupu</label>
           <input type="date" id="bm-buydate" class="w-full mt-1 px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-700" />
         </div>
-        <label class="col-span-2 flex items-center gap-2 p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/25 cursor-pointer">
-          <input type="checkbox" id="bm-oki" class="w-4 h-4 accent-emerald-500 rounded" />
-          <span class="font-bold text-emerald-500">W ramach OKI PKO BP (0% Belki)</span>
-        </label>
+        <div>
+          <label class="text-slate-500">Data wykupu</label>
+          <input type="date" id="bm-mat" class="w-full mt-1 px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-700" />
+        </div>
       </div>
       <div class="flex gap-2 pt-1">
         <button onclick="saveBond()" class="flex-1 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold">Zapisz</button>
         <button id="bm-del" onclick="deleteBond()" class="px-4 py-2.5 rounded-xl bg-rose-500/15 text-rose-500 text-xs font-bold">Usuń</button>
       </div>
+    </div>
+  </div>
+
+  <!-- News AI Analyzer Modal -->
+  <div id="news-modal" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 p-5 space-y-3 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 class="font-bold text-base flex items-center gap-1.5"><i data-lucide="sparkles" class="w-4 h-4 text-blue-500"></i> Analizuj własny news AI</h3>
+        <button onclick="closeModal('news-modal')" class="p-1 text-slate-400"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div class="space-y-2.5 text-xs">
+        <div>
+          <label class="text-slate-500 font-semibold">Spółka / Ticker</label>
+          <input type="text" id="nm-ticker" placeholder="np. XTB.PL" class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-700 uppercase font-semibold" />
+        </div>
+        <div>
+          <label class="text-slate-500 font-semibold">Wklej nagłówek lub treść komunikatu</label>
+          <textarea id="nm-text" rows="4" placeholder="Np. Spółka ogłosiła rekordowy zysk netto i rekomendację wysokiej dywidendy..." class="w-full mt-1 p-3 rounded-xl bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-700 outline-none focus:border-blue-500"></textarea>
+        </div>
+      </div>
+      <button onclick="analyzeCustomNewsAI()" id="btn-nm-submit" class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition">✨ Oceń przez AI i dodaj</button>
     </div>
   </div>
 
@@ -751,33 +783,33 @@
       </div>
       <div class="space-y-2.5 text-xs">
         <div><label class="text-slate-500">Data</label><input type="date" id="hm-date" class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-700" /></div>
-        <div><label class="text-slate-500">Kapitał wpłacony (PLN)</label><input type="number" step="0.01" id="hm-cap" class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-700 tabular-nums" /></div>
+        <div><label class="text-slate-500">Wpłacony kapitał (PLN)</label><input type="number" step="0.01" id="hm-cap" class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-700 tabular-nums" /></div>
         <div><label class="text-slate-500">Wartość portfela (PLN)</label><input type="number" step="0.01" id="hm-val" class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-700 tabular-nums" /></div>
       </div>
       <button onclick="saveManualHistEntry()" class="w-full py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-bold">Dodaj do historii</button>
     </div>
   </div>
 
-  <!-- Reset Modal -->
+  <!-- Reset Confirmation Modal -->
   <div id="reset-modal" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="w-full max-w-sm rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 p-5 space-y-4 shadow-2xl">
-      <h3 class="font-bold text-base text-rose-500">Wyczyścić wszystko do zera?</h3>
-      <p class="text-xs text-slate-500">Wszystkie lokalne dane zostaną usunięte.</p>
+      <h3 class="font-bold text-base text-rose-500">Wyczyścić wszystkie dane?</h3>
+      <p class="text-xs text-slate-500">Wszystkie pozycje, obligacje, historia i ustawienia zostaną usunięte z pamięci przeglądarki.</p>
       <div class="flex gap-2">
         <button onclick="closeModal('reset-modal')" class="flex-1 py-2 rounded-xl bg-slate-100 dark:bg-[#0b1120] text-xs font-semibold">Anuluj</button>
-        <button onclick="confirmCleanReset()" class="flex-1 py-2 rounded-xl bg-rose-600 text-white text-xs font-semibold">Wyczyść</button>
+        <button onclick="confirmCleanReset()" class="flex-1 py-2 rounded-xl bg-rose-600 text-white text-xs font-semibold">Wyczyść wszystko</button>
       </div>
     </div>
   </div>
 
-  <!-- Toast -->
+  <!-- Toast Notification -->
   <div id="toast" class="fixed top-16 right-4 z-50 hidden max-w-xs px-4 py-3 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-semibold shadow-2xl border border-slate-700 dark:border-slate-200"></div>
 
   <!-- ================= APPLICATION LOGIC ================= -->
   <script>
-    const STORAGE_KEY = 'mojportfel_clean_v4_1';
+    const STORAGE_KEY = 'mojportfel_v42_state';
 
-    // Reference market benchmark cumulative returns (%) by YYYY-MM (public market data, PLN-adjusted)
+    // Public market index reference curves (cumulative % in PLN, 2025-05 to 2026-12) — NO user data
     const REF_BENCHMARKS = {
       '2025-05': { bAcwi: 3.85, bSpx: 3.76, bWig: 1.20, bBonds: 0.36, b8020: 3.15 },
       '2025-06': { bAcwi: 5.24, bSpx: 5.52, bWig: 3.50, bBonds: 0.81, b8020: 4.35 },
@@ -804,16 +836,18 @@
     function createEmptyState() {
       return {
         usdPln: 4.1349,
+        eurPln: 4.30,
         lastSyncText: 'Gotowy do startu',
         theme: 'dark',
         privacy: false,
         globalMaxWeight: 15,
         workerUrl: '',
-        xtbCash: { IKE: 0, PLN: 0, USD: 0, OKI_XTB: 0 },
+        emergencyTarget: 10000,
+        xtbCash: { IKE: 0, PLN: 0, USD: 0, OKI: 0 },
         bankCashOutsideOKI: 0,
         okiBankCash: 0,
-        realizedStats: { IKE: 0, PLN: 0, USD: 0, OKI_XTB: 0 },
-        incomeStats: { IKE: 0, PLN: 0, USD: 0, OKI_XTB: 0 },
+        realizedStats: { IKE: 0, PLN: 0, USD: 0, OKI: 0 },
+        incomeStats: { IKE: 0, PLN: 0, USD: 0, OKI: 0 },
         totalXtbExternalDeposits: 0,
         ikeUsed2027: 0,
         positions: [],
@@ -822,6 +856,7 @@
         history: [],
         dividendsMonthly: [],
         dividendPayers: [],
+        dividendCount: 0,
         news: []
       };
     }
@@ -830,15 +865,15 @@
     let activeTab = 'pulpit';
     let histSub = 'benchmarks', histRange = 'ALL', benchMeasure = 'twr';
     let benchToggles = { bAcwi: true, bSpx: true, bWig: true, b8020: true, bBonds: false };
-    let valToggles = { totalPortfolio: true, capital: true, equitiesTotal: true, bonds: false };
+    let valToggles = { totalPortfolio: true, capital: true, equitiesTotal: true, bonds: false, profit: false };
     let aktSub = 'stocks', assetView = 'merged', assetFilter = 'ALL';
-    let planSub = 'limits';
+    let newsFilter = 'ALL';
     let charts = {};
     let pendingXtb = null;
 
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('mojportfel_clean_v4');
+        const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) return { ...createEmptyState(), ...JSON.parse(raw) };
       } catch (e) {}
       return createEmptyState();
@@ -867,15 +902,26 @@
       clearTimeout(window._t); window._t = setTimeout(() => el.classList.add('hidden'), 3600);
     }
 
-    // --- Calculations ---
+    // --- Core Math ---
+    function getFxRate(curr) {
+      if (curr === 'USD') return state.usdPln;
+      if (curr === 'EUR') return state.eurPln || 4.30;
+      return 1;
+    }
+
     function calcBondValue(b) {
       const nom = (Number(b.qty) || 0) * 100;
       const rate = (Number(b.rate) || 0) / 100;
-      if (!b.buyDate || nom <= 0) return { nom, val: nom, gross: 0, net: 0 };
-      const days = Math.max(0, (Date.now() - new Date(b.buyDate).getTime()) / 86400000);
-      const val = nom * Math.pow(1 + rate, days / 365.25);
+      let val = nom;
+      if (b.manualVal && Number(b.manualVal) > 0) {
+        val = Number(b.manualVal);
+      } else if (b.buyDate && nom > 0) {
+        const days = Math.max(0, (Date.now() - new Date(b.buyDate).getTime()) / 86400000);
+        val = nom * Math.pow(1 + rate, days / 365.25);
+      }
       const gross = val - nom;
-      return { nom, val, gross, net: b.oki ? gross : gross * 0.81 };
+      const isOki = b.account === 'OKI_PKO';
+      return { nom, val, gross, net: isOki ? gross : gross * 0.81, isOki };
     }
 
     function calcXIRR(cfs) {
@@ -885,7 +931,7 @@
       const npv = r => flows.reduce((s, f) => s + f.a / Math.pow(1 + r, f.y), 0);
       let lo = -0.99, hi = 10, fLo = npv(lo), fHi = npv(hi);
       if (fLo * fHi > 0) return 0;
-      for (let i = 0; i < 70; i++) {
+      for (let i = 0; i < 75; i++) {
         const m = (lo + hi) / 2, fm = npv(m);
         if (Math.abs(fm) < 1e-5) return m * 100;
         if (fLo * fm < 0) { hi = m; fHi = fm; } else { lo = m; fLo = fm; }
@@ -894,8 +940,8 @@
     }
 
     function calcPos(p) {
-      const mult = p.curr === 'USD' ? state.usdPln : 1;
-      const valPLN = p.vol * p.price * mult;
+      const mult = getFxRate(p.curr);
+      const valPLN = p.vol * p.currentPrice * mult;
       const costPLN = p.vol * p.avg * mult;
       const pnlPLN = valPLN - costPLN;
       const pnlPct = costPLN > 0 ? (pnlPLN / costPLN) * 100 : 0;
@@ -906,47 +952,55 @@
       const map = {};
       state.positions.forEach(p => {
         const m = calcPos(p);
-        if (!map[p.ticker]) {
-          map[p.ticker] = { ...p, accounts: [p.account], valPLN: m.valPLN, costPLN: m.costPLN, pnlPLN: m.pnlPLN, totalVol: p.vol, rawIds: [p.id] };
+        const k = p.ticker.toUpperCase();
+        if (!map[k]) {
+          map[k] = { ...p, accounts: [p.account], valPLN: m.valPLN, costPLN: m.costPLN, pnlPLN: m.pnlPLN, totalVol: p.vol, rawIds: [p.id] };
         } else {
-          const ex = map[p.ticker];
+          const ex = map[k];
           if (!ex.accounts.includes(p.account)) ex.accounts.push(p.account);
           ex.valPLN += m.valPLN; ex.costPLN += m.costPLN; ex.pnlPLN += m.pnlPLN; ex.totalVol += p.vol; ex.rawIds.push(p.id);
+          if (!ex.thesis && p.thesis) ex.thesis = p.thesis;
         }
       });
-      return Object.values(map).map(x => ({ ...x, vol: x.totalVol, pnlPct: x.costPLN > 0 ? (x.pnlPLN / x.costPLN) * 100 : 0 }));
+      return Object.values(map).map(x => ({
+        ...x, vol: x.totalVol,
+        avg: x.totalVol > 0 ? (x.costPLN / getFxRate(x.curr)) / x.totalVol : x.avg,
+        pnlPct: x.costPLN > 0 ? (x.pnlPLN / x.costPLN) * 100 : 0
+      }));
     }
 
     function computeSummary() {
       const fx = state.usdPln;
-      let accPos = { IKE: 0, PLN: 0, USD: 0, OKI_XTB: 0 };
-      let byClass = { 'Akcje PL': 0, 'ETF': 0, 'Akcje USA': 0, 'Obligacje': 0, 'Gotówka': 0 };
+      let accPos = { IKE: 0, OKI: 0, PLN: 0, USD: 0 };
+      let byClass = { 'Akcje PL': 0, 'Akcje US/Zagr.': 0, 'ETF szerokie': 0, 'ETF sektorowe': 0, 'Obligacje skarbowe': 0, 'Gotówka': 0 };
       let unrealized = 0, okiXtbQual = 0;
 
       state.positions.forEach(p => {
         const m = calcPos(p);
         unrealized += m.pnlPLN;
         accPos[p.account] = (accPos[p.account] || 0) + m.valPLN;
-        const cls = p.type === 'ETF' ? 'ETF' : (p.ticker.endsWith('.PL') ? 'Akcje PL' : 'Akcje USA');
+        let cls = 'Akcje US/Zagr.';
+        if (p.type === 'ETF') cls = (p.ticker.includes('SMH') || p.ticker.includes('SOXX')) ? 'ETF sektorowe' : 'ETF szerokie';
+        else if (p.ticker.endsWith('.PL')) cls = 'Akcje PL';
         byClass[cls] += m.valPLN;
-        if (p.account === 'OKI_XTB' && p.ticker.endsWith('.PL')) okiXtbQual += m.valPLN;
+        if (p.account === 'OKI' && p.ticker.endsWith('.PL')) okiXtbQual += m.valPLN;
       });
 
-      const cIke = state.xtbCash.IKE || 0, cPln = state.xtbCash.PLN || 0, cUsd = (state.xtbCash.USD || 0) * fx, cOkiXtb = state.xtbCash.OKI_XTB || 0;
+      const cIke = state.xtbCash.IKE || 0, cPln = state.xtbCash.PLN || 0, cUsd = (state.xtbCash.USD || 0) * fx, cOki = state.xtbCash.OKI || 0;
       const bankTotal = (state.bankCashOutsideOKI || 0) + (state.okiBankCash || 0);
-      const xtbCashTotal = cIke + cPln + cUsd + cOkiXtb;
+      const xtbCashTotal = cIke + cPln + cUsd + cOki;
       byClass['Gotówka'] = xtbCashTotal + bankTotal;
 
       let bondsVal = 0, bondsNom = 0, bondsGross = 0, bondsNet = 0, bondsOkiVal = 0;
       state.bonds.forEach(b => {
         const c = calcBondValue(b);
         bondsVal += c.val; bondsNom += c.nom; bondsGross += c.gross; bondsNet += c.net;
-        if (b.oki) bondsOkiVal += c.val;
+        if (c.isOki) bondsOkiVal += c.val;
       });
-      byClass['Obligacje'] = bondsVal;
+      byClass['Obligacje skarbowe'] = bondsVal;
 
-      const ikeTotal = accPos.IKE + cIke, plnTotal = accPos.PLN + cPln, usdTotal = accPos.USD + cUsd, okiXtbTotal = accPos.OKI_XTB + cOkiXtb;
-      const xtbTotal = ikeTotal + plnTotal + usdTotal + okiXtbTotal;
+      const ikeTotal = accPos.IKE + cIke, okiXtbTotal = accPos.OKI + cOki, plnTotal = accPos.PLN + cPln, usdTotal = accPos.USD + cUsd;
+      const xtbTotal = ikeTotal + okiXtbTotal + plnTotal + usdTotal;
       const invested = xtbTotal + bondsVal;
       const totalWealth = invested + bankTotal;
 
@@ -955,8 +1009,8 @@
       const totalProfit = (xtbTotal - extDeps) + bondsGross;
       const totalProfitPct = totalCap > 0 ? (totalProfit / totalCap) * 100 : 0;
 
-      const realizedPLN = state.realizedStats.IKE + state.realizedStats.PLN + (state.realizedStats.USD * fx) + (state.realizedStats.OKI_XTB || 0);
-      const xtbIncomePLN = state.incomeStats.IKE + state.incomeStats.PLN + (state.incomeStats.USD * fx) + (state.incomeStats.OKI_XTB || 0);
+      const realizedPLN = (state.realizedStats.IKE || 0) + (state.realizedStats.PLN || 0) + ((state.realizedStats.USD || 0) * fx) + (state.realizedStats.OKI || 0);
+      const xtbIncomePLN = (state.incomeStats.IKE || 0) + (state.incomeStats.PLN || 0) + ((state.incomeStats.USD || 0) * fx) + (state.incomeStats.OKI || 0);
 
       let xirr = 0;
       if (state.xtbCashflows.length > 0 || state.bonds.length > 0) {
@@ -967,74 +1021,78 @@
         xirr = calcXIRR(flows);
       }
 
-      const risky = accPos.IKE + accPos.PLN + accPos.USD + accPos.OKI_XTB;
+      const risky = accPos.IKE + accPos.OKI + accPos.PLN + accPos.USD;
       const safe = bondsVal + xtbCashTotal + bankTotal;
-      const oki25Used = bondsOkiVal + (state.okiBankCash || 0) + cOkiXtb;
+      const oki25Used = bondsOkiVal + (state.okiBankCash || 0) + cOki;
       const oki100Used = oki25Used + okiXtbQual;
       const isEmpty = state.positions.length === 0 && state.bonds.length === 0 && totalWealth === 0;
       const lastH = state.history[state.history.length - 1];
 
       return {
         isEmpty, totalWealth, invested, totalProfit, totalProfitPct, totalCap, extDeps,
-        xtbTotal, ikeTotal, plnTotal, usdTotal, okiXtbTotal, bankTotal, xtbCashTotal,
+        xtbTotal, ikeTotal, okiXtbTotal, plnTotal, usdTotal, bankTotal, xtbCashTotal,
         bondsVal, bondsNom, bondsGross, bondsNet, realizedPLN, xtbIncomePLN, unrealized, xirr,
         twrLatest: lastH ? (lastH.twrPct || 0) : 0, byClass, risky, safe,
         riskyPct: totalWealth > 0 ? (risky / totalWealth) * 100 : 0,
         safePct: totalWealth > 0 ? (safe / totalWealth) * 100 : 0,
-        oki25Used, oki100Used, equitiesPL: byClass['Akcje PL'], equitiesGlobal: byClass['ETF'] + byClass['Akcje USA']
+        oki25Used, oki100Used,
+        equitiesPL: byClass['Akcje PL'],
+        equitiesGlobal: byClass['ETF szerokie'] + byClass['ETF sektorowe'] + byClass['Akcje US/Zagr.']
       };
     }
 
-    // ==================== 1. FIXED LIVE PRICES (NBP + CLOUDFLARE WORKER /?tickers=...) ====================
+    // ==================== LIVE PRICES (NBP + CLOUDFLARE WORKER) ====================
+    async function fetchNbpOnly(notify = false) {
+      try {
+        const r = await fetch('https://api.nbp.pl/api/exchangerates/rates/a/usd/?format=json');
+        if (r.ok) {
+          const d = await r.json();
+          if (d?.rates?.[0]?.mid) {
+            state.usdPln = Number(d.rates[0].mid);
+            state.lastSyncText = `NBP: ${new Date().toTimeString().slice(0, 5)}`;
+            saveState(); renderCurrentTab();
+            if (notify) showToast(`Zaktualizowano NBP USD/PLN: ${fmtNum(state.usdPln, 4)} zł`);
+            return true;
+          }
+        }
+      } catch (e) {}
+      if (notify) showToast('Błąd pobierania kursu NBP.');
+      return false;
+    }
+
     async function refreshAllLive(notify = false) {
       const ic = document.getElementById('icon-live-refresh');
       ic.classList.add('animate-spin');
 
-      let nbpOk = false;
-      let workerErr = '';
-      let updatedTickers = 0;
+      let nbpOk = false, workerErr = '', updatedTickers = 0;
       const uniqueTickers = [...new Set(state.positions.map(p => (p.ticker || '').trim()).filter(Boolean))];
 
-      // a) Fetch USD/PLN from NBP API
-      try {
-        const r = await fetch('https://api.nbp.pl/api/exchangerates/rates/a/usd/?format=json');
-        if (r.ok) {
-          const data = await r.json();
-          if (data?.rates?.[0]?.mid) {
-            state.usdPln = Number(data.rates[0].mid);
-            nbpOk = true;
-          }
-        }
-      } catch (e) { console.warn('NBP error:', e); }
+      nbpOk = await fetchNbpOnly(false);
 
-      // b) Fetch live equity prices from Cloudflare Worker (GET ${workerUrl}/?tickers=...)
       const cleanUrl = (state.workerUrl || '').trim().replace(/\/+$/, '');
       if (cleanUrl && uniqueTickers.length > 0) {
         try {
-          const reqUrl = `${cleanUrl}/?tickers=${encodeURIComponent(uniqueTickers.join(','))}`;
-          const res = await fetch(reqUrl);
+          const res = await fetch(`${cleanUrl}/?tickers=${encodeURIComponent(uniqueTickers.join(','))}`);
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
           const data = await res.json();
           const rawPrices = data.prices || data.quotes || {};
-
-          // Case-insensitive + trimmed lookup map
           const priceMap = {};
           Object.entries(rawPrices).forEach(([k, v]) => {
             const num = Number(v);
             if (!isNaN(num) && num > 0) priceMap[k.trim().toUpperCase()] = num;
           });
 
-          const matchedSet = new Set();
+          const matched = new Set();
           state.positions.forEach(p => {
-            const key = (p.ticker || '').trim().toUpperCase();
-            if (priceMap[key] !== undefined) {
-              p.price = priceMap[key];
-              matchedSet.add(key);
+            const k = (p.ticker || '').trim().toUpperCase();
+            if (priceMap[k] !== undefined) {
+              p.currentPrice = priceMap[k];
+              matched.add(k);
             }
           });
-          updatedTickers = matchedSet.size;
+          updatedTickers = matched.size;
         } catch (err) {
-          workerErr = err.message || 'Błąd sieci/CORS';
+          workerErr = err.message || 'Błąd sieci';
         }
       }
 
@@ -1045,36 +1103,30 @@
       }
 
       if (notify) {
-        if (workerErr) {
-          showToast(`Błąd Workera (${workerErr}) • USD: ${fmtNum(state.usdPln, 2)} zł`);
-        } else if (cleanUrl && uniqueTickers.length > 0) {
-          showToast(`Zaktualizowano kursy: ${updatedTickers}/${uniqueTickers.length} spółek • USD: ${fmtNum(state.usdPln, 2)} zł`);
-        } else if (nbpOk) {
-          showToast(`Kurs USD z NBP: ${fmtNum(state.usdPln, 2)} zł (dodaj URL Workera w ⚙️ dla akcji)`);
-        } else {
-          showToast('Nie udało się odświeżyć kursów. Sprawdź połączenie.');
-        }
+        if (workerErr) showToast(`Błąd Workera (${workerErr}) • NBP USD: ${fmtNum(state.usdPln, 2)} zł`);
+        else if (cleanUrl && uniqueTickers.length > 0) showToast(`Zaktualizowano kursy: ${updatedTickers}/${uniqueTickers.length} spółek + NBP USD/PLN`);
+        else if (nbpOk) showToast(`Zaktualizowano NBP USD/PLN: ${fmtNum(state.usdPln, 2)} zł`);
+        else showToast('Brak połączenia z NBP / Workerem.');
       }
-
       ic.classList.remove('animate-spin');
     }
 
-    // ==================== 2. FIXED XTB .XLSX PARSER + AUTO HISTORY BUILDER ====================
+    // ==================== FIXED XTB 3-SHEET PARSER + AUTO HISTORY ====================
     async function handleXtbUpload(e) {
       const files = Array.from(e.target.files);
       if (!files.length) return;
-      pendingXtb = { accounts: {}, newCashflows: null, divMonthly: {}, divPayers: {}, closedByMonth: {} };
+      pendingXtb = { accounts: {}, newCashflows: null, divMonthly: {}, divPayers: {}, divCount: 0, closedByMonth: {} };
       let html = '';
 
       for (const f of files) {
         try {
           const wb = XLSX.read(await f.arrayBuffer(), { type: 'array' });
           const fn = f.name.toUpperCase();
-          const acc = fn.includes('IKE') ? 'IKE' : (fn.includes('USD') ? 'USD' : (fn.includes('OKI') ? 'OKI_XTB' : 'PLN'));
+          const acc = fn.includes('IKE') ? 'IKE' : (fn.includes('USD') ? 'USD' : (fn.includes('OKI') ? 'OKI' : 'PLN'));
           const pos = [];
           let realized = 0, income = 0, cashBal = null;
 
-          // --- Sheet 1: Open Positions (CRITICAL FIX: read Current price from BUY lot rows or Value/Volume) ---
+          // 1. Open Positions (reads REAL Current price from BUY lot rows or Value/Volume)
           const openS = wb.SheetNames.find(n => n.toLowerCase().includes('open'));
           if (openS) {
             const rows = XLSX.utils.sheet_to_json(wb.Sheets[openS], { header: 1, defval: '' });
@@ -1090,23 +1142,23 @@
               const iCurr = h.findIndex(c => c.includes('current price') || c.includes('market price'));
               const iVal = h.findIndex(c => c === 'value' || c.includes('market value'));
 
-              // Pass 1: Build map of real Current prices from BUY lot rows
+              // Pass 1: Extract real Current price from BUY lot rows
               const lotPrices = {};
-              let currentTickerCtx = '';
+              let ctxTicker = '';
               for (let i = hIdx + 1; i < rows.length; i++) {
                 const r = rows[i];
-                const rowTick = String(r[iT > -1 ? iT : iN] || '').trim().toUpperCase();
+                const rt = String(r[iT > -1 ? iT : iN] || '').trim().toUpperCase();
                 const cat = iCat > -1 ? String(r[iCat] || '').trim().toUpperCase() : '';
                 const typ = iType > -1 ? String(r[iType] || '').trim().toUpperCase() : '';
-                if (rowTick && (cat === 'STOCK' || cat === 'ETF' || cat === 'STC')) currentTickerCtx = rowTick;
+                if (rt && (cat === 'STOCK' || cat === 'ETF' || cat === 'STC')) ctxTicker = rt;
                 const cp = parseFloat(r[iCurr]);
                 if (!isNaN(cp) && cp > 0) {
-                  if (rowTick) lotPrices[rowTick] = cp;
-                  if (typ === 'BUY' && currentTickerCtx && !lotPrices[currentTickerCtx]) lotPrices[currentTickerCtx] = cp;
+                  if (rt) lotPrices[rt] = cp;
+                  if (typ === 'BUY' && ctxTicker && !lotPrices[ctxTicker]) lotPrices[ctxTicker] = cp;
                 }
               }
 
-              // Pass 2: Extract summary rows (STOCK / ETF) and assign real Current price
+              // Pass 2: Extract summary rows
               for (let i = hIdx + 1; i < rows.length; i++) {
                 const r = rows[i];
                 const cat = iCat > -1 ? String(r[iCat] || '').trim().toUpperCase() : '';
@@ -1124,14 +1176,10 @@
 
                   const old = state.positions.find(x => x.ticker.toUpperCase() === tick && x.account === acc);
                   pos.push({
-                    id: `imp_${acc}_${tick}_${i}`,
-                    account: acc,
-                    ticker: tick,
+                    id: `imp_${acc}_${tick}_${i}`, account: acc, ticker: tick,
                     name: iN > -1 && r[iN] ? String(r[iN]).trim() : tick.split('.')[0],
                     type: (cat.includes('ETF') || tick.endsWith('.UK')) ? 'ETF' : 'STOCK',
-                    vol,
-                    avg: openP || currP,
-                    price: currP,
+                    vol, avg: openP || currP, currentPrice: currP,
                     curr: (acc === 'USD' || tick.endsWith('.US')) ? 'USD' : 'PLN',
                     thesis: old?.thesis || ''
                   });
@@ -1140,7 +1188,7 @@
             }
           }
 
-          // --- Sheet 2: Closed Positions ---
+          // 2. Closed Positions
           const closedS = wb.SheetNames.find(n => n.toLowerCase().includes('closed'));
           if (closedS) {
             const rows = XLSX.utils.sheet_to_json(wb.Sheets[closedS], { header: 1, defval: '' });
@@ -1152,20 +1200,18 @@
               const iTm = h.findIndex(c => c.includes('close time') || c.includes('time'));
               const fxMul = acc === 'USD' ? state.usdPln : 1;
               for (let i = hIdx + 1; i < rows.length; i++) {
-                const r = rows[i];
-                const lbl = String(r[iT] || '').toLowerCase().trim();
-                const pnl = parseFloat(r[iP]);
+                const r = rows[i], lbl = String(r[iT] || '').toLowerCase().trim(), pnl = parseFloat(r[iP]);
                 if (!lbl || lbl.includes('profit/loss') || lbl.includes('total') || isNaN(pnl)) continue;
                 realized += pnl;
                 if (iTm > -1 && r[iTm]) {
-                  let dStr = typeof r[iTm] === 'number' ? new Date((r[iTm] - 25569) * 86400000).toISOString().slice(0, 7) : String(r[iTm]).slice(0, 7);
-                  if (dStr.length === 7) pendingXtb.closedByMonth[dStr] = (pendingXtb.closedByMonth[dStr] || 0) + pnl * fxMul;
+                  let ym = typeof r[iTm] === 'number' ? new Date((r[iTm] - 25569) * 86400000).toISOString().slice(0, 7) : String(r[iTm]).slice(0, 7);
+                  if (ym.length === 7) pendingXtb.closedByMonth[ym] = (pendingXtb.closedByMonth[ym] || 0) + pnl * fxMul;
                 }
               }
             }
           }
 
-          // --- Sheet 3: Cash Operations ---
+          // 3. Cash Operations
           const cashS = wb.SheetNames.find(n => n.toLowerCase().includes('cash'));
           if (cashS) {
             const rows = XLSX.utils.sheet_to_json(wb.Sheets[cashS], { header: 1, defval: '' });
@@ -1173,9 +1219,7 @@
             if (hIdx > -1) {
               const h = rows[hIdx].map(c => String(c).toLowerCase());
               const iTy = h.findIndex(c => c === 'type'), iA = h.findIndex(c => c === 'amount'), iTm = h.findIndex(c => c.includes('time') || c.includes('date')), iSym = h.findIndex(c => c.includes('symbol') || c.includes('ticker'));
-              let sum = 0;
-              const depMap = {};
-              const fxMul = acc === 'USD' ? state.usdPln : 1;
+              let sum = 0; const depMap = {}; const fxMul = acc === 'USD' ? state.usdPln : 1;
 
               for (let i = hIdx + 1; i < rows.length; i++) {
                 const r = rows[i], ty = String(r[iTy] || '').trim(), amt = parseFloat(r[iA]);
@@ -1186,6 +1230,7 @@
 
                 if (ty.includes('Dividend') || ty === 'Withholding tax') {
                   income += amt;
+                  if (ty.includes('Dividend') && amt > 0) pendingXtb.divCount++;
                   if (dStr.length >= 7) pendingXtb.divMonthly[dStr.slice(0, 7)] = (pendingXtb.divMonthly[dStr.slice(0, 7)] || 0) + amt * fxMul;
                   const sym = iSym > -1 && r[iSym] ? String(r[iSym]).trim() : 'Inne';
                   pendingXtb.divPayers[sym] = (pendingXtb.divPayers[sym] || 0) + amt * fxMul;
@@ -1204,9 +1249,7 @@
 
           pendingXtb.accounts[acc] = { pos, realized, income, cashBal };
           html += `<div><strong>${acc}</strong>: ${pos.length} pozycji • Zreal.: ${fmtNum(realized, 2)} • Dyw./Ods.: ${fmtNum(income, 2)}</div>`;
-        } catch (err) {
-          html += `<div class="text-rose-500">Błąd ${f.name}: ${err.message}</div>`;
-        }
+        } catch (err) { html += `<div class="text-rose-500">Błąd ${f.name}: ${err.message}</div>`; }
       }
 
       document.getElementById('xtb-preview-body').innerHTML = html;
@@ -1216,7 +1259,6 @@
 
     function cancelXtbUpload() { pendingXtb = null; document.getElementById('xtb-preview').classList.add('hidden'); }
 
-    // Automatically reconstruct monthly history from XTB cashflows + closed P&L + current valuation
     function rebuildHistoryFromXtb(closedByMonth, divMonthly) {
       if (!state.xtbCashflows.length) { saveTodaySnapshot(false); return; }
       const s = computeSummary();
@@ -1224,7 +1266,6 @@
       const todayStr = new Date().toISOString().slice(0, 10);
       const lastYm = todayStr.slice(0, 7);
 
-      // Generate list of YYYY-MM from first deposit to current month
       const months = [];
       let [y, m] = firstYm.split('-').map(Number);
       const [ly, lm] = lastYm.split('-').map(Number);
@@ -1238,45 +1279,34 @@
       const totalUnrealized = s.totalProfit - (s.realizedPLN + s.xtbIncomePLN + s.bondsGross);
 
       months.forEach((ym, idx) => {
-        const mDep = state.xtbCashflows.filter(f => f.d.startsWith(ym)).reduce((acc, f) => acc + f.a, 0);
+        const mDep = state.xtbCashflows.filter(f => f.d.startsWith(ym)).reduce((a, f) => a + f.a, 0);
         cumCap += mDep;
         cumRealized += (closedByMonth[ym] || 0);
         cumDiv += (divMonthly[ym] || 0);
-
         const progress = months.length > 1 ? idx / (months.length - 1) : 1;
-        const estUnrealized = totalUnrealized * progress;
         const isLast = idx === months.length - 1;
 
         const cap = isLast ? s.totalCap : cumCap;
-        const val = isLast ? s.invested : Math.max(0, cumCap + cumRealized + cumDiv + estUnrealized);
+        const val = isLast ? s.invested : Math.max(0, cumCap + cumRealized + cumDiv + totalUnrealized * progress);
         const prof = val - cap;
         const roi = cap > 0 ? (prof / cap) * 100 : 0;
 
-        if (idx === 0) {
-          cumTwr *= (1 + (cap > 0 ? prof / cap : 0));
-        } else {
-          const prev = hist[idx - 1];
-          const cf = cap - prev.capital;
-          const denom = prev.totalPortfolio + 0.5 * cf;
+        if (idx === 0) cumTwr *= (1 + (cap > 0 ? prof / cap : 0));
+        else {
+          const prev = hist[idx - 1], cf = cap - prev.capital, denom = prev.totalPortfolio + 0.5 * cf;
           const r = denom > 0 ? (val - prev.totalPortfolio - cf) / denom : 0;
           cumTwr *= (1 + r);
         }
 
         const ref = REF_BENCHMARKS[ym] || REF_BENCHMARKS['2026-12'];
         hist.push({
-          date: isLast ? todayStr : `${ym}-28`,
-          label: ym,
-          capital: Number(cap.toFixed(2)),
-          totalPortfolio: Number(val.toFixed(2)),
-          equitiesTotal: Number((isLast ? s.risky : val).toFixed(2)),
-          bonds: Number((isLast ? s.bondsVal : 0).toFixed(2)),
-          profit: Number(prof.toFixed(2)),
-          roiPct: Number(roi.toFixed(2)),
-          twrPct: Number(((cumTwr - 1) * 100).toFixed(2)),
-          bAcwi: ref.bAcwi, bSpx: ref.bSpx, bWig: ref.bWig, b8020: ref.b8020, bBonds: ref.bBonds
+          date: isLast ? todayStr : `${ym}-28`, label: ym,
+          capital: Number(cap.toFixed(2)), totalPortfolio: Number(val.toFixed(2)),
+          equitiesTotal: Number((isLast ? s.risky : val).toFixed(2)), bonds: Number((isLast ? s.bondsVal : 0).toFixed(2)),
+          profit: Number(prof.toFixed(2)), roiPct: Number(roi.toFixed(2)), twrPct: Number(((cumTwr - 1) * 100).toFixed(2)),
+          ...ref
         });
       });
-
       state.history = hist;
     }
 
@@ -1294,16 +1324,15 @@
       }
       const dm = Object.entries(pendingXtb.divMonthly).map(([ym, val]) => ({ ym, val: Number(val.toFixed(2)) })).sort((a, b) => a.ym.localeCompare(b.ym));
       if (dm.length) state.dividendsMonthly = dm;
-      const dp = Object.entries(pendingXtb.divPayers).map(([name, val]) => ({ name, val: Number(val.toFixed(2)) })).filter(x => x.val > 0).sort((a, b) => b.val - a.val);
+      const dp = Object.entries(pendingXtb.divPayers).map(([name, val]) => ({ name, val: Number(val.toFixed(2)) })).filter(x => x.val > 0).sort((a, b) => b.val - a.val).slice(0, 10);
       if (dp.length) state.dividendPayers = dp;
+      if (pendingXtb.divCount) state.dividendCount = pendingXtb.divCount;
 
       rebuildHistoryFromXtb(pendingXtb.closedByMonth, pendingXtb.divMonthly);
       state.lastSyncText = 'Import XTB: ' + new Date().toLocaleDateString('pl-PL');
-      saveState();
-      cancelXtbUpload();
-      closeModal('settings-drawer');
+      saveState(); cancelXtbUpload(); closeModal('settings-drawer');
       renderCurrentTab();
-      showToast('Zaimportowano XTB, zaktualizowano kursy i zbudowano wykres Historii!');
+      showToast('Zaimportowano XTB, przeliczono XIRR i zbudowano historię!');
     }
 
     // ==================== NAVIGATION & RENDERING ====================
@@ -1366,9 +1395,9 @@
       } else {
         document.getElementById('alloc-empty').classList.add('hidden');
         document.getElementById('alloc-wrap').classList.remove('hidden');
-        const labels = ['Akcje PL', 'ETF', 'Akcje USA', 'Obligacje', 'Gotówka'];
+        const labels = ['Akcje PL', 'Akcje US/Zagr.', 'ETF szerokie', 'ETF sektorowe', 'Obligacje skarbowe', 'Gotówka'];
         const vals = labels.map(l => s.byClass[l] || 0);
-        const colors = ['#3B82F6', '#6366F1', '#F59E0B', '#14B8A6', '#10B981'];
+        const colors = ['#3B82F6', '#F59E0B', '#6366F1', '#EF4444', '#14B8A6', '#10B981'];
         destroyChart('alloc');
         charts.alloc = new Chart(document.getElementById('chart-alloc').getContext('2d'), {
           type: 'doughnut', data: { labels, datasets: [{ data: vals, backgroundColor: colors, borderWidth: 0 }] },
@@ -1385,16 +1414,18 @@
         const pct = s.totalWealth > 0 ? (it.valPLN / s.totalWealth) * 100 : 0;
         const over = it.type === 'STOCK' && pct > state.globalMaxWeight;
         return `<div><div class="flex justify-between text-xs mb-1"><span class="font-bold">${it.name} ${over ? '⚠️' : ''}</span><span class="font-bold tabular-nums ${over ? 'text-amber-500' : ''}">${fmtPct(pct, false, 1)}</span></div><div class="h-2 rounded-full bg-slate-100 dark:bg-[#0b1120] overflow-hidden"><div class="h-full ${over ? 'bg-amber-500' : 'bg-blue-500'}" style="width:${Math.min(pct * 3, 100)}%"></div></div></div>`;
-      }).join('') : `<p class="text-xs text-slate-400 text-center py-6">Brak pozycji.</p>`;
+      }).join('') : `<p class="text-xs text-slate-400 text-center py-6">Brak otwartych pozycji.</p>`;
 
       const accs = [
-        { n: 'IKE', v: s.ikeTotal, c: 'text-emerald-500' }, { n: 'PLN', v: s.plnTotal, c: 'text-indigo-500' },
-        { n: 'USD', v: s.usdTotal, c: 'text-blue-500' }, { n: 'OKI XTB', v: s.okiXtbTotal, c: 'text-cyan-500' },
-        { n: 'OKI PKO', v: s.oki25Used, c: 'text-teal-500' }, { n: 'Obligacje', v: s.bondsVal, c: 'text-emerald-400' },
+        { n: 'IKE', v: s.ikeTotal, c: 'text-emerald-500' },
+        { n: 'OKI (XTB)', v: s.okiXtbTotal, c: 'text-cyan-500' },
+        { n: 'PLN', v: s.plnTotal, c: 'text-indigo-500' },
+        { n: 'USD', v: s.usdTotal, c: 'text-blue-500' },
+        { n: 'Obligacje', v: s.bondsVal, c: 'text-teal-500' },
         { n: 'Bank PLN', v: s.bankTotal, c: 'text-amber-500' }
       ];
       document.getElementById('pulpit-accounts').innerHTML = accs.map(a => `
-        <div onclick="switchTab('aktywa'); setAktSub('bonds');" class="rounded-xl p-2.5 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 cursor-pointer">
+        <div class="rounded-xl p-2.5 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800">
           <p class="text-[10px] font-bold uppercase ${a.c}">${a.n}</p>
           <p class="text-xs sm:text-sm font-extrabold tabular-nums mt-0.5">${fmtShort(a.v)}</p>
         </div>
@@ -1440,13 +1471,14 @@
         document.getElementById('hist-records-grid').innerHTML = [
           { l: 'Najwyższy zysk (ATH)', v: fmtShort(maxP.profit, true), s: maxP.label, c: 'text-emerald-500' },
           { l: 'Najwyższe ROI %', v: fmtPct(maxRoi.roiPct, true), s: maxRoi.label, c: 'text-blue-500' },
-          { l: 'Stopa TWR %', v: fmtPct(maxTwr.twrPct, true), s: maxTwr.label, c: 'text-indigo-500' },
-          { l: 'Maks. Drawdown', v: fmtPct(minDd, true), s: 'W okresie', c: 'text-rose-500' }
+          { l: 'Stopa TWR %', v: fmtPct(data[data.length - 1].twrPct, true), s: `Max: ${fmtPct(maxTwr.twrPct, true)}`, c: 'text-indigo-500' },
+          { l: 'Maks. Drawdown', v: fmtPct(minDd, true), s: 'W wybranym okresie', c: 'text-rose-500' }
         ].map(k => `<div class="rounded-2xl p-3 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800"><p class="text-[10px] text-slate-500">${k.l}</p><p class="text-sm font-extrabold ${k.c} tabular-nums mt-0.5">${k.v}</p><p class="text-[10px] text-slate-400">${k.s}</p></div>`).join('');
       } else document.getElementById('hist-records-grid').innerHTML = '';
 
       const cc = getChartColors(), labels = data.map(d => d.label);
 
+      // 2A: Benchmarki
       if (histSub === 'benchmarks' && hasHist) {
         document.getElementById('btn-bm-twr').className = `px-2.5 py-1 rounded-md text-[11px] font-bold ${benchMeasure === 'twr' ? 'bg-blue-600 text-white' : 'text-slate-500'}`;
         document.getElementById('btn-bm-roi').className = `px-2.5 py-1 rounded-md text-[11px] font-bold ${benchMeasure === 'roi' ? 'bg-blue-600 text-white' : 'text-slate-500'}`;
@@ -1455,7 +1487,7 @@
         const bDefs = [
           { k: 'bAcwi', label: 'MSCI ACWI (PLN)', color: '#10B981' },
           { k: 'bSpx', label: 'S&P 500 (PLN)', color: '#F59E0B' },
-          { k: 'bWig', label: 'WIG', color: '#EF4444' },
+          { k: 'bWig', label: 'WIG (GPW)', color: '#EF4444' },
           { k: 'b8020', label: 'Portfel 80/20', color: '#A855F7', dash: [5, 4] },
           { k: 'bBonds', label: 'Obligacje 5,5%', color: '#64748B', dash: [2, 3] }
         ];
@@ -1465,13 +1497,13 @@
           }"><span class="w-2 h-2 rounded-full" style="background:${b.color}"></span>${b.label}</button>
         `).join('');
 
-        const pSer = histRange === 'ALL' ? data.map(d => benchMeasure === 'twr' ? d.twrPct : d.roiPct) : rebaseSeries(data, benchMeasure === 'twr' ? 'twrPct' : 'roiPct');
-        const ds = [{ label: 'Twój portfel', data: pSer, borderColor: '#3B82F6', backgroundColor: 'rgba(59,130,246,0.1)', fill: true, tension: 0.25, borderWidth: 3 }];
+        const pSer = rebaseSeries(data, benchMeasure === 'twr' ? 'twrPct' : 'roiPct');
+        const ds = [{ label: 'Twój Portfel', data: pSer, borderColor: '#3B82F6', backgroundColor: 'rgba(59,130,246,0.1)', fill: true, tension: 0.25, borderWidth: 3 }];
         const rows = [], pEnd = pSer[pSer.length - 1] || 0;
 
         bDefs.forEach(b => {
           if (!benchToggles[b.k]) return;
-          const bSer = histRange === 'ALL' ? data.map(d => d[b.k] || 0) : rebaseSeries(data, b.k);
+          const bSer = rebaseSeries(data, b.k);
           ds.push({ label: b.label, data: bSer, borderColor: b.color, borderDash: b.dash || [], tension: 0.25, borderWidth: 2, pointRadius: 1.5 });
           const bEnd = bSer[bSer.length - 1] || 0;
           rows.push({ label: b.label, color: b.color, pEnd, bEnd, alpha: pEnd - bEnd });
@@ -1487,12 +1519,14 @@
         `).join('');
       }
 
+      // 2B: Wartość + Miesięczne wpłaty
       if (histSub === 'value' && hasHist) {
         const vDefs = [
-          { k: 'totalPortfolio', label: 'Cały portfel', color: '#3B82F6', fill: true },
-          { k: 'capital', label: 'Kapitał', color: '#94A3B8', dash: [5, 5] },
-          { k: 'equitiesTotal', label: 'Akcje/ETF', color: '#10B981' },
-          { k: 'bonds', label: 'Obligacje', color: '#14B8A6' }
+          { k: 'totalPortfolio', label: 'Wartość portfela', color: '#3B82F6', fill: true },
+          { k: 'capital', label: 'Wpłacony kapitał', color: '#94A3B8', dash: [5, 5] },
+          { k: 'equitiesTotal', label: 'Akcje & ETF', color: '#10B981' },
+          { k: 'bonds', label: 'Obligacje', color: '#14B8A6' },
+          { k: 'profit', label: 'Zysk netto (PLN)', color: '#F59E0B' }
         ];
         document.getElementById('val-chips').innerHTML = vDefs.map(v => `<button onclick="toggleValSeries('${v.k}')" class="px-2.5 py-1 rounded-xl text-[11px] font-semibold border ${valToggles[v.k] ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 border-transparent' : 'bg-slate-50 dark:bg-[#0b1120] text-slate-500 border-slate-200 dark:border-slate-800'}">${v.label}</button>`).join('');
         destroyChart('value');
@@ -1500,30 +1534,48 @@
           type: 'line', data: { labels, datasets: vDefs.filter(v => valToggles[v.k]).map(v => ({ label: v.label, data: data.map(d => d[v.k] || 0), borderColor: v.color, backgroundColor: v.fill ? 'rgba(59,130,246,0.12)' : 'transparent', fill: !!v.fill, borderDash: v.dash || [], tension: 0.25, borderWidth: 2 })) },
           options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { grid: { display: false }, ticks: { color: cc.text } }, y: { grid: { color: cc.grid }, ticks: { color: cc.text, callback: v => (v / 1000) + 'k' } } } }
         });
+
+        const deps = data.map((d, i) => i === 0 ? d.capital : Math.max(0, Number((d.capital - data[i - 1].capital).toFixed(2))));
+        destroyChart('deposits');
+        charts.deposits = new Chart(document.getElementById('chart-deposits').getContext('2d'), {
+          type: 'bar', data: { labels, datasets: [{ label: 'Wpłaty (PLN)', data: deps, backgroundColor: '#6366F1', borderRadius: 5 }] },
+          options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { grid: { display: false }, ticks: { color: cc.text, font: { size: 9 } } }, y: { grid: { color: cc.grid }, ticks: { color: cc.text, callback: v => (v / 1000) + 'k' } } } }
+        });
       }
 
+      // 2C: Drawdown
       if (histSub === 'drawdown' && hasHist) {
+        const showSpx = document.getElementById('dd-spx-toggle').checked;
+        const ddDs = [{ label: 'Twój Portfel (TWR)', data: calcDD(data, 'twrPct'), borderColor: '#EF4444', backgroundColor: 'rgba(239,68,68,0.18)', fill: true, tension: 0.25, borderWidth: 2.5 }];
+        if (showSpx) ddDs.push({ label: 'S&P 500 (PLN)', data: calcDD(data, 'bSpx'), borderColor: '#F59E0B', borderDash: [4, 4], tension: 0.25, borderWidth: 2 });
         destroyChart('dd');
         charts.dd = new Chart(document.getElementById('chart-drawdown').getContext('2d'), {
-          type: 'line', data: { labels, datasets: [{ label: 'Drawdown %', data: calcDD(data, 'twrPct'), borderColor: '#EF4444', backgroundColor: 'rgba(239,68,68,0.15)', fill: true, tension: 0.25, borderWidth: 2 }] },
-          options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { grid: { display: false }, ticks: { color: cc.text } }, y: { max: 0, grid: { color: cc.grid }, ticks: { color: cc.text, callback: v => v + '%' } } } }
+          type: 'line', data: { labels, datasets: ddDs },
+          options: { responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false }, plugins: { legend: { labels: { color: cc.text, boxWidth: 10, font: { size: 10 } } } }, scales: { x: { grid: { display: false }, ticks: { color: cc.text } }, y: { max: 0, grid: { color: cc.grid }, ticks: { color: cc.text, callback: v => v + '%' } } } }
         });
       }
 
+      // 2D: Dywidendy
       if (histSub === 'dividends') {
+        const currYear = String(new Date().getFullYear());
         const tot = state.dividendsMonthly.reduce((s, x) => s + x.val, 0);
+        const ytd = state.dividendsMonthly.filter(x => x.ym.startsWith(currYear)).reduce((s, x) => s + x.val, 0);
         document.getElementById('div-kpis').innerHTML = `
-          <div class="rounded-2xl p-3 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800"><p class="text-[10px] text-slate-500">Dywidendy netto</p><p class="text-sm font-extrabold text-emerald-500 tabular-nums mt-0.5">${fmtPLN(tot)}</p></div>
-          <div class="rounded-2xl p-3 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800"><p class="text-[10px] text-slate-500">Liczba spółek</p><p class="text-sm font-extrabold tabular-nums mt-0.5">${state.dividendPayers.length}</p></div>
-          <div class="rounded-2xl p-3 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800"><p class="text-[10px] text-slate-500">Miesięcy z wypłatą</p><p class="text-sm font-extrabold tabular-nums mt-0.5">${state.dividendsMonthly.filter(x => x.val > 0).length}</p></div>`;
+          <div class="rounded-2xl p-3 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800"><p class="text-[10px] text-slate-500">Suma netto</p><p class="text-sm font-extrabold text-emerald-500 tabular-nums mt-0.5">${fmtPLN(tot)}</p></div>
+          <div class="rounded-2xl p-3 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800"><p class="text-[10px] text-slate-500">Rok ${currYear}</p><p class="text-sm font-extrabold text-blue-500 tabular-nums mt-0.5">${fmtPLN(ytd)}</p></div>
+          <div class="rounded-2xl p-3 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800"><p class="text-[10px] text-slate-500">Liczba wypłat</p><p class="text-sm font-extrabold tabular-nums mt-0.5">${state.dividendCount || state.dividendsMonthly.filter(x => x.val > 0).length}</p></div>`;
         destroyChart('div');
         charts.div = new Chart(document.getElementById('chart-dividends').getContext('2d'), {
-          type: 'bar', data: { labels: state.dividendsMonthly.map(d => d.ym), datasets: [{ label: 'Dywidendy (zł)', data: state.dividendsMonthly.map(d => d.val), backgroundColor: '#10B981', borderRadius: 5 }] },
+          type: 'bar', data: { labels: state.dividendsMonthly.map(d => d.ym), datasets: [{ label: 'Dywidendy netto (zł)', data: state.dividendsMonthly.map(d => d.val), backgroundColor: '#10B981', borderRadius: 5 }] },
           options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { grid: { display: false }, ticks: { color: cc.text, font: { size: 9 } } }, y: { grid: { color: cc.grid }, ticks: { color: cc.text } } } }
         });
+        const maxP = state.dividendPayers[0]?.val || 1;
         document.getElementById('div-payers-list').innerHTML = state.dividendPayers.length ? state.dividendPayers.map(p => `
-          <div class="flex justify-between text-xs"><span class="font-semibold">${p.name}</span><span class="font-bold text-emerald-500 tabular-nums">${fmtPLN(p.val)}</span></div>
-        `).join('') : `<p class="text-xs text-slate-400">Brak dywidend — wgraj pliki z XTB.</p>`;
+          <div>
+            <div class="flex justify-between text-xs mb-1"><span class="font-semibold">${p.name}</span><span class="font-bold text-emerald-500 tabular-nums">${fmtPLN(p.val)}</span></div>
+            <div class="h-1.5 rounded-full bg-slate-100 dark:bg-[#0b1120] overflow-hidden"><div class="h-full bg-emerald-500" style="width:${(p.val / maxP) * 100}%"></div></div>
+          </div>
+        `).join('') : `<p class="text-xs text-slate-400">Brak dywidend — wgraj raporty XTB.</p>`;
       }
     }
 
@@ -1537,16 +1589,10 @@
         twr = ((1 + (prev.twrPct || 0) / 100) * (1 + r) - 1) * 100;
       }
       const ref = REF_BENCHMARKS[ym] || REF_BENCHMARKS['2026-12'];
-      const snap = {
-        date: today, label: ym, capital: Number(s.totalCap.toFixed(2)), totalPortfolio: Number(s.invested.toFixed(2)),
-        equitiesTotal: Number(s.risky.toFixed(2)), bonds: Number(s.bondsVal.toFixed(2)), profit: Number(s.totalProfit.toFixed(2)),
-        roiPct: Number(s.totalProfitPct.toFixed(2)), twrPct: Number(twr.toFixed(2)),
-        bAcwi: ref.bAcwi, bSpx: ref.bSpx, bWig: ref.bWig, b8020: ref.b8020, bBonds: ref.bBonds
-      };
+      const snap = { date: today, label: ym, capital: Number(s.totalCap.toFixed(2)), totalPortfolio: Number(s.invested.toFixed(2)), equitiesTotal: Number(s.risky.toFixed(2)), bonds: Number(s.bondsVal.toFixed(2)), profit: Number(s.totalProfit.toFixed(2)), roiPct: Number(s.totalProfitPct.toFixed(2)), twrPct: Number(twr.toFixed(2)), ...ref };
       const idx = state.history.findIndex(h => h.date === today);
       if (idx > -1) state.history[idx] = snap; else state.history.push(snap);
-      saveState();
-      if (activeTab === 'historia') renderHistoria();
+      saveState(); if (activeTab === 'historia') renderHistoria();
       if (notify) showToast(`Zapisano snapshot (${today})`);
     }
 
@@ -1574,67 +1620,87 @@
       const s = computeSummary();
       document.getElementById('btn-av-merged').className = `px-3 py-1 rounded-lg text-xs font-bold ${assetView === 'merged' ? 'bg-blue-600 text-white' : 'text-slate-500'}`;
       document.getElementById('btn-av-accounts').className = `px-3 py-1 rounded-lg text-xs font-bold ${assetView === 'accounts' ? 'bg-blue-600 text-white' : 'text-slate-500'}`;
-      const filters = ['ALL', 'IKE', 'OKI_XTB', 'PLN', 'USD', 'ETF'];
-      document.getElementById('asset-filter-bar').innerHTML = filters.map(f => `<button onclick="setAssetFilter('${f}')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-semibold whitespace-nowrap ${assetFilter === f ? 'bg-blue-600 text-white' : 'bg-white dark:bg-[#111827] text-slate-500 border border-slate-200 dark:border-slate-800'}">${f === 'ALL' ? 'Wszystkie' : (f === 'OKI_XTB' ? 'OKI' : f)}</button>`).join('');
+
+      const filters = ['ALL', 'IKE', 'OKI', 'PLN', 'USD', 'ETF'];
+      document.getElementById('asset-filter-bar').innerHTML = filters.map(f => `<button onclick="setAssetFilter('${f}')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-semibold whitespace-nowrap ${assetFilter === f ? 'bg-blue-600 text-white' : 'bg-white dark:bg-[#111827] text-slate-500 border border-slate-200 dark:border-slate-800'}">${f === 'ALL' ? 'Wszystkie' : f}</button>`).join('');
 
       let list = assetView === 'merged' ? getMergedPositions() : state.positions.map(p => ({ ...p, accounts: [p.account], ...calcPos(p) }));
       const q = (document.getElementById('asset-search').value || '').toLowerCase();
       list = list.filter(it => {
         if (q && !it.name.toLowerCase().includes(q) && !it.ticker.toLowerCase().includes(q)) return false;
-        if (['IKE', 'OKI_XTB', 'PLN', 'USD'].includes(assetFilter) && !it.accounts.includes(assetFilter)) return false;
+        if (['IKE', 'OKI', 'PLN', 'USD'].includes(assetFilter) && !it.accounts.includes(assetFilter)) return false;
         if (assetFilter === 'ETF' && it.type !== 'ETF') return false;
         return true;
-      }).sort((a, b) => b.valPLN - a.valPLN);
+      });
+
+      // Full 7-Option Sorting
+      const sort = document.getElementById('asset-sort').value;
+      list.sort((a, b) => {
+        if (sort === 'pnl_pct_desc') return b.pnlPct - a.pnlPct;
+        if (sort === 'pnl_pct_asc') return a.pnlPct - b.pnlPct;
+        if (sort === 'pnl_pln_desc') return b.pnlPLN - a.pnlPLN;
+        if (sort === 'pnl_pln_asc') return a.pnlPLN - b.pnlPLN;
+        if (sort === 'name_asc') return a.name.localeCompare(b.name, 'pl');
+        return b.valPLN - a.valPLN; // val_desc & weight_desc
+      });
 
       document.getElementById('stocks-grid').innerHTML = list.length ? list.map(it => {
         const pct = s.totalWealth > 0 ? (it.valPLN / s.totalWealth) * 100 : 0;
         const over = it.type === 'STOCK' && pct > state.globalMaxWeight;
+        const oki0 = it.accounts.includes('OKI') && !it.ticker.endsWith('.PL');
         const cid = assetView === 'accounts' ? it.id : it.rawIds[0];
+        const sym = it.curr === 'PLN' ? 'zł' : (it.curr === 'EUR' ? '€' : '$');
         return `
           <div onclick="openAssetModal('${cid}')" class="rounded-2xl p-3.5 bg-white dark:bg-[#111827] border ${over ? 'border-amber-500/50' : 'border-slate-200 dark:border-slate-800'} hover:border-blue-500/60 cursor-pointer shadow-sm">
             <div class="flex justify-between items-start gap-2">
               <div>
                 <div class="flex items-center gap-1 flex-wrap">
                   <span class="px-1.5 py-0.5 rounded text-[10px] font-extrabold bg-blue-500/15 text-blue-500">${it.ticker}</span>
-                  ${it.accounts.map(a => `<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-500">${a === 'OKI_XTB' ? 'OKI' : a}</span>`).join('')}
-                  ${it.thesis ? '📝' : ''}${over ? '⚠️' : ''}
+                  ${it.accounts.map(a => `<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-500">${a}</span>`).join('')}
+                  <span class="px-1.5 py-0.5 rounded text-[9px] font-semibold bg-indigo-500/10 text-indigo-400">${it.type}</span>
+                  ${it.thesis ? `<span title="Ma tezę inwestycyjną">📝</span>` : ''}
+                  ${over ? `<span title="Przekracza limit ${state.globalMaxWeight}%">⚠️</span>` : ''}
                 </div>
                 <h4 class="font-bold text-sm mt-1">${it.name}</h4>
+                ${oki0 ? `<span class="inline-block mt-0.5 px-1.5 py-0.5 rounded text-[9px] font-bold bg-amber-500/15 text-amber-500">OKI_0: 0,85%/rok</span>` : ''}
               </div>
               <div class="text-right tabular-nums">
                 <p class="font-extrabold text-sm">${fmtPLN(it.valPLN)}</p>
-                <p class="text-xs font-bold ${it.pnlPLN >= 0 ? 'text-emerald-500' : 'text-rose-500'}">${fmtPct(it.pnlPct, true, 1)}</p>
+                <p class="text-xs font-bold ${it.pnlPLN >= 0 ? 'text-emerald-500' : 'text-rose-500'}">${fmtPLN(it.pnlPLN, true)} (${fmtPct(it.pnlPct, true, 1)})</p>
               </div>
             </div>
             <div class="mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 flex justify-between text-[11px] text-slate-500 tabular-nums">
-              <span>Ilość: ${fmtNum(it.vol, it.vol % 1 === 0 ? 0 : 4)}</span>
-              <span>Kurs: ${fmtNum(it.price, 2)} ${it.curr === 'PLN' ? 'zł' : '$'}</span>
-              <span>Waga: ${fmtPct(pct, false, 1)}</span>
+              <span>Vol: ${fmtNum(it.vol, it.vol % 1 === 0 ? 0 : 4)}</span>
+              <span>Śr: ${fmtNum(it.avg, 2)} ${sym}</span>
+              <span>Kurs: <strong class="text-slate-700 dark:text-slate-200">${fmtNum(it.currentPrice, 2)} ${sym}</strong></span>
+              <span>${fmtPct(pct, false, 1)}</span>
             </div>
           </div>`;
-      }).join('') : `<div class="md:col-span-2 p-8 text-center rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 text-xs text-slate-400">Brak pozycji. Wgraj pliki .xlsx z XTB w Ustawieniach (⚙️).</div>`;
+      }).join('') : `<div class="md:col-span-2 p-8 text-center rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 text-xs text-slate-400">Brak pozycji. Wgraj raporty XTB w Ustawieniach ⚙️ lub dodaj ręcznie.</div>`;
     }
 
     function renderBondsSec() {
       const s = computeSummary();
       document.getElementById('bonds-summary-grid').innerHTML = [
         { l: 'Wartość obligacji', v: fmtPLN(s.bondsVal), c: '' },
-        { l: 'Odsetki brutto', v: fmtPLN(s.bondsGross, true), c: 'text-emerald-500' },
-        { l: 'Odsetki netto', v: fmtPLN(s.bondsNet, true), c: 'text-emerald-500' }
+        { l: 'Zysk brutto', v: fmtPLN(s.bondsGross, true), c: 'text-emerald-500' },
+        { l: 'Zysk netto', v: fmtPLN(s.bondsNet, true), c: 'text-emerald-500' }
       ].map(x => `<div class="rounded-2xl p-3 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800"><p class="text-[10px] text-slate-500">${x.l}</p><p class="text-sm font-extrabold ${x.c} tabular-nums mt-0.5">${x.v}</p></div>`).join('');
 
       document.getElementById('inp-cash-bank').value = state.bankCashOutsideOKI;
       document.getElementById('inp-cash-oki-bank').value = state.okiBankCash;
       document.getElementById('inp-cash-xtb-pln').value = Number(((state.xtbCash.IKE || 0) + (state.xtbCash.PLN || 0)).toFixed(2));
       document.getElementById('inp-cash-xtb-usd').value = state.xtbCash.USD || 0;
+      document.getElementById('em-slider').value = state.emergencyTarget;
+      updateEmergencyUI();
 
       document.getElementById('bonds-grid').innerHTML = state.bonds.length ? state.bonds.map(b => {
         const c = calcBondValue(b);
         return `
           <div onclick="openBondModal('${b.id}')" class="rounded-2xl p-3.5 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 hover:border-emerald-500/60 cursor-pointer flex justify-between items-center">
             <div>
-              <div class="flex items-center gap-1.5"><span class="font-bold text-sm">${b.series}</span><span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-500/15 text-emerald-500">${b.type}</span>${b.oki ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-cyan-500/15 text-cyan-500">OKI PKO</span>` : ''}</div>
-              <p class="text-[11px] text-slate-500 mt-0.5">${b.qty} szt. • ${b.rate}% • Zakup: ${b.buyDate}</p>
+              <div class="flex items-center gap-1.5"><span class="font-bold text-sm">${b.series}</span><span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-500/15 text-emerald-500">${b.type}</span><span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${c.isOki ? 'bg-cyan-500/15 text-cyan-500' : 'bg-slate-100 dark:bg-slate-800 text-slate-500'}">${c.isOki ? 'OKI PKO (0%)' : 'Zwykłe PKO'}</span></div>
+              <p class="text-[11px] text-slate-500 mt-0.5">${b.qty} szt. (${fmtShort(c.nom)}) • Wykup: ${b.maturity || '—'}</p>
             </div>
             <div class="text-right tabular-nums"><p class="font-bold text-sm">${fmtPLN(c.val)}</p><p class="text-xs font-semibold text-emerald-500">${fmtPLN(c.net, true)} netto</p></div>
           </div>`;
@@ -1647,34 +1713,34 @@
       state.xtbCash.PLN = Math.max(0, parseFloat(document.getElementById('inp-cash-xtb-pln').value) || 0);
       state.xtbCash.IKE = 0;
       state.xtbCash.USD = Math.max(0, parseFloat(document.getElementById('inp-cash-xtb-usd').value) || 0);
-      saveState(); showToast('Zapisano gotówkę');
+      saveState(); updateEmergencyUI(); showToast('Zapisano gotówkę');
+    }
+    function updateEmergency(v) { state.emergencyTarget = parseFloat(v) || 0; saveState(); updateEmergencyUI(); }
+    function updateEmergencyUI() {
+      document.getElementById('em-target-lbl').textContent = fmtShort(state.emergencyTarget);
+      const sup = (state.bankCashOutsideOKI + state.okiBankCash) - state.emergencyTarget;
+      const el = document.getElementById('em-surplus-lbl');
+      el.textContent = sup >= 0 ? 'Nadwyżka: ' + fmtShort(sup) : 'Brakuje: ' + fmtShort(Math.abs(sup));
+      el.className = `font-bold tabular-nums ${sup >= 0 ? 'text-emerald-500' : 'text-amber-500'}`;
     }
 
     // --- TAB 4: PLAN & OKI ---
-    function setPlanSub(s) { planSub = s; renderPlan(); }
-    function renderPlan() {
-      document.querySelectorAll('#plan-subnav button').forEach(b => b.className = `py-2 rounded-xl text-xs font-bold transition ${b.dataset.psub === planSub ? 'bg-white dark:bg-blue-600 text-blue-600 dark:text-white shadow-sm' : 'text-slate-500'}`);
-      ['limits', 'assistant', 'sim'].forEach(k => document.getElementById('psec-' + k).classList.toggle('hidden', planSub !== k));
-      if (planSub === 'limits') renderLimits();
-      if (planSub === 'assistant') renderAssistant();
-      if (planSub === 'sim') renderSimulator();
-    }
-
+    function renderPlan() { renderLimits(); renderAssistant(); renderSimulator(); }
     function renderLimits() {
       const s = computeSummary();
       const cards = [
-        { title: 'IKE 2027 (Limit roczny)', used: state.ikeUsed2027, max: 30099, desc: '0% Belki i 0% OKI (idealne pod ETF-y)', color: 'bg-blue-500', edit: true },
-        { title: 'OKI_25 (Oszczędnościowe)', used: s.oki25Used, max: 25000, desc: 'Obligacje i gotówka oznaczone jako OKI PKO BP', color: 'bg-cyan-500', edit: false },
-        { title: 'OKI_100 (Limit łączny 2027)', used: s.oki100Used, max: 100000, desc: 'OKI_25 + Polskie akcje i ETF na OKI XTB', color: 'bg-indigo-500', edit: false }
+        { title: 'IKE 2027', used: state.ikeUsed2027, max: 30099, desc: 'Limit roczny (0% Belki i 0% OKI)', color: 'bg-blue-500', edit: true },
+        { title: 'OKI_25 (Oszczędnościowe)', used: s.oki25Used, max: 25000, desc: 'Obligacje OKI PKO + Gotówka OKI', color: 'bg-cyan-500', edit: false },
+        { title: 'OKI_100 (Łączny 2027)', used: s.oki100Used, max: 100000, desc: 'OKI_25 + Polskie akcje/ETF na OKI', color: 'bg-indigo-500', edit: false }
       ];
       document.getElementById('limits-cards-grid').innerHTML = cards.map(c => {
         const pct = Math.min((c.used / c.max) * 100, 100);
         return `
-          <div class="rounded-2xl p-4 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 space-y-2.5">
-            <div class="flex justify-between"><div><h4 class="font-bold text-sm">${c.title}</h4><p class="text-[11px] text-slate-500">${c.desc}</p></div><span class="text-xs font-extrabold tabular-nums">${fmtPct(pct, false, 1)}</span></div>
-            <div class="h-2.5 rounded-full bg-slate-100 dark:bg-[#0b1120] overflow-hidden"><div class="h-full ${c.color}" style="width:${pct}%"></div></div>
-            <div class="flex justify-between text-xs tabular-nums"><span class="font-bold">${fmtPLN(c.used)} / ${fmtShort(c.max)}</span><span class="text-slate-500">Wolne: ${fmtShort(Math.max(c.max - c.used, 0))}</span></div>
-            ${c.edit ? `<div class="flex gap-2 pt-1"><input type="number" id="inp-ike27" placeholder="Dodaj wpłatę IKE 2027" class="flex-1 px-2.5 py-1.5 rounded-xl text-xs bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-700 outline-none" /><button onclick="addIke2027()" class="px-3 py-1.5 rounded-xl bg-blue-600 text-white text-xs font-bold">+ Dodaj</button></div>` : ''}
+          <div class="rounded-2xl p-4 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 space-y-2">
+            <div class="flex justify-between"><div><h4 class="font-bold text-xs sm:text-sm">${c.title}</h4><p class="text-[10px] text-slate-500">${c.desc}</p></div><span class="text-xs font-extrabold tabular-nums">${fmtPct(pct, false, 1)}</span></div>
+            <div class="h-2 rounded-full bg-slate-100 dark:bg-[#0b1120] overflow-hidden"><div class="h-full ${c.color}" style="width:${pct}%"></div></div>
+            <div class="flex justify-between text-[11px] tabular-nums"><span class="font-bold">${fmtShort(c.used)} / ${fmtShort(c.max)}</span><span class="text-slate-500">Wolne: ${fmtShort(Math.max(c.max - c.used, 0))}</span></div>
+            ${c.edit ? `<div class="flex gap-1.5 pt-1"><input type="number" id="inp-ike27" placeholder="Wpłata zł" class="flex-1 px-2 py-1 rounded-lg text-xs bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-700 outline-none" /><button onclick="addIke2027()" class="px-2.5 py-1 rounded-lg bg-blue-600 text-white text-xs font-bold">+</button></div>` : ''}
           </div>`;
       }).join('');
     }
@@ -1701,28 +1767,30 @@
       if (aE > 0) steps.push({ t: ikeRem >= aE ? 'IKE 2027 → Globalny ETF (ISAC / VWCE)' : 'Konto USD → Szeroki ETF (ISAC)', a: aE, c: 'border-blue-500/40 bg-blue-500/5', bc: 'text-blue-500' });
       if (aS > 0) steps.push({ t: oki25Rem >= aS ? 'OKI_25 (PKO BP) → Obligacje EDO / ROR' : 'Obligacje Skarbowe (EDO / ROD)', a: aS, c: 'border-emerald-500/40 bg-emerald-500/5', bc: 'text-emerald-500' });
       if (aP > 0) steps.push({ t: 'OKI_100 (XTB) → Polskie akcje / Beta ETF', a: aP, c: 'border-indigo-500/40 bg-indigo-500/5', bc: 'text-indigo-500' });
-      document.getElementById('asst-plan-cards').innerHTML = steps.map(st => `<div class="rounded-2xl p-4 border ${st.c} flex justify-between items-center"><span class="font-bold text-xs sm:text-sm ${st.bc}">${st.t}</span><span class="text-base font-extrabold tabular-nums">${fmtShort(st.a)}</span></div>`).join('');
+      document.getElementById('asst-plan-cards').innerHTML = steps.map(st => `<div class="rounded-xl p-3.5 border ${st.c} flex justify-between items-center"><span class="font-bold text-xs ${st.bc}">${st.t}</span><span class="text-sm font-extrabold tabular-nums">${fmtShort(st.a)}</span></div>`).join('');
     }
 
     function renderSimulator() {
       const s = computeSummary(), startCap = s.totalWealth;
-      const mDep = parseFloat(document.getElementById('sim-m').value), ret = parseFloat(document.getElementById('sim-r').value) / 100, infl = parseFloat(document.getElementById('sim-i').value) / 100;
+      const mDep = parseFloat(document.getElementById('sim-m').value), ret = parseFloat(document.getElementById('sim-r').value) / 100, infl = parseFloat(document.getElementById('sim-i').value) / 100, yrs = parseInt(document.getElementById('sim-y').value, 10);
       document.getElementById('sim-m-lbl').textContent = fmtNum(mDep, 0) + ' zł';
       document.getElementById('sim-r-lbl').textContent = fmtNum(ret * 100, 1) + '%';
       document.getElementById('sim-i-lbl').textContent = fmtNum(infl * 100, 1) + '%';
+      document.getElementById('sim-y-lbl').textContent = yrs + ' lat';
 
       const rM = Math.pow(1 + ret, 1 / 12) - 1, labels = [], nom = [], real = [], cap = [];
       let bal = startCap, inv = startCap, milM = null;
-      for (let m = 0; m <= 120; m++) {
+      for (let m = 0; m <= yrs * 12; m++) {
         if (m > 0) { bal = bal * (1 + rM) + mDep; inv += mDep; }
         if (milM === null && bal >= 1000000) milM = m;
         if (m % 12 === 0) { const y = m / 12; labels.push(2027 + y); nom.push(Math.round(bal)); real.push(Math.round(bal / Math.pow(1 + infl, y))); cap.push(Math.round(inv)); }
       }
+      const fNom = nom[nom.length - 1], fReal = real[real.length - 1], passive = Math.round((fReal * 0.04) / 12);
       document.getElementById('sim-kpis').innerHTML = [
-        { l: 'Za 10 lat (nom.)', v: fmtShort(nom[10]), c: 'text-blue-500' },
-        { l: 'Realnie (dziś)', v: fmtShort(real[10]), c: 'text-emerald-500' },
-        { l: 'Czysty zysk', v: fmtShort(nom[10] - cap[10], true), c: '' },
-        { l: '1 mln zł', v: milM !== null ? `za ~${fmtNum(milM / 12, 1)} r.` : '> 10 lat', c: 'text-indigo-500' }
+        { l: `Za ${yrs} lat (nom.)`, v: fmtShort(fNom), c: 'text-blue-500' },
+        { l: 'Realnie (dziś)', v: fmtShort(fReal), c: 'text-emerald-500' },
+        { l: 'Czas do 1 mln zł', v: milM !== null ? `~${fmtNum(milM / 12, 1)} lat` : `> ${yrs} lat`, c: 'text-indigo-500' },
+        { l: 'Reguła 4% (real.)', v: fmtShort(passive) + '/m', c: 'text-amber-500' }
       ].map(k => `<div class="p-2.5 rounded-xl bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-800"><p class="text-[10px] text-slate-500">${k.l}</p><p class="text-sm font-extrabold ${k.c} tabular-nums mt-0.5">${k.v}</p></div>`).join('');
 
       const cc = getChartColors();
@@ -1734,58 +1802,104 @@
     }
 
     // --- TAB 5: NEWSY AI ---
+    function setNewsFilter(t) { newsFilter = t; renderNewsy(); }
     function renderNewsy() {
-      document.getElementById('news-feed').innerHTML = state.news.length ? state.news.map(n => {
+      const tickers = ['ALL', ...new Set(state.positions.map(p => p.ticker))];
+      document.getElementById('news-ticker-bar').innerHTML = tickers.map(t => `<button onclick="setNewsFilter('${t}')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-semibold whitespace-nowrap ${newsFilter === t ? 'bg-blue-600 text-white' : 'bg-white dark:bg-[#111827] text-slate-500 border border-slate-200 dark:border-slate-800'}">${t === 'ALL' ? 'Wszystkie' : t}</button>`).join('');
+
+      const list = state.news.filter(n => newsFilter === 'ALL' || n.ticker === newsFilter);
+      document.getElementById('news-feed').innerHTML = list.length ? list.map(n => {
         const badge = n.sentiment === 'POS' ? 'bg-emerald-500/15 text-emerald-500' : (n.sentiment === 'NEG' ? 'bg-rose-500/15 text-rose-500' : 'bg-amber-500/15 text-amber-500');
         const lbl = n.sentiment === 'POS' ? 'Pozytywny' : (n.sentiment === 'NEG' ? 'Ryzyko' : 'Neutralny');
         return `
           <article class="rounded-2xl p-4 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 shadow-sm space-y-2">
             <div class="flex justify-between items-center">
               <div class="flex items-center gap-1.5"><span class="px-2 py-0.5 rounded text-[10px] font-extrabold bg-blue-500/15 text-blue-500">${n.ticker}</span><span class="px-2 py-0.5 rounded text-[10px] font-bold ${badge}">${lbl}</span><span class="text-[10px] text-slate-400">${n.date}</span></div>
-              <span class="text-xs font-extrabold tabular-nums">Ocena: ${n.score}/10</span>
+              <span class="text-xs font-extrabold tabular-nums">AI: ${n.score}/10</span>
             </div>
-            <p class="text-xs text-slate-700 dark:text-slate-200 leading-relaxed font-medium">${n.title}</p>
+            <h3 class="font-bold text-sm">${n.title}</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${n.summary}</p>
           </article>`;
-      }).join('') : `<div class="p-8 text-center rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 text-xs text-slate-400">Brak zapisanych wydarzeń. Dodaj pierwszy news powyżej.</div>`;
+      }).join('') : `<div class="p-8 text-center rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 text-xs text-slate-400">Brak newsów. Kliknij <strong>+ Analizuj news AI</strong>, aby ocenić dowolny komunikat lub nagłówek.</div>`;
     }
 
-    function addCustomNews() {
-      const ticker = (document.getElementById('custom-news-ticker').value || 'RYNEK').trim().toUpperCase();
-      const title = (document.getElementById('custom-news-input').value || '').trim();
-      if (!title) return showToast('Wpisz treść newsa');
-      state.news.unshift({
-        id: 'n_' + Date.now(), ticker, title, date: new Date().toISOString().slice(0, 10),
-        sentiment: document.getElementById('custom-news-sent').value,
-        score: parseInt(document.getElementById('custom-news-score').value, 10) || 5
-      });
-      saveState();
-      document.getElementById('custom-news-input').value = '';
-      renderNewsy();
-      showToast('Dodano wydarzenie!');
+    function openNewsModal() { document.getElementById('nm-ticker').value = state.positions[0]?.ticker || ''; document.getElementById('nm-text').value = ''; document.getElementById('news-modal').classList.remove('hidden'); }
+
+    async function analyzeCustomNewsAI() {
+      const ticker = (document.getElementById('nm-ticker').value || 'RYNEK').trim().toUpperCase();
+      const txt = (document.getElementById('nm-text').value || '').trim();
+      if (!txt) return showToast('Wklej treść newsa');
+      const btn = document.getElementById('btn-nm-submit');
+      btn.disabled = true; btn.textContent = 'AI analizuje...';
+
+      let item = null;
+      try {
+        const apiKey = '';
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+        const payload = {
+          contents: [{ parts: [{ text: `Oceń wpływ tego newsa na kurs ${ticker}: "${txt}". Zwróć zwięzły tytuł, 2-zdaniowe podsumowanie po polsku, ocenę 1-10 oraz sentyment (POS/NEU/NEG).` }] }],
+          generationConfig: {
+            responseMimeType: 'application/json',
+            responseSchema: { type: 'OBJECT', properties: { title: { type: 'STRING' }, summary: { type: 'STRING' }, score: { type: 'INTEGER' }, sentiment: { type: 'STRING', enum: ['POS', 'NEU', 'NEG'] } }, required: ['title', 'summary', 'score', 'sentiment'] }
+          }
+        };
+        const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+        if (r.ok) {
+          const j = await r.json();
+          const parsed = JSON.parse(j.candidates[0].content.parts[0].text);
+          item = { id: 'n_' + Date.now(), ticker, date: new Date().toISOString().slice(0, 10), ...parsed };
+        }
+      } catch (e) {}
+
+      // Local heuristic fallback if offline / outside Canvas
+      if (!item) {
+        const low = txt.toLowerCase();
+        const isPos = /rekord|wzrost|dywidend|zysk|buyback|kontrakt|przejęcie/.test(low);
+        const isNeg = /spadek|strata|atak|emisja|rozwodn|kara|ryzyko|rezygnacj/.test(low);
+        const sentiment = isPos && !isNeg ? 'POS' : (isNeg && !isPos ? 'NEG' : 'NEU');
+        const score = sentiment === 'POS' ? 8 : (sentiment === 'NEG' ? 3 : 5);
+        item = { id: 'n_' + Date.now(), ticker, date: new Date().toISOString().slice(0, 10), title: txt.slice(0, 85), summary: 'Ocena automatyczna (tryb offline): monitoruj wpływ komunikatu na kolejne sesje.', score, sentiment };
+      }
+
+      state.news.unshift(item); saveState(); closeModal('news-modal');
+      btn.disabled = false; btn.textContent = '✨ Oceń przez AI i dodaj';
+      renderNewsy(); showToast('Dodano oceniony news AI!');
     }
 
-    // --- SETTINGS & MODALS ---
+    async function fetchRssNews() {
+      const cleanUrl = (state.workerUrl || '').trim().replace(/\/+$/, '');
+      if (!cleanUrl) return showToast('Ustaw URL Cloudflare Workera w Ustawieniach ⚙️.');
+      const ic = document.getElementById('icon-rss-spin'); ic.classList.add('animate-spin');
+      try {
+        const q = state.positions.length ? [...new Set(state.positions.map(p => p.name))].slice(0, 4).join(' OR ') : 'GPW akcje';
+        const r = await fetch(`${cleanUrl}/news?q=${encodeURIComponent(q)}`);
+        if (r.ok) {
+          const d = await r.json();
+          (d.items || []).forEach(it => {
+            if (!state.news.some(n => n.title === it.title)) state.news.unshift({ id: 'rss_' + Date.now() + Math.random(), ticker: 'RSS', date: it.date, sentiment: 'NEU', score: 6, title: it.title, summary: 'Nagłówek pobrany z Google News RSS.' });
+          });
+          saveState(); renderNewsy(); showToast('Zaktualizowano nagłówki!');
+        } else showToast('Twój obecny worker.js obsługuje tylko kursy (/?tickers=...).');
+      } catch (e) { showToast('Błąd pobierania nagłówków.'); }
+      ic.classList.remove('animate-spin');
+    }
+
+    // --- SETTINGS & CRUD ---
     function openSettingsDrawer() { syncSettingsInputs(); document.getElementById('settings-drawer').classList.remove('hidden'); lucide.createIcons(); }
     function syncSettingsInputs() {
       const d = state.theme === 'dark';
       document.getElementById('btn-th-dark').className = `py-2.5 rounded-xl border-2 font-bold ${d ? 'border-blue-500 bg-blue-500/10' : 'border-slate-200 dark:border-slate-800'}`;
       document.getElementById('btn-th-light').className = `py-2.5 rounded-xl border-2 font-bold ${!d ? 'border-blue-500 bg-blue-500/10' : 'border-slate-200 dark:border-slate-800'}`;
       document.getElementById('set-global-limit').value = state.globalMaxWeight;
-      document.getElementById('set-fx-inp').value = state.usdPln;
+      document.getElementById('set-limit-lbl').textContent = state.globalMaxWeight + '%';
       document.getElementById('set-worker-url').value = state.workerUrl || '';
     }
-    function saveGlobalLimit() { state.globalMaxWeight = Math.max(5, parseInt(document.getElementById('set-global-limit').value, 10) || 15); saveState(); renderCurrentTab(); showToast('Zapisano limit'); }
-    function saveManualFx() { const v = parseFloat(document.getElementById('set-fx-inp').value); if (v > 0) { state.usdPln = v; saveState(); renderCurrentTab(); showToast('Zapisano kurs USD/PLN'); } }
-    function saveWorkerSettings() {
-      state.workerUrl = (document.getElementById('set-worker-url').value || '').trim().replace(/\/+$/, '');
-      document.getElementById('set-worker-url').value = state.workerUrl;
-      saveState();
-      showToast('Zapisano URL Cloudflare Workera!');
-    }
+    function saveGlobalLimit(v) { state.globalMaxWeight = parseInt(v, 10) || 15; document.getElementById('set-limit-lbl').textContent = state.globalMaxWeight + '%'; saveState(); renderCurrentTab(); }
+    function saveWorkerSettings() { state.workerUrl = (document.getElementById('set-worker-url').value || '').trim().replace(/\/+$/, ''); document.getElementById('set-worker-url').value = state.workerUrl; saveState(); showToast('Zapisano URL Workera!'); }
     function copyWorkerCode() { const ta = document.createElement('textarea'); ta.value = document.getElementById('worker-code-pre').textContent; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); showToast('Skopiowano worker.js!'); }
 
     function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
-    function checkOkiWarn() { const a = document.getElementById('am-acc').value, t = (document.getElementById('am-ticker').value || '').trim().toUpperCase(); document.getElementById('am-oki-warn').classList.toggle('hidden', !(a === 'OKI_XTB' && t && !t.endsWith('.PL'))); }
+    function checkOkiWarn() { const a = document.getElementById('am-acc').value, t = (document.getElementById('am-ticker').value || '').trim().toUpperCase(); document.getElementById('am-oki-warn').classList.toggle('hidden', !(a === 'OKI' && t && !t.endsWith('.PL'))); }
     function openAssetModal(id = null) {
       const p = id ? state.positions.find(x => x.id === id) : null;
       document.getElementById('am-title').textContent = p ? `Edytuj: ${p.name}` : 'Dodaj pozycję';
@@ -1796,7 +1910,7 @@
       document.getElementById('am-type').value = p ? p.type : 'STOCK';
       document.getElementById('am-curr').value = p ? p.curr : 'PLN';
       document.getElementById('am-vol').value = p ? p.vol : '';
-      document.getElementById('am-price').value = p ? p.price : '';
+      document.getElementById('am-price').value = p ? p.currentPrice : '';
       document.getElementById('am-avg').value = p ? p.avg : '';
       document.getElementById('am-thesis').value = p ? (p.thesis || '') : '';
       document.getElementById('am-del').classList.toggle('hidden', !p);
@@ -1811,7 +1925,7 @@
         name: document.getElementById('am-name').value.trim() || 'Instrument',
         type: document.getElementById('am-type').value, curr: document.getElementById('am-curr').value,
         vol: parseFloat(document.getElementById('am-vol').value) || 0,
-        price: parseFloat(document.getElementById('am-price').value) || 0,
+        currentPrice: parseFloat(document.getElementById('am-price').value) || 0,
         avg: parseFloat(document.getElementById('am-avg').value) || 0,
         thesis: document.getElementById('am-thesis').value.trim()
       };
@@ -1823,14 +1937,16 @@
 
     function openBondModal(id = null) {
       const b = id ? state.bonds.find(x => x.id === id) : null;
-      document.getElementById('bm-title').textContent = b ? `Edytuj: ${b.series}` : 'Dodaj obligacje';
+      document.getElementById('bm-title').textContent = b ? `Edytuj: ${b.series}` : 'Dodaj serię obligacji';
       document.getElementById('bm-id').value = b ? b.id : '';
       document.getElementById('bm-series').value = b ? b.series : '';
-      document.getElementById('bm-type').value = b ? b.type : 'EDO';
+      document.getElementById('bm-type').value = b ? b.type : 'TOS';
+      document.getElementById('bm-acc').value = b ? (b.account || 'PKO') : 'PKO';
       document.getElementById('bm-qty').value = b ? b.qty : 10;
-      document.getElementById('bm-rate').value = b ? b.rate : 5.35;
+      document.getElementById('bm-rate').value = b ? b.rate : 5.60;
+      document.getElementById('bm-manual-val').value = b && b.manualVal ? b.manualVal : '';
       document.getElementById('bm-buydate').value = b ? b.buyDate : new Date().toISOString().slice(0, 10);
-      document.getElementById('bm-oki').checked = b ? !!b.oki : false;
+      document.getElementById('bm-mat').value = b ? (b.maturity || '') : '';
       document.getElementById('bm-del').classList.toggle('hidden', !b);
       document.getElementById('bond-modal').classList.remove('hidden');
     }
@@ -1838,10 +1954,12 @@
       const id = document.getElementById('bm-id').value;
       const obj = {
         id: id || 'b_' + Date.now(), series: document.getElementById('bm-series').value.trim().toUpperCase() || 'EDO',
-        type: document.getElementById('bm-type').value, qty: parseInt(document.getElementById('bm-qty').value, 10) || 0,
+        type: document.getElementById('bm-type').value, account: document.getElementById('bm-acc').value,
+        qty: parseInt(document.getElementById('bm-qty').value, 10) || 0,
         rate: parseFloat(document.getElementById('bm-rate').value) || 5.0,
+        manualVal: parseFloat(document.getElementById('bm-manual-val').value) || null,
         buyDate: document.getElementById('bm-buydate').value || new Date().toISOString().slice(0, 10),
-        oki: document.getElementById('bm-oki').checked
+        maturity: document.getElementById('bm-mat').value || ''
       };
       if (id) { const idx = state.bonds.findIndex(x => x.id === id); if (idx > -1) state.bonds[idx] = obj; }
       else state.bonds.push(obj);
@@ -1852,23 +1970,23 @@
     function exportJson() {
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
       const u = URL.createObjectURL(blob), a = document.createElement('a');
-      a.href = u; a.download = `mojportfel_v4_1_${new Date().toISOString().slice(0, 10)}.json`; a.click(); URL.revokeObjectURL(u);
+      a.href = u; a.download = `mojportfel_v42_${new Date().toISOString().slice(0, 10)}.json`; a.click(); URL.revokeObjectURL(u);
       showToast('Pobrano kopię zapasową .json');
     }
     function importJson(e) {
       const f = e.target.files[0]; if (!f) return;
       const r = new FileReader();
-      r.onload = ev => { try { const p = JSON.parse(ev.target.result); if (p.positions && p.bonds) { state = { ...createEmptyState(), ...p }; saveState(); closeModal('settings-drawer'); switchTab('pulpit'); showToast('Przywrócono dane z kopii JSON!'); } } catch (err) { showToast('Nieprawidłowy plik JSON'); } };
+      r.onload = ev => { try { const p = JSON.parse(ev.target.result); if (p.positions && p.bonds) { state = { ...createEmptyState(), ...p }; saveState(); closeModal('settings-drawer'); switchTab('pulpit'); showToast('Przywrócono dane z JSON!'); } } catch (err) { showToast('Nieprawidłowy plik JSON'); } };
       r.readAsText(f); e.target.value = '';
     }
     function openResetModal() { document.getElementById('reset-modal').classList.remove('hidden'); }
-    function confirmCleanReset() { state = createEmptyState(); saveState(); closeModal('reset-modal'); closeModal('settings-drawer'); switchTab('pulpit'); showToast('Wyczyszczono wszystko do zera'); }
+    function confirmCleanReset() { state = createEmptyState(); saveState(); closeModal('reset-modal'); closeModal('settings-drawer'); switchTab('pulpit'); showToast('Wyczyszczono wszystkie dane'); }
 
     // --- Init PWA ---
     window.onload = () => {
       const svgIcon = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180"><rect width="180" height="180" rx="40" fill="#2563EB"/><path d="M40 120 L78 82 L106 102 L144 54" stroke="white" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>');
       document.getElementById('ios-icon').setAttribute('href', svgIcon);
-      const manifest = { name: 'MójPortfel 4.1', short_name: 'MójPortfel', start_url: '.', display: 'standalone', background_color: '#0b1120', theme_color: '#0b1120', icons: [{ src: svgIcon, sizes: '192x192', type: 'image/svg+xml' }] };
+      const manifest = { name: 'MójPortfel 4.2', short_name: 'MójPortfel', start_url: '.', display: 'standalone', background_color: '#0b1120', theme_color: '#0b1120', icons: [{ src: svgIcon, sizes: '192x192', type: 'image/svg+xml' }] };
       document.getElementById('pwa-manifest').setAttribute('href', 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifest)));
       document.documentElement.classList.toggle('dark', state.theme !== 'light');
       switchTab('pulpit');
