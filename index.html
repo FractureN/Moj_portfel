@@ -59,7 +59,7 @@
 <body class="bg-slate-50 text-slate-900 dark:bg-[#0B1120] dark:text-slate-100 min-h-screen main-pad-bottom transition-colors duration-200">
 
   <!-- ================= STICKY TOP HEADER ================= -->
-  <header class="sticky top-0 z-40 safe-top backdrop-blur-xl bg-white/90 dark:bg-[#0B1120]/90 border-b border-slate-200/80 dark:border-slate-800/80">
+  <header class="sticky top-0 z-40 safe-top backdrop-blur-xl bg-white/90 dark:bg-[#0B1120]/90 border-b border-slate-200/80 dark:border-[#1E293B]/80">
     <div class="max-w-4xl mx-auto px-3.5 sm:px-4 h-14 flex items-center justify-between gap-2">
       <!-- Left: Logo + 4.5 Badge + USD/PLN Pill -->
       <div class="flex items-center gap-2.5">
@@ -80,13 +80,13 @@
 
       <!-- Right: 3 Clean Icon Buttons (Refresh All, Privacy, Settings) -->
       <div class="flex items-center gap-1.5">
-        <button onclick="refreshAllLive(true)" class="p-2.5 rounded-xl bg-slate-100 dark:bg-[#111827] border border-slate-200 dark:border-slate-800 hover:border-blue-500/60 text-blue-600 dark:text-blue-400 transition active:scale-95" title="Odśwież NBP + Kursy Live + Newsy RSS">
+        <button onclick="refreshAllLive(true)" class="p-2.5 rounded-xl bg-slate-100 dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] hover:border-blue-500/60 text-blue-600 dark:text-blue-400 transition active:scale-95" title="Odśwież NBP + Kursy Live + Newsy RSS">
           <i data-lucide="refresh-cw" id="icon-live-refresh" class="w-4 h-4"></i>
         </button>
-        <button onclick="togglePrivacy()" id="btn-privacy-top" class="p-2.5 rounded-xl bg-slate-100 dark:bg-[#111827] border border-slate-200 dark:border-slate-800 hover:border-blue-500/60 text-slate-600 dark:text-slate-300 transition active:scale-95" title="Tryb prywatny (ukryj kwoty)">
+        <button onclick="togglePrivacy()" id="btn-privacy-top" class="p-2.5 rounded-xl bg-slate-100 dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] hover:border-blue-500/60 text-slate-600 dark:text-slate-300 transition active:scale-95" title="Tryb prywatny (ukryj kwoty)">
           <i data-lucide="eye" id="icon-privacy-eye" class="w-4 h-4"></i>
         </button>
-        <button onclick="openSettingsDrawer()" class="p-2.5 rounded-xl bg-slate-100 dark:bg-[#111827] border border-slate-200 dark:border-slate-800 hover:border-blue-500/60 text-slate-700 dark:text-slate-200 transition active:scale-95" title="Ustawienia, XTB i Worker">
+        <button onclick="openSettingsDrawer()" class="p-2.5 rounded-xl bg-slate-100 dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] hover:border-blue-500/60 text-slate-700 dark:text-slate-200 transition active:scale-95" title="Ustawienia, XTB i Worker">
           <i data-lucide="settings" class="w-4 h-4"></i>
         </button>
       </div>
@@ -106,7 +106,7 @@
             <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Czysta wersja 4.5 • 100% prywatna
           </span>
           <h2 class="text-xl font-extrabold tracking-tight">Witaj w MójPortfel 4.5</h2>
-          <p class="text-xs text-slate-300 mt-1">Twoje dane zapisują się wyłącznie w pamięci telefonu. Cloudflare Worker jest już wstępnie podpięty — obsługuje kursy na żywo, archiwalne ceny miesięczne i newsy RSS.</p>
+          <p class="text-xs text-slate-300 mt-1">Twoje dane zapisują się wyłącznie w pamięci urządzenia. Cloudflare Worker (v4.5.1) jest wstępnie podpięty — obsługuje kursy na żywo, ceny archiwalne z korektą GBp/100 i newsy RSS.</p>
         </div>
         <div class="flex flex-wrap gap-2">
           <button onclick="openSettingsDrawer()" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold shadow-lg transition">
@@ -122,7 +122,7 @@
       </div>
 
       <!-- Hero Wealth Card -->
-      <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-[#111827] to-indigo-950 text-white border border-slate-800 shadow-xl relative overflow-hidden">
+      <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-[#111827] to-indigo-950 text-white border border-[#1E293B] shadow-xl relative overflow-hidden">
         <div class="absolute -right-10 -top-10 w-44 h-44 bg-blue-500/15 rounded-full blur-3xl pointer-events-none"></div>
         <div class="flex flex-wrap items-start justify-between gap-3">
           <div>
@@ -158,7 +158,7 @@
 
       <!-- 4 KPI Cards (2x2) -->
       <div class="grid grid-cols-2 gap-3">
-        <div class="rounded-2xl p-3.5 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="rounded-2xl p-3.5 bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] shadow-sm">
           <div class="flex items-center justify-between mb-1">
             <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Zysk zrealizowany</span>
             <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-500"></i>
@@ -166,7 +166,7 @@
           <p id="kpi-realized" class="text-base sm:text-lg font-extrabold tabular-nums">0,00 zł</p>
           <p class="text-[10px] text-slate-400 mt-0.5">Zamknięte pozycje XTB</p>
         </div>
-        <div class="rounded-2xl p-3.5 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="rounded-2xl p-3.5 bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] shadow-sm">
           <div class="flex items-center justify-between mb-1">
             <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Dywidendy i odsetki</span>
             <i data-lucide="coins" class="w-3.5 h-3.5 text-amber-500"></i>
@@ -174,7 +174,7 @@
           <p id="kpi-income" class="text-base sm:text-lg font-extrabold text-emerald-500 tabular-nums">0,00 zł</p>
           <p class="text-[10px] text-slate-400 mt-0.5">XTB netto + Obligacje</p>
         </div>
-        <div class="rounded-2xl p-3.5 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="rounded-2xl p-3.5 bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] shadow-sm">
           <div class="flex items-center justify-between mb-1">
             <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Otwarte pozycje</span>
             <i data-lucide="activity" class="w-3.5 h-3.5 text-blue-500"></i>
@@ -182,7 +182,7 @@
           <p id="kpi-unrealized" class="text-base sm:text-lg font-extrabold tabular-nums">0,00 zł</p>
           <p id="kpi-unrealized-sub" class="text-[10px] text-slate-400 mt-0.5">0 otwartych pozycji</p>
         </div>
-        <div class="rounded-2xl p-3.5 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="rounded-2xl p-3.5 bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] shadow-sm">
           <div class="flex items-center justify-between mb-1">
             <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Stopa XIRR (r/r)</span>
             <i data-lucide="percent" class="w-3.5 h-3.5 text-indigo-500"></i>
@@ -192,15 +192,14 @@
         </div>
       </div>
 
-      <!-- NOWOŚĆ 4.5: INTERAKTYWNY WYKRES KOŁOWY "Struktura majątku" Z 4 OPCJAMI -->
-      <div class="rounded-2xl p-4 sm:p-5 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+      <!-- INTERACTIVE DOUGHNUT CHART: Struktura majątku -->
+      <div class="rounded-2xl p-4 sm:p-5 bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] shadow-sm space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h3 class="font-bold text-sm">Struktura majątku</h3>
             <p id="pie-subtitle" class="text-[11px] text-slate-400">Podział wartości według spółek i ETF-ów</p>
           </div>
-          <!-- 4 Pill Tabs -->
-          <div class="inline-flex p-1 rounded-xl bg-slate-100 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-800 overflow-x-auto hide-scrollbar" id="pie-mode-bar">
+          <div class="inline-flex p-1 rounded-xl bg-slate-100 dark:bg-[#0B1120] border border-slate-200 dark:border-[#1E293B] overflow-x-auto hide-scrollbar" id="pie-mode-bar">
             <button onclick="setPieMode('stocks')" data-pm="stocks" class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition whitespace-nowrap">Spółki</button>
             <button onclick="setPieMode('classes')" data-pm="classes" class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition whitespace-nowrap">Klasy aktywów</button>
             <button onclick="setPieMode('accounts')" data-pm="accounts" class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition whitespace-nowrap">Konta</button>
@@ -219,16 +218,16 @@
         </div>
       </div>
 
-      <!-- Account Cards -->
+      <!-- 6 Compact Account Cards -->
       <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5" id="pulpit-accounts"></div>
 
       <!-- Top Gainers & Top Losers -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-        <div class="rounded-2xl p-4 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 shadow-sm space-y-2.5">
+        <div class="rounded-2xl p-4 bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] shadow-sm space-y-2.5">
           <h3 class="font-bold text-xs uppercase tracking-wider text-emerald-500 flex items-center gap-1.5"><i data-lucide="arrow-up-right" class="w-4 h-4"></i> Top Zyskujące</h3>
           <div id="top-gainers" class="space-y-2 text-xs"></div>
         </div>
-        <div class="rounded-2xl p-4 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 shadow-sm space-y-2.5">
+        <div class="rounded-2xl p-4 bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] shadow-sm space-y-2.5">
           <h3 class="font-bold text-xs uppercase tracking-wider text-rose-500 flex items-center gap-1.5"><i data-lucide="arrow-down-right" class="w-4 h-4"></i> Top Tracące</h3>
           <div id="top-losers" class="space-y-2 text-xs"></div>
         </div>
@@ -238,7 +237,7 @@
     <!-- ==================== TAB 2: HISTORIA ==================== -->
     <section id="view-historia" class="tab-view hidden space-y-4">
       <!-- 4 Sub-tabs -->
-      <div class="grid grid-cols-4 p-1 rounded-2xl bg-slate-200/70 dark:bg-[#111827] border border-slate-200 dark:border-slate-800" id="hist-subnav">
+      <div class="grid grid-cols-4 p-1 rounded-2xl bg-slate-200/70 dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B]" id="hist-subnav">
         <button onclick="setHistSub('benchmarks')" data-hsub="benchmarks" class="py-2 rounded-xl text-xs font-bold transition">Benchmarki</button>
         <button onclick="setHistSub('value')" data-hsub="value" class="py-2 rounded-xl text-xs font-bold transition">Wartość</button>
         <button onclick="setHistSub('drawdown')" data-hsub="drawdown" class="py-2 rounded-xl text-xs font-bold transition">Drawdown</button>
@@ -247,7 +246,7 @@
 
       <!-- Time Range Pills + Actions -->
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <div class="inline-flex p-1 rounded-xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800" id="hist-range-bar">
+        <div class="inline-flex p-1 rounded-xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B]" id="hist-range-bar">
           <button onclick="setHistRange('3M')" data-hr="3M" class="px-2.5 py-1 rounded-lg text-xs font-bold transition">3M</button>
           <button onclick="setHistRange('6M')" data-hr="6M" class="px-2.5 py-1 rounded-lg text-xs font-bold transition">6M</button>
           <button onclick="setHistRange('1R')" data-hr="1R" class="px-2.5 py-1 rounded-lg text-xs font-bold transition">1R</button>
@@ -257,7 +256,7 @@
           <button onclick="recalcHistoryFromWorker(true)" id="btn-recalc-hist" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-blue-600/15 hover:bg-blue-600/25 text-blue-500 border border-blue-500/30 text-xs font-bold transition">
             <i data-lucide="history" id="icon-hist-spin" class="w-3.5 h-3.5"></i> Przelicz z cen archiwalnych
           </button>
-          <button onclick="openHistEntryModal()" class="px-2.5 py-1.5 rounded-xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 text-xs font-semibold hover:border-blue-500 transition">+ Wpis ręczny</button>
+          <button onclick="openHistEntryModal()" class="px-2.5 py-1.5 rounded-xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] text-xs font-semibold hover:border-blue-500 transition">+ Wpis ręczny</button>
           <button onclick="saveTodaySnapshot(true)" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-sm transition">
             📸 Snapshot
           </button>
@@ -266,9 +265,10 @@
 
       <!-- 4 Clean KPI Cards (2x2) -->
       <div class="grid grid-cols-2 gap-3" id="hist-records-grid"></div>
+      <p id="hist-diag-line" class="hidden text-[10px] text-slate-400 px-1 tabular-nums"></p>
 
       <!-- Empty History State -->
-      <div id="hist-empty-box" class="hidden rounded-2xl p-6 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 text-center space-y-2">
+      <div id="hist-empty-box" class="hidden rounded-2xl p-6 bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] text-center space-y-2">
         <i data-lucide="line-chart" class="w-8 h-8 text-blue-500 mx-auto"></i>
         <h3 class="font-bold text-sm">Brak zapisanej historii</h3>
         <p class="text-xs text-slate-500 max-w-md mx-auto">Wgraj pliki <strong>.xlsx z XTB</strong> w Ustawieniach ⚙️, aby automatycznie pobrać archiwalne ceny miesięczne z Workera i wyliczyć prawdziwe ATH, TWR i Drawdown.</p>
@@ -276,21 +276,21 @@
 
       <!-- SUB 2A: BENCHMARKI -->
       <div id="hsec-benchmarks" class="space-y-4">
-        <div class="rounded-2xl p-4 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 shadow-sm space-y-3.5">
+        <div class="rounded-2xl p-4 bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] shadow-sm space-y-3.5">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <span class="text-xs font-bold text-slate-600 dark:text-slate-300">Porównanie stopy zwrotu (w PLN, rebasowane do 0%)</span>
-            <div class="inline-flex p-0.5 rounded-lg bg-slate-100 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-800">
+            <div class="inline-flex p-0.5 rounded-lg bg-slate-100 dark:bg-[#0B1120] border border-slate-200 dark:border-[#1E293B]">
               <button onclick="setBenchMeasure('twr')" id="btn-bm-twr" class="px-2.5 py-1 rounded-md text-[11px] font-bold transition">TWR % (uczciwe)</button>
               <button onclick="setBenchMeasure('roi')" id="btn-bm-roi" class="px-2.5 py-1 rounded-md text-[11px] font-bold transition">ROI %</button>
             </div>
           </div>
           <div class="flex flex-wrap gap-1.5" id="bench-chips"></div>
-          <div class="h-64 sm:h-72 w-full"><canvas id="chart-bench"></canvas></div>
+          <div class="h-64 sm:h-72 w-full relative"><canvas id="chart-bench"></canvas></div>
         </div>
 
         <!-- Tabela Przewagi (Alpha) -->
-        <div class="rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
-          <div class="px-4 py-2.5 border-b border-slate-100 dark:border-slate-800 flex justify-between items-center">
+        <div class="rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] overflow-hidden shadow-sm">
+          <div class="px-4 py-2.5 border-b border-slate-100 dark:border-[#1E293B] flex justify-between items-center">
             <h3 class="font-bold text-xs uppercase tracking-wider text-slate-500">Tabela Przewagi (Alpha)</h3>
             <span id="alpha-lbl" class="text-[11px] font-bold text-blue-500">Miara: TWR %</span>
           </div>
@@ -304,7 +304,7 @@
                   <th class="px-4 py-2 text-right">Przewaga (Alpha)</th>
                 </tr>
               </thead>
-              <tbody id="alpha-body" class="divide-y divide-slate-100 dark:divide-slate-800 tabular-nums"></tbody>
+              <tbody id="alpha-body" class="divide-y divide-slate-100 dark:divide-[#1E293B] tabular-nums"></tbody>
             </table>
           </div>
         </div>
@@ -312,19 +312,19 @@
 
       <!-- SUB 2B: WARTOŚĆ (+ MIESIĘCZNE WPŁATY) -->
       <div id="hsec-value" class="hidden space-y-4">
-        <div class="rounded-2xl p-4 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+        <div class="rounded-2xl p-4 bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] shadow-sm space-y-3">
           <div class="flex flex-wrap gap-1.5" id="val-chips"></div>
-          <div class="h-64 sm:h-72 w-full"><canvas id="chart-value"></canvas></div>
+          <div class="h-64 sm:h-72 w-full relative"><canvas id="chart-value"></canvas></div>
         </div>
-        <div class="rounded-2xl p-4 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+        <div class="rounded-2xl p-4 bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] shadow-sm space-y-3">
           <h3 class="font-bold text-xs uppercase tracking-wider text-slate-500">Miesięczne wpłaty netto (PLN)</h3>
-          <div class="h-52 w-full"><canvas id="chart-deposits"></canvas></div>
+          <div class="h-52 w-full relative"><canvas id="chart-deposits"></canvas></div>
         </div>
       </div>
 
       <!-- SUB 2C: DRAWDOWN -->
       <div id="hsec-drawdown" class="hidden space-y-4">
-        <div class="rounded-2xl p-4 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+        <div class="rounded-2xl p-4 bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] shadow-sm space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <p class="text-xs font-bold text-slate-500">Głębokość obsunięcia od szczytu (Drawdown %)</p>
             <label class="inline-flex items-center gap-1.5 text-xs font-semibold cursor-pointer">
@@ -332,18 +332,18 @@
               <span class="text-amber-500">Porównaj z S&amp;P 500</span>
             </label>
           </div>
-          <div class="h-64 sm:h-72 w-full"><canvas id="chart-drawdown"></canvas></div>
+          <div class="h-64 sm:h-72 w-full relative"><canvas id="chart-drawdown"></canvas></div>
         </div>
       </div>
 
       <!-- SUB 2D: DYWIDENDY -->
       <div id="hsec-dividends" class="hidden space-y-4">
         <div class="grid grid-cols-3 gap-2.5" id="div-kpis"></div>
-        <div class="rounded-2xl p-4 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+        <div class="rounded-2xl p-4 bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] shadow-sm space-y-3">
           <h3 class="font-bold text-xs uppercase tracking-wider text-slate-500">Dywidendy netto miesięcznie (PLN)</h3>
-          <div class="h-56 w-full"><canvas id="chart-dividends"></canvas></div>
+          <div class="h-56 w-full relative"><canvas id="chart-dividends"></canvas></div>
         </div>
-        <div class="rounded-2xl p-4 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 shadow-sm space-y-2.5">
+        <div class="rounded-2xl p-4 bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] shadow-sm space-y-2.5">
           <h3 class="font-bold text-xs uppercase tracking-wider text-slate-500">Top 10 płatników dywidend</h3>
           <div id="div-payers-list" class="space-y-2.5"></div>
         </div>
@@ -352,7 +352,7 @@
 
     <!-- ==================== TAB 3: AKTYWA ==================== -->
     <section id="view-aktywa" class="tab-view hidden space-y-4">
-      <div class="grid grid-cols-2 p-1 rounded-2xl bg-slate-200/70 dark:bg-[#111827] border border-slate-200 dark:border-slate-800" id="akt-subnav">
+      <div class="grid grid-cols-2 p-1 rounded-2xl bg-slate-200/70 dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B]" id="akt-subnav">
         <button onclick="setAktSub('stocks')" data-asub="stocks" class="py-2 rounded-xl text-xs font-bold transition">Akcje i ETF</button>
         <button onclick="setAktSub('bonds')" data-asub="bonds" class="py-2 rounded-xl text-xs font-bold transition">Obligacje i Gotówka</button>
       </div>
@@ -360,12 +360,12 @@
       <!-- SUB 3A: AKCJE I ETF -->
       <div id="asec-stocks" class="space-y-3.5">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="inline-flex p-1 rounded-xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800">
+          <div class="inline-flex p-1 rounded-xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B]">
             <button onclick="setAssetView('merged')" id="btn-av-merged" class="px-3 py-1 rounded-lg text-xs font-bold">Scalony</button>
             <button onclick="setAssetView('accounts')" id="btn-av-accounts" class="px-3 py-1 rounded-lg text-xs font-bold">Wg kont</button>
           </div>
           <div class="flex items-center gap-2">
-            <select id="asset-sort" onchange="renderStocks()" class="px-2.5 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 outline-none focus:border-blue-500">
+            <select id="asset-sort" onchange="renderStocks()" class="px-2.5 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] outline-none focus:border-blue-500">
               <option value="val_desc">Wartość ↓</option>
               <option value="pnl_pct_desc">Zysk % ↓</option>
               <option value="pnl_pct_asc">Zysk % ↑</option>
@@ -383,7 +383,7 @@
         <div class="flex flex-col sm:flex-row gap-2">
           <div class="relative flex-1">
             <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
-            <input type="text" id="asset-search" oninput="renderStocks()" placeholder="Szukaj spółki lub tickera..." class="w-full pl-9 pr-3 py-2 rounded-xl text-xs bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 focus:border-blue-500 outline-none" />
+            <input type="text" id="asset-search" oninput="renderStocks()" placeholder="Szukaj spółki lub tickera..." class="w-full pl-9 pr-3 py-2 rounded-xl text-xs bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] focus:border-blue-500 outline-none" />
           </div>
           <div class="flex items-center gap-1.5 overflow-x-auto hide-scrollbar pb-0.5" id="asset-filter-bar"></div>
         </div>
@@ -406,10 +406,10 @@
         <div class="grid grid-cols-3 gap-2.5" id="bonds-summary-grid"></div>
 
         <!-- Bank Cash & Emergency Fund Slider -->
-        <div class="rounded-2xl p-4 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 space-y-3.5">
+        <div class="rounded-2xl p-4 bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] space-y-3.5">
           <h4 class="font-bold text-sm flex items-center gap-2"><i data-lucide="wallet" class="w-4 h-4 text-amber-500"></i> Gotówka bankowa i poduszka bezpieczeństwa</h4>
           <div class="grid grid-cols-2 gap-2.5 text-xs">
-            <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-800">
+            <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-[#1E293B]">
               <label class="text-slate-500 font-semibold">Bank zwykły (PLN)</label>
               <input type="number" step="100" id="inp-cash-bank" onchange="saveCashInputs()" class="w-full mt-1 px-2.5 py-1.5 rounded-lg bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-700 font-bold tabular-nums outline-none" />
             </div>
@@ -417,16 +417,16 @@
               <label class="text-emerald-500 font-semibold">Gotówka OKI_25 (PKO)</label>
               <input type="number" step="100" id="inp-cash-oki-bank" onchange="saveCashInputs()" class="w-full mt-1 px-2.5 py-1.5 rounded-lg bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-700 font-bold tabular-nums outline-none" />
             </div>
-            <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-800">
+            <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-[#1E293B]">
               <label class="text-slate-500 font-semibold">Wolne XTB IKE/PLN (zł)</label>
               <input type="number" step="10" id="inp-cash-xtb-pln" onchange="saveCashInputs()" class="w-full mt-1 px-2.5 py-1.5 rounded-lg bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-700 font-bold tabular-nums outline-none" />
             </div>
-            <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-800">
+            <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-[#1E293B]">
               <label class="text-slate-500 font-semibold">Wolne XTB USD ($)</label>
               <input type="number" step="10" id="inp-cash-xtb-usd" onchange="saveCashInputs()" class="w-full mt-1 px-2.5 py-1.5 rounded-lg bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-700 font-bold tabular-nums outline-none" />
             </div>
           </div>
-          <div class="pt-2 border-t border-slate-100 dark:border-slate-800">
+          <div class="pt-2 border-t border-slate-100 dark:border-[#1E293B]">
             <div class="flex justify-between text-xs mb-1">
               <span class="text-slate-500">Poduszka bezpieczeństwa: <strong id="em-target-lbl" class="text-slate-700 dark:text-slate-200 tabular-nums">10 000 zł</strong></span>
               <span id="em-surplus-lbl" class="font-bold text-emerald-500 tabular-nums">Nadwyżka: 0 zł</span>
@@ -453,7 +453,7 @@
       </div>
 
       <!-- 2. Next Deposit Assistant -->
-      <div class="rounded-2xl p-4 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+      <div class="rounded-2xl p-4 bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] shadow-sm space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h3 class="font-bold text-sm">Asystent kolejnej wpłaty („Gdzie wrzucić gotówkę?”)</h3>
@@ -482,7 +482,7 @@
       </div>
 
       <!-- 3. 10-Year Compound Simulator -->
-      <div class="rounded-2xl p-4 sm:p-5 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+      <div class="rounded-2xl p-4 sm:p-5 bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] shadow-sm space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h3 class="font-bold text-sm">Symulator 10-letni (Procent składany)</h3>
@@ -509,7 +509,7 @@
           </div>
         </div>
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 text-center" id="sim-kpis"></div>
-        <div class="h-64 w-full"><canvas id="chart-sim"></canvas></div>
+        <div class="h-64 w-full relative"><canvas id="chart-sim"></canvas></div>
       </div>
     </section>
 
@@ -531,7 +531,7 @@
       </div>
 
       <!-- Barometr Sentymentu Portfela -->
-      <div class="rounded-2xl p-4 bg-gradient-to-r from-slate-900 via-[#131C31] to-indigo-950 text-white border border-slate-800 shadow-md">
+      <div class="rounded-2xl p-4 bg-gradient-to-r from-slate-900 via-[#131C31] to-indigo-950 text-white border border-[#1E293B] shadow-md">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
             <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Barometr Sentymentu Portfela</p>
@@ -553,12 +553,12 @@
       <div class="flex items-center gap-1.5 overflow-x-auto hide-scrollbar pb-0.5" id="news-filter-bar"></div>
 
       <!-- Collapsible Custom News Analyzer -->
-      <details class="rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 overflow-hidden">
+      <details class="rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] overflow-hidden">
         <summary class="p-3.5 font-bold text-xs cursor-pointer flex items-center justify-between list-none text-violet-500">
           <span class="flex items-center gap-2"><i data-lucide="plus-circle" class="w-4 h-4"></i> Wklej własny news lub komunikat ESPI do analizy AI</span>
           <i data-lucide="chevron-down" class="w-4 h-4"></i>
         </summary>
-        <div class="p-4 pt-2 space-y-2.5 border-t border-slate-100 dark:border-slate-800 text-xs">
+        <div class="p-4 pt-2 space-y-2.5 border-t border-slate-100 dark:border-[#1E293B] text-xs">
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
             <input type="text" id="nm-ticker" list="portfolio-tickers-list" placeholder="Ticker (np. XTB.PL)" class="px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-700 uppercase font-semibold outline-none" />
             <datalist id="portfolio-tickers-list"></datalist>
@@ -575,7 +575,7 @@
   </main>
 
   <!-- ================= BOTTOM NAVIGATION (5 TABS) ================= -->
-  <nav class="fixed bottom-0 left-0 right-0 z-40 safe-bottom bg-white/95 dark:bg-[#0B1120]/95 backdrop-blur-xl border-t border-slate-200 dark:border-slate-800">
+  <nav class="fixed bottom-0 left-0 right-0 z-40 safe-bottom bg-white/95 dark:bg-[#0B1120]/95 backdrop-blur-xl border-t border-slate-200 dark:border-[#1E293B]">
     <div class="max-w-4xl mx-auto grid grid-cols-5 h-16 px-1">
       <button onclick="switchTab('pulpit')" data-nav="pulpit" class="bnav flex flex-col items-center justify-center gap-1 text-[10px] font-semibold">
         <i data-lucide="home" class="w-5 h-5"></i><span>Pulpit</span>
@@ -597,16 +597,16 @@
 
   <!-- ================= SETTINGS DRAWER (⚙️) ================= -->
   <div id="settings-drawer" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex justify-end">
-    <div class="w-full max-w-lg bg-slate-50 dark:bg-[#0B1120] h-full overflow-y-auto p-4 sm:p-5 safe-top safe-bottom space-y-5 shadow-2xl border-l border-slate-200 dark:border-slate-800">
-      <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
+    <div class="w-full max-w-lg bg-slate-50 dark:bg-[#0B1120] h-full overflow-y-auto p-4 sm:p-5 safe-top safe-bottom space-y-5 shadow-2xl border-l border-slate-200 dark:border-[#1E293B]">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-[#1E293B]">
         <h2 class="font-extrabold text-base flex items-center gap-2"><i data-lucide="settings" class="w-4 h-4 text-blue-500"></i> Ustawienia (v4.5)</h2>
         <button onclick="closeModal('settings-drawer')" class="p-2 rounded-xl bg-slate-200/70 dark:bg-slate-800"><i data-lucide="x" class="w-4 h-4"></i></button>
       </div>
 
       <!-- 1. Import XTB (.xlsx) -->
-      <div class="rounded-2xl p-4 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 space-y-3">
+      <div class="rounded-2xl p-4 bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] space-y-3">
         <h3 class="font-bold text-xs uppercase tracking-wider text-blue-500">1. Import raportów XTB (.xlsx)</h3>
-        <p class="text-[11px] text-slate-500">Wgraj pliki IKE, PLN, USD naraz. Parser odczytuje realne kursy z lotów BUY, dywidendy, XIRR oraz pobiera archiwalne ceny miesięczne z Workera, aby dokładnie odtworzyć ATH, TWR i Drawdown.</p>
+        <p class="text-[11px] text-slate-500">Wgraj pliki IKE, PLN, USD (w tym ETC/ETN/ETP/REIT). Parser odczytuje realną walutę z kolumn XTB, zachowuje historię pozostałych kont i pobiera archiwalne ceny miesięczne z Workera.</p>
         <label for="xtb-file-inp" class="flex flex-col items-center justify-center p-5 rounded-xl border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-blue-500 bg-slate-50 dark:bg-[#0B1120] cursor-pointer transition text-center">
           <i data-lucide="upload-cloud" class="w-7 h-7 text-blue-500 mb-1.5"></i>
           <span class="text-xs font-bold">Wybierz pliki .xlsx z XTB</span>
@@ -621,16 +621,16 @@
         </div>
       </div>
 
-      <!-- 2. Cloudflare Worker (3 Tryby) & Gemini API -->
-      <div class="rounded-2xl p-4 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 space-y-3 text-xs">
-        <h3 class="font-bold uppercase tracking-wider text-emerald-500">2. Cloudflare Worker (Kursy, Historia, Newsy) &amp; AI</h3>
+      <!-- 2. Cloudflare Worker & Gemini API -->
+      <div class="rounded-2xl p-4 bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] space-y-3 text-xs">
+        <h3 class="font-bold uppercase tracking-wider text-emerald-500">2. Cloudflare Worker &amp; Gemini API</h3>
         <div>
           <label class="text-slate-500">URL Twojego Cloudflare Workera:</label>
           <input type="url" id="set-worker-url" class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-700 outline-none focus:border-blue-500 font-mono text-[11px]" />
         </div>
         <div>
           <label class="text-slate-500">Klucz Gemini API (opcjonalnie, dla głębokich analiz AI):</label>
-          <input type="password" id="set-gemini-key" placeholder="AIzaSy... (zapisywany tylko w telefonie)" class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-700 outline-none focus:border-violet-500 font-mono text-[11px]" />
+          <input type="password" id="set-gemini-key" placeholder="AIzaSy... (zapisywany tylko lokalnie)" class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-700 outline-none focus:border-violet-500 font-mono text-[11px]" />
         </div>
         <div class="grid grid-cols-2 gap-2">
           <button onclick="saveApiSettings()" class="py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold transition">Zapisz</button>
@@ -638,11 +638,11 @@
         </div>
         <div id="worker-test-result" class="hidden p-2.5 rounded-xl bg-slate-100 dark:bg-[#0B1120] text-[11px] font-mono"></div>
 
-        <details class="rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-800">
+        <details class="rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-[#1E293B]">
           <summary class="p-3 font-bold cursor-pointer text-blue-500 flex justify-between list-none">
-            <span>📋 Kod worker.js (v4.5: kursy + historia + newsy)</span><span>▼</span>
+            <span>📋 Kod worker.js (v4.5.1: GBp/100 + waluty + historia + newsy)</span><span>▼</span>
           </summary>
-          <div class="p-3 pt-0 space-y-2 border-t border-slate-200 dark:border-slate-800">
+          <div class="p-3 pt-0 space-y-2 border-t border-slate-200 dark:border-[#1E293B]">
             <button onclick="copyWorkerCode()" class="w-full mt-2 py-1.5 rounded-lg bg-indigo-600 text-white font-bold">Kopiuj kod worker.js</button>
             <pre id="worker-code-pre" class="p-2.5 rounded-lg bg-slate-900 text-slate-200 text-[10px] overflow-x-auto max-h-52">export default {
   async fetch(request) {
@@ -653,81 +653,121 @@
     };
     if (request.method === "OPTIONS") return new Response(null, { headers: cors });
     const url = new URL(request.url);
-    const toYahoo = (t) => t.endsWith(".PL") ? t.replace(".PL", ".WA") : (t.endsWith(".UK") ? t.replace(".UK", ".L") : (t.endsWith(".US") ? t.replace(".US", "") : t));
+    const toYahoo = (t) =&gt; {
+      const u = t.trim().toUpperCase().replace(/_\d+$/, "");
+      if (u.startsWith("^") || u.endsWith("=X")) return u;
+      if (u.endsWith(".PL")) return u.replace(/\.PL$/, ".WA");
+      if (u.endsWith(".UK")) return u.replace(/\.UK$/, ".L");
+      if (u.endsWith(".US")) return u.replace(/\.US$/, "").replace(/\./g, "-");
+      if (u.endsWith(".DK")) {
+        const m = u.match(/^([A-Z]{3,})([AB])\.DK$/);
+        return m ? `${m[1]}-${m[2]}.CO` : u.replace(/\.DK$/, ".CO");
+      }
+      if (u.endsWith(".NL")) return u.replace(/\.NL$/, ".AS");
+      if (u.endsWith(".FR")) return u.replace(/\.FR$/, ".PA");
+      if (u.endsWith(".IT")) return u.replace(/\.IT$/, ".MI");
+      if (u.endsWith(".ES")) return u.replace(/\.ES$/, ".MC");
+      if (u.endsWith(".CH")) return u.replace(/\.CH$/, ".SW");
+      if (u.endsWith(".SE")) return u.replace(/\.SE$/, ".ST");
+      if (u.endsWith(".BE")) return u.replace(/\.BE$/, ".BR");
+      if (u.endsWith(".NO")) return u.replace(/\.NO$/, ".OL");
+      if (u.endsWith(".FI")) return u.replace(/\.FI$/, ".HE");
+      if (u.endsWith(".PT")) return u.replace(/\.PT$/, ".LS");
+      return u;
+    };
+
+    const normalizeCurrency = (rawCurr) =&gt; {
+      const isPence = rawCurr === "GBp" || rawCurr === "GBX";
+      return { scale: isPence ? 0.01 : 1, currency: isPence ? "GBP" : (rawCurr || "") };
+    };
 
     // 1. LIVE QUOTES: /?tickers=XTB.PL,NVDA.US
     const tickersParam = url.searchParams.get("tickers");
     if (tickersParam) {
-      const list = tickersParam.split(",").map(t => t.trim()).filter(Boolean);
+      const list = tickersParam.split(",").map(t =&gt; t.trim()).filter(Boolean).slice(0, 35);
       const prices = {};
-      await Promise.all(list.map(async (t) => {
+      const currencies = {};
+      await Promise.all(list.map(async (t) =&gt; {
         try {
-          const r = await fetch(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(toYahoo(t))}?interval=1d&range=1d`, { headers: { "User-Agent": "Mozilla/5.0" } });
+          const r = await fetch(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(toYahoo(t))}?interval=1d&amp;range=1d`, { headers: { "User-Agent": "Mozilla/5.0" } });
           const j = await r.json();
-          const p = j?.chart?.result?.[0]?.meta?.regularMarketPrice;
-          if (p) prices[t] = p;
+          const meta = j?.chart?.result?.[0]?.meta;
+          const p = meta?.regularMarketPrice;
+          if (p) {
+            const { scale, currency } = normalizeCurrency(meta?.currency);
+            prices[t] = Number((p * scale).toFixed(4));
+            if (currency) currencies[t] = currency;
+          }
         } catch (e) {}
       }));
-      return new Response(JSON.stringify({ prices }), { headers: cors });
+      return new Response(JSON.stringify({ version: "4.5.1", prices, currencies }), { headers: cors });
     }
 
-    // 2. MONTHLY HISTORICAL PRICES (2y / 1mo): /?history=XTB.PL,NVDA.US,USDPLN=X&months=24
+    // 2. HISTORICAL PRICES (1mo / 1d): /?history=XTB.PL,IQE.UK,USDPLN=X&amp;interval=1mo&amp;range=2y
     const histParam = url.searchParams.get("history");
     if (histParam) {
-      const list = histParam.split(",").map(t => t.trim()).filter(Boolean);
+      const list = histParam.split(",").map(t =&gt; t.trim()).filter(Boolean).slice(0, 30);
+      const interval = url.searchParams.get("interval") === "1d" ? "1d" : "1mo";
+      const reqRange = url.searchParams.get("range") || "2y";
+      const range = ["1y", "2y", "5y", "max"].includes(reqRange) ? reqRange : "2y";
       const history = {};
-      await Promise.all(list.map(async (t) => {
+      const failed = [];
+      await Promise.all(list.map(async (t) =&gt; {
         try {
-          const r = await fetch(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(toYahoo(t))}?interval=1mo&range=2y`, { headers: { "User-Agent": "Mozilla/5.0" } });
+          const r = await fetch(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(toYahoo(t))}?interval=${interval}&amp;range=${range}`, { headers: { "User-Agent": "Mozilla/5.0" } });
           const j = await r.json();
           const res = j?.chart?.result?.[0];
           const ts = res?.timestamp || [];
           const closes = res?.indicators?.quote?.[0]?.close || [];
-          const monthly = {};
-          ts.forEach((sec, i) => {
-            if (closes[i] != null && !isNaN(closes[i])) {
-              const ym = new Date(sec * 1000).toISOString().slice(0, 7);
-              monthly[ym] = Number(closes[i].toFixed(4));
+          const { scale, currency } = normalizeCurrency(res?.meta?.currency);
+          const monthlyMap = {};
+          ts.forEach((sec, i) =&gt; {
+            if (closes[i] != null &amp;&amp; !isNaN(closes[i]) &amp;&amp; closes[i] &gt; 0) {
+              const key = interval === "1d"
+                ? new Date(sec * 1000).toISOString().slice(0, 10)
+                : new Date(sec * 1000).toISOString().slice(0, 7);
+              monthlyMap[key] = Number((closes[i] * scale).toFixed(4));
             }
           });
-          if (Object.keys(monthly).length) history[t] = monthly;
-        } catch (e) {}
+          if (Object.keys(monthlyMap).length) history[t] = { c: currency, d: monthlyMap };
+          else failed.push(t);
+        } catch (e) { failed.push(t); }
       }));
-      return new Response(JSON.stringify({ history }), { headers: cors });
+      return new Response(JSON.stringify({ version: "4.5.1", interval, range, history, failed }), { headers: cors });
     }
 
     // 3. LIVE NEWS RSS: /?news=XTB.PL,SNT.PL,NVDA.US
     const newsParam = url.searchParams.get("news");
     if (newsParam) {
-      const list = newsParam.split(",").map(t => t.trim()).filter(Boolean).slice(0, 10);
+      const list = newsParam.split(",").map(t =&gt; t.trim()).filter(Boolean).slice(0, 10);
       const news = [];
-      await Promise.all(list.map(async (t) => {
+      await Promise.all(list.map(async (t) =&gt; {
         const clean = t.split(".")[0];
         const isPL = t.endsWith(".PL");
         const q = isPL ? `${clean} giełda GPW akcje` : `${clean} stock news`;
         const rssUrl = isPL
-          ? `https://news.google.com/rss/search?q=${encodeURIComponent(q)}&hl=pl&gl=PL&ceid=PL:pl`
-          : `https://news.google.com/rss/search?q=${encodeURIComponent(q)}&hl=en-US&gl=US&ceid=US:en`;
+          ? `https://news.google.com/rss/search?q=${encodeURIComponent(q)}&amp;hl=pl&amp;gl=PL&amp;ceid=PL:pl`
+          : `https://news.google.com/rss/search?q=${encodeURIComponent(q)}&amp;hl=en-US&amp;gl=US&amp;ceid=US:en`;
         try {
           const r = await fetch(rssUrl, { headers: { "User-Agent": "Mozilla/5.0" } });
           const xml = await r.text();
           const re = /&lt;item&gt;[\s\S]*?&lt;title&gt;([\s\S]*?)&lt;\/title&gt;[\s\S]*?&lt;link&gt;([\s\S]*?)&lt;\/link&gt;[\s\S]*?&lt;pubDate&gt;([\s\S]*?)&lt;\/pubDate&gt;/g;
           let m, count = 0;
-          while ((m = re.exec(xml)) !== null && count < 2) {
-            const rawTitle = m[1].replace(/&lt;!\[CDATA\[|\]\]&gt;/g, "").replace(/&amp;amp;/g, "&").trim();
+          while ((m = re.exec(xml)) !== null &amp;&amp; count &lt; 2) {
+            const rawTitle = m[1].replace(/&lt;!\[CDATA\[|\]\]&gt;/g, "").replace(/&amp;amp;/g, "&amp;").trim();
             const parts = rawTitle.split(" - ");
-            const source = parts.length > 1 ? parts.pop().trim() : "Google News";
+            const source = parts.length &gt; 1 ? parts.pop().trim() : "Google News";
             const title = parts.join(" - ").trim();
             news.push({ ticker: t, title, link: m[2].trim(), source, date: new Date(m[3]).toISOString().slice(0, 10) });
             count++;
           }
         } catch (e) {}
       }));
-      news.sort((a, b) => b.date.localeCompare(a.date));
+      news.sort((a, b) =&gt; b.date.localeCompare(a.date));
       return new Response(JSON.stringify({ news }), { headers: cors });
     }
 
-    return new Response(JSON.stringify({ status: "OK", version: "4.5" }), { headers: cors });
+    return new Response(JSON.stringify({ status: "OK", version: "4.5.1" }), { headers: cors });
   }
 };</pre>
           </div>
@@ -735,7 +775,7 @@
       </div>
 
       <!-- 3. Wygląd i Alerty -->
-      <div class="rounded-2xl p-4 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 space-y-3 text-xs">
+      <div class="rounded-2xl p-4 bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] space-y-3 text-xs">
         <h3 class="font-bold uppercase tracking-wider text-slate-500">3. Wygląd i Alerty</h3>
         <div class="grid grid-cols-2 gap-2">
           <button onclick="setTheme('dark')" id="btn-th-dark" class="py-2.5 rounded-xl border-2 font-bold">🌙 Tryb Ciemny</button>
@@ -751,7 +791,7 @@
       </div>
 
       <!-- 4. Kopia zapasowa JSON & Reset -->
-      <div class="rounded-2xl p-4 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 space-y-3 text-xs">
+      <div class="rounded-2xl p-4 bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] space-y-3 text-xs">
         <h3 class="font-bold uppercase tracking-wider text-slate-500">4. Kopia zapasowa (JSON) i Reset</h3>
         <div class="grid grid-cols-2 gap-2">
           <button onclick="exportJson()" class="py-2.5 rounded-xl bg-slate-100 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-700 font-semibold">Eksportuj .json</button>
@@ -767,7 +807,7 @@
   <!-- ================= MODALS ================= -->
   <!-- Daily AI Briefing Modal -->
   <div id="brief-modal" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-md rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 p-5 space-y-3.5 shadow-2xl max-h-[85vh] overflow-y-auto">
+    <div class="w-full max-w-md rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] p-5 space-y-3.5 shadow-2xl max-h-[85vh] overflow-y-auto">
       <div class="flex items-center justify-between">
         <h3 class="font-bold text-base text-violet-500 flex items-center gap-2"><i data-lucide="sparkles" class="w-4 h-4"></i> Podsumowanie dnia AI</h3>
         <button onclick="closeModal('brief-modal')" class="p-1 text-slate-400"><i data-lucide="x" class="w-5 h-5"></i></button>
@@ -779,7 +819,7 @@
 
   <!-- Asset Edit & Thesis Modal -->
   <div id="asset-modal" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-md rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 p-5 space-y-3 shadow-2xl max-h-[90vh] overflow-y-auto">
+    <div class="w-full max-w-md rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] p-5 space-y-3 shadow-2xl max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between">
         <h3 id="am-title" class="font-bold text-base">Edytuj pozycję</h3>
         <button onclick="closeModal('asset-modal')" class="p-1 text-slate-400"><i data-lucide="x" class="w-5 h-5"></i></button>
@@ -812,7 +852,7 @@
         <div>
           <label class="text-slate-500">Waluta</label>
           <select id="am-curr" class="w-full mt-1 px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-700">
-            <option value="PLN">PLN</option><option value="USD">USD</option><option value="EUR">EUR</option>
+            <option value="PLN">PLN</option><option value="USD">USD</option><option value="EUR">EUR</option><option value="GBP">GBP</option><option value="DKK">DKK</option>
           </select>
         </div>
         <div>
@@ -841,7 +881,7 @@
 
   <!-- Bond Modal -->
   <div id="bond-modal" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-md rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 p-5 space-y-3 shadow-2xl">
+    <div class="w-full max-w-md rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] p-5 space-y-3 shadow-2xl">
       <div class="flex items-center justify-between">
         <h3 id="bm-title" class="font-bold text-base">Obligacje skarbowe</h3>
         <button onclick="closeModal('bond-modal')" class="p-1 text-slate-400"><i data-lucide="x" class="w-5 h-5"></i></button>
@@ -864,7 +904,7 @@
 
   <!-- Manual History Modal -->
   <div id="hist-modal" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-sm rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 p-5 space-y-3 shadow-2xl">
+    <div class="w-full max-w-sm rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] p-5 space-y-3 shadow-2xl">
       <div class="flex items-center justify-between">
         <h3 class="font-bold text-base">Dodaj wpis historyczny</h3>
         <button onclick="closeModal('hist-modal')" class="p-1 text-slate-400"><i data-lucide="x" class="w-5 h-5"></i></button>
@@ -880,7 +920,7 @@
 
   <!-- Reset Modal -->
   <div id="reset-modal" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-sm rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 p-5 space-y-4 shadow-2xl">
+    <div class="w-full max-w-sm rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] p-5 space-y-4 shadow-2xl">
       <h3 class="font-bold text-base text-rose-500">Wyczyścić wszystkie dane?</h3>
       <p class="text-xs text-slate-500">Wszystkie pozycje, obligacje i historia zostaną usunięte. Twój URL Workera pozostanie zapisany.</p>
       <div class="flex gap-2">
@@ -897,6 +937,20 @@
   <script>
     const STORAGE_KEY = 'mojportfel_v45_state';
     const DEFAULT_WORKER_URL = 'https://moj-portfel-api.fr4cturen.workers.dev';
+    const _memStore = {};
+
+    // Safe wrappers for preview/sandboxed iframes
+    function safeIcons() {
+      try {
+        if (window.lucide && typeof lucide.createIcons === 'function') lucide.createIcons();
+      } catch (e) {}
+    }
+    function safeStorageGet(k) {
+      try { return window.localStorage.getItem(k); } catch (e) { return _memStore[k] || null; }
+    }
+    function safeStorageSet(k, v) {
+      try { window.localStorage.setItem(k, v); } catch (e) { _memStore[k] = v; }
+    }
 
     // Public reference benchmark series (cumulative % in PLN) — NO personal data
     const REF_BENCHMARKS = {
@@ -923,11 +977,27 @@
     };
 
     const PIE_COLORS = ['#3B82F6', '#6366F1', '#10B981', '#F59E0B', '#EC4899', '#14B8A6', '#8B5CF6', '#EF4444', '#64748B'];
+    const SPOT_CATS = new Set(['STOCK', 'STC', 'ETF', 'ETC', 'ETN', 'ETP', 'REIT']);
+
+    function resolveSpotType(cat, tick) {
+      const c = String(cat || '').toUpperCase();
+      if (c.includes('ETC')) return 'ETC';
+      if (c.includes('ETN')) return 'ETN';
+      if (c.includes('ETP')) return 'ETP';
+      if (c.includes('ETF')) return 'ETF';
+      if (c === 'STOCK' || c === 'STC' || c === 'REIT') return 'STOCK';
+      return String(tick || '').toUpperCase().endsWith('.UK') ? 'ETF' : 'STOCK';
+    }
 
     function createEmptyState() {
       return {
         usdPln: 4.1349,
         eurPln: 4.30,
+        gbpPln: 5.05,
+        dkkPln: 0.58,
+        chfPln: 4.65,
+        sekPln: 0.39,
+        nokPln: 0.38,
         lastSyncText: 'Stan: gotowy',
         newsUpdatedAt: '',
         theme: 'dark',
@@ -947,9 +1017,16 @@
         positions: [],
         bonds: [],
         xtbCashflows: [],
-        xtbLots: [], // Stored lots (open + closed) to reconstruct exact monthly holdings
+        usdExtDeposits: [],
+        xtbLots: [],
         closedByMonth: {},
+        closedByMonthByAcc: {},
         divMonthlyMap: {},
+        divMonthlyByAcc: {},
+        divPayersByAcc: {},
+        accFlowsByMonth: {},
+        accIncByMonth: {},
+        lastHistDiag: '',
         history: [],
         dividendsMonthly: [],
         dividendPayers: [],
@@ -962,10 +1039,16 @@
       const keys = [STORAGE_KEY, 'mojportfel_v44_state', 'mojportfel_v43_state', 'mojportfel_v42_state', 'mojportfel_v41_state', 'mojportfel_clean_v4'];
       for (const k of keys) {
         try {
-          const raw = localStorage.getItem(k);
+          const raw = safeStorageGet(k);
           if (raw) {
             const merged = { ...base, ...JSON.parse(raw) };
             if (!merged.workerUrl || !merged.workerUrl.trim()) merged.workerUrl = DEFAULT_WORKER_URL;
+            if (!merged.closedByMonthByAcc) merged.closedByMonthByAcc = {};
+            if (!merged.divMonthlyByAcc) merged.divMonthlyByAcc = {};
+            if (!merged.divPayersByAcc) merged.divPayersByAcc = {};
+            if (!merged.accFlowsByMonth) merged.accFlowsByMonth = {};
+            if (!merged.accIncByMonth) merged.accIncByMonth = {};
+            if (!Array.isArray(merged.usdExtDeposits)) merged.usdExtDeposits = [];
             if (Array.isArray(merged.positions)) {
               merged.positions = merged.positions.map(p => ({
                 ...p,
@@ -974,7 +1057,7 @@
                 account: p.account === 'OKI_XTB' ? 'OKI' : (p.account || 'IKE')
               }));
             }
-            if (k !== STORAGE_KEY) localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
+            if (k !== STORAGE_KEY) safeStorageSet(k, JSON.stringify(merged));
             return merged;
           }
         } catch (e) {}
@@ -984,12 +1067,12 @@
 
     function saveState() {
       if (!state.workerUrl || !state.workerUrl.trim()) state.workerUrl = DEFAULT_WORKER_URL;
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      safeStorageSet(STORAGE_KEY, JSON.stringify(state));
     }
 
     let state = loadState();
     let activeTab = 'pulpit';
-    let pieMode = 'stocks'; // 'stocks' | 'classes' | 'accounts' | 'currencies'
+    let pieMode = 'stocks';
     let histSub = 'benchmarks', histRange = 'ALL', benchMeasure = 'twr';
     let benchToggles = { bAcwi: true, bSpx: true, bWig: true, b8020: true, bBonds: false };
     let valToggles = { totalPortfolio: true, capital: true, equitiesTotal: true, bonds: false };
@@ -1013,15 +1096,62 @@
       const a = Math.abs(v || 0).toLocaleString('pl-PL', { minimumFractionDigits: dec, maximumFractionDigits: dec }) + '%';
       return (sign ? (v >= 0 ? '+' : '-') : (v < 0 ? '-' : '')) + a;
     }
-    function fmtNum(v, dec = 2) { return Number(v || 0).toLocaleString('pl-PL', { minimumFractionDigits: dec, maximumFractionDigits: dec }); }
+    function fmtNum(v, dec = 2) {
+      return Number(v || 0).toLocaleString('pl-PL', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+    }
     function showToast(msg) {
       const el = document.getElementById('toast');
-      el.textContent = msg; el.classList.remove('hidden');
-      clearTimeout(window._t); window._t = setTimeout(() => el.classList.add('hidden'), 3800);
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window._t);
+      window._t = setTimeout(() => el.classList.add('hidden'), 3800);
     }
 
     // --- Core Math ---
-    function getFxRate(curr) { return curr === 'USD' ? state.usdPln : (curr === 'EUR' ? (state.eurPln || 4.30) : 1); }
+    function getFxRate(curr) {
+      const c = String(curr || 'PLN').toUpperCase();
+      if (c === 'PLN') return 1;
+      if (c === 'USD') return state.usdPln || 4.1349;
+      if (c === 'EUR') return state.eurPln || 4.30;
+      if (c === 'GBP') return state.gbpPln || 5.05;
+      if (c === 'DKK') return state.dkkPln || 0.58;
+      if (c === 'CHF') return state.chfPln || 4.65;
+      if (c === 'SEK') return state.sekPln || 0.39;
+      if (c === 'NOK') return state.nokPln || 0.38;
+      return 1;
+    }
+
+    function inferCurrencyFromXtb(tick, acc, convRate) {
+      const tk = String(tick || '').trim().toUpperCase();
+      const base = acc === 'USD' ? 'USD' : 'PLN';
+      if (tk.endsWith('.PL')) return 'PLN';
+      if (tk.endsWith('.US')) return 'USD';
+      if (tk.endsWith('.DK')) return 'DKK';
+      if (tk.endsWith('.SE')) return 'SEK';
+      if (tk.endsWith('.NO')) return 'NOK';
+      if (tk.endsWith('.CH')) return 'CHF';
+      const cr = Number(convRate);
+      if (!isNaN(cr) && cr > 0) {
+        if (Math.abs(cr - 1) < 0.02) return base;
+        if (base === 'PLN') {
+          if (cr >= 0.45 && cr <= 0.70) return 'DKK';
+          if (cr >= 0.28 && cr < 0.45) return 'SEK';
+          if (cr >= 4.65) return 'GBP';
+          if (cr >= 4.18) return 'EUR';
+          return 'USD';
+        } else {
+          if (cr >= 1.02 && cr <= 1.24) return 'EUR';
+          if (cr > 1.24 && cr <= 1.50) return 'GBP';
+          if (cr >= 0.12 && cr <= 0.20) return 'DKK';
+          if (cr > 0.20 && cr <= 0.33) return 'PLN';
+        }
+      }
+      if (tk.endsWith('.DE') || tk.endsWith('.NL') || tk.endsWith('.FR') || tk.endsWith('.IT') || tk.endsWith('.ES') || tk.endsWith('.BE') || tk.endsWith('.FI') || tk.endsWith('.PT')) {
+        return base === 'USD' ? 'USD' : 'EUR';
+      }
+      return 'USD';
+    }
 
     function calcBondValue(b, asOfMs = Date.now()) {
       const nom = (Number(b.qty) || 0) * 100, rate = (Number(b.rate) || 0) / 100;
@@ -1091,7 +1221,9 @@
         const m = calcPos(p);
         unrealized += m.pnlPLN;
         accPos[p.account] = (accPos[p.account] || 0) + m.valPLN;
-        if (p.ticker.endsWith('.PL') && p.type === 'STOCK') byClass['Akcje GPW'] += m.valPLN;
+
+        const isPlStock = p.ticker.endsWith('.PL') && p.type === 'STOCK';
+        if (isPlStock) byClass['Akcje GPW'] += m.valPLN;
         else byClass['ETF / Akcje Zagr.'] += m.valPLN;
 
         if (p.curr === 'PLN') byCurr['PLN'] += m.valPLN;
@@ -1122,7 +1254,13 @@
       const invested = xtbTotal + bondsVal;
       const totalWealth = invested + bankTotal;
 
-      const extDeps = state.xtbCashflows.reduce((s, x) => s + x.a, 0) || state.totalXtbExternalDeposits || state.positions.reduce((s, p) => s + calcPos(p).costPLN, 0);
+      const hasPlnExt = state.xtbCashflows && state.xtbCashflows.length > 0;
+      const extDeps = hasPlnExt
+        ? state.xtbCashflows.reduce((s, x) => s + x.a, 0)
+        : (state.usdExtDeposits && state.usdExtDeposits.length > 0
+            ? state.usdExtDeposits.reduce((s, x) => s + x.a * fx, 0)
+            : (state.totalXtbExternalDeposits || state.positions.reduce((s, p) => s + calcPos(p).costPLN, 0)));
+
       const totalCap = extDeps + bondsNom;
       const totalProfit = (xtbTotal - extDeps) + bondsGross;
       const totalProfitPct = totalCap > 0 ? (totalProfit / totalCap) * 100 : 0;
@@ -1131,8 +1269,9 @@
       const xtbIncomePLN = (state.incomeStats.IKE || 0) + (state.incomeStats.PLN || 0) + ((state.incomeStats.USD || 0) * fx) + (state.incomeStats.OKI || 0);
 
       let xirr = 0;
-      if (state.xtbCashflows.length > 0 || state.bonds.length > 0) {
-        const flows = [...state.xtbCashflows.map(f => ({ date: f.d, amount: -f.a }))];
+      const activeFlows = hasPlnExt ? state.xtbCashflows : (state.usdExtDeposits || []).map(x => ({ d: x.d, a: x.a * fx }));
+      if (activeFlows.length > 0 || state.bonds.length > 0) {
+        const flows = [...activeFlows.map(f => ({ date: f.d, amount: -f.a }))];
         state.bonds.forEach(b => flows.push({ date: b.buyDate || new Date().toISOString().slice(0, 10), amount: -(b.qty * 100) }));
         flows.sort((a, b) => a.date.localeCompare(b.date));
         flows.push({ date: new Date().toISOString().slice(0, 10), amount: invested });
@@ -1162,11 +1301,20 @@
     // ==================== LIVE REFRESH: NBP + WORKER PRICES + NEWS ====================
     async function fetchNbpOnly(notify = false) {
       try {
-        const r = await fetch('https://api.nbp.pl/api/exchangerates/rates/a/usd/?format=json');
+        const r = await fetch('https://api.nbp.pl/api/exchangerates/tables/a/?format=json');
         if (r.ok) {
-          const d = await r.json();
-          if (d?.rates?.[0]?.mid) {
-            state.usdPln = Number(d.rates[0].mid);
+          const arr = await r.json();
+          const rates = arr?.[0]?.rates || [];
+          const findMid = (code) => { const f = rates.find(x => x.code === code); return f?.mid ? Number(f.mid) : null; };
+          const usd = findMid('USD'), eur = findMid('EUR'), gbp = findMid('GBP'), dkk = findMid('DKK'), chf = findMid('CHF'), sek = findMid('SEK'), nok = findMid('NOK');
+          if (usd) state.usdPln = usd;
+          if (eur) state.eurPln = eur;
+          if (gbp) state.gbpPln = gbp;
+          if (dkk) state.dkkPln = dkk;
+          if (chf) state.chfPln = chf;
+          if (sek) state.sekPln = sek;
+          if (nok) state.nokPln = nok;
+          if (usd) {
             saveState(); renderCurrentTab();
             if (notify) showToast(`NBP USD/PLN: ${fmtNum(state.usdPln, 4)} zł`);
             return true;
@@ -1234,7 +1382,7 @@
           else showToast('Masz już najnowsze newsy.');
         }
       } catch (e) {
-        if (notify) showToast('Błąd pobierania newsów (zaktualizuj worker.js w Ustawieniach ⚙️).');
+        if (notify) showToast('Błąd pobierania newsów (sprawdź worker.js w Ustawieniach ⚙️).');
       }
       if (ic) ic.classList.remove('animate-spin');
       return added;
@@ -1242,26 +1390,34 @@
 
     async function refreshAllLive(notify = false) {
       const ic = document.getElementById('icon-live-refresh');
-      ic.classList.add('animate-spin');
+      if (ic) ic.classList.add('animate-spin');
 
-      let nbpOk = await fetchNbpOnly(false);
+      const nbpOk = await fetchNbpOnly(false);
       let workerErr = '', updatedCount = 0;
       const uniqueTickers = [...new Set(state.positions.map(p => (p.ticker || '').trim()).filter(Boolean))];
       const cleanUrl = (state.workerUrl || DEFAULT_WORKER_URL).trim().replace(/\/+$/, '');
 
       if (cleanUrl && uniqueTickers.length > 0) {
         try {
-          const res = await fetch(`${cleanUrl}/?tickers=${encodeURIComponent(uniqueTickers.join(','))}`);
-          if (!res.ok) throw new Error(`HTTP ${res.status}`);
-          const data = await res.json();
-          const rawPrices = data.prices || data.quotes || {};
           const map = {};
-          Object.entries(rawPrices).forEach(([k, v]) => { const n = Number(v); if (!isNaN(n) && n > 0) map[k.trim().toUpperCase()] = n; });
+          for (let i = 0; i < uniqueTickers.length; i += 20) {
+            const chunk = uniqueTickers.slice(i, i + 20);
+            const res = await fetch(`${cleanUrl}/?tickers=${encodeURIComponent(chunk.join(','))}`);
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            const data = await res.json();
+            const rawPrices = data.prices || data.quotes || {};
+            Object.entries(rawPrices).forEach(([k, v]) => { const n = Number(v); if (!isNaN(n) && n > 0) map[k.trim().toUpperCase()] = n; });
+          }
 
           const matched = new Set();
           state.positions.forEach(p => {
             const k = (p.ticker || '').trim().toUpperCase();
-            if (map[k] !== undefined) { p.currentPrice = map[k]; matched.add(k); }
+            if (map[k] !== undefined) {
+              let px = map[k];
+              if (p.avg > 0 && px / p.avg > 25 && px / p.avg < 400) px = px / 100;
+              p.currentPrice = Number(px.toFixed(4));
+              matched.add(k);
+            }
           });
           updatedCount = matched.size;
         } catch (err) { workerErr = err.message || 'Błąd sieci'; }
@@ -1277,7 +1433,7 @@
         if (workerErr) showToast(`Błąd Workera (${workerErr}) • USD ${fmtNum(state.usdPln, 2)} zł`);
         else showToast(`Kursy: ${updatedCount}/${uniqueTickers.length} • USD ${fmtNum(state.usdPln, 2)} zł` + (newNewsCount ? ` • +${newNewsCount} newsów` : ''));
       }
-      ic.classList.remove('animate-spin');
+      if (ic) ic.classList.remove('animate-spin');
     }
 
     async function testWorkerConnection() {
@@ -1293,7 +1449,7 @@
         const d = await r.json();
         const p = d.prices || {};
         box.className = 'p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-500 text-[11px] font-mono';
-        box.textContent = `✅ OK! XTB.PL: ${p['XTB.PL'] || '—'} zł | NVDA.US: ${p['NVDA.US'] || '—'} $`;
+        box.textContent = `✅ OK (${d.version || 'v4.5'})! XTB.PL: ${p['XTB.PL'] || '—'} zł | NVDA.US: ${p['NVDA.US'] || '—'} $`;
       } catch (e) {
         box.className = 'p-2.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-500 text-[11px] font-mono';
         box.textContent = `❌ Błąd: ${e.message}`;
@@ -1301,19 +1457,26 @@
       btn.disabled = false; btn.textContent = 'Testuj połączenie';
     }
 
-    // ==================== XTB .XLSX PARSER + ARCHIVAL HISTORY FROM WORKER ====================
+    // ==================== XTB .XLSX PARSER (v4.5.1) ====================
     function parseExcelDate(val) {
+      if (val instanceof Date && !isNaN(val.getTime())) return val.toISOString().slice(0, 10);
       if (typeof val === 'number') return new Date((val - 25569) * 86400000).toISOString().slice(0, 10);
       const s = String(val || '').trim();
       if (/^\d{4}-\d{2}-\d{2}/.test(s)) return s.slice(0, 10);
       if (/^\d{2}\.\d{2}\.\d{4}/.test(s)) return `${s.slice(6, 10)}-${s.slice(3, 5)}-${s.slice(0, 2)}`;
+      if (/^\d{2}\/\d{2}\/\d{4}/.test(s)) return `${s.slice(6, 10)}-${s.slice(3, 5)}-${s.slice(0, 2)}`;
       return '';
     }
 
     async function handleXtbUpload(e) {
+      if (typeof XLSX === 'undefined') {
+        showToast('Biblioteka Excel (SheetJS) jeszcze się ładuje — spróbuj za chwilę.');
+        e.target.value = '';
+        return;
+      }
       const files = Array.from(e.target.files);
       if (!files.length) return;
-      pendingXtb = { accounts: {}, newCashflows: null, divMonthly: {}, divPayers: {}, closedByMonth: {}, ikeByYear: {}, lots: [] };
+      pendingXtb = { accounts: {} };
       let html = '';
 
       for (const f of files) {
@@ -1321,14 +1484,10 @@
           const wb = XLSX.read(await f.arrayBuffer(), { type: 'array' });
           const fn = f.name.toUpperCase();
           const acc = fn.includes('IKE') ? 'IKE' : (fn.includes('USD') ? 'USD' : (fn.includes('OKI') ? 'OKI' : 'PLN'));
-          const pos = [];
+          const pos = [], lots = [], flowsMonthly = {}, closedMonthly = {}, incomeMonthly = {}, divMonthly = {}, divPayers = {}, plnExtDeposits = [], usdExtDeposits = [], ikeByYear = {};
           let realized = 0, income = 0, cashBal = null;
 
-          // 1. Open Positions (extract real Current price + individual BUY lots with open dates)
-          const SPOT_CATS = ['STOCK', 'STC', 'ETF', 'ETC', 'ETN', 'ETP', 'REIT'];
-          const isSpotCat = (c) => SPOT_CATS.includes(c);
-          const resolveSpotType = (cat, tick) => cat === 'ETC' ? 'ETC' : (cat === 'ETN' ? 'ETN' : (cat === 'ETP' ? 'ETP' : ((cat.includes('ETF') || tick.endsWith('.UK')) ? 'ETF' : 'STOCK')));
-
+          // 1. Open Positions
           const openS = wb.SheetNames.find(n => n.toLowerCase().includes('open'));
           if (openS) {
             const rows = XLSX.utils.sheet_to_json(wb.Sheets[openS], { header: 1, defval: '' });
@@ -1348,36 +1507,27 @@
               const iNetPct = h.findIndex(c => c.includes('net profit %'));
 
               const lotPrices = {};
-              let ctxTick = '', ctxAllowed = true;
+              let ctxTick = '';
               for (let i = hIdx + 1; i < rows.length; i++) {
                 const r = rows[i];
                 const rt = String(r[iT > -1 ? iT : iN] || '').trim().toUpperCase();
                 const cat = iCat > -1 ? String(r[iCat] || '').trim().toUpperCase() : '';
                 const typ = iType > -1 ? String(r[iType] || '').trim().toUpperCase() : '';
-                if (cat) { ctxTick = rt; ctxAllowed = isSpotCat(cat); }
-                const lotTick = rt || ctxTick;
+                if (rt && SPOT_CATS.has(cat)) ctxTick = rt;
                 const cp = parseFloat(r[iCurr]);
                 if (!isNaN(cp) && cp > 0) {
                   if (rt) lotPrices[rt] = cp;
-                  if (typ === 'BUY' && lotTick && !lotPrices[lotTick]) lotPrices[lotTick] = cp;
-                }
-                // Capture individual BUY lot for monthly holdings reconstruction
-                if (typ === 'BUY' && lotTick && ctxAllowed) {
-                  const lVol = parseFloat(r[iVol]), lOpen = parseFloat(r[iOpen]);
-                  const lDate = iOpenTime > -1 ? parseExcelDate(r[iOpenTime]) : '';
-                  if (!isNaN(lVol) && lVol > 0 && lDate) {
-                    const curr = lotTick.endsWith('.PL') ? 'PLN' : ((lotTick.endsWith('.DE') || lotTick.endsWith('.NL')) ? 'EUR' : 'USD');
-                    pendingXtb.lots.push({ ticker: lotTick, vol: lVol, openPrice: lOpen || 0, openDate: lDate, closeDate: null, curr });
-                  }
+                  if (typ === 'BUY' && ctxTick && !lotPrices[ctxTick]) lotPrices[ctxTick] = cp;
                 }
               }
 
+              const openFxMap = {};
               for (let i = hIdx + 1; i < rows.length; i++) {
                 const r = rows[i];
                 const cat = iCat > -1 ? String(r[iCat] || '').trim().toUpperCase() : '';
                 const tick = String(r[iT > -1 ? iT : iN] || '').trim().toUpperCase();
                 const vol = parseFloat(r[iVol]);
-                if (tick && isSpotCat(cat) && !isNaN(vol) && vol > 0) {
+                if (tick && SPOT_CATS.has(cat) && !isNaN(vol) && vol > 0) {
                   const openP = parseFloat(r[iOpen]) || 0;
                   let currP = parseFloat(r[iCurr]);
                   if (isNaN(currP) || currP <= 0) currP = lotPrices[tick];
@@ -1391,7 +1541,14 @@
                   }
                   if (!currP || isNaN(currP)) currP = openP;
 
-                  const curr = tick.endsWith('.PL') ? 'PLN' : ((tick.endsWith('.DE') || tick.endsWith('.NL')) ? 'EUR' : 'USD');
+                  let convRate = 1;
+                  if (iVal > -1 && currP > 0) {
+                    const mv = parseFloat(r[iVal]);
+                    if (!isNaN(mv) && mv > 0) convRate = mv / (vol * currP);
+                  }
+                  openFxMap[tick] = convRate;
+                  const curr = inferCurrencyFromXtb(tick, acc, convRate);
+
                   let costPLN = null;
                   if ((acc === 'IKE' || acc === 'PLN') && curr !== 'PLN' && iVal > -1 && iNetPnl > -1) {
                     const mv = parseFloat(r[iVal]), np = parseFloat(r[iNetPnl]);
@@ -1408,10 +1565,34 @@
                   });
                 }
               }
+
+              // Track ctxTick & ctxAllowed so non-spot rows never leak into a previous ticker
+              ctxTick = '';
+              let ctxAllowed = true;
+              for (let i = hIdx + 1; i < rows.length; i++) {
+                const r = rows[i];
+                const rt = String(r[iT > -1 ? iT : iN] || '').trim().toUpperCase();
+                const cat = iCat > -1 ? String(r[iCat] || '').trim().toUpperCase() : '';
+                const typ = iType > -1 ? String(r[iType] || '').trim().toUpperCase() : '';
+                if (cat) { ctxTick = rt; ctxAllowed = SPOT_CATS.has(cat); }
+                const lotTick = rt || ctxTick;
+                if (typ === 'BUY' && lotTick && ctxAllowed) {
+                  const lVol = parseFloat(r[iVol]), lOpen = parseFloat(r[iOpen]);
+                  const lDate = iOpenTime > -1 ? parseExcelDate(r[iOpenTime]) : '';
+                  if (!isNaN(lVol) && lVol > 0 && lDate) {
+                    const fx = openFxMap[lotTick] || 1;
+                    lots.push({
+                      acc, ticker: lotTick, vol: lVol, openPrice: lOpen || 0,
+                      openFx: fx, openDate: lDate, closeDate: null,
+                      curr: inferCurrencyFromXtb(lotTick, acc, fx)
+                    });
+                  }
+                }
+              }
             }
           }
 
-          // 2. Closed Positions
+          // 2. Closed Positions (prioritize exact ticker/symbol and close time)
           const closedS = wb.SheetNames.find(n => n.toLowerCase().includes('closed'));
           if (closedS) {
             const rows = XLSX.utils.sheet_to_json(wb.Sheets[closedS], { header: 1, defval: '' });
@@ -1423,10 +1604,11 @@
               if (iT === -1) iT = h.findIndex(c => c.includes('instrument'));
               const iVol = h.findIndex(c => c.includes('volume') || c.includes('qty'));
               const iOpenP = h.findIndex(c => c.includes('open price'));
+              const iOpenFx = h.findIndex(c => c.includes('open conversion rate'));
               const iOpenT = h.findIndex(c => c.includes('open time'));
               let iCloseT = h.findIndex(c => c.includes('close time'));
+              if (iCloseT === -1) iCloseT = h.findIndex(c => c.includes('time') && !c.includes('open'));
               if (iCloseT === -1) iCloseT = h.findIndex(c => c.includes('time'));
-              const fxMul = acc === 'USD' ? state.usdPln : 1;
 
               for (let i = hIdx + 1; i < rows.length; i++) {
                 const r = rows[i], lbl = String(r[iT] || '').trim(), lLow = lbl.toLowerCase(), pnl = parseFloat(r[iP]);
@@ -1434,13 +1616,20 @@
                 realized += pnl;
                 const cDate = iCloseT > -1 ? parseExcelDate(r[iCloseT]) : '';
                 const oDate = iOpenT > -1 ? parseExcelDate(r[iOpenT]) : '';
-                if (cDate) pendingXtb.closedByMonth[cDate.slice(0, 7)] = (pendingXtb.closedByMonth[cDate.slice(0, 7)] || 0) + pnl * fxMul;
+                if (cDate) {
+                  const cYm = cDate.slice(0, 7);
+                  closedMonthly[cYm] = (closedMonthly[cYm] || 0) + pnl;
+                }
                 if (oDate && cDate && iVol > -1) {
                   const lVol = parseFloat(r[iVol]), lOpen = parseFloat(r[iOpenP]) || 0;
                   const tk = lbl.toUpperCase();
                   if (!isNaN(lVol) && lVol > 0 && tk.includes('.')) {
-                    const curr = tk.endsWith('.PL') ? 'PLN' : ((tk.endsWith('.DE') || tk.endsWith('.NL')) ? 'EUR' : 'USD');
-                    pendingXtb.lots.push({ ticker: tk, vol: lVol, openPrice: lOpen, openDate: oDate, closeDate: cDate, curr });
+                    const cr = iOpenFx > -1 ? (parseFloat(r[iOpenFx]) || 1) : 1;
+                    lots.push({
+                      acc, ticker: tk, vol: lVol, openPrice: lOpen,
+                      openFx: cr, openDate: oDate, closeDate: cDate,
+                      curr: inferCurrencyFromXtb(tk, acc, cr)
+                    });
                   }
                 }
               }
@@ -1448,16 +1637,19 @@
           }
 
           // 3. Cash Operations
-          const depMap = {};
           const cashS = wb.SheetNames.find(n => n.toLowerCase().includes('cash'));
           if (cashS) {
             const rows = XLSX.utils.sheet_to_json(wb.Sheets[cashS], { header: 1, defval: '' });
             const hIdx = rows.findIndex(r => r.some(c => String(c).toLowerCase() === 'type') && r.some(c => String(c).toLowerCase() === 'amount'));
             if (hIdx > -1) {
               const h = rows[hIdx].map(c => String(c).toLowerCase());
-              const iTy = h.findIndex(c => c === 'type'), iA = h.findIndex(c => c === 'amount'), iTm = h.findIndex(c => c.includes('time') || c.includes('date')), iSym = h.findIndex(c => c.includes('symbol') || c.includes('ticker'));
+              const iTy = h.findIndex(c => c === 'type');
+              const iA = h.findIndex(c => c === 'amount');
+              const iTm = h.findIndex(c => c.includes('time') || c.includes('date'));
+              const iSym = h.findIndex(c => c.includes('ticker') || c.includes('symbol'));
+              const iInst = h.findIndex(c => c.includes('instrument'));
               const iCom = h.findIndex(c => c.includes('comment'));
-              let sum = 0; const fxMul = acc === 'USD' ? state.usdPln : 1;
+              let sum = 0;
 
               for (let i = hIdx + 1; i < rows.length; i++) {
                 const r = rows[i], ty = String(r[iTy] || '').trim(), amt = parseFloat(r[iA]);
@@ -1465,29 +1657,44 @@
                 if (isNaN(amt)) continue;
                 sum += amt;
                 const dStr = parseExcelDate(r[iTm]);
+                const ym = dStr ? dStr.slice(0, 7) : '';
+                const cmt = iCom > -1 ? String(r[iCom] || '').toLowerCase() : '';
+
+                if (ym && (ty === 'Deposit' || ty === 'Withdrawal' || ty === 'Transfer' || ty === 'IKE deposit')) {
+                  flowsMonthly[ym] = (flowsMonthly[ym] || 0) + amt;
+                }
+
                 if (ty === 'Dividend' || ty === 'Dividend from foreign company on PL market' || ty === 'Withholding tax') {
                   income += amt;
-                  if (dStr) pendingXtb.divMonthly[dStr.slice(0, 7)] = (pendingXtb.divMonthly[dStr.slice(0, 7)] || 0) + amt * fxMul;
-                  const sym = iSym > -1 && r[iSym] ? String(r[iSym]).trim() : 'Inne';
-                  pendingXtb.divPayers[sym] = (pendingXtb.divPayers[sym] || 0) + amt * fxMul;
+                  if (ym) {
+                    incomeMonthly[ym] = (incomeMonthly[ym] || 0) + amt;
+                    divMonthly[ym] = (divMonthly[ym] || 0) + amt;
+                  }
+                  const sym = (iSym > -1 && r[iSym] ? String(r[iSym]).trim() : '') || (iInst > -1 && r[iInst] ? String(r[iInst]).trim() : '') || 'Inne';
+                  divPayers[sym] = (divPayers[sym] || 0) + amt;
                 } else if (ty === 'Free funds interest' || ty === 'Free funds interest tax' || ty === 'SEC fee') {
                   income += amt;
+                  if (ym) incomeMonthly[ym] = (incomeMonthly[ym] || 0) + amt;
                 } else if (acc === 'IKE' && ty === 'IKE deposit' && amt > 0 && dStr) {
                   const yr = dStr.slice(0, 4);
-                  pendingXtb.ikeByYear[yr] = (pendingXtb.ikeByYear[yr] || 0) + amt;
-                } else if ((acc === 'PLN' || acc === 'USD') && ty === 'Deposit' && amt > 0 && dStr) {
-                  const com = iCom > -1 ? String(r[iCom] || '') : '';
-                  if (acc === 'USD' && /(transfer|subaccount|sub-account|internal|exchange|subkonto|wymian)/i.test(com)) continue;
-                  depMap[dStr] = (depMap[dStr] || 0) + amt * fxMul;
+                  ikeByYear[yr] = (ikeByYear[yr] || 0) + amt;
+                } else if (acc === 'PLN' && ty === 'Deposit' && amt > 0 && dStr && !cmt.includes('ewallet')) {
+                  plnExtDeposits.push({ d: dStr, a: amt });
+                } else if (acc === 'USD' && ty === 'Deposit' && amt > 0 && dStr && !cmt.includes('ewallet')) {
+                  usdExtDeposits.push({ d: dStr, a: amt });
                 }
               }
               if (cashBal === null) cashBal = sum;
             }
           }
 
-          pendingXtb.accounts[acc] = { pos, realized, income, cashBal, deps: depMap };
-          const extraCnt = pos.filter(x => ['ETC', 'ETN', 'ETP'].includes(x.type)).length;
-          html += `<div><strong>${acc}</strong>: ${pos.length} pozycji${extraCnt > 0 ? ` (w tym ${extraCnt} ETC/ETN)` : ''} • Zreal.: ${fmtNum(realized, 2)} • Dyw./Ods.: ${fmtNum(income, 2)}</div>`;
+          pendingXtb.accounts[acc] = {
+            pos, realized, income, cashBal, lots,
+            flowsMonthly, closedMonthly, incomeMonthly, divMonthly, divPayers,
+            plnExtDeposits, usdExtDeposits, ikeByYear
+          };
+          const etcEtnCount = pos.filter(x => x.type === 'ETC' || x.type === 'ETN' || x.type === 'ETP').length;
+          html += `<div><strong>${acc}</strong>: ${pos.length} pozycji${etcEtnCount > 0 ? ` (w tym ${etcEtnCount} ETC/ETN/ETP)` : ''} • Zreal.: ${fmtNum(realized, 2)} • Dyw./Ods.: ${fmtNum(income, 2)}</div>`;
         } catch (err) { html += `<div class="text-rose-500">Błąd ${f.name}: ${err.message}</div>`; }
       }
 
@@ -1498,36 +1705,96 @@
 
     function cancelXtbUpload() { pendingXtb = null; document.getElementById('xtb-preview').classList.add('hidden'); }
 
-    // Fetch archival monthly prices from Cloudflare Worker and compute REAL monthly portfolio value, ATH, TWR & Drawdown
+    // Fetch archival monthly prices from Cloudflare Worker (batched <= 12) with double-layer GBp/100 & outlier guard
     async function recalcHistoryFromWorker(notify = true) {
       const ic = document.getElementById('icon-hist-spin');
       if (ic) ic.classList.add('animate-spin');
 
       const s = computeSummary();
-      if (!state.xtbCashflows.length && !state.positions.length) {
+      const accKeys = Object.keys(state.accFlowsByMonth || {});
+      if (!state.xtbCashflows.length && !state.usdExtDeposits.length && !state.positions.length && !accKeys.length) {
         if (ic) ic.classList.remove('animate-spin');
         if (notify) showToast('Wgraj najpierw pliki XTB (.xlsx), aby przeliczyć historię.');
         return;
       }
 
-      // Collect all tickers from lots or current positions + USDPLN=X
       const tickerSet = new Set();
-      (state.xtbLots || []).forEach(l => tickerSet.add(l.ticker));
-      state.positions.forEach(p => tickerSet.add(p.ticker.toUpperCase()));
-      tickerSet.add('USDPLN=X');
+      (state.xtbLots || []).forEach(l => { if (l.ticker) tickerSet.add(l.ticker.toUpperCase()); });
+      state.positions.forEach(p => { if (p.ticker) tickerSet.add(p.ticker.toUpperCase()); });
+      const stockTickers = [...tickerSet];
+      const fxBatch = ['USDPLN=X', 'EURPLN=X', 'GBPPLN=X', 'DKKPLN=X'];
 
-      let archival = {};
       const cleanUrl = (state.workerUrl || DEFAULT_WORKER_URL).trim().replace(/\/+$/, '');
-      try {
-        const res = await fetch(`${cleanUrl}/?history=${encodeURIComponent([...tickerSet].join(','))}&months=24`);
-        if (res.ok) {
-          const data = await res.json();
-          archival = data.history || {};
-        }
-      } catch (e) {}
+      const rawArchival = {};
 
-      const firstYm = state.xtbCashflows.length ? state.xtbCashflows[0].d.slice(0, 7) : new Date().toISOString().slice(0, 7);
+      const fetchBatch = async (arr) => {
+        try {
+          const res = await fetch(`${cleanUrl}/?history=${encodeURIComponent(arr.join(','))}&interval=1mo&range=2y`);
+          if (res.ok) {
+            const data = await res.json();
+            Object.entries(data.history || {}).forEach(([k, v]) => {
+              if (v && typeof v === 'object') {
+                if (v.d && typeof v.d === 'object') rawArchival[k.toUpperCase()] = { c: v.c || '', d: v.d };
+                else rawArchival[k.toUpperCase()] = { c: '', d: v };
+              }
+            });
+          }
+        } catch (e) {}
+      };
+
+      const batches = [fxBatch];
+      for (let i = 0; i < stockTickers.length; i += 12) batches.push(stockTickers.slice(i, i + 12));
+      for (let i = 0; i < batches.length; i += 2) {
+        await Promise.all(batches.slice(i, i + 2).map(fetchBatch));
+      }
+
+      // Normalize GBp/GBX -> GBP (/100)
+      const archival = {};
+      Object.entries(rawArchival).forEach(([k, obj]) => {
+        const isPence = obj.c === 'GBp' || obj.c === 'GBX';
+        const d = {};
+        Object.entries(obj.d || {}).forEach(([ym, val]) => {
+          const n = Number(val);
+          if (!isNaN(n) && n > 0) d[ym] = isPence ? Number((n * 0.01).toFixed(4)) : n;
+        });
+        archival[k] = { c: isPence ? 'GBP' : (obj.c || ''), d };
+      });
+
+      const fxMaps = {
+        USD: archival['USDPLN=X']?.d || {},
+        EUR: archival['EURPLN=X']?.d || {},
+        GBP: archival['GBPPLN=X']?.d || {},
+        DKK: archival['DKKPLN=X']?.d || {}
+      };
+
+      const getMonthlyVal = (map, ym, fallback = null) => {
+        if (!map) return fallback;
+        if (map[ym] != null && map[ym] > 0) return map[ym];
+        const keys = Object.keys(map).sort();
+        let best = null;
+        for (const k of keys) { if (k <= ym && map[k] > 0) best = map[k]; }
+        if (best != null) return best;
+        for (const k of keys) { if (k > ym && map[k] > 0) return map[k]; }
+        return fallback;
+      };
+
+      const getFxAtMonth = (curr, ym) => {
+        const c = String(curr || 'PLN').toUpperCase();
+        if (c === 'PLN') return 1;
+        return getMonthlyVal(fxMaps[c], ym, getFxRate(c));
+      };
+
+      const hasPlnExt = state.xtbCashflows && state.xtbCashflows.length > 0;
+      const extList = hasPlnExt ? state.xtbCashflows : (state.usdExtDeposits || []);
+      const allDates = [
+        ...extList.map(f => f.d),
+        ...(state.xtbLots || []).map(l => l.openDate)
+      ].filter(Boolean);
+      accKeys.forEach(a => Object.keys(state.accFlowsByMonth[a] || {}).forEach(ym => allDates.push(`${ym}-01`)));
+      allDates.sort();
+
       const todayStr = new Date().toISOString().slice(0, 10);
+      const firstYm = allDates.length ? allDates[0].slice(0, 7) : todayStr.slice(0, 7);
       const lastYm = todayStr.slice(0, 7);
 
       const months = [];
@@ -1538,77 +1805,137 @@
         m++; if (m > 12) { m = 1; y++; }
       }
 
+      const useMultiAcc = accKeys.length > 0;
+      const cumFlows = {}, cumClosed = {}, cumInc = {};
+      accKeys.forEach(a => { cumFlows[a] = 0; cumClosed[a] = 0; cumInc[a] = 0; });
+
       const hist = [];
-      let cumCap = 0, cumReal = 0, cumDiv = 0, cumTwr = 1.0;
-      const usdMap = archival['USDPLN=X'] || {};
+      let cumCap = 0, cumReal = 0, cumDiv = 0, cumTwr = 1.0, outlierCount = 0;
 
       months.forEach((ym, idx) => {
         const isLast = idx === months.length - 1;
         const endOfMonthDate = isLast ? todayStr : `${ym}-28`;
         const endMs = new Date(endOfMonthDate).getTime();
+        const usdAtM = getFxAtMonth('USD', ym);
 
-        const mDep = state.xtbCashflows.filter(f => f.d.startsWith(ym)).reduce((a, f) => a + f.a, 0);
+        const mDep = hasPlnExt
+          ? state.xtbCashflows.filter(f => f.d.startsWith(ym)).reduce((a, f) => a + f.a, 0)
+          : (state.usdExtDeposits || []).filter(f => f.d.startsWith(ym)).reduce((a, f) => a + f.a * usdAtM, 0);
         cumCap += mDep;
-        cumReal += (state.closedByMonth?.[ym] || 0);
-        cumDiv += (state.divMonthlyMap?.[ym] || 0);
 
-        // Bonds value at end of month
         let bVal = 0, bNom = 0;
         state.bonds.forEach(b => { const c = calcBondValue(b, endMs); bVal += c.val; bNom += c.nom; });
 
         const cap = isLast ? s.totalCap : (cumCap + bNom);
-        const fxMonth = usdMap[ym] || state.usdPln;
+        let val = 0, monthEquitiesPln = 0;
 
-        // Calculate unrealized P&L of open lots at end of month using archival prices from Worker
-        let monthUnrealized = 0;
-        let monthEquities = 0;
-        if (!isLast && state.xtbLots && state.xtbLots.length > 0) {
-          state.xtbLots.forEach(l => {
-            if (l.openDate.slice(0, 7) <= ym && (!l.closeDate || l.closeDate.slice(0, 7) > ym)) {
-              const archPrice = archival[l.ticker]?.[ym];
-              const price = (archPrice && archPrice > 0) ? archPrice : l.openPrice;
-              const fx = l.curr === 'USD' ? fxMonth : (l.curr === 'EUR' ? (state.eurPln || 4.30) : 1);
-              monthEquities += l.vol * price * fx;
-              monthUnrealized += l.vol * (price - l.openPrice) * fx;
-            }
+        if (useMultiAcc) {
+          const monthUnr = {};
+          accKeys.forEach(a => {
+            monthUnr[a] = 0;
+            cumFlows[a] += (state.accFlowsByMonth?.[a]?.[ym] || 0);
+            cumClosed[a] += (state.closedByMonthByAcc?.[a]?.[ym] || 0);
+            cumInc[a] += (state.accIncByMonth?.[a]?.[ym] || 0);
           });
+
+          if (!isLast && state.xtbLots && state.xtbLots.length > 0) {
+            state.xtbLots.forEach(l => {
+              if (l.openDate.slice(0, 7) <= ym && (!l.closeDate || l.closeDate.slice(0, 7) > ym)) {
+                const lAcc = l.acc || l.account || 'PLN';
+                const base = lAcc === 'USD' ? 'USD' : 'PLN';
+                const openFxUnit = (l.openFx && l.openFx > 0) ? l.openFx : (getFxAtMonth(l.curr, ym) / getFxAtMonth(base, ym));
+                const openCostUnit = l.openPrice * openFxUnit;
+
+                const arch = archival[l.ticker.toUpperCase()];
+                let rawP = arch ? getMonthlyVal(arch.d, ym, null) : null;
+                let mktUnit = openCostUnit;
+
+                if (rawP && rawP > 0) {
+                  let archCurr = arch.c || l.curr;
+                  // Double-layer GBp/100 guard even on legacy Worker
+                  if (l.openPrice > 0 && rawP / l.openPrice > 25 && rawP / l.openPrice < 400) {
+                    rawP = rawP / 100;
+                    archCurr = 'GBP';
+                  }
+                  const ratio = l.openPrice > 0 ? rawP / l.openPrice : 1;
+                  if (ratio > 15 || ratio < 0.03) {
+                    outlierCount++;
+                    rawP = l.openPrice;
+                  }
+                  const fxAtM = getFxAtMonth(archCurr, ym) / getFxAtMonth(base, ym);
+                  mktUnit = rawP * fxAtM;
+                }
+
+                monthUnr[lAcc] = (monthUnr[lAcc] || 0) + l.vol * (mktUnit - openCostUnit);
+                monthEquitiesPln += l.vol * mktUnit * (base === 'USD' ? usdAtM : 1);
+              }
+            });
+          }
+
+          let eqTotalPln = 0;
+          accKeys.forEach(a => {
+            const balAcc = cumFlows[a] + cumClosed[a] + cumInc[a] + (monthUnr[a] || 0);
+            eqTotalPln += balAcc * (a === 'USD' ? usdAtM : 1);
+          });
+          val = isLast ? s.invested : Math.max(0, eqTotalPln + bVal);
+        } else {
+          cumReal += (state.closedByMonth?.[ym] || 0);
+          cumDiv += (state.divMonthlyMap?.[ym] || 0);
+          let monthUnr = 0;
+          if (!isLast && state.xtbLots && state.xtbLots.length > 0) {
+            state.xtbLots.forEach(l => {
+              if (l.openDate.slice(0, 7) <= ym && (!l.closeDate || l.closeDate.slice(0, 7) > ym)) {
+                const arch = archival[l.ticker.toUpperCase()];
+                let rawP = arch ? getMonthlyVal(arch.d, ym, null) : null;
+                let price = l.openPrice;
+                if (rawP && rawP > 0) {
+                  if (l.openPrice > 0 && rawP / l.openPrice > 25 && rawP / l.openPrice < 400) rawP = rawP / 100;
+                  const ratio = l.openPrice > 0 ? rawP / l.openPrice : 1;
+                  price = (ratio > 15 || ratio < 0.03) ? l.openPrice : rawP;
+                }
+                const fx = getFxAtMonth(arch?.c || l.curr, ym);
+                monthEquitiesPln += l.vol * price * fx;
+                monthUnr += l.vol * (price - l.openPrice) * fx;
+              }
+            });
+          }
+          val = isLast ? s.invested : Math.max(0, cumCap + cumReal + cumDiv + monthUnr + bVal);
         }
 
-        const val = isLast ? s.invested : Math.max(0, cumCap + cumReal + cumDiv + monthUnrealized + bVal);
         const prof = val - cap;
         const roi = cap > 0 ? (prof / cap) * 100 : 0;
 
         if (idx === 0) {
-          cumTwr *= (1 + (cap > 0 ? prof / cap : 0));
+          cumTwr *= (1 + Math.max(-0.85, Math.min(1.5, cap > 0 ? prof / cap : 0)));
         } else {
           const prev = hist[idx - 1];
           const cf = cap - prev.capital;
           const denom = prev.totalPortfolio + 0.5 * cf;
           const periodR = denom > 0 ? (val - prev.totalPortfolio - cf) / denom : 0;
-          const safeR = Math.max(-0.5, Math.min(0.5, periodR));
-          cumTwr *= (1 + safeR);
+          cumTwr *= (1 + Math.max(-0.85, Math.min(1.5, periodR)));
         }
 
         const ref = REF_BENCHMARKS[ym] || REF_BENCHMARKS['2026-12'];
         hist.push({
           date: endOfMonthDate, label: ym,
           capital: Number(cap.toFixed(2)), totalPortfolio: Number(val.toFixed(2)),
-          equitiesTotal: Number((isLast ? s.risky : (monthEquities || val - bVal)).toFixed(2)),
-          bonds: Number(bVal.toFixed(2)),
+          equitiesTotal: Number((isLast ? s.risky : (monthEquitiesPln || val - bVal)).toFixed(2)),
+          bonds: Number((isLast ? s.bondsVal : bVal).toFixed(2)),
           profit: Number(prof.toFixed(2)), roiPct: Number(roi.toFixed(2)),
           twrPct: Number(((cumTwr - 1) * 100).toFixed(2)),
           ...ref
         });
       });
 
+      const gotTickers = stockTickers.filter(t => archival[t]?.d && Object.keys(archival[t].d).length > 0).length;
+      state.lastHistDiag = `Archiwalne: ${gotTickers}/${stockTickers.length} serii • Pominięte anomalie: ${outlierCount}`;
       state.history = hist;
       saveState();
       if (ic) ic.classList.remove('animate-spin');
       renderCurrentTab();
 
-      const gotCount = Object.keys(archival).length;
       if (notify) {
-        if (gotCount > 0) showToast(`Przeliczono historię z archiwalnych cen (${gotCount} serii z Workera)!`);
+        if (gotTickers > 0) showToast(`Przeliczono historię (${gotTickers}/${stockTickers.length} serii z Workera)!`);
         else showToast('Zaktualizuj kod worker.js w Ustawieniach ⚙️, aby pobierać archiwalne ceny.');
       }
     }
@@ -1618,31 +1945,59 @@
       const btn = document.getElementById('btn-apply-xtb');
       if (btn) { btn.disabled = true; btn.textContent = 'Przeliczam z cen archiwalnych...'; }
 
-      Object.entries(pendingXtb.accounts).forEach(([acc, d]) => {
+      const uploadedAccs = Object.keys(pendingXtb.accounts);
+      let mergedLots = (state.xtbLots || []).filter(l => {
+        const la = l.acc || l.account;
+        if (la && uploadedAccs.includes(la)) return false;
+        if (!la && uploadedAccs.length >= 2) return false;
+        return true;
+      });
+
+      uploadedAccs.forEach(acc => {
+        const d = pendingXtb.accounts[acc];
         if (d.pos.length) state.positions = state.positions.filter(p => p.account !== acc).concat(d.pos);
         if (d.cashBal !== null) state.xtbCash[acc] = Number(d.cashBal.toFixed(2));
         state.realizedStats[acc] = Number(d.realized.toFixed(2));
         state.incomeStats[acc] = Number(d.income.toFixed(2));
-      });
-      const hasPlnDeps = pendingXtb.accounts.PLN && Object.keys(pendingXtb.accounts.PLN.deps || {}).length > 0;
-      if (hasPlnDeps) {
-        const plnFlows = Object.entries(pendingXtb.accounts.PLN.deps).map(([d, a]) => ({ d, a: Number(a.toFixed(2)) })).sort((a, b) => a.d.localeCompare(b.d));
-        state.xtbCashflows = plnFlows;
-        state.totalXtbExternalDeposits = plnFlows.reduce((s, x) => s + x.a, 0);
-      } else if (pendingXtb.accounts.USD && Object.keys(pendingXtb.accounts.USD.deps || {}).length > 0 && !state.positions.some(p => p.account === 'PLN')) {
-        const usdFlows = Object.entries(pendingXtb.accounts.USD.deps).map(([d, a]) => ({ d, a: Number(a.toFixed(2)) })).sort((a, b) => a.d.localeCompare(b.d));
-        state.xtbCashflows = usdFlows;
-        state.totalXtbExternalDeposits = usdFlows.reduce((s, x) => s + x.a, 0);
-      }
-      if (pendingXtb.lots.length) state.xtbLots = pendingXtb.lots;
-      state.closedByMonth = pendingXtb.closedByMonth;
-      state.divMonthlyMap = pendingXtb.divMonthly;
 
-      Object.entries(pendingXtb.ikeByYear).forEach(([yr, v]) => { state.ikeDepositsByYear[yr] = Number(v.toFixed(2)); });
-      const dm = Object.entries(pendingXtb.divMonthly).map(([ym, val]) => ({ ym, val: Number(val.toFixed(2)) })).sort((a, b) => a.ym.localeCompare(b.ym));
-      if (dm.length) state.dividendsMonthly = dm;
-      const dp = Object.entries(pendingXtb.divPayers).map(([name, val]) => ({ name, val: Number(val.toFixed(2)) })).filter(x => x.val > 0).sort((a, b) => b.val - a.val).slice(0, 10);
-      if (dp.length) state.dividendPayers = dp;
+        mergedLots = mergedLots.concat(d.lots || []);
+        state.accFlowsByMonth[acc] = d.flowsMonthly || {};
+        state.closedByMonthByAcc[acc] = d.closedMonthly || {};
+        state.accIncByMonth[acc] = d.incomeMonthly || {};
+        state.divMonthlyByAcc[acc] = d.divMonthly || {};
+        state.divPayersByAcc[acc] = d.divPayers || {};
+
+        if (acc === 'PLN' && d.plnExtDeposits.length) {
+          const cfMap = {};
+          d.plnExtDeposits.forEach(x => { cfMap[x.d] = (cfMap[x.d] || 0) + x.a; });
+          state.xtbCashflows = Object.entries(cfMap).map(([dt, a]) => ({ d: dt, a: Number(a.toFixed(2)) })).sort((a, b) => a.d.localeCompare(b.d));
+          state.totalXtbExternalDeposits = state.xtbCashflows.reduce((s, x) => s + x.a, 0);
+        }
+        if (acc === 'USD') {
+          const uMap = {};
+          d.usdExtDeposits.forEach(x => { uMap[x.d] = (uMap[x.d] || 0) + x.a; });
+          state.usdExtDeposits = Object.entries(uMap).map(([dt, a]) => ({ d: dt, a: Number(a.toFixed(2)) })).sort((a, b) => a.d.localeCompare(b.d));
+        }
+        if (Object.keys(d.ikeByYear || {}).length) {
+          Object.entries(d.ikeByYear).forEach(([yr, v]) => { state.ikeDepositsByYear[yr] = Number(v.toFixed(2)); });
+        }
+      });
+
+      state.xtbLots = mergedLots;
+
+      // Rebuild aggregated dividend series across all accounts
+      const dmMap = {}, dpMap = {};
+      Object.entries(state.divMonthlyByAcc || {}).forEach(([acc, mObj]) => {
+        const mul = acc === 'USD' ? state.usdPln : 1;
+        Object.entries(mObj || {}).forEach(([ym, val]) => { dmMap[ym] = (dmMap[ym] || 0) + val * mul; });
+      });
+      Object.entries(state.divPayersByAcc || {}).forEach(([acc, pObj]) => {
+        const mul = acc === 'USD' ? state.usdPln : 1;
+        Object.entries(pObj || {}).forEach(([name, val]) => { dpMap[name] = (dpMap[name] || 0) + val * mul; });
+      });
+      state.divMonthlyMap = dmMap;
+      state.dividendsMonthly = Object.entries(dmMap).map(([ym, val]) => ({ ym, val: Number(val.toFixed(2)) })).sort((a, b) => a.ym.localeCompare(b.ym));
+      state.dividendPayers = Object.entries(dpMap).map(([name, val]) => ({ name, val: Number(val.toFixed(2)) })).filter(x => x.val > 0).sort((a, b) => b.val - a.val).slice(0, 10);
 
       state.lastSyncText = 'Stan: ' + new Date().toLocaleDateString('pl-PL');
       saveState();
@@ -1665,7 +2020,7 @@
         b.className = `bnav flex flex-col items-center justify-center gap-1 text-[10px] font-semibold transition ${act ? 'text-blue-600 dark:text-blue-400 font-bold' : 'text-slate-500 dark:text-slate-400'}`;
       });
       renderCurrentTab();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {}
     }
 
     function renderCurrentTab() {
@@ -1677,12 +2032,12 @@
       if (activeTab === 'aktywa') renderAktywa();
       if (activeTab === 'plan') renderPlan();
       if (activeTab === 'newsy') renderNewsy();
-      lucide.createIcons();
+      safeIcons();
     }
 
     function togglePrivacy() { state.privacy = !state.privacy; saveState(); renderCurrentTab(); showToast(state.privacy ? 'Tryb prywatny włączony' : 'Tryb prywatny wyłączony'); }
     function setTheme(m) { state.theme = m; document.documentElement.classList.toggle('dark', m === 'dark'); saveState(); syncSettingsInputs(); renderCurrentTab(); }
-    function destroyChart(k) { if (charts[k]) { charts[k].destroy(); charts[k] = null; } }
+    function destroyChart(k) { if (charts[k]) { try { charts[k].destroy(); } catch (e) {} charts[k] = null; } }
     function getChartColors() { const d = document.documentElement.classList.contains('dark'); return { grid: d ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)', text: d ? '#94A3B8' : '#64748B' }; }
 
     // --- TAB 1: PULPIT + INTERACTIVE PIE CHART ---
@@ -1736,17 +2091,19 @@
       const colors = items.map((_, i) => PIE_COLORS[i % PIE_COLORS.length]);
 
       destroyChart('alloc');
-      charts.alloc = new Chart(document.getElementById('chart-alloc').getContext('2d'), {
-        type: 'doughnut',
-        data: { labels, datasets: [{ data: vals, backgroundColor: colors, borderWidth: 0, hoverOffset: 6 }] },
-        options: {
-          responsive: true, maintainAspectRatio: false, cutout: '66%',
-          plugins: {
-            legend: { display: false },
-            tooltip: { callbacks: { label: c => ` ${c.label}: ${fmtShort(c.raw)} (${fmtPct((c.raw / totalSlice) * 100, false, 1)})` } }
+      if (typeof Chart !== 'undefined') {
+        charts.alloc = new Chart(document.getElementById('chart-alloc').getContext('2d'), {
+          type: 'doughnut',
+          data: { labels, datasets: [{ data: vals, backgroundColor: colors, borderWidth: 0, hoverOffset: 6 }] },
+          options: {
+            responsive: true, maintainAspectRatio: false, cutout: '66%',
+            plugins: {
+              legend: { display: false },
+              tooltip: { callbacks: { label: c => ` ${c.label}: ${fmtShort(c.raw)} (${fmtPct((c.raw / totalSlice) * 100, false, 1)})` } }
+            }
           }
-        }
-      });
+        });
+      }
 
       document.getElementById('alloc-legend').innerHTML = items.map((it, i) => `
         <div class="flex items-center justify-between gap-2 py-0.5">
@@ -1792,7 +2149,7 @@
         { n: 'Obligacje', v: s.bondsVal, c: 'text-teal-500' }, { n: 'Gotówka bank', v: s.bankTotal, c: 'text-amber-500' }
       ];
       document.getElementById('pulpit-accounts').innerHTML = accs.map(a => `
-        <div class="rounded-xl p-2.5 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800">
+        <div class="rounded-xl p-2.5 bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B]">
           <p class="text-[10px] font-bold uppercase ${a.c}">${a.n}</p>
           <p class="text-xs sm:text-sm font-extrabold tabular-nums mt-0.5">${fmtShort(a.v)}</p>
         </div>
@@ -1846,27 +2203,33 @@
         const maxRoi = data.reduce((b, r) => r.roiPct > b.roiPct ? r : b, data[0]);
         const minDd = Math.min(...calcDD(data, 'twrPct'));
         document.getElementById('hist-records-grid').innerHTML = `
-          <div class="rounded-2xl p-3.5 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800">
+          <div class="rounded-2xl p-3.5 bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B]">
             <p class="text-[11px] text-slate-500">Najwyższy zysk (ATH)</p>
             <p class="text-base sm:text-lg font-extrabold text-emerald-500 tabular-nums mt-0.5">${fmtShort(maxP.profit, true)}</p>
             <p class="text-[10px] text-slate-400 mt-0.5">${maxP.label}</p>
           </div>
-          <div class="rounded-2xl p-3.5 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800">
+          <div class="rounded-2xl p-3.5 bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B]">
             <p class="text-[11px] text-slate-500">Najwyższy TWR</p>
             <p class="text-base sm:text-lg font-extrabold text-blue-500 tabular-nums mt-0.5">${fmtPct(maxTwr.twrPct, true)}</p>
             <p class="text-[10px] text-slate-400 mt-0.5">${maxTwr.label}</p>
           </div>
-          <div class="rounded-2xl p-3.5 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800">
+          <div class="rounded-2xl p-3.5 bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B]">
             <p class="text-[11px] text-slate-500">Najwyższe ROI</p>
             <p class="text-base sm:text-lg font-extrabold text-indigo-500 tabular-nums mt-0.5">${fmtPct(maxRoi.roiPct, true)}</p>
             <p class="text-[10px] text-slate-400 mt-0.5">${maxRoi.label}</p>
           </div>
-          <div class="rounded-2xl p-3.5 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800">
+          <div class="rounded-2xl p-3.5 bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B]">
             <p class="text-[11px] text-slate-500">Obsunięcie (Drawdown)</p>
             <p class="text-base sm:text-lg font-extrabold ${minDd < 0 ? 'text-rose-500' : 'text-emerald-500'} tabular-nums mt-0.5">${fmtPct(minDd, true)}</p>
             <p class="text-[10px] text-slate-400 mt-0.5">Od szczytu w okresie</p>
           </div>`;
       } else document.getElementById('hist-records-grid').innerHTML = '';
+
+      const diagEl = document.getElementById('hist-diag-line');
+      if (diagEl) {
+        if (state.lastHistDiag) { diagEl.textContent = state.lastHistDiag; diagEl.classList.remove('hidden'); }
+        else diagEl.classList.add('hidden');
+      }
 
       const cc = getChartColors(), labels = data.map(d => d.label);
 
@@ -1884,7 +2247,7 @@
         ];
         document.getElementById('bench-chips').innerHTML = bDefs.map(b => `
           <button onclick="toggleBench('${b.k}')" class="px-2.5 py-1 rounded-xl text-[11px] font-semibold border transition flex items-center gap-1.5 ${
-            benchToggles[b.k] ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 border-transparent' : 'bg-slate-50 dark:bg-[#0B1120] text-slate-500 border-slate-200 dark:border-slate-800'
+            benchToggles[b.k] ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 border-transparent' : 'bg-slate-50 dark:bg-[#0B1120] text-slate-500 border-slate-200 dark:border-[#1E293B]'
           }"><span class="w-2 h-2 rounded-full" style="background:${b.color}"></span>${b.label}</button>
         `).join('');
 
@@ -1901,10 +2264,12 @@
         });
 
         destroyChart('bench');
-        charts.bench = new Chart(document.getElementById('chart-bench').getContext('2d'), {
-          type: 'line', data: { labels, datasets: ds },
-          options: { responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false }, plugins: { legend: { display: false } }, scales: { x: { grid: { display: false }, ticks: { color: cc.text, font: { size: 10 } } }, y: { grid: { color: cc.grid }, ticks: { color: cc.text, font: { size: 10 }, callback: v => v + '%' } } } }
-        });
+        if (typeof Chart !== 'undefined') {
+          charts.bench = new Chart(document.getElementById('chart-bench').getContext('2d'), {
+            type: 'line', data: { labels, datasets: ds },
+            options: { responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false }, plugins: { legend: { display: false } }, scales: { x: { grid: { display: false }, ticks: { color: cc.text, font: { size: 10 } } }, y: { grid: { color: cc.grid }, ticks: { color: cc.text, font: { size: 10 }, callback: v => v + '%' } } } }
+          });
+        }
         document.getElementById('alpha-body').innerHTML = rows.map(r => `
           <tr><td class="px-4 py-2 font-semibold flex items-center gap-2"><span class="w-2 h-2 rounded-full" style="background:${r.color}"></span>${r.label}</td><td class="px-3 py-2 text-right font-bold text-blue-500">${fmtPct(r.pEnd, true)}</td><td class="px-3 py-2 text-right text-slate-500">${fmtPct(r.bEnd, true)}</td><td class="px-4 py-2 text-right font-extrabold ${r.alpha >= 0 ? 'text-emerald-500' : 'text-rose-500'}">${fmtPct(r.alpha, true)} p.p.</td></tr>
         `).join('');
@@ -1917,19 +2282,23 @@
           { k: 'capital', label: 'Wpłacony kapitał', color: '#94A3B8', dash: [5, 5] },
           { k: 'bonds', label: 'Obligacje', color: '#14B8A6' }
         ];
-        document.getElementById('val-chips').innerHTML = vDefs.map(v => `<button onclick="toggleValSeries('${v.k}')" class="px-2.5 py-1 rounded-xl text-[11px] font-semibold border ${valToggles[v.k] ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 border-transparent' : 'bg-slate-50 dark:bg-[#0B1120] text-slate-500 border-slate-200 dark:border-slate-800'}">${v.label}</button>`).join('');
+        document.getElementById('val-chips').innerHTML = vDefs.map(v => `<button onclick="toggleValSeries('${v.k}')" class="px-2.5 py-1 rounded-xl text-[11px] font-semibold border ${valToggles[v.k] ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 border-transparent' : 'bg-slate-50 dark:bg-[#0B1120] text-slate-500 border-slate-200 dark:border-[#1E293B]'}">${v.label}</button>`).join('');
         destroyChart('value');
-        charts.value = new Chart(document.getElementById('chart-value').getContext('2d'), {
-          type: 'line', data: { labels, datasets: vDefs.filter(v => valToggles[v.k]).map(v => ({ label: v.label, data: data.map(d => d[v.k] || 0), borderColor: v.color, backgroundColor: v.fill ? 'rgba(59,130,246,0.12)' : 'transparent', fill: !!v.fill, borderDash: v.dash || [], tension: 0.25, borderWidth: 2 })) },
-          options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { grid: { display: false }, ticks: { color: cc.text } }, y: { grid: { color: cc.grid }, ticks: { color: cc.text, callback: v => (v / 1000) + 'k' } } } }
-        });
+        if (typeof Chart !== 'undefined') {
+          charts.value = new Chart(document.getElementById('chart-value').getContext('2d'), {
+            type: 'line', data: { labels, datasets: vDefs.filter(v => valToggles[v.k]).map(v => ({ label: v.label, data: data.map(d => d[v.k] || 0), borderColor: v.color, backgroundColor: v.fill ? 'rgba(59,130,246,0.12)' : 'transparent', fill: !!v.fill, borderDash: v.dash || [], tension: 0.25, borderWidth: 2 })) },
+            options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { grid: { display: false }, ticks: { color: cc.text } }, y: { grid: { color: cc.grid }, ticks: { color: cc.text, callback: v => (v / 1000) + 'k' } } } }
+          });
+        }
 
         const deps = data.map((d, i) => i === 0 ? d.capital : Math.max(0, Number((d.capital - data[i - 1].capital).toFixed(2))));
         destroyChart('deposits');
-        charts.deposits = new Chart(document.getElementById('chart-deposits').getContext('2d'), {
-          type: 'bar', data: { labels, datasets: [{ label: 'Wpłaty (PLN)', data: deps, backgroundColor: '#6366F1', borderRadius: 5 }] },
-          options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { grid: { display: false }, ticks: { color: cc.text, font: { size: 9 } } }, y: { grid: { color: cc.grid }, ticks: { color: cc.text, callback: v => (v / 1000) + 'k' } } } }
-        });
+        if (typeof Chart !== 'undefined') {
+          charts.deposits = new Chart(document.getElementById('chart-deposits').getContext('2d'), {
+            type: 'bar', data: { labels, datasets: [{ label: 'Wpłaty (PLN)', data: deps, backgroundColor: '#6366F1', borderRadius: 5 }] },
+            options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { grid: { display: false }, ticks: { color: cc.text, font: { size: 9 } } }, y: { grid: { color: cc.grid }, ticks: { color: cc.text, callback: v => (v / 1000) + 'k' } } } }
+          });
+        }
       }
 
       if (histSub === 'drawdown' && hasHist) {
@@ -1937,10 +2306,12 @@
         const ddDs = [{ label: 'Twój Portfel (TWR)', data: calcDD(data, 'twrPct'), borderColor: '#EF4444', backgroundColor: 'rgba(239,68,68,0.18)', fill: true, tension: 0.25, borderWidth: 2.5 }];
         if (showSpx) ddDs.push({ label: 'S&P 500 (PLN)', data: calcDD(data, 'bSpx'), borderColor: '#F59E0B', borderDash: [4, 4], tension: 0.25, borderWidth: 2 });
         destroyChart('dd');
-        charts.dd = new Chart(document.getElementById('chart-drawdown').getContext('2d'), {
-          type: 'line', data: { labels, datasets: ddDs },
-          options: { responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false }, plugins: { legend: { labels: { color: cc.text, boxWidth: 10, font: { size: 10 } } } }, scales: { x: { grid: { display: false }, ticks: { color: cc.text } }, y: { max: 0, grid: { color: cc.grid }, ticks: { color: cc.text, callback: v => v + '%' } } } }
-        });
+        if (typeof Chart !== 'undefined') {
+          charts.dd = new Chart(document.getElementById('chart-drawdown').getContext('2d'), {
+            type: 'line', data: { labels, datasets: ddDs },
+            options: { responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false }, plugins: { legend: { labels: { color: cc.text, boxWidth: 10, font: { size: 10 } } } }, scales: { x: { grid: { display: false }, ticks: { color: cc.text } }, y: { max: 0, grid: { color: cc.grid }, ticks: { color: cc.text, callback: v => v + '%' } } } }
+          });
+        }
       }
 
       if (histSub === 'dividends') {
@@ -1948,14 +2319,16 @@
         const d26 = state.dividendsMonthly.filter(x => x.ym.startsWith('2026')).reduce((s, x) => s + x.val, 0);
         const d27 = state.dividendsMonthly.filter(x => x.ym.startsWith('2027')).reduce((s, x) => s + x.val, 0);
         document.getElementById('div-kpis').innerHTML = `
-          <div class="rounded-2xl p-3 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800"><p class="text-[10px] text-slate-500">Rok 2025</p><p class="text-sm font-extrabold text-slate-400 tabular-nums mt-0.5">${fmtPLN(d25)}</p></div>
-          <div class="rounded-2xl p-3 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800"><p class="text-[10px] text-slate-500">Rok 2026</p><p class="text-sm font-extrabold text-emerald-500 tabular-nums mt-0.5">${fmtPLN(d26)}</p></div>
-          <div class="rounded-2xl p-3 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800"><p class="text-[10px] text-slate-500">Rok 2027</p><p class="text-sm font-extrabold text-blue-500 tabular-nums mt-0.5">${fmtPLN(d27)}</p></div>`;
+          <div class="rounded-2xl p-3 bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B]"><p class="text-[10px] text-slate-500">Rok 2025</p><p class="text-sm font-extrabold text-slate-400 tabular-nums mt-0.5">${fmtPLN(d25)}</p></div>
+          <div class="rounded-2xl p-3 bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B]"><p class="text-[10px] text-slate-500">Rok 2026</p><p class="text-sm font-extrabold text-emerald-500 tabular-nums mt-0.5">${fmtPLN(d26)}</p></div>
+          <div class="rounded-2xl p-3 bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B]"><p class="text-[10px] text-slate-500">Rok 2027</p><p class="text-sm font-extrabold text-blue-500 tabular-nums mt-0.5">${fmtPLN(d27)}</p></div>`;
         destroyChart('div');
-        charts.div = new Chart(document.getElementById('chart-dividends').getContext('2d'), {
-          type: 'bar', data: { labels: state.dividendsMonthly.map(d => d.ym), datasets: [{ label: 'Dywidendy netto (zł)', data: state.dividendsMonthly.map(d => d.val), backgroundColor: '#10B981', borderRadius: 5 }] },
-          options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { grid: { display: false }, ticks: { color: cc.text, font: { size: 9 } } }, y: { grid: { color: cc.grid }, ticks: { color: cc.text } } } }
-        });
+        if (typeof Chart !== 'undefined') {
+          charts.div = new Chart(document.getElementById('chart-dividends').getContext('2d'), {
+            type: 'bar', data: { labels: state.dividendsMonthly.map(d => d.ym), datasets: [{ label: 'Dywidendy netto (zł)', data: state.dividendsMonthly.map(d => d.val), backgroundColor: '#10B981', borderRadius: 5 }] },
+            options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { grid: { display: false }, ticks: { color: cc.text, font: { size: 9 } } }, y: { grid: { color: cc.grid }, ticks: { color: cc.text } } } }
+          });
+        }
         const maxP = state.dividendPayers[0]?.val || 1;
         document.getElementById('div-payers-list').innerHTML = state.dividendPayers.length ? state.dividendPayers.map(p => `
           <div><div class="flex justify-between text-xs mb-1"><span class="font-semibold">${p.name}</span><span class="font-bold text-emerald-500 tabular-nums">${fmtPLN(p.val)}</span></div><div class="h-1.5 rounded-full bg-slate-100 dark:bg-[#0B1120] overflow-hidden"><div class="h-full bg-emerald-500" style="width:${(p.val / maxP) * 100}%"></div></div></div>
@@ -2004,8 +2377,8 @@
       const s = computeSummary();
       document.getElementById('btn-av-merged').className = `px-3 py-1 rounded-lg text-xs font-bold ${assetView === 'merged' ? 'bg-blue-600 text-white' : 'text-slate-500'}`;
       document.getElementById('btn-av-accounts').className = `px-3 py-1 rounded-lg text-xs font-bold ${assetView === 'accounts' ? 'bg-blue-600 text-white' : 'text-slate-500'}`;
-      const filters = ['ALL', 'IKE', 'OKI', 'PLN', 'USD', 'ETF', 'ETC', 'ETN'];
-      document.getElementById('asset-filter-bar').innerHTML = filters.map(f => `<button onclick="setAssetFilter('${f}')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-semibold whitespace-nowrap ${assetFilter === f ? 'bg-blue-600 text-white' : 'bg-white dark:bg-[#111827] text-slate-500 border border-slate-200 dark:border-slate-800'}">${f === 'ALL' ? 'Wszystkie' : f}</button>`).join('');
+      const filters = ['ALL', 'IKE', 'OKI', 'PLN', 'USD', 'ETF', 'ETC/ETN'];
+      document.getElementById('asset-filter-bar').innerHTML = filters.map(f => `<button onclick="setAssetFilter('${f}')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-semibold whitespace-nowrap ${assetFilter === f ? 'bg-blue-600 text-white' : 'bg-white dark:bg-[#111827] text-slate-500 border border-slate-200 dark:border-[#1E293B]'}">${f === 'ALL' ? 'Wszystkie' : f}</button>`).join('');
 
       let list = assetView === 'merged' ? getMergedPositions() : state.positions.map(p => ({ ...p, accounts: [p.account], ...calcPos(p) }));
       const q = (document.getElementById('asset-search').value || '').toLowerCase();
@@ -2013,8 +2386,7 @@
         if (q && !it.name.toLowerCase().includes(q) && !it.ticker.toLowerCase().includes(q)) return false;
         if (['IKE', 'OKI', 'PLN', 'USD'].includes(assetFilter) && !it.accounts.includes(assetFilter)) return false;
         if (assetFilter === 'ETF' && it.type !== 'ETF') return false;
-        if (assetFilter === 'ETC' && it.type !== 'ETC') return false;
-        if (assetFilter === 'ETN' && !['ETN', 'ETP'].includes(it.type)) return false;
+        if (assetFilter === 'ETC/ETN' && !['ETC', 'ETN', 'ETP'].includes(it.type)) return false;
         return true;
       });
 
@@ -2032,16 +2404,17 @@
         const pct = s.totalWealth > 0 ? (it.valPLN / s.totalWealth) * 100 : 0;
         const over = it.type === 'STOCK' && pct > state.globalMaxWeight;
         const oki0 = it.accounts.includes('OKI') && !it.ticker.endsWith('.PL');
+        const isEtx = ['ETC', 'ETN', 'ETP'].includes(it.type);
         const cid = assetView === 'accounts' ? it.id : it.rawIds[0];
-        const sym = it.curr === 'PLN' ? 'zł' : (it.curr === 'EUR' ? '€' : '$');
+        const sym = it.curr === 'PLN' ? 'zł' : (it.curr === 'EUR' ? '€' : (it.curr === 'GBP' ? '£' : (it.curr === 'DKK' ? 'kr' : '$')));
         return `
-          <div onclick="openAssetModal('${cid}')" class="rounded-2xl p-3.5 bg-white dark:bg-[#111827] border ${over ? 'border-amber-500/50' : 'border-slate-200 dark:border-slate-800'} hover:border-blue-500/60 cursor-pointer shadow-sm">
+          <div onclick="openAssetModal('${cid}')" class="rounded-2xl p-3.5 bg-white dark:bg-[#111827] border ${over ? 'border-amber-500/50' : 'border-slate-200 dark:border-[#1E293B]'} hover:border-blue-500/60 cursor-pointer shadow-sm">
             <div class="flex justify-between items-start gap-2">
               <div>
                 <div class="flex items-center gap-1 flex-wrap">
                   <span class="px-1.5 py-0.5 rounded text-[10px] font-extrabold bg-blue-500/15 text-blue-500">${it.ticker}</span>
+                  ${isEtx ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-extrabold bg-amber-500/15 text-amber-500">${it.type}</span>` : ''}
                   ${it.accounts.map(a => `<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-500">${a}</span>`).join('')}
-                  ${['ETC', 'ETN', 'ETP'].includes(it.type) ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-500/15 text-amber-500">${it.type}</span>` : ''}
                   ${it.thesis ? `<span title="Teza inwestycyjna">📝</span>` : ''}
                   ${over ? `<span title="Przekracza limit ${state.globalMaxWeight}%">⚠️</span>` : ''}
                 </div>
@@ -2053,14 +2426,14 @@
                 <p class="text-xs font-bold ${it.pnlPLN >= 0 ? 'text-emerald-500' : 'text-rose-500'}">${fmtPLN(it.pnlPLN, true)} (${fmtPct(it.pnlPct, true, 1)})</p>
               </div>
             </div>
-            <div class="mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 flex justify-between text-[11px] text-slate-500 tabular-nums">
+            <div class="mt-2 pt-2 border-t border-slate-100 dark:border-[#1E293B] flex justify-between text-[11px] text-slate-500 tabular-nums">
               <span>Ilość: ${fmtNum(it.vol, it.vol % 1 === 0 ? 0 : 4)}</span>
               <span>Śr: ${fmtNum(it.avg, 2)} ${sym}</span>
               <span>Kurs: <strong class="text-slate-700 dark:text-slate-200">${fmtNum(it.currentPrice, 2)} ${sym}</strong></span>
               <span>${fmtPct(pct, false, 1)}</span>
             </div>
           </div>`;
-      }).join('') : `<div class="md:col-span-2 p-8 text-center rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 text-xs text-slate-400">Brak pozycji. Wgraj raporty XTB w Ustawieniach ⚙️ lub dodaj ręcznie.</div>`;
+      }).join('') : `<div class="md:col-span-2 p-8 text-center rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] text-xs text-slate-400">Brak pozycji. Wgraj raporty XTB w Ustawieniach ⚙️ lub dodaj ręcznie.</div>`;
     }
 
     function renderBondsSec() {
@@ -2069,7 +2442,7 @@
         { l: 'Wartość obligacji', v: fmtPLN(s.bondsVal), c: '' },
         { l: 'Odsetki brutto', v: fmtPLN(s.bondsGross, true), c: 'text-emerald-500' },
         { l: 'Odsetki netto', v: fmtPLN(s.bondsNet, true), c: 'text-emerald-500' }
-      ].map(x => `<div class="rounded-2xl p-3 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800"><p class="text-[10px] text-slate-500">${x.l}</p><p class="text-sm font-extrabold ${x.c} tabular-nums mt-0.5">${x.v}</p></div>`).join('');
+      ].map(x => `<div class="rounded-2xl p-3 bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B]"><p class="text-[10px] text-slate-500">${x.l}</p><p class="text-sm font-extrabold ${x.c} tabular-nums mt-0.5">${x.v}</p></div>`).join('');
 
       document.getElementById('inp-cash-bank').value = state.bankCashOutsideOKI;
       document.getElementById('inp-cash-oki-bank').value = state.okiBankCash;
@@ -2081,14 +2454,14 @@
       document.getElementById('bonds-grid').innerHTML = state.bonds.length ? state.bonds.map(b => {
         const c = calcBondValue(b);
         return `
-          <div onclick="openBondModal('${b.id}')" class="rounded-2xl p-3.5 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 hover:border-emerald-500/60 cursor-pointer flex justify-between items-center">
+          <div onclick="openBondModal('${b.id}')" class="rounded-2xl p-3.5 bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] hover:border-emerald-500/60 cursor-pointer flex justify-between items-center">
             <div>
               <div class="flex items-center gap-1.5"><span class="font-bold text-sm">${b.series}</span><span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-500/15 text-emerald-500">${b.type}</span><span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${c.isOki ? 'bg-cyan-500/15 text-cyan-500' : 'bg-slate-100 dark:bg-slate-800 text-slate-500'}">${c.isOki ? 'OKI PKO (0%)' : 'Zwykłe'}</span></div>
               <p class="text-[11px] text-slate-500 mt-0.5">${b.qty} szt. (${fmtShort(c.nom)}) • ${b.rate}% • Zakup: ${b.buyDate}</p>
             </div>
             <div class="text-right tabular-nums"><p class="font-bold text-sm">${fmtPLN(c.val)}</p><p class="text-xs font-semibold text-emerald-500">${fmtPLN(c.net, true)} netto</p></div>
           </div>`;
-      }).join('') : `<div class="md:col-span-2 p-6 text-center rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 text-xs text-slate-400">Brak obligacji skarbowych. Kliknij <strong>+ Dodaj serię</strong>.</div>`;
+      }).join('') : `<div class="md:col-span-2 p-6 text-center rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] text-xs text-slate-400">Brak obligacji skarbowych. Kliknij <strong>+ Dodaj serię</strong>.</div>`;
     }
 
     function saveCashInputs() {
@@ -2123,7 +2496,7 @@
       document.getElementById('limits-cards-grid').innerHTML = cards.map(c => {
         const pct = Math.min((c.used / c.max) * 100, 100);
         return `
-          <div class="rounded-2xl p-4 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 space-y-2">
+          <div class="rounded-2xl p-4 bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] space-y-2">
             <div class="flex justify-between"><div><h4 class="font-bold text-xs sm:text-sm">${c.title}</h4><p class="text-[10px] text-slate-500">${c.desc}</p></div><span class="text-xs font-extrabold tabular-nums">${fmtPct(pct, false, 1)}</span></div>
             <div class="h-2 rounded-full bg-slate-100 dark:bg-[#0B1120] overflow-hidden"><div class="h-full ${c.color}" style="width:${pct}%"></div></div>
             <div class="flex justify-between text-[11px] tabular-nums"><span class="font-bold">${fmtShort(c.used)} / ${fmtShort(c.max)}</span><span class="text-slate-500">Wolne: ${fmtShort(Math.max(c.max - c.used, 0))}</span></div>
@@ -2178,14 +2551,16 @@
         { l: 'Za 10 lat (nom. / real.)', v: `${fmtShort(nom[10])} / ${fmtShort(real[10])}`, c: 'text-emerald-500' },
         { l: 'Czas do 1 mln zł', v: milM !== null ? `~${fmtNum(milM / 12, 1)} lat` : '> 10 lat', c: 'text-indigo-500' },
         { l: 'Dochód 4% (real.)', v: fmtShort(passive) + '/m', c: 'text-amber-500' }
-      ].map(k => `<div class="p-2.5 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-800"><p class="text-[10px] text-slate-500">${k.l}</p><p class="text-xs sm:text-sm font-extrabold ${k.c} tabular-nums mt-0.5">${k.v}</p></div>`).join('');
+      ].map(k => `<div class="p-2.5 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-[#1E293B]"><p class="text-[10px] text-slate-500">${k.l}</p><p class="text-xs sm:text-sm font-extrabold ${k.c} tabular-nums mt-0.5">${k.v}</p></div>`).join('');
 
       const cc = getChartColors();
       destroyChart('sim');
-      charts.sim = new Chart(document.getElementById('chart-sim').getContext('2d'), {
-        type: 'line', data: { labels, datasets: [{ label: 'Nominalnie', data: nom, borderColor: '#3B82F6', backgroundColor: 'rgba(59,130,246,0.12)', fill: true, tension: 0.3, borderWidth: 2.5 }, { label: 'Realnie', data: real, borderColor: '#10B981', borderDash: [5, 5], tension: 0.3, borderWidth: 2 }, { label: 'Kapitał', data: cap, borderColor: '#64748B', borderDash: [2, 3], tension: 0.1, borderWidth: 1.5 }] },
-        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: cc.text, boxWidth: 10, font: { size: 10 } } } }, scales: { x: { grid: { display: false }, ticks: { color: cc.text } }, y: { grid: { color: cc.grid }, ticks: { color: cc.text, callback: v => (v / 1000) + 'k' } } } }
-      });
+      if (typeof Chart !== 'undefined') {
+        charts.sim = new Chart(document.getElementById('chart-sim').getContext('2d'), {
+          type: 'line', data: { labels, datasets: [{ label: 'Nominalnie', data: nom, borderColor: '#3B82F6', backgroundColor: 'rgba(59,130,246,0.12)', fill: true, tension: 0.3, borderWidth: 2.5 }, { label: 'Realnie', data: real, borderColor: '#10B981', borderDash: [5, 5], tension: 0.3, borderWidth: 2 }, { label: 'Kapitał', data: cap, borderColor: '#64748B', borderDash: [2, 3], tension: 0.1, borderWidth: 1.5 }] },
+          options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: cc.text, boxWidth: 10, font: { size: 10 } } } }, scales: { x: { grid: { display: false }, ticks: { color: cc.text } }, y: { grid: { color: cc.grid }, ticks: { color: cc.text, callback: v => (v / 1000) + 'k' } } } }
+        });
+      }
     }
 
     // ==================== TAB 5: NEWSY AI ✨ ====================
@@ -2210,7 +2585,7 @@
       const basePills = [{ k: 'ALL', l: 'Wszystkie' }, { k: 'NEG', l: '🔥 Ryzyko' }, { k: 'POS', l: '🟢 Pozytywne' }, ...uniq.map(t => ({ k: t, l: t.split('.')[0] }))];
       document.getElementById('news-filter-bar').innerHTML = basePills.map(p => `
         <button onclick="setNewsFilter('${p.k}')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-semibold whitespace-nowrap transition ${
-          newsFilter === p.k ? 'bg-violet-600 text-white' : 'bg-white dark:bg-[#111827] text-slate-500 border border-slate-200 dark:border-slate-800'
+          newsFilter === p.k ? 'bg-violet-600 text-white' : 'bg-white dark:bg-[#111827] text-slate-500 border border-slate-200 dark:border-[#1E293B]'
         }">${p.l}</button>
       `).join('');
 
@@ -2225,7 +2600,7 @@
         const scColor = n.score >= 7 ? 'bg-emerald-500/15 text-emerald-500 border-emerald-500/30' : (n.score <= 3 ? 'bg-rose-500/15 text-rose-500 border-rose-500/30' : 'bg-blue-500/15 text-blue-400 border-blue-500/30');
         const sentLbl = n.sentiment === 'POS' ? 'Pozytywny' : (n.sentiment === 'NEG' ? 'Ryzyko' : 'Neutralny');
         return `
-          <article class="rounded-2xl p-4 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 shadow-sm space-y-2.5">
+          <article class="rounded-2xl p-4 bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] shadow-sm space-y-2.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex items-center gap-1.5 flex-wrap">
                 <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-blue-500/15 text-blue-500">${n.ticker}</span>
@@ -2248,15 +2623,16 @@
               </div>
             `}
           </article>`;
-      }).join('') : `<div class="p-8 text-center rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 text-xs text-slate-400">Brak newsów w tym filtrze. Kliknij <strong>Pobierz świeże newsy</strong> powyżej.</div>`;
+      }).join('') : `<div class="p-8 text-center rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] text-xs text-slate-400">Brak newsów w tym filtrze. Kliknij <strong>Pobierz świeże newsy</strong> powyżej.</div>`;
     }
 
     async function callGeminiAPI(prompt, schema = null) {
       const apiKey = (state.geminiKey || '').trim();
+      if (!apiKey) return null;
       const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
       const payload = { contents: [{ parts: [{ text: prompt }] }], systemInstruction: { parts: [{ text: 'Jesteś zwięzłym, profesjonalnym analitykiem giełdowym GPW i USA. Odpowiadaj po polsku.' }] } };
       if (schema) payload.generationConfig = { responseMimeType: 'application/json', responseSchema: schema };
-      const delays = [1000, 2000, 4000];
+      const delays = [1000, 2000];
       for (let i = 0; i <= delays.length; i++) {
         try {
           const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
@@ -2318,11 +2694,11 @@
     }
 
     // --- SETTINGS & MODALS CRUD ---
-    function openSettingsDrawer() { syncSettingsInputs(); document.getElementById('settings-drawer').classList.remove('hidden'); lucide.createIcons(); }
+    function openSettingsDrawer() { syncSettingsInputs(); document.getElementById('settings-drawer').classList.remove('hidden'); safeIcons(); }
     function syncSettingsInputs() {
       const d = state.theme === 'dark';
-      document.getElementById('btn-th-dark').className = `py-2.5 rounded-xl border-2 font-bold ${d ? 'border-blue-500 bg-blue-500/10' : 'border-slate-200 dark:border-slate-800'}`;
-      document.getElementById('btn-th-light').className = `py-2.5 rounded-xl border-2 font-bold ${!d ? 'border-blue-500 bg-blue-500/10' : 'border-slate-200 dark:border-slate-800'}`;
+      document.getElementById('btn-th-dark').className = `py-2.5 rounded-xl border-2 font-bold ${d ? 'border-blue-500 bg-blue-500/10' : 'border-slate-200 dark:border-[#1E293B]'}`;
+      document.getElementById('btn-th-light').className = `py-2.5 rounded-xl border-2 font-bold ${!d ? 'border-blue-500 bg-blue-500/10' : 'border-slate-200 dark:border-[#1E293B]'}`;
       document.getElementById('set-global-limit').value = state.globalMaxWeight;
       document.getElementById('set-limit-lbl').textContent = state.globalMaxWeight + '%';
       document.getElementById('set-worker-url').value = state.workerUrl || DEFAULT_WORKER_URL;
@@ -2336,7 +2712,14 @@
       document.getElementById('set-worker-url').value = state.workerUrl;
       saveState(); showToast('Zapisano ustawienia Workera i AI!');
     }
-    function copyWorkerCode() { const ta = document.createElement('textarea'); ta.value = document.getElementById('worker-code-pre').textContent; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); showToast('Skopiowano kod worker.js (v4.5)!'); }
+    function copyWorkerCode() {
+      const ta = document.createElement('textarea');
+      ta.value = document.getElementById('worker-code-pre').textContent;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast('Skopiowano kod worker.js (v4.5.1)!'); } catch (e) { showToast('Nie udało się skopiować.'); }
+      document.body.removeChild(ta);
+    }
 
     function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
     function checkOkiWarn() { const a = document.getElementById('am-acc').value, t = (document.getElementById('am-ticker').value || '').trim().toUpperCase(); document.getElementById('am-oki-warn').classList.toggle('hidden', !(a === 'OKI' && t && !t.endsWith('.PL'))); }
@@ -2427,16 +2810,24 @@
     function openResetModal() { document.getElementById('reset-modal').classList.remove('hidden'); }
     function confirmCleanReset() { state = createEmptyState(); saveState(); closeModal('reset-modal'); closeModal('settings-drawer'); switchTab('pulpit'); showToast('Wyczyszczono dane (Worker URL zachowany)'); }
 
-    // --- Boot ---
-    window.onload = () => {
-      const svgIcon = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180"><rect width="180" height="180" rx="40" fill="#2563EB"/><path d="M40 120 L78 82 L106 102 L144 54" stroke="white" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>');
-      document.getElementById('ios-icon').setAttribute('href', svgIcon);
-      const manifest = { name: 'MójPortfel 4.5', short_name: 'MójPortfel', start_url: '.', display: 'standalone', background_color: '#0B1120', theme_color: '#0B1120', icons: [{ src: svgIcon, sizes: '192x192', type: 'image/svg+xml' }] };
-      document.getElementById('pwa-manifest').setAttribute('href', 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifest)));
+    // --- Boot (Instant Preview Safe) ---
+    function initApp() {
+      try {
+        const svgIcon = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180"><rect width="180" height="180" rx="40" fill="#2563EB"/><path d="M40 120 L78 82 L106 102 L144 54" stroke="white" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+        const iosIconEl = document.getElementById('ios-icon');
+        if (iosIconEl) iosIconEl.setAttribute('href', svgIcon);
+        const manifest = { name: 'MójPortfel 4.5', short_name: 'MójPortfel', start_url: '.', display: 'standalone', background_color: '#0B1120', theme_color: '#0B1120', icons: [{ src: svgIcon, sizes: '192x192', type: 'image/svg+xml' }] };
+        const manEl = document.getElementById('pwa-manifest');
+        if (manEl) manEl.setAttribute('href', 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifest)));
+      } catch (e) {}
+
       document.documentElement.classList.toggle('dark', state.theme !== 'light');
       switchTab('pulpit');
       if (state.positions.length > 0) refreshAllLive(false);
-    };
+    }
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initApp);
+    else initApp();
   </script>
 </body>
 </html>
