@@ -994,8 +994,8 @@
         usdPln: 4.1349,
         eurPln: 4.30,
         gbpPln: 5.05,
-        dkkPln: 0.58,
-        chfPln: 4.65,
+        dkkPln: 0.57,
+        chfPln: 4.60,
         sekPln: 0.39,
         nokPln: 0.38,
         lastSyncText: 'Stan: gotowy',
@@ -1026,6 +1026,13 @@
         divPayersByAcc: {},
         accFlowsByMonth: {},
         accIncByMonth: {},
+        histFxUsd: {},
+        xtbRawOps: {},
+        xtbAccFlows: {},
+        xtbClosedByAccMonth: {},
+        xtbIncByAccMonth: {},
+        xtbDivByAcc: {},
+        xtbTransferStats: { crossPairs: 0, samePairs: 0, extPln: 0, extUsd: 0 },
         lastHistDiag: '',
         history: [],
         dividendsMonthly: [],
@@ -1048,6 +1055,13 @@
             if (!merged.divPayersByAcc) merged.divPayersByAcc = {};
             if (!merged.accFlowsByMonth) merged.accFlowsByMonth = {};
             if (!merged.accIncByMonth) merged.accIncByMonth = {};
+            if (!merged.histFxUsd) merged.histFxUsd = {};
+            if (!merged.xtbRawOps) merged.xtbRawOps = {};
+            if (!merged.xtbAccFlows) merged.xtbAccFlows = {};
+            if (!merged.xtbClosedByAccMonth) merged.xtbClosedByAccMonth = {};
+            if (!merged.xtbIncByAccMonth) merged.xtbIncByAccMonth = {};
+            if (!merged.xtbDivByAcc) merged.xtbDivByAcc = {};
+            if (!merged.xtbTransferStats) merged.xtbTransferStats = { crossPairs: 0, samePairs: 0, extPln: 0, extUsd: 0 };
             if (!Array.isArray(merged.usdExtDeposits)) merged.usdExtDeposits = [];
             if (Array.isArray(merged.positions)) {
               merged.positions = merged.positions.map(p => ({
@@ -1298,6 +1312,178 @@
       };
     }
 
+    // ==================== HISTORICAL USD/PLN FX (myfund.pl style) ====================
+    async function fetchHistoricalUsdFxRates(minDateStr, workerUrl) {
+      if (!state.histFxUsd) state.histFxUsd = {};
+      const startStr = (minDateStr && /^\d{4}-\d{2}-\d{2}$/.test(minDateStr)) ? minDateStr : '2025-01-01';
+      const todayStr = new Date().toISOString().slice(0, 10);
+
+      // 1. Official daily Table A mid rates from NBP API in max 360-day chunks
+      try {
+        let curMs = Date.parse(startStr + 'T00:00:00Z');
+        const endMs = Date.parse(todayStr + 'T00:00:00Z');
+        const chunkMs = 360 * 86400000;
+        while (!isNaN(curMs) && curMs <= endMs) {
+          const chunkEndMs = Math.min(endMs, curMs + chunkMs);
+          const sDate = new Date(curMs).toISOString().slice(0, 10);
+          const eDate = new Date(chunkEndMs).toISOString().slice(0, 10);
+          try {
+            const r = await fetch(`https://api.nbp.pl/api/exchangerates/rates/a/usd/${sDate}/${eDate}/?format=json`);
+            if (r.ok) {
+              const j = await r.json();
+              (j?.rates || []).forEach(rt => {
+                if (rt?.effectiveDate && rt?.mid > 0) state.histFxUsd[rt.effectiveDate] = Number(rt.mid);
+              });
+            }
+          } catch (e) {}
+          curMs = chunkEndMs + 86400000;
+        }
+      } catch (e) {}
+
+      // 2. Monthly fallback rates from Cloudflare Worker (supports both legacy and v4.5.1 { c, d } format)
+      try {
+        const cleanUrl = (workerUrl || state.workerUrl || DEFAULT_WORKER_URL).trim().replace(/\/+$/, '');
+        const r = await fetch(`${cleanUrl}/?history=USDPLN=X&months=24`);
+        if (r.ok) {
+          const j = await r.json();
+          const raw = j?.history?.['USDPLN=X'];
+          const map = (raw && raw.d && typeof raw.d === 'object') ? raw.d : (raw && typeof raw === 'object' ? raw : {});
+          Object.entries(map).forEach(([k, v]) => {
+            const n = Number(v);
+            if (!isNaN(n) && n > 0 && /^\d{4}-\d{2}$/.test(k)) state.histFxUsd[k] = n;
+          });
+        }
+      } catch (e) {}
+    }
+
+    function lookupHistUsdPln(dateStr) {
+      const cache = state.histFxUsd || {};
+      if (!dateStr || typeof dateStr !== 'string') return { rate: state.usdPln || 4.1349, src: 'live' };
+      const d = dateStr.slice(0, 10);
+      if (cache[d] > 0) return { rate: cache[d], src: 'nbp-day' };
+
+      // Nearest preceding daily NBP key within 10 days (weekends / holidays)
+      const targetMs = Date.parse(d + 'T00:00:00Z');
+      const dayKeys = Object.keys(cache).filter(k => /^\d{4}-\d{2}-\d{2}$/.test(k) && cache[k] > 0).sort();
+      if (!isNaN(targetMs)) {
+        for (let i = dayKeys.length - 1; i >= 0; i--) {
+          if (dayKeys[i] <= d) {
+            const diffDays = (targetMs - Date.parse(dayKeys[i] + 'T00:00:00Z')) / 86400000;
+            if (diffDays >= 0 && diffDays <= 10) return { rate: cache[dayKeys[i]], src: 'nbp-day' };
+            break;
+          }
+        }
+      }
+
+      const ym = d.slice(0, 7);
+      if (cache[ym] > 0) return { rate: cache[ym], src: 'month' };
+
+      const allKeys = Object.keys(cache).filter(k => cache[k] > 0).sort();
+      let best = null;
+      for (const k of allKeys) { if (k <= d) best = cache[k]; }
+      if (best != null) return { rate: best, src: 'nearest' };
+
+      return { rate: state.usdPln || 4.1349, src: 'live' };
+    }
+
+    // ==================== 2-PASS eWALLET PAIRING & EXTERNAL CASHFLOWS ====================
+    function recomputeExternalCashflows() {
+      const rawByAcc = state.xtbRawOps || {};
+      const deps = [], wds = [];
+      Object.values(rawByAcc).forEach(arr => {
+        if (!Array.isArray(arr)) return;
+        arr.forEach(op => {
+          const item = { ...op, used: false };
+          if (op.ty === 'Deposit' && op.amt > 0) deps.push(item);
+          else if (op.ty === 'Withdrawal' && op.amt < 0) wds.push(item);
+        });
+      });
+
+      const WINDOW_MS = 15 * 60 * 1000;
+      let crossPairs = 0, samePairs = 0;
+
+      // Pass 1: Cross-account eWallet internal conversions (PLN <-> USD)
+      wds.forEach(w => {
+        if (w.used || !String(w.cmt || '').toLowerCase().includes('ewallet')) return;
+        let best = null, bestDiff = Infinity;
+        deps.forEach(d => {
+          if (d.used || d.acc === w.acc || d.curr === w.curr) return;
+          if (!String(d.cmt || '').toLowerCase().includes('ewallet')) return;
+          if (!Number.isFinite(d.ms) || !Number.isFinite(w.ms)) return;
+          const diff = Math.abs(d.ms - w.ms);
+          if (diff > WINDOW_MS) return;
+          const impliedFx = (w.curr === 'PLN' && d.curr === 'USD') ? (Math.abs(w.amt) / d.amt) : (d.amt / Math.abs(w.amt));
+          if (impliedFx < 2.5 || impliedFx > 6.0) return;
+          if (diff < bestDiff) { bestDiff = diff; best = d; }
+        });
+        if (best) { w.used = true; best.used = true; crossPairs++; }
+      });
+
+      // Pass 2: Same-account eWallet roundtrips
+      wds.forEach(w => {
+        if (w.used || !String(w.cmt || '').toLowerCase().includes('ewallet')) return;
+        let best = null, bestDiff = Infinity;
+        deps.forEach(d => {
+          if (d.used || d.acc !== w.acc) return;
+          if (!String(d.cmt || '').toLowerCase().includes('ewallet')) return;
+          if (!Number.isFinite(d.ms) || !Number.isFinite(w.ms)) return;
+          const diff = Math.abs(d.ms - w.ms);
+          if (diff > WINDOW_MS || Math.abs(d.amt + w.amt) >= 0.02) return;
+          if (diff < bestDiff) { bestDiff = diff; best = d; }
+        });
+        if (best) { w.used = true; best.used = true; samePairs++; }
+      });
+
+      // Remaining unmatched entries = TRUE external cashflows (PLN + USD converted at deposit-date historical FX)
+      const extFlows = [];
+      let extPln = 0, extUsd = 0;
+      [...deps, ...wds].forEach(it => {
+        if (it.used || !it.d) return;
+        if (it.curr === 'USD') {
+          const { rate, src } = lookupHistUsdPln(it.d);
+          extUsd += it.amt;
+          extFlows.push({ d: it.d, a: Number((it.amt * rate).toFixed(2)), aOrig: it.amt, curr: 'USD', fxRate: Number(rate.toFixed(4)), fxSrc: src });
+        } else {
+          extPln += it.amt;
+          extFlows.push({ d: it.d, a: Number(it.amt.toFixed(2)), aOrig: it.amt, curr: 'PLN', fxRate: 1, fxSrc: 'pln' });
+        }
+      });
+
+      extFlows.sort((a, b) => a.d.localeCompare(b.d));
+      state.xtbCashflows = extFlows;
+      state.totalXtbExternalDeposits = Number(extFlows.reduce((s, x) => s + x.a, 0).toFixed(2));
+      state.xtbTransferStats = { crossPairs, samePairs, extPln: Number(extPln.toFixed(2)), extUsd: Number(extUsd.toFixed(2)) };
+    }
+
+    function recomputeDividendsFromAccounts() {
+      const dmMap = {}, dpMap = {};
+      const byAcc = state.xtbDivByAcc || {};
+      const accs = Object.keys(byAcc);
+      if (accs.length > 0) {
+        accs.forEach(acc => {
+          const arr = Array.isArray(byAcc[acc]) ? byAcc[acc] : [];
+          arr.forEach(item => {
+            const mul = item.curr === 'USD' ? (state.usdPln || 4.1349) : 1;
+            if (item.ym) dmMap[item.ym] = (dmMap[item.ym] || 0) + item.amt * mul;
+            const sym = item.sym || 'Inne';
+            dpMap[sym] = (dpMap[sym] || 0) + item.amt * mul;
+          });
+        });
+      } else {
+        Object.entries(state.divMonthlyByAcc || {}).forEach(([acc, mObj]) => {
+          const mul = acc === 'USD' ? (state.usdPln || 4.1349) : 1;
+          Object.entries(mObj || {}).forEach(([ym, val]) => { dmMap[ym] = (dmMap[ym] || 0) + val * mul; });
+        });
+        Object.entries(state.divPayersByAcc || {}).forEach(([acc, pObj]) => {
+          const mul = acc === 'USD' ? (state.usdPln || 4.1349) : 1;
+          Object.entries(pObj || {}).forEach(([name, val]) => { dpMap[name] = (dpMap[name] || 0) + val * mul; });
+        });
+      }
+      state.divMonthlyMap = dmMap;
+      state.dividendsMonthly = Object.entries(dmMap).map(([ym, val]) => ({ ym, val: Number(val.toFixed(2)) })).sort((a, b) => a.ym.localeCompare(b.ym));
+      state.dividendPayers = Object.entries(dpMap).map(([name, val]) => ({ name, val: Number(val.toFixed(2)) })).filter(x => x.val > 0).sort((a, b) => b.val - a.val).slice(0, 10);
+    }
+
     // ==================== LIVE REFRESH: NBP + WORKER PRICES + NEWS ====================
     async function fetchNbpOnly(notify = false) {
       try {
@@ -1458,14 +1644,25 @@
     }
 
     // ==================== XTB .XLSX PARSER (v4.5.1) ====================
-    function parseExcelDate(val) {
-      if (val instanceof Date && !isNaN(val.getTime())) return val.toISOString().slice(0, 10);
-      if (typeof val === 'number') return new Date((val - 25569) * 86400000).toISOString().slice(0, 10);
+    function parseExcelMs(val) {
+      if (val instanceof Date && !isNaN(val.getTime())) return val.getTime();
+      if (typeof val === 'number') return Math.round((val - 25569) * 86400000);
       const s = String(val || '').trim();
-      if (/^\d{4}-\d{2}-\d{2}/.test(s)) return s.slice(0, 10);
-      if (/^\d{2}\.\d{2}\.\d{4}/.test(s)) return `${s.slice(6, 10)}-${s.slice(3, 5)}-${s.slice(0, 2)}`;
-      if (/^\d{2}\/\d{2}\/\d{4}/.test(s)) return `${s.slice(6, 10)}-${s.slice(3, 5)}-${s.slice(0, 2)}`;
-      return '';
+      if (!s) return NaN;
+      let m = s.match(/^(\d{4}-\d{2}-\d{2})[ T](\d{2}:\d{2}:\d{2})(?:\.(\d+))?/);
+      if (m) {
+        const msPart = m[3] ? ('.' + m[3].slice(0, 3).padEnd(3, '0')) : '';
+        return Date.parse(`${m[1]}T${m[2]}${msPart}Z`);
+      }
+      if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return Date.parse(s + 'T00:00:00Z');
+      m = s.match(/^(\d{2})[./](\d{2})[./](\d{4})(?:[ T](\d{2}:\d{2}:\d{2}))?/);
+      if (m) return Date.parse(`${m[3]}-${m[2]}-${m[1]}T${m[4] || '00:00:00'}Z`);
+      return NaN;
+    }
+
+    function parseExcelDate(val) {
+      const ms = parseExcelMs(val);
+      return Number.isFinite(ms) ? new Date(ms).toISOString().slice(0, 10) : '';
     }
 
     async function handleXtbUpload(e) {
@@ -1638,6 +1835,7 @@
 
           // 3. Cash Operations
           const cashS = wb.SheetNames.find(n => n.toLowerCase().includes('cash'));
+          const rawOps = [], divOps = [];
           if (cashS) {
             const rows = XLSX.utils.sheet_to_json(wb.Sheets[cashS], { header: 1, defval: '' });
             const hIdx = rows.findIndex(r => r.some(c => String(c).toLowerCase() === 'type') && r.some(c => String(c).toLowerCase() === 'amount'));
@@ -1649,6 +1847,7 @@
               const iSym = h.findIndex(c => c.includes('ticker') || c.includes('symbol'));
               const iInst = h.findIndex(c => c.includes('instrument'));
               const iCom = h.findIndex(c => c.includes('comment'));
+              const accCurr = acc === 'USD' ? 'USD' : 'PLN';
               let sum = 0;
 
               for (let i = hIdx + 1; i < rows.length; i++) {
@@ -1656,9 +1855,14 @@
                 if (ty.toLowerCase() === 'total' && !isNaN(amt)) { cashBal = amt; continue; }
                 if (isNaN(amt)) continue;
                 sum += amt;
-                const dStr = parseExcelDate(r[iTm]);
+                const ms = iTm > -1 ? parseExcelMs(r[iTm]) : NaN;
+                const dStr = Number.isFinite(ms) ? new Date(ms).toISOString().slice(0, 10) : '';
                 const ym = dStr ? dStr.slice(0, 7) : '';
-                const cmt = iCom > -1 ? String(r[iCom] || '').toLowerCase() : '';
+                const cmt = iCom > -1 ? String(r[iCom] || '').trim() : '';
+
+                if (ty === 'Deposit' || ty === 'Withdrawal') {
+                  rawOps.push({ acc, ty, d: dStr, ms, amt, curr: accCurr, cmt });
+                }
 
                 if (ym && (ty === 'Deposit' || ty === 'Withdrawal' || ty === 'Transfer' || ty === 'IKE deposit')) {
                   flowsMonthly[ym] = (flowsMonthly[ym] || 0) + amt;
@@ -1672,16 +1876,13 @@
                   }
                   const sym = (iSym > -1 && r[iSym] ? String(r[iSym]).trim() : '') || (iInst > -1 && r[iInst] ? String(r[iInst]).trim() : '') || 'Inne';
                   divPayers[sym] = (divPayers[sym] || 0) + amt;
+                  divOps.push({ ym, sym, amt, curr: accCurr });
                 } else if (ty === 'Free funds interest' || ty === 'Free funds interest tax' || ty === 'SEC fee') {
                   income += amt;
                   if (ym) incomeMonthly[ym] = (incomeMonthly[ym] || 0) + amt;
                 } else if (acc === 'IKE' && ty === 'IKE deposit' && amt > 0 && dStr) {
                   const yr = dStr.slice(0, 4);
                   ikeByYear[yr] = (ikeByYear[yr] || 0) + amt;
-                } else if (acc === 'PLN' && ty === 'Deposit' && amt > 0 && dStr && !cmt.includes('ewallet')) {
-                  plnExtDeposits.push({ d: dStr, a: amt });
-                } else if (acc === 'USD' && ty === 'Deposit' && amt > 0 && dStr && !cmt.includes('ewallet')) {
-                  usdExtDeposits.push({ d: dStr, a: amt });
                 }
               }
               if (cashBal === null) cashBal = sum;
@@ -1689,12 +1890,12 @@
           }
 
           pendingXtb.accounts[acc] = {
-            pos, realized, income, cashBal, lots,
-            flowsMonthly, closedMonthly, incomeMonthly, divMonthly, divPayers,
-            plnExtDeposits, usdExtDeposits, ikeByYear
+            pos, realized, income, cashBal, lots, rawOps, divOps,
+            flowsMonthly, closedMonthly, incomeMonthly, divMonthly, divPayers, ikeByYear
           };
           const etcEtnCount = pos.filter(x => x.type === 'ETC' || x.type === 'ETN' || x.type === 'ETP').length;
-          html += `<div><strong>${acc}</strong>: ${pos.length} pozycji${etcEtnCount > 0 ? ` (w tym ${etcEtnCount} ETC/ETN/ETP)` : ''} • Zreal.: ${fmtNum(realized, 2)} • Dyw./Ods.: ${fmtNum(income, 2)}</div>`;
+          const depCount = rawOps.filter(x => x.ty === 'Deposit' && x.amt > 0).length;
+          html += `<div><strong>${acc}</strong>: ${pos.length} pozycji${etcEtnCount > 0 ? ` (w tym ${etcEtnCount} ETC/ETN/ETP)` : ''} • Wpłat: ${depCount}${acc === 'USD' ? ' USD (kursy NBP/Worker)' : ''} • Zreal.: ${fmtNum(realized, 2)} • Dyw./Ods.: ${fmtNum(income, 2)}</div>`;
         } catch (err) { html += `<div class="text-rose-500">Błąd ${f.name}: ${err.message}</div>`; }
       }
 
@@ -1943,7 +2144,7 @@
     async function applyXtbUpload() {
       if (!pendingXtb) return;
       const btn = document.getElementById('btn-apply-xtb');
-      if (btn) { btn.disabled = true; btn.textContent = 'Przeliczam z cen archiwalnych...'; }
+      if (btn) { btn.disabled = true; btn.textContent = 'Pobieram kursy NBP i przeliczam...'; }
 
       const uploadedAccs = Object.keys(pendingXtb.accounts);
       let mergedLots = (state.xtbLots || []).filter(l => {
@@ -1961,23 +2162,19 @@
         state.incomeStats[acc] = Number(d.income.toFixed(2));
 
         mergedLots = mergedLots.concat(d.lots || []);
+        state.xtbRawOps[acc] = d.rawOps || [];
+        state.xtbAccFlows[acc] = d.flowsMonthly || {};
+        state.xtbClosedByAccMonth[acc] = d.closedMonthly || {};
+        state.xtbIncByAccMonth[acc] = d.incomeMonthly || {};
+        state.xtbDivByAcc[acc] = d.divOps || [];
+
+        // Keep legacy mirrors synchronized
         state.accFlowsByMonth[acc] = d.flowsMonthly || {};
         state.closedByMonthByAcc[acc] = d.closedMonthly || {};
         state.accIncByMonth[acc] = d.incomeMonthly || {};
         state.divMonthlyByAcc[acc] = d.divMonthly || {};
         state.divPayersByAcc[acc] = d.divPayers || {};
 
-        if (acc === 'PLN' && d.plnExtDeposits.length) {
-          const cfMap = {};
-          d.plnExtDeposits.forEach(x => { cfMap[x.d] = (cfMap[x.d] || 0) + x.a; });
-          state.xtbCashflows = Object.entries(cfMap).map(([dt, a]) => ({ d: dt, a: Number(a.toFixed(2)) })).sort((a, b) => a.d.localeCompare(b.d));
-          state.totalXtbExternalDeposits = state.xtbCashflows.reduce((s, x) => s + x.a, 0);
-        }
-        if (acc === 'USD') {
-          const uMap = {};
-          d.usdExtDeposits.forEach(x => { uMap[x.d] = (uMap[x.d] || 0) + x.a; });
-          state.usdExtDeposits = Object.entries(uMap).map(([dt, a]) => ({ d: dt, a: Number(a.toFixed(2)) })).sort((a, b) => a.d.localeCompare(b.d));
-        }
         if (Object.keys(d.ikeByYear || {}).length) {
           Object.entries(d.ikeByYear).forEach(([yr, v]) => { state.ikeDepositsByYear[yr] = Number(v.toFixed(2)); });
         }
@@ -1985,24 +2182,22 @@
 
       state.xtbLots = mergedLots;
 
-      // Rebuild aggregated dividend series across all accounts
-      const dmMap = {}, dpMap = {};
-      Object.entries(state.divMonthlyByAcc || {}).forEach(([acc, mObj]) => {
-        const mul = acc === 'USD' ? state.usdPln : 1;
-        Object.entries(mObj || {}).forEach(([ym, val]) => { dmMap[ym] = (dmMap[ym] || 0) + val * mul; });
-      });
-      Object.entries(state.divPayersByAcc || {}).forEach(([acc, pObj]) => {
-        const mul = acc === 'USD' ? state.usdPln : 1;
-        Object.entries(pObj || {}).forEach(([name, val]) => { dpMap[name] = (dpMap[name] || 0) + val * mul; });
-      });
-      state.divMonthlyMap = dmMap;
-      state.dividendsMonthly = Object.entries(dmMap).map(([ym, val]) => ({ ym, val: Number(val.toFixed(2)) })).sort((a, b) => a.ym.localeCompare(b.ym));
-      state.dividendPayers = Object.entries(dpMap).map(([name, val]) => ({ name, val: Number(val.toFixed(2)) })).filter(x => x.val > 0).sort((a, b) => b.val - a.val).slice(0, 10);
+      // Determine earliest deposit date across all saved accounts to load official daily NBP USD/PLN rates
+      const allDepDates = [];
+      Object.values(state.xtbRawOps || {}).forEach(arr => (arr || []).forEach(op => { if (op.d) allDepDates.push(op.d); }));
+      allDepDates.sort();
+      await fetchHistoricalUsdFxRates(allDepDates[0] || '2025-01-01', state.workerUrl);
+
+      recomputeExternalCashflows();
+      recomputeDividendsFromAccounts();
 
       state.lastSyncText = 'Stan: ' + new Date().toLocaleDateString('pl-PL');
       saveState();
 
-      await recalcHistoryFromWorker(true);
+      await recalcHistoryFromWorker(false);
+
+      const st = state.xtbTransferStats || { crossPairs: 0, samePairs: 0, extPln: 0, extUsd: 0 };
+      showToast(`Zastosowano • Zewn.: ${fmtShort(st.extPln)} + ${fmtNum(st.extUsd, 0)} $ (pary eWallet: ${st.crossPairs + st.samePairs})`);
 
       if (btn) { btn.disabled = false; btn.textContent = 'Zastosuj i przelicz z cen archiwalnych'; }
       cancelXtbUpload();
