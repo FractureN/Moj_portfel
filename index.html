@@ -806,7 +806,7 @@
         <div>
           <label class="text-slate-500">Kategoria</label>
           <select id="am-type" class="w-full mt-1 px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-700">
-            <option value="STOCK">STOCK</option><option value="ETF">ETF</option>
+            <option value="STOCK">STOCK</option><option value="ETF">ETF</option><option value="ETC">ETC</option><option value="ETN">ETN</option><option value="ETP">ETP</option>
           </select>
         </div>
         <div>
@@ -1091,7 +1091,7 @@
         const m = calcPos(p);
         unrealized += m.pnlPLN;
         accPos[p.account] = (accPos[p.account] || 0) + m.valPLN;
-        if (p.ticker.endsWith('.PL') && p.type !== 'ETF') byClass['Akcje GPW'] += m.valPLN;
+        if (p.ticker.endsWith('.PL') && p.type === 'STOCK') byClass['Akcje GPW'] += m.valPLN;
         else byClass['ETF / Akcje Zagr.'] += m.valPLN;
 
         if (p.curr === 'PLN') byCurr['PLN'] += m.valPLN;
@@ -1325,6 +1325,10 @@
           let realized = 0, income = 0, cashBal = null;
 
           // 1. Open Positions (extract real Current price + individual BUY lots with open dates)
+          const SPOT_CATS = ['STOCK', 'STC', 'ETF', 'ETC', 'ETN', 'ETP', 'REIT'];
+          const isSpotCat = (c) => SPOT_CATS.includes(c);
+          const resolveSpotType = (cat, tick) => cat === 'ETC' ? 'ETC' : (cat === 'ETN' ? 'ETN' : (cat === 'ETP' ? 'ETP' : ((cat.includes('ETF') || tick.endsWith('.UK')) ? 'ETF' : 'STOCK')));
+
           const openS = wb.SheetNames.find(n => n.toLowerCase().includes('open'));
           if (openS) {
             const rows = XLSX.utils.sheet_to_json(wb.Sheets[openS], { header: 1, defval: '' });
@@ -1344,25 +1348,26 @@
               const iNetPct = h.findIndex(c => c.includes('net profit %'));
 
               const lotPrices = {};
-              let ctxTick = '';
+              let ctxTick = '', ctxAllowed = true;
               for (let i = hIdx + 1; i < rows.length; i++) {
                 const r = rows[i];
                 const rt = String(r[iT > -1 ? iT : iN] || '').trim().toUpperCase();
                 const cat = iCat > -1 ? String(r[iCat] || '').trim().toUpperCase() : '';
                 const typ = iType > -1 ? String(r[iType] || '').trim().toUpperCase() : '';
-                if (rt && (cat === 'STOCK' || cat === 'ETF' || cat === 'STC')) ctxTick = rt;
+                if (cat) { ctxTick = rt; ctxAllowed = isSpotCat(cat); }
+                const lotTick = rt || ctxTick;
                 const cp = parseFloat(r[iCurr]);
                 if (!isNaN(cp) && cp > 0) {
                   if (rt) lotPrices[rt] = cp;
-                  if (typ === 'BUY' && ctxTick && !lotPrices[ctxTick]) lotPrices[ctxTick] = cp;
+                  if (typ === 'BUY' && lotTick && !lotPrices[lotTick]) lotPrices[lotTick] = cp;
                 }
                 // Capture individual BUY lot for monthly holdings reconstruction
-                if (typ === 'BUY' && ctxTick) {
+                if (typ === 'BUY' && lotTick && ctxAllowed) {
                   const lVol = parseFloat(r[iVol]), lOpen = parseFloat(r[iOpen]);
                   const lDate = iOpenTime > -1 ? parseExcelDate(r[iOpenTime]) : '';
                   if (!isNaN(lVol) && lVol > 0 && lDate) {
-                    const curr = ctxTick.endsWith('.PL') ? 'PLN' : ((ctxTick.endsWith('.DE') || ctxTick.endsWith('.NL')) ? 'EUR' : 'USD');
-                    pendingXtb.lots.push({ ticker: ctxTick, vol: lVol, openPrice: lOpen || 0, openDate: lDate, closeDate: null, curr });
+                    const curr = lotTick.endsWith('.PL') ? 'PLN' : ((lotTick.endsWith('.DE') || lotTick.endsWith('.NL')) ? 'EUR' : 'USD');
+                    pendingXtb.lots.push({ ticker: lotTick, vol: lVol, openPrice: lOpen || 0, openDate: lDate, closeDate: null, curr });
                   }
                 }
               }
@@ -1372,7 +1377,7 @@
                 const cat = iCat > -1 ? String(r[iCat] || '').trim().toUpperCase() : '';
                 const tick = String(r[iT > -1 ? iT : iN] || '').trim().toUpperCase();
                 const vol = parseFloat(r[iVol]);
-                if (tick && (cat === 'STOCK' || cat === 'ETF' || cat === 'STC') && !isNaN(vol) && vol > 0) {
+                if (tick && isSpotCat(cat) && !isNaN(vol) && vol > 0) {
                   const openP = parseFloat(r[iOpen]) || 0;
                   let currP = parseFloat(r[iCurr]);
                   if (isNaN(currP) || currP <= 0) currP = lotPrices[tick];
@@ -1397,7 +1402,7 @@
                   pos.push({
                     id: `imp_${acc}_${tick}_${i}`, account: acc, ticker: tick,
                     name: iN > -1 && r[iN] ? String(r[iN]).trim() : tick.split('.')[0],
-                    type: (cat.includes('ETF') || tick.endsWith('.UK')) ? 'ETF' : 'STOCK',
+                    type: resolveSpotType(cat, tick),
                     vol, avg: openP || currP, currentPrice: currP, curr, costPLN,
                     thesis: old?.thesis || ''
                   });
@@ -1414,11 +1419,13 @@
             if (hIdx > -1) {
               const h = rows[hIdx].map(c => String(c).toLowerCase());
               const iP = h.findIndex(c => c.includes('profit/loss') || c === 'profit');
-              const iT = h.findIndex(c => c.includes('ticker') || c.includes('symbol') || c.includes('instrument'));
+              let iT = h.findIndex(c => c.includes('ticker') || c.includes('symbol'));
+              if (iT === -1) iT = h.findIndex(c => c.includes('instrument'));
               const iVol = h.findIndex(c => c.includes('volume') || c.includes('qty'));
               const iOpenP = h.findIndex(c => c.includes('open price'));
               const iOpenT = h.findIndex(c => c.includes('open time'));
-              const iCloseT = h.findIndex(c => c.includes('close time') || c.includes('time'));
+              let iCloseT = h.findIndex(c => c.includes('close time'));
+              if (iCloseT === -1) iCloseT = h.findIndex(c => c.includes('time'));
               const fxMul = acc === 'USD' ? state.usdPln : 1;
 
               for (let i = hIdx + 1; i < rows.length; i++) {
@@ -1441,6 +1448,7 @@
           }
 
           // 3. Cash Operations
+          const depMap = {};
           const cashS = wb.SheetNames.find(n => n.toLowerCase().includes('cash'));
           if (cashS) {
             const rows = XLSX.utils.sheet_to_json(wb.Sheets[cashS], { header: 1, defval: '' });
@@ -1448,7 +1456,8 @@
             if (hIdx > -1) {
               const h = rows[hIdx].map(c => String(c).toLowerCase());
               const iTy = h.findIndex(c => c === 'type'), iA = h.findIndex(c => c === 'amount'), iTm = h.findIndex(c => c.includes('time') || c.includes('date')), iSym = h.findIndex(c => c.includes('symbol') || c.includes('ticker'));
-              let sum = 0; const depMap = {}; const fxMul = acc === 'USD' ? state.usdPln : 1;
+              const iCom = h.findIndex(c => c.includes('comment'));
+              let sum = 0; const fxMul = acc === 'USD' ? state.usdPln : 1;
 
               for (let i = hIdx + 1; i < rows.length; i++) {
                 const r = rows[i], ty = String(r[iTy] || '').trim(), amt = parseFloat(r[iA]);
@@ -1466,19 +1475,19 @@
                 } else if (acc === 'IKE' && ty === 'IKE deposit' && amt > 0 && dStr) {
                   const yr = dStr.slice(0, 4);
                   pendingXtb.ikeByYear[yr] = (pendingXtb.ikeByYear[yr] || 0) + amt;
-                } else if (acc === 'PLN' && ty === 'Deposit' && amt > 0 && dStr) {
-                  depMap[dStr] = (depMap[dStr] || 0) + amt;
+                } else if ((acc === 'PLN' || acc === 'USD') && ty === 'Deposit' && amt > 0 && dStr) {
+                  const com = iCom > -1 ? String(r[iCom] || '') : '';
+                  if (acc === 'USD' && /(transfer|subaccount|sub-account|internal|exchange|subkonto|wymian)/i.test(com)) continue;
+                  depMap[dStr] = (depMap[dStr] || 0) + amt * fxMul;
                 }
               }
               if (cashBal === null) cashBal = sum;
-              if (acc === 'PLN' && Object.keys(depMap).length) {
-                pendingXtb.newCashflows = Object.entries(depMap).map(([d, a]) => ({ d, a: Number(a.toFixed(2)) })).sort((a, b) => a.d.localeCompare(b.d));
-              }
             }
           }
 
-          pendingXtb.accounts[acc] = { pos, realized, income, cashBal };
-          html += `<div><strong>${acc}</strong>: ${pos.length} pozycji • Zreal.: ${fmtNum(realized, 2)} • Dyw./Ods.: ${fmtNum(income, 2)}</div>`;
+          pendingXtb.accounts[acc] = { pos, realized, income, cashBal, deps: depMap };
+          const extraCnt = pos.filter(x => ['ETC', 'ETN', 'ETP'].includes(x.type)).length;
+          html += `<div><strong>${acc}</strong>: ${pos.length} pozycji${extraCnt > 0 ? ` (w tym ${extraCnt} ETC/ETN)` : ''} • Zreal.: ${fmtNum(realized, 2)} • Dyw./Ods.: ${fmtNum(income, 2)}</div>`;
         } catch (err) { html += `<div class="text-rose-500">Błąd ${f.name}: ${err.message}</div>`; }
       }
 
@@ -1615,9 +1624,15 @@
         state.realizedStats[acc] = Number(d.realized.toFixed(2));
         state.incomeStats[acc] = Number(d.income.toFixed(2));
       });
-      if (pendingXtb.newCashflows) {
-        state.xtbCashflows = pendingXtb.newCashflows;
-        state.totalXtbExternalDeposits = pendingXtb.newCashflows.reduce((s, x) => s + x.a, 0);
+      const hasPlnDeps = pendingXtb.accounts.PLN && Object.keys(pendingXtb.accounts.PLN.deps || {}).length > 0;
+      if (hasPlnDeps) {
+        const plnFlows = Object.entries(pendingXtb.accounts.PLN.deps).map(([d, a]) => ({ d, a: Number(a.toFixed(2)) })).sort((a, b) => a.d.localeCompare(b.d));
+        state.xtbCashflows = plnFlows;
+        state.totalXtbExternalDeposits = plnFlows.reduce((s, x) => s + x.a, 0);
+      } else if (pendingXtb.accounts.USD && Object.keys(pendingXtb.accounts.USD.deps || {}).length > 0 && !state.positions.some(p => p.account === 'PLN')) {
+        const usdFlows = Object.entries(pendingXtb.accounts.USD.deps).map(([d, a]) => ({ d, a: Number(a.toFixed(2)) })).sort((a, b) => a.d.localeCompare(b.d));
+        state.xtbCashflows = usdFlows;
+        state.totalXtbExternalDeposits = usdFlows.reduce((s, x) => s + x.a, 0);
       }
       if (pendingXtb.lots.length) state.xtbLots = pendingXtb.lots;
       state.closedByMonth = pendingXtb.closedByMonth;
@@ -1989,7 +2004,7 @@
       const s = computeSummary();
       document.getElementById('btn-av-merged').className = `px-3 py-1 rounded-lg text-xs font-bold ${assetView === 'merged' ? 'bg-blue-600 text-white' : 'text-slate-500'}`;
       document.getElementById('btn-av-accounts').className = `px-3 py-1 rounded-lg text-xs font-bold ${assetView === 'accounts' ? 'bg-blue-600 text-white' : 'text-slate-500'}`;
-      const filters = ['ALL', 'IKE', 'OKI', 'PLN', 'USD', 'ETF'];
+      const filters = ['ALL', 'IKE', 'OKI', 'PLN', 'USD', 'ETF', 'ETC', 'ETN'];
       document.getElementById('asset-filter-bar').innerHTML = filters.map(f => `<button onclick="setAssetFilter('${f}')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-semibold whitespace-nowrap ${assetFilter === f ? 'bg-blue-600 text-white' : 'bg-white dark:bg-[#111827] text-slate-500 border border-slate-200 dark:border-slate-800'}">${f === 'ALL' ? 'Wszystkie' : f}</button>`).join('');
 
       let list = assetView === 'merged' ? getMergedPositions() : state.positions.map(p => ({ ...p, accounts: [p.account], ...calcPos(p) }));
@@ -1998,6 +2013,8 @@
         if (q && !it.name.toLowerCase().includes(q) && !it.ticker.toLowerCase().includes(q)) return false;
         if (['IKE', 'OKI', 'PLN', 'USD'].includes(assetFilter) && !it.accounts.includes(assetFilter)) return false;
         if (assetFilter === 'ETF' && it.type !== 'ETF') return false;
+        if (assetFilter === 'ETC' && it.type !== 'ETC') return false;
+        if (assetFilter === 'ETN' && !['ETN', 'ETP'].includes(it.type)) return false;
         return true;
       });
 
@@ -2024,6 +2041,7 @@
                 <div class="flex items-center gap-1 flex-wrap">
                   <span class="px-1.5 py-0.5 rounded text-[10px] font-extrabold bg-blue-500/15 text-blue-500">${it.ticker}</span>
                   ${it.accounts.map(a => `<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-500">${a}</span>`).join('')}
+                  ${['ETC', 'ETN', 'ETP'].includes(it.type) ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-500/15 text-amber-500">${it.type}</span>` : ''}
                   ${it.thesis ? `<span title="Teza inwestycyjna">📝</span>` : ''}
                   ${over ? `<span title="Przekracza limit ${state.globalMaxWeight}%">⚠️</span>` : ''}
                 </div>
