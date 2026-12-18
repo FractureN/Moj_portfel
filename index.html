@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="MójPortfel" />
-  <title>MójPortfel 4.5.4 — Fintech Tracker</title>
+  <title>MójPortfel 4.6 — Fintech Tracker</title>
 
   <!-- Dynamic PWA Manifest & iOS Touch Icon -->
   <link id="pwa-manifest" rel="manifest" href="" />
@@ -69,7 +69,7 @@
         <div class="flex flex-col">
           <div class="flex items-center gap-1.5">
             <span onclick="switchTab('pulpit')" class="font-extrabold text-sm sm:text-base tracking-tight cursor-pointer">MójPortfel</span>
-            <span class="px-1.5 py-0.5 rounded-md text-[10px] font-extrabold bg-blue-600 text-white leading-none">4.5.4</span>
+            <span class="px-1.5 py-0.5 rounded-md text-[10px] font-extrabold bg-blue-600 text-white leading-none">4.6</span>
             <button onclick="fetchNbpOnly(true)" id="header-usd-pill" class="ml-0.5 px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-blue-600 dark:text-blue-400 border border-slate-200 dark:border-slate-700 tabular-nums hover:border-blue-500 transition" title="Odśwież kurs USD/PLN z NBP">
               USD 4,13 zł
             </button>
@@ -110,7 +110,7 @@
         </div>
         <div class="flex flex-wrap gap-2">
           <button onclick="openSettingsDrawer()" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold shadow-lg transition">
-            <i data-lucide="upload-cloud" class="w-4 h-4"></i> Wgraj raporty XTB (.xlsx)
+            <i data-lucide="upload-cloud" class="w-4 h-4"></i> Wgraj raporty XTB / ING
           </button>
           <button onclick="switchTab('aktywa'); setAktSub('stocks'); openAssetModal();" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-semibold border border-white/15 transition">
             + Dodaj pozycję
@@ -170,7 +170,7 @@
             <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-500"></i>
           </div>
           <p id="kpi-realized" class="text-base sm:text-lg font-extrabold tabular-nums">0,00 zł</p>
-          <p class="text-[10px] text-slate-400 mt-0.5">Zamknięte pozycje XTB</p>
+          <p id="kpi-realized-sub" class="text-[10px] text-slate-400 mt-0.5">Zamknięte pozycje</p>
         </div>
         <div class="rounded-2xl p-3.5 bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] shadow-sm">
           <div class="flex items-center justify-between mb-1">
@@ -178,7 +178,7 @@
             <i data-lucide="coins" class="w-3.5 h-3.5 text-amber-500"></i>
           </div>
           <p id="kpi-income" class="text-base sm:text-lg font-extrabold text-emerald-500 tabular-nums">0,00 zł</p>
-          <p class="text-[10px] text-slate-400 mt-0.5">XTB netto + Obligacje</p>
+          <p id="kpi-income-sub" class="text-[10px] text-slate-400 mt-0.5">Dywidendy netto + Obligacje</p>
         </div>
         <div class="rounded-2xl p-3.5 bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] shadow-sm">
           <div class="flex items-center justify-between mb-1">
@@ -428,25 +428,29 @@
               <label class="text-slate-500 font-semibold">Bank zwykły (PLN)</label>
               <input type="number" step="100" id="inp-cash-bank" onchange="saveCashInputs()" class="w-full mt-1 px-2.5 py-1.5 rounded-lg bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-700 font-bold tabular-nums outline-none" />
             </div>
-            <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-emerald-500/30">
+            <div id="wrap-cash-oki-bank" class="p-2.5 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-emerald-500/30">
               <label class="text-emerald-500 font-semibold">Gotówka OKI_25 (PKO)</label>
               <input type="number" step="100" id="inp-cash-oki-bank" onchange="saveCashInputs()" class="w-full mt-1 px-2.5 py-1.5 rounded-lg bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-700 font-bold tabular-nums outline-none" />
             </div>
-            <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-[#1E293B]">
+            <div id="wrap-cash-xtb-ike" class="p-2.5 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-[#1E293B]">
               <label class="text-emerald-500 font-semibold">Wolne XTB IKE (zł)</label>
               <input type="number" step="10" id="inp-cash-xtb-ike" onchange="saveCashInputs()" class="w-full mt-1 px-2.5 py-1.5 rounded-lg bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-700 font-bold tabular-nums outline-none" />
             </div>
-            <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-[#1E293B]">
+            <div id="wrap-cash-xtb-pln" class="p-2.5 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-[#1E293B]">
               <label class="text-slate-500 font-semibold">Wolne XTB PLN (zł)</label>
               <input type="number" step="10" id="inp-cash-xtb-pln" onchange="saveCashInputs()" class="w-full mt-1 px-2.5 py-1.5 rounded-lg bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-700 font-bold tabular-nums outline-none" />
             </div>
-            <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-[#1E293B]">
+            <div id="wrap-cash-xtb-usd" class="p-2.5 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-[#1E293B]">
               <label class="text-blue-500 font-semibold">Wolne XTB USD ($)</label>
               <input type="number" step="10" id="inp-cash-xtb-usd" onchange="saveCashInputs()" class="w-full mt-1 px-2.5 py-1.5 rounded-lg bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-700 font-bold tabular-nums outline-none" />
             </div>
-            <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-cyan-500/30">
+            <div id="wrap-cash-xtb-oki" class="p-2.5 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-cyan-500/30">
               <label class="text-cyan-500 font-semibold">Wolne XTB OKI (zł)</label>
               <input type="number" step="10" id="inp-cash-xtb-oki" onchange="saveCashInputs()" class="w-full mt-1 px-2.5 py-1.5 rounded-lg bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-700 font-bold tabular-nums outline-none" />
+            </div>
+            <div id="wrap-cash-ing" class="hidden p-2.5 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-orange-500/30">
+              <label class="text-orange-500 font-semibold">Wolne ING Makler (zł)</label>
+              <input type="number" step="10" id="inp-cash-ing" onchange="saveCashInputs()" class="w-full mt-1 px-2.5 py-1.5 rounded-lg bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-700 font-bold tabular-nums outline-none" />
             </div>
           </div>
           <div class="pt-2 border-t border-slate-100 dark:border-[#1E293B]">
@@ -622,29 +626,62 @@
   <div id="settings-drawer" onclick="if(event.target===this) closeModal('settings-drawer')" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex justify-end">
     <div class="w-full max-w-lg bg-slate-50 dark:bg-[#0B1120] h-full overflow-y-auto p-4 sm:p-5 safe-top safe-bottom space-y-5 shadow-2xl border-l border-slate-200 dark:border-[#1E293B]">
       <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-[#1E293B]">
-        <h2 class="font-extrabold text-base flex items-center gap-2"><i data-lucide="settings" class="w-4 h-4 text-blue-500"></i> Ustawienia (v4.5.4)</h2>
+        <h2 class="font-extrabold text-base flex items-center gap-2"><i data-lucide="settings" class="w-4 h-4 text-blue-500"></i> Ustawienia (v4.6)</h2>
         <button onclick="closeModal('settings-drawer')" class="p-2 rounded-xl bg-slate-200/70 dark:bg-slate-800"><i data-lucide="x" class="w-4 h-4"></i></button>
       </div>
 
-      <!-- 1. Import XTB (.xlsx) -->
+      <!-- 1. Import raportów (XTB & ING Makler) -->
       <div class="rounded-2xl p-4 bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] space-y-3">
-        <h3 class="font-bold text-xs uppercase tracking-wider text-blue-500">1. Import raportów XTB (.xlsx)</h3>
-        <p class="text-[11px] text-slate-500">Wgraj pliki IKE, PLN, USD (w tym ETC/ETN/ETP/REIT). Parser odczytuje realną walutę z kolumn XTB, zachowuje historię pozostałych kont i pobiera archiwalne ceny miesięczne z Workera.</p>
-        <label for="xtb-file-inp" class="flex flex-col items-center justify-center p-5 rounded-xl border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-blue-500 bg-slate-50 dark:bg-[#0B1120] cursor-pointer transition text-center">
-          <i data-lucide="upload-cloud" class="w-7 h-7 text-blue-500 mb-1.5"></i>
-          <span class="text-xs font-bold">Wybierz pliki .xlsx z XTB</span>
-          <input type="file" id="xtb-file-inp" accept=".xlsx,.xls" multiple class="hidden" onchange="handleXtbUpload(event)" />
-        </label>
-        <div id="xtb-preview" class="hidden rounded-xl p-3 bg-blue-500/10 border border-blue-500/30 space-y-2.5 text-xs">
-          <div id="xtb-preview-body" class="space-y-1"></div>
-          <label class="flex items-center gap-2 pt-1 text-[11px] text-slate-600 dark:text-slate-300 cursor-pointer select-none">
-            <input type="checkbox" id="xtb-replace-all" class="w-3.5 h-3.5 accent-blue-600 rounded" />
-            <span>Zastąp cały obecny portfel (wyczyść poprzednie konta i historię przed importem)</span>
-          </label>
-          <div class="flex gap-2">
-            <button onclick="applyXtbUpload()" id="btn-apply-xtb" class="flex-1 py-2 rounded-lg bg-blue-600 text-white font-bold">Zastosuj i przelicz z cen archiwalnych</button>
-            <button onclick="cancelXtbUpload()" class="px-3 py-2 rounded-lg bg-slate-200 dark:bg-slate-800 font-semibold">Anuluj</button>
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="font-bold text-xs uppercase tracking-wider text-blue-500">1. Import raportów</h3>
+          <div class="inline-flex p-0.5 rounded-xl bg-slate-100 dark:bg-[#0B1120] border border-slate-200 dark:border-[#1E293B]">
+            <button onclick="setImportBrokerTab('xtb')" id="btn-imp-tab-xtb" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-blue-600 text-white transition">XTB (.xlsx)</button>
+            <button onclick="setImportBrokerTab('ing')" id="btn-imp-tab-ing" class="px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-500 transition">ING Makler (.csv)</button>
           </div>
+        </div>
+
+        <!-- 1A: XTB -->
+        <div id="imp-panel-xtb" class="space-y-3">
+          <p class="text-[11px] text-slate-500">Wgraj pliki IKE, PLN, USD (w tym ETC/ETN/ETP/REIT). Parser odczytuje realną walutę z kolumn XTB, zachowuje historię pozostałych kont (w tym ING) i pobiera archiwalne ceny miesięczne z Workera.</p>
+          <label for="xtb-file-inp" class="flex flex-col items-center justify-center p-5 rounded-xl border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-blue-500 bg-slate-50 dark:bg-[#0B1120] cursor-pointer transition text-center">
+            <i data-lucide="upload-cloud" class="w-7 h-7 text-blue-500 mb-1.5"></i>
+            <span class="text-xs font-bold">Wybierz pliki .xlsx z XTB</span>
+            <input type="file" id="xtb-file-inp" accept=".xlsx,.xls" multiple class="hidden" onchange="handleXtbUpload(event)" />
+          </label>
+          <div id="xtb-preview" class="hidden rounded-xl p-3 bg-blue-500/10 border border-blue-500/30 space-y-2.5 text-xs">
+            <div id="xtb-preview-body" class="space-y-1"></div>
+            <label class="flex items-center gap-2 pt-1 text-[11px] text-slate-600 dark:text-slate-300 cursor-pointer select-none">
+              <input type="checkbox" id="xtb-replace-all" class="w-3.5 h-3.5 accent-blue-600 rounded" />
+              <span>Zastąp cały obecny portfel (wyczyść poprzednie konta i historię przed importem)</span>
+            </label>
+            <div class="flex gap-2">
+              <button onclick="applyXtbUpload()" id="btn-apply-xtb" class="flex-1 py-2 rounded-lg bg-blue-600 text-white font-bold">Zastosuj i przelicz z cen archiwalnych</button>
+              <button onclick="cancelXtbUpload()" class="px-3 py-2 rounded-lg bg-slate-200 dark:bg-slate-800 font-semibold">Anuluj</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1B: ING Makler -->
+        <div id="imp-panel-ing" class="hidden space-y-3">
+          <p class="text-[11px] text-slate-500">Wgraj naraz oba pliki CSV za cały okres z ING Makler: <strong>historiaTransakcji</strong> oraz <strong>historiaFinansowa</strong>. Prowizje są doliczane do kosztu zakupu i odliczane od sprzedaży (FIFO netto, zgodne z PIT-38), a zapisy WJPP (prawa poboru) i dywidendy rozliczane automatycznie.</p>
+          <label for="ing-file-inp" class="flex flex-col items-center justify-center p-5 rounded-xl border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-orange-500 bg-slate-50 dark:bg-[#0B1120] cursor-pointer transition text-center">
+            <i data-lucide="upload-cloud" class="w-7 h-7 text-orange-500 mb-1.5"></i>
+            <span class="text-xs font-bold">Wybierz pliki .csv z ING Makler</span>
+            <span class="text-[10px] text-slate-400 mt-0.5">historiaTransakcji + historiaFinansowa (GPW / PLN)</span>
+            <input type="file" id="ing-file-inp" accept=".csv,text/csv" multiple class="hidden" onchange="handleIngUpload(event)" />
+          </label>
+          <div id="ing-preview" class="hidden rounded-xl p-3 bg-orange-500/10 border border-orange-500/30 space-y-2.5 text-xs">
+            <div id="ing-preview-body" class="space-y-1"></div>
+            <label class="flex items-center gap-2 pt-1 text-[11px] text-slate-600 dark:text-slate-300 cursor-pointer select-none">
+              <input type="checkbox" id="ing-replace-all" class="w-3.5 h-3.5 accent-orange-500 rounded" />
+              <span>Zastąp cały obecny portfel (wyczyść XTB i inne konta przed importem ING)</span>
+            </label>
+            <div class="flex gap-2">
+              <button onclick="applyIngUpload()" id="btn-apply-ing" class="flex-1 py-2 rounded-lg bg-orange-600 hover:bg-orange-500 text-white font-bold">Zastosuj ING i pobierz kursy</button>
+              <button onclick="cancelIngUpload()" class="px-3 py-2 rounded-lg bg-slate-200 dark:bg-slate-800 font-semibold">Anuluj</button>
+            </div>
+          </div>
+          <button onclick="clearIngOnly()" id="btn-clear-ing" class="hidden w-full py-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-500 text-xs font-bold transition">Usuń tylko dane konta ING Makler</button>
         </div>
       </div>
 
@@ -869,7 +906,7 @@
         <div>
           <label class="text-slate-500">Konto</label>
           <select id="am-acc" onchange="checkOkiWarn()" class="w-full mt-1 px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-700">
-            <option value="IKE">IKE</option><option value="OKI">OKI (XTB)</option><option value="PLN">PLN</option><option value="USD">USD</option>
+            <option value="IKE">IKE</option><option value="OKI">OKI (XTB)</option><option value="PLN">PLN</option><option value="USD">USD</option><option value="ING">ING Makler</option>
           </select>
         </div>
         <div>
@@ -1048,11 +1085,12 @@
         geminiKey: '',
         emergencyTarget: 10000,
         okiSimulated: false,
-        xtbCash: { IKE: 0, PLN: 0, USD: 0, OKI: 0 },
+        xtbCash: { IKE: 0, PLN: 0, USD: 0, OKI: 0, ING: 0 },
         bankCashOutsideOKI: 0,
         okiBankCash: 0,
-        realizedStats: { IKE: 0, PLN: 0, USD: 0, OKI: 0 },
-        incomeStats: { IKE: 0, PLN: 0, USD: 0, OKI: 0 },
+        realizedStats: { IKE: 0, PLN: 0, USD: 0, OKI: 0, ING: 0 },
+        incomeStats: { IKE: 0, PLN: 0, USD: 0, OKI: 0, ING: 0 },
+        ingCommissions: 0,
         totalXtbExternalDeposits: 0,
         ikeDepositsByYear: { 2025: 0, 2026: 0, 2027: 0 },
         positions: [],
@@ -1107,6 +1145,13 @@
             if (typeof merged.nbpDate !== 'string') merged.nbpDate = '';
             if (!merged.benchCache || typeof merged.benchCache !== 'object') merged.benchCache = {};
             if (typeof merged.prevCloseDate !== 'string') merged.prevCloseDate = '';
+            if (!merged.xtbCash) merged.xtbCash = { IKE: 0, PLN: 0, USD: 0, OKI: 0, ING: 0 };
+            if (merged.xtbCash.ING === undefined) merged.xtbCash.ING = 0;
+            if (!merged.realizedStats) merged.realizedStats = { IKE: 0, PLN: 0, USD: 0, OKI: 0, ING: 0 };
+            if (merged.realizedStats.ING === undefined) merged.realizedStats.ING = 0;
+            if (!merged.incomeStats) merged.incomeStats = { IKE: 0, PLN: 0, USD: 0, OKI: 0, ING: 0 };
+            if (merged.incomeStats.ING === undefined) merged.incomeStats.ING = 0;
+            if (typeof merged.ingCommissions !== 'number') merged.ingCommissions = 0;
             if (!Array.isArray(merged.usdExtDeposits)) merged.usdExtDeposits = [];
             if (Array.isArray(merged.positions)) {
               merged.positions = merged.positions.map(p => ({
@@ -1140,6 +1185,8 @@
     let newsFilter = 'ALL';
     let charts = {};
     let pendingXtb = null;
+    let pendingIng = null;
+    let importBrokerTab = 'xtb';
 
     // --- Formatters ---
     function fmtPLN(v, sign = false) {
@@ -1445,7 +1492,7 @@
 
     function computeSummary() {
       const fx = state.usdPln;
-      let accPos = { IKE: 0, OKI: 0, PLN: 0, USD: 0 };
+      let accPos = { IKE: 0, OKI: 0, PLN: 0, USD: 0, ING: 0 };
       let byClass = { 'Akcje GPW': 0, 'ETF / Akcje Zagr.': 0, 'Obligacje': 0, 'Gotówka': 0 };
       let byCurr = { 'PLN': 0, 'USD': 0, 'EUR / Inne': 0 };
       let unrealized = 0, okiXtbQual = 0, posDayPnlPLN = 0, posActiveDayCount = 0, posOpenMarketCount = 0;
@@ -1469,11 +1516,11 @@
         if (p.account === 'OKI' && p.ticker.endsWith('.PL')) okiXtbQual += m.valPLN;
       });
 
-      const cIke = state.xtbCash.IKE || 0, cPln = state.xtbCash.PLN || 0, cUsd = (state.xtbCash.USD || 0) * fx, cOki = state.xtbCash.OKI || 0;
+      const cIke = state.xtbCash.IKE || 0, cPln = state.xtbCash.PLN || 0, cUsd = (state.xtbCash.USD || 0) * fx, cOki = state.xtbCash.OKI || 0, cIng = state.xtbCash.ING || 0;
       const bankTotal = (state.bankCashOutsideOKI || 0) + (state.okiBankCash || 0);
-      const xtbCashTotal = cIke + cPln + cUsd + cOki;
+      const xtbCashTotal = cIke + cPln + cUsd + cOki + cIng;
       byClass['Gotówka'] = xtbCashTotal + bankTotal;
-      byCurr['PLN'] += (cIke + cPln + cOki + bankTotal);
+      byCurr['PLN'] += (cIke + cPln + cOki + cIng + bankTotal);
       byCurr['USD'] += cUsd;
 
       let bondsVal = 0, bondsValPrev = 0, bondsNom = 0, bondsGross = 0, bondsNet = 0, bondsOkiVal = 0;
@@ -1487,9 +1534,10 @@
       byClass['Obligacje'] = bondsVal;
       byCurr['PLN'] += bondsVal;
 
-      const ikeTotal = accPos.IKE + cIke, okiXtbTotal = accPos.OKI + cOki, plnTotal = accPos.PLN + cPln, usdTotal = accPos.USD + cUsd;
+      const ikeTotal = accPos.IKE + cIke, okiXtbTotal = accPos.OKI + cOki, plnTotal = accPos.PLN + cPln, usdTotal = accPos.USD + cUsd, ingTotal = accPos.ING + cIng;
       const xtbTotal = ikeTotal + okiXtbTotal + plnTotal + usdTotal;
-      const invested = xtbTotal + bondsVal;
+      const brokersTotal = xtbTotal + ingTotal;
+      const invested = brokersTotal + bondsVal;
       const totalWealth = invested + bankTotal;
 
       const hasPlnExt = state.xtbCashflows && state.xtbCashflows.length > 0;
@@ -1500,11 +1548,11 @@
             : (state.totalXtbExternalDeposits || state.positions.reduce((s, p) => s + calcPos(p).costPLN, 0)));
 
       const totalCap = extDeps + bondsNom;
-      const totalProfit = (xtbTotal - extDeps) + bondsGross;
+      const totalProfit = (brokersTotal - extDeps) + bondsGross;
       const totalProfitPct = totalCap > 0 ? (totalProfit / totalCap) * 100 : 0;
 
-      const realizedPLN = (state.realizedStats.IKE || 0) + (state.realizedStats.PLN || 0) + ((state.realizedStats.USD || 0) * fx) + (state.realizedStats.OKI || 0);
-      const xtbIncomePLN = (state.incomeStats.IKE || 0) + (state.incomeStats.PLN || 0) + ((state.incomeStats.USD || 0) * fx) + (state.incomeStats.OKI || 0);
+      const realizedPLN = (state.realizedStats.IKE || 0) + (state.realizedStats.PLN || 0) + ((state.realizedStats.USD || 0) * fx) + (state.realizedStats.OKI || 0) + (state.realizedStats.ING || 0);
+      const xtbIncomePLN = (state.incomeStats.IKE || 0) + (state.incomeStats.PLN || 0) + ((state.incomeStats.USD || 0) * fx) + (state.incomeStats.OKI || 0) + (state.incomeStats.ING || 0);
 
       let xirr = 0;
       const activeFlows = hasPlnExt ? state.xtbCashflows : (state.usdExtDeposits || []).map(x => ({ d: x.d, a: x.a * fx }));
@@ -1516,7 +1564,7 @@
         xirr = calcXIRR(flows);
       }
 
-      const risky = accPos.IKE + accPos.OKI + accPos.PLN + accPos.USD;
+      const risky = accPos.IKE + accPos.OKI + accPos.PLN + accPos.USD + accPos.ING;
       const safe = bondsVal + xtbCashTotal + bankTotal;
       const oki25Used = bondsOkiVal + (state.okiBankCash || 0) + cOki + (state.okiSimulated ? 20000 : 0);
       const oki100Used = oki25Used + okiXtbQual;
@@ -1530,9 +1578,14 @@
       const isEmpty = state.positions.length === 0 && state.bonds.length === 0 && totalWealth === 0;
       const lastH = state.history[state.history.length - 1];
 
+      const hasING = ingTotal > 0.005 || state.positions.some(p => p.account === 'ING') || (state.xtbRawOps?.ING?.length > 0) || Math.abs(state.realizedStats.ING || 0) > 0.005 || Math.abs(state.incomeStats.ING || 0) > 0.005;
+      const hasXTB = xtbTotal > 0.005 || state.positions.some(p => ['IKE', 'PLN', 'USD', 'OKI'].includes(p.account)) || ['IKE', 'PLN', 'USD', 'OKI'].some(a => (state.xtbRawOps?.[a]?.length > 0));
+      const hasOKI = oki100Used > 0.005 || state.positions.some(p => p.account === 'OKI') || (state.xtbCash.OKI || 0) > 0.005 || (state.okiBankCash || 0) > 0.005;
+
       return {
         isEmpty, totalWealth, invested, totalProfit, totalProfitPct, totalCap, extDeps,
-        xtbTotal, ikeTotal, okiXtbTotal, plnTotal, usdTotal, bankTotal, xtbCashTotal,
+        xtbTotal, brokersTotal, ikeTotal, okiXtbTotal, plnTotal, usdTotal, ingTotal, bankTotal, xtbCashTotal,
+        hasING, hasXTB, hasOKI,
         bondsVal, bondsNom, bondsGross, bondsNet, realizedPLN, xtbIncomePLN, unrealized, xirr,
         dayChangePLN, dayChangePct, hasDayData, posActiveDayCount, posOpenMarketCount, posDayPnlPLN, usdCashFxDayPLN, bondsDayPLN,
         twrLatest: lastH ? (lastH.twrPct || 0) : 0, byClass, byCurr, risky, safe,
@@ -2548,9 +2601,10 @@
         const replaceAll = !!document.getElementById('xtb-replace-all')?.checked;
         if (replaceAll) {
           state.positions = [];
-          state.xtbCash = { IKE: 0, PLN: 0, USD: 0, OKI: 0 };
-          state.realizedStats = { IKE: 0, PLN: 0, USD: 0, OKI: 0 };
-          state.incomeStats = { IKE: 0, PLN: 0, USD: 0, OKI: 0 };
+          state.xtbCash = { IKE: 0, PLN: 0, USD: 0, OKI: 0, ING: 0 };
+          state.realizedStats = { IKE: 0, PLN: 0, USD: 0, OKI: 0, ING: 0 };
+          state.incomeStats = { IKE: 0, PLN: 0, USD: 0, OKI: 0, ING: 0 };
+          state.ingCommissions = 0;
           state.ikeDepositsByYear = { 2025: 0, 2026: 0, 2027: 0 };
           state.xtbCashflows = [];
           state.usdExtDeposits = [];
@@ -2643,6 +2697,578 @@
       }
     }
 
+    // ==================== ING MAKLER .CSV PARSER (GPW / PLN) ====================
+    const GPW_NAME_TO_TICKER = {
+      '11BIT': '11B.PL', 'ABPL': 'ABE.PL', 'ACTION': 'ACT.PL', 'AGORA': 'AGO.PL', 'AILLERON': 'ALL.PL',
+      'ALIOR': 'ALR.PL', 'ALLEGRO': 'ALE.PL', 'ALUMETAL': 'AML.PL', 'AMBRA': 'AMB.PL', 'AMICA': 'AMC.PL',
+      'AMREST': 'EAT.PL', 'APATOR': 'APT.PL', 'ARCHICOM': 'ARH.PL', 'ARCTIC': 'ATC.PL', 'ARLEN': 'ARL.PL',
+      'ASBIS': 'ASB.PL', 'ASSECOBS': 'ABS.PL', 'ASSECOPOL': 'ACP.PL', 'ASSECOSEE': 'ASE.PL', 'ATAL': '1AT.PL',
+      'ATREM': 'ATR.PL', 'AUTOPARTN': 'APR.PL', 'BENEFIT': 'BFT.PL', 'BIOCELTIX': 'BCX.PL', 'BIOMEDLUB': 'BML.PL',
+      'BNPPPL': 'BNP.PL', 'BOGDANKA': 'LWB.PL', 'BORYSZEW': 'BRS.PL', 'BOS': 'BOS.PL', 'BUDIMEX': 'BDX.PL',
+      'BUMECH': 'BMC.PL', 'CAPTOR': 'CTX.PL', 'CCC': 'CCC.PL', 'CDPROJEKT': 'CDR.PL', 'CELONPHAR': 'CLN.PL',
+      'CIGAMES': 'CIG.PL', 'CLNPHARMA': 'CLN.PL', 'COGNOR': 'COG.PL', 'COMARCH': 'CMR.PL', 'COMP': 'CMP.PL',
+      'CREEPYJAR': 'CRJ.PL', 'CREOTECH': 'CRI.PL', 'CYBERFLKS': 'CBF.PL', 'CYFRPLSAT': 'CPS.PL', 'DADELO': 'DAD.PL',
+      'DATAWALK': 'DAT.PL', 'DECORA': 'DCR.PL', 'DEVELIA': 'DVL.PL', 'DIAG': 'DIA.PL', 'DIGITANET': 'DIG.PL',
+      'DINOPL': 'DNP.PL', 'DOMDEV': 'DOM.PL', 'ECHO': 'ECH.PL', 'ELEKTROTI': 'ELT.PL', 'ENEA': 'ENA.PL',
+      'ENERGA': 'ENG.PL', 'ENTER': 'ENT.PL', 'ERBUD': 'ERB.PL', 'EUROCASH': 'EUR.PL', 'FAMUR': 'FMF.PL',
+      'FERRO': 'FRO.PL', 'FORTE': 'FTE.PL', 'GPW': 'GPW.PL', 'GRENEVIA': 'GEA.PL', 'GRODNO': 'GRN.PL',
+      'GRUPAAZOT': 'ATT.PL', 'GRUPAPRC': 'GPP.PL', 'HANDLOWY': 'BHW.PL', 'HUUUGE': 'HUG.PL', 'INGBSK': 'ING.PL',
+      'INSTALKRK': 'INK.PL', 'INTERCARS': 'CAR.PL', 'JSW': 'JSW.PL', 'KETY': 'KTY.PL', 'KGHM': 'KGH.PL',
+      'KOGENERA': 'KGN.PL', 'KRUK': 'KRU.PL', 'LENTEX': 'LTX.PL', 'LIVECHAT': 'TXT.PL', 'LPP': 'LPP.PL',
+      'LUBAWA': 'LBW.PL', 'MABION': 'MAB.PL', 'MANGATA': 'MGT.PL', 'MBANK': 'MBK.PL', 'MCI': 'MCI.PL',
+      'MEDICALG': 'MDG.PL', 'MENNICA': 'MNC.PL', 'MERCATOR': 'MRC.PL', 'MILLENNIU': 'MIL.PL', 'MILLENNIUM': 'MIL.PL',
+      'MIRBUD': 'MRB.PL', 'MLSYSTEM': 'MLS.PL', 'MOBRUK': 'MBR.PL', 'MONNARI': 'MON.PL', 'MOSTALZAB': 'MSZ.PL',
+      'MURAPOL': 'MUR.PL', 'NEUCA': 'NEU.PL', 'NEWAG': 'NWG.PL', 'NIEWIADOW': 'GNS.PL', 'NOVATURAS': 'NTU.PL',
+      'ODLEWNIE': 'ODL.PL', 'OND': 'OND.PL', 'ONDE': 'OND.PL', 'OPONEO.PL': 'OPN.PL', 'ORANGEPL': 'OPL.PL',
+      'ORBIS': 'ORB.PL', 'ORLEN': 'PKN.PL', 'PASSUS': 'PAS.PL', 'PCCROKITA': 'PCR.PL', 'PEKAO': 'PEO.PL',
+      'PEPCO': 'PCO.PL', 'PGE': 'PGE.PL', 'PKNORLEN': 'PKN.PL', 'PKOBP': 'PKO.PL', 'PKPCARGO': 'PKP.PL',
+      'PLAYWAY': 'PLW.PL', 'POLENERGIA': 'PEP.PL', 'POLIMEXMS': 'PXM.PL', 'POLICE': 'PCE.PL', 'POLTREG': 'PTG.PL',
+      'PROTEKTOR': 'PRT.PL', 'PULAWY': 'ZAP.PL', 'PZU': 'PZU.PL', 'QUERCUS': 'QRS.PL', 'RAINBOW': 'RBW.PL',
+      'RAFAKO': 'RFK.PL', 'RYVU': 'RVU.PL', 'SANOK': 'SNK.PL', 'SANPL': 'SPL.PL', 'SANTANDER': 'SPL.PL',
+      'SCANWAY': 'SCW.PL', 'SELENAFM': 'SEL.PL', 'SELVITA': 'SLV.PL', 'SHOPER': 'SHO.PL', 'SKARBIEC': 'SKH.PL',
+      'SNIEZKA': 'SKA.PL', 'STALEXP': 'STX.PL', 'STALPROD': 'STP.PL', 'STALPROFI': 'STF.PL', 'SUNEX': 'SNX.PL',
+      'SYGNITY': 'SGN.PL', 'SYNEKTIK': 'SNT.PL', 'TARCZYNSK': 'TAR.PL', 'TAURONPE': 'TPE.PL', 'TENGAMES': 'TEN.PL',
+      'TEXT': 'TXT.PL', 'TIM': 'TIM.PL', 'TORPOL': 'TOR.PL', 'TOYA': 'TOA.PL', 'TRAKCJA': 'TRK.PL',
+      'UNIBEP': 'UNI.PL', 'UNIMOT': 'UNT.PL', 'VERCOM': 'VRC.PL', 'VIGO': 'VGO.PL', 'VIGOPHOTN': 'VGO.PL',
+      'VOTUM': 'VOT.PL', 'VOXEL': 'VOX.PL', 'VRG': 'VRG.PL', 'WAWEL': 'WWL.PL', 'WIELTON': 'WLT.PL',
+      'WIRTUALNA': 'WPL.PL', 'WITTCHEN': 'WTN.PL', 'XTB': 'XTB.PL', 'ZABKA': 'ZAB.PL', 'ZEPAK': 'ZEP.PL',
+      'ZREMB': 'ZRE.PL',
+      // Beta ETF (GPW)
+      'ETFBW20TR': 'ETFBW20TR.PL', 'ETFBW20LV': 'ETFBW20LV.PL', 'ETFBW20ST': 'ETFBW20ST.PL',
+      'ETFBM40TR': 'ETFBM40TR.PL', 'ETFBS80TR': 'ETFBS80TR.PL', 'ETFBSPXPL': 'ETFBSPXPL.PL',
+      'ETFBNDXPL': 'ETFBNDXPL.PL', 'ETFBTBSP': 'ETFBTBSP.PL', 'ETFBCASH': 'ETFBCASH.PL', 'ETFBDIVPL': 'ETFBDIVPL.PL'
+    };
+
+    const GPW_ISIN_TO_TICKER = {
+      'CY1000031710': { t: 'ASB.PL', n: 'ASBIS' },
+      'PLSOFTB00016': { t: 'ACP.PL', n: 'ASSECOPOL' },
+      'PLBUDMX00013': { t: 'BDX.PL', n: 'BUDIMEX' },
+      'PLCCC0000016': { t: 'CCC.PL', n: 'CCC' },
+      'PLCOGNR00018': { t: 'COG.PL', n: 'COGNOR' },
+      'PLR220000018': { t: 'CBF.PL', n: 'CYBERFLKS' },
+      'PLCFRPT00013': { t: 'CPS.PL', n: 'CYFRPLSAT' },
+      'PL4FNMD00013': { t: 'DIG.PL', n: 'DIGITANET' },
+      'PLLUBAW00013': { t: 'LBW.PL', n: 'LUBAWA' },
+      'PLMRBUD00015': { t: 'MRB.PL', n: 'MIRBUD' },
+      'PLNEWAG00012': { t: 'NWG.PL', n: 'NEWAG' },
+      'PLVNTCP00019': { t: 'GNS.PL', n: 'NIEWIADOW' },
+      'PLODLPL00013': { t: 'ODL.PL', n: 'ODLEWNIE' },
+      'PLPSSUS00018': { t: 'PAS.PL', n: 'PASSUS' },
+      'PLPKN0000018': { t: 'PKN.PL', n: 'PKNORLEN' },
+      'PLLZPSK00019': { t: 'PRT.PL', n: 'PROTEKTOR' },
+      'PLPZU0000011': { t: 'PZU.PL', n: 'PZU' },
+      'PLRNBWT00031': { t: 'RBW.PL', n: 'RAINBOW' },
+      'PLSNKTK00019': { t: 'SNT.PL', n: 'SYNEKTIK' },
+      'PLTRKPL00014': { t: 'TRK.PL', n: 'TRAKCJA' },
+      'PLXTRDM00011': { t: 'XTB.PL', n: 'XTB' },
+      'PLZREMB00015': { t: 'ZRE.PL', n: 'ZREMB' },
+      'PLPKO0000016': { t: 'PKO.PL', n: 'PKOBP' },
+      'PLPEKAO00016': { t: 'PEO.PL', n: 'PEKAO' },
+      'PLKGHM000017': { t: 'KGH.PL', n: 'KGHM' },
+      'PLOPTTC00011': { t: 'CDR.PL', n: 'CDPROJEKT' },
+      'PLDINPL00011': { t: 'DNP.PL', n: 'DINOPL' },
+      'PLLPP0000011': { t: 'LPP.PL', n: 'LPP' },
+      'LU2237380790': { t: 'ALE.PL', n: 'ALLEGRO' },
+      'PLBZ00000044': { t: 'SPL.PL', n: 'SANPL' },
+      'PLBRE0000012': { t: 'MBK.PL', n: 'MBANK' },
+      'PLALIOR00045': { t: 'ALR.PL', n: 'ALIOR' },
+      'PLKRK0000010': { t: 'KRU.PL', n: 'KRUK' },
+      'PLKETY000011': { t: 'KTY.PL', n: 'KETY' },
+      'PLPGER000010': { t: 'PGE.PL', n: 'PGE' },
+      'PLTAURN00011': { t: 'TPE.PL', n: 'TAURONPE' },
+      'PLTLKPL00017': { t: 'OPL.PL', n: 'ORANGEPL' },
+      'PLGPW0000017': { t: 'GPW.PL', n: 'GPW' },
+      'PLBNFTS00018': { t: 'BFT.PL', n: 'BENEFIT' },
+      'PLINTCS00010': { t: 'CAR.PL', n: 'INTERCARS' },
+      'PLDOMDV00012': { t: 'DOM.PL', n: 'DOMDEV' },
+      'PLLVCHT00010': { t: 'TXT.PL', n: 'TEXT' },
+      'PLBSK0000017': { t: 'ING.PL', n: 'INGBSK' },
+      'PLBIG0000016': { t: 'MIL.PL', n: 'MILLENNIUM' },
+      'PLBHW0000012': { t: 'BHW.PL', n: 'HANDLOWY' },
+      'NL0015000AU7': { t: 'PCO.PL', n: 'PEPCO' },
+      'LU2910446546': { t: 'ZAB.PL', n: 'ZABKA' }
+    };
+
+    function setImportBrokerTab(b) {
+      importBrokerTab = b === 'ing' ? 'ing' : 'xtb';
+      const bx = document.getElementById('btn-imp-tab-xtb');
+      const bi = document.getElementById('btn-imp-tab-ing');
+      if (bx) bx.className = `px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${importBrokerTab === 'xtb' ? 'bg-blue-600 text-white shadow-sm' : 'text-slate-500'}`;
+      if (bi) bi.className = `px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${importBrokerTab === 'ing' ? 'bg-orange-600 text-white shadow-sm' : 'text-slate-500'}`;
+      const px = document.getElementById('imp-panel-xtb');
+      const pi = document.getElementById('imp-panel-ing');
+      if (px) px.classList.toggle('hidden', importBrokerTab !== 'xtb');
+      if (pi) pi.classList.toggle('hidden', importBrokerTab !== 'ing');
+      const s = computeSummary();
+      const clrBtn = document.getElementById('btn-clear-ing');
+      if (clrBtn) clrBtn.classList.toggle('hidden', !s.hasING);
+    }
+
+    function decodeCsvBuffer(buf) {
+      try { return new TextDecoder('utf-8', { fatal: true }).decode(buf); }
+      catch (e) {
+        try { return new TextDecoder('windows-1250').decode(buf); }
+        catch (e2) { return new TextDecoder('iso-8859-2').decode(buf); }
+      }
+    }
+
+    function parseSemicolonCsv(text) {
+      const rows = [];
+      const lines = String(text || '').replace(/^\uFEFF/, '').split(/\r?\n/);
+      for (const rawLine of lines) {
+        if (!rawLine.trim()) continue;
+        const fields = [];
+        let cur = '', inQuotes = false;
+        for (let i = 0; i < rawLine.length; i++) {
+          const ch = rawLine[i];
+          if (ch === '"') {
+            if (inQuotes && rawLine[i + 1] === '"') { cur += '"'; i++; }
+            else inQuotes = !inQuotes;
+          } else if (ch === ';' && !inQuotes) {
+            fields.push(cur.trim());
+            cur = '';
+          } else {
+            cur += ch;
+          }
+        }
+        fields.push(cur.trim());
+        rows.push(fields);
+      }
+      return rows;
+    }
+
+    function parseIngNum(s) {
+      const clean = String(s || '').replace(/\u00A0/g, '').replace(/\s+/g, '').replace(',', '.').trim();
+      const n = parseFloat(clean);
+      return isNaN(n) ? 0 : n;
+    }
+
+    function parseIngDateTime(s) {
+      const m = String(s || '').trim().match(/^(\d{2})-(\d{2})-(\d{4})(?:\s+(\d{2}):(\d{2}):(\d{2}))?/);
+      if (!m) return { d: '', ts: '', ms: NaN };
+      const d = `${m[3]}-${m[2]}-${m[1]}`;
+      const t = `${m[4] || '00'}:${m[5] || '00'}:${m[6] || '00'}`;
+      const ts = `${d}T${t}Z`;
+      return { d, ts, ms: Date.parse(ts) };
+    }
+
+    function resolveIngTicker(name, isin, dynIsinMap) {
+      const nm = String(name || '').trim().toUpperCase();
+      const ic = String(isin || '').trim().toUpperCase();
+      if (ic && GPW_ISIN_TO_TICKER[ic]) return GPW_ISIN_TO_TICKER[ic].t;
+      if (nm && GPW_NAME_TO_TICKER[nm]) return GPW_NAME_TO_TICKER[nm];
+      if (ic && dynIsinMap && dynIsinMap[ic]) {
+        const mappedNm = dynIsinMap[ic].toUpperCase();
+        if (GPW_NAME_TO_TICKER[mappedNm]) return GPW_NAME_TO_TICKER[mappedNm];
+        return mappedNm.endsWith('.PL') ? mappedNm : `${mappedNm}.PL`;
+      }
+      if (ic && ic.length >= 7) {
+        const pref = ic.slice(0, 7);
+        for (const [k, v] of Object.entries(GPW_ISIN_TO_TICKER)) {
+          if (k.startsWith(pref)) return v.t;
+        }
+        if (dynIsinMap) {
+          for (const [k, mappedNm] of Object.entries(dynIsinMap)) {
+            if (k.startsWith(pref)) return GPW_NAME_TO_TICKER[mappedNm.toUpperCase()] || `${mappedNm.toUpperCase()}.PL`;
+          }
+        }
+      }
+      if (nm) return nm.endsWith('.PL') ? nm : `${nm}.PL`;
+      return ic ? `${ic}.PL` : 'ING.PL';
+    }
+
+    function resolveIngDisplayName(name, isin, dynIsinMap) {
+      const nm = String(name || '').trim().toUpperCase();
+      if (nm) return nm;
+      const ic = String(isin || '').trim().toUpperCase();
+      if (ic && dynIsinMap && dynIsinMap[ic]) return dynIsinMap[ic].toUpperCase();
+      if (ic && GPW_ISIN_TO_TICKER[ic]) return GPW_ISIN_TO_TICKER[ic].n;
+      if (ic && ic.length >= 7) {
+        const pref = ic.slice(0, 7);
+        for (const [k, v] of Object.entries(GPW_ISIN_TO_TICKER)) {
+          if (k.startsWith(pref)) return v.n;
+        }
+        if (dynIsinMap) {
+          for (const [k, v] of Object.entries(dynIsinMap)) {
+            if (k.startsWith(pref)) return v.toUpperCase();
+          }
+        }
+      }
+      return ic || 'ING';
+    }
+
+    async function handleIngUpload(e) {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+
+      const allTxRows = [], allFinRows = [];
+      let txFilesCount = 0, finFilesCount = 0;
+
+      for (const f of files) {
+        try {
+          const buf = f.arrayBuffer ? await f.arrayBuffer() : await new Response(f).arrayBuffer();
+          const text = decodeCsvBuffer(buf);
+          const rows = parseSemicolonCsv(text);
+          if (!rows.length) continue;
+
+          const sample = rows.find(r => r.length >= 6) || rows[0];
+          const isTx = sample.length >= 9 && /^\d{2}-\d{2}-\d{4}\s+\d{2}:\d{2}/.test(sample[0]) && /^(kupno|sprzeda)/i.test(sample[3] || '');
+          const isFin = !isTx && sample.length >= 6 && /^\d{2}-\d{2}-\d{4}$/.test(sample[1] || '');
+
+          if (isTx) {
+            txFilesCount++;
+            rows.forEach(r => { if (r.length >= 9 && /^\d{2}-\d{2}-\d{4}/.test(r[0])) allTxRows.push(r); });
+          } else if (isFin) {
+            finFilesCount++;
+            rows.forEach(r => { if (r.length >= 6 && /^\d{2}-\d{2}-\d{4}$/.test(r[1])) allFinRows.push(r); });
+          }
+        } catch (err) {
+          showToast('Błąd odczytu CSV: ' + (err?.message || f.name));
+        }
+      }
+
+      if (!allTxRows.length && !allFinRows.length) {
+        showToast('Nie rozpoznano formatu plików ING Makler (historiaTransakcji / historiaFinansowa).');
+        e.target.value = '';
+        return;
+      }
+
+      // Deduplicate rows if user uploaded overlapping exports
+      const txSeen = new Set(), txDedup = [];
+      allTxRows.forEach(r => {
+        const sig = `${r[0]}|${r[1]}|${r[2]}|${r[3]}|${r[4]}|${r[5]}|${r[8]}`;
+        if (!txSeen.has(sig)) { txSeen.add(sig); txDedup.push(r); }
+      });
+
+      const finSeen = new Set(), finDedup = [];
+      allFinRows.forEach(r => {
+        const sig = `${r[1]}|${r[2]}|${r[3]}|${r[4]}|${r[5]}`;
+        if (!finSeen.has(sig)) { finSeen.add(sig); finDedup.push(r); }
+      });
+
+      // Cross-reference Order IDs between tx and fin to dynamically learn ISIN <-> Name
+      const orderToName = {};
+      txDedup.forEach(r => { if (r[1] && r[2]) orderToName[r[1].trim()] = r[2].trim().toUpperCase(); });
+      const dynIsinToName = {};
+      const dynNameToIsin = {};
+      finDedup.forEach(r => {
+        const desc = r[3] || '';
+        const mOrd = desc.match(/(?:zleceni[ae]|zlecenia)\s+(?:kupna\s+)?(\d+)/i);
+        const mIsin = desc.match(/\b([A-Z]{2}[A-Z0-9]{9}\d)\b/);
+        if (mOrd && mIsin && orderToName[mOrd[1]]) {
+          dynIsinToName[mIsin[1]] = orderToName[mOrd[1]];
+          dynNameToIsin[orderToName[mOrd[1]]] = mIsin[1];
+        }
+      });
+
+      // Build unified chronological trade list (historiaTransakcji + WJPP rights-issue buys from historiaFinansowa)
+      const trades = [];
+      let totalComm = 0;
+      txDedup.forEach((r, idx) => {
+        const dt = parseIngDateTime(r[0]);
+        const name = (r[2] || '').trim().toUpperCase();
+        const side = /^kup/i.test(r[3] || '') ? 'BUY' : 'SELL';
+        const qty = parseIngNum(r[4]);
+        const px = parseIngNum(r[5]);
+        const gross = parseIngNum(r[6]);
+        const comm = parseIngNum(r[7]);
+        const net = parseIngNum(r[8]) || (side === 'BUY' ? gross + comm : Math.max(0, gross - comm));
+        if (!dt.d || qty <= 0) return;
+        totalComm += comm;
+        const isin = dynNameToIsin[name] || '';
+        const ticker = resolveIngTicker(name, isin, dynIsinToName);
+        trades.push({ ts: dt.ts, date: dt.d, idx, name, ticker, side, qty, px, gross, comm, net });
+      });
+
+      // Parse historiaFinansowa: balances, deposits/withdrawals, dividends, WJPP
+      let cashBal = null, cashBalDate = '', startBal = 0, startBalDate = '';
+      let income = 0, wjppCount = 0;
+      const rawOps = [], divOps = [];
+      const flowsMonthly = {}, incomeMonthly = {}, divMonthly = {}, divPayers = {};
+
+      finDedup.forEach((r, idx) => {
+        const dt = parseIngDateTime(r[1]);
+        const cat = (r[2] || '').trim();
+        const desc = (r[3] || '').trim();
+        const amt = parseIngNum(r[4]);
+        const bal = parseIngNum(r[5]);
+        const ym = dt.d ? dt.d.slice(0, 7) : '';
+
+        if (/saldo\s+ko[nń]cowe/i.test(desc)) {
+          if (!cashBalDate || dt.d >= cashBalDate) { cashBal = bal; cashBalDate = dt.d; }
+          return;
+        }
+        if (/saldo\s+pocz[aą]tkowe/i.test(desc)) {
+          if (!startBalDate || dt.d <= startBalDate) { startBal = bal; startBalDate = dt.d; }
+          return;
+        }
+
+        if (/wp[lł]aty\/wyp[lł]aty/i.test(cat)) {
+          if (amt !== 0 && dt.d) {
+            const ty = amt > 0 ? 'Deposit' : 'Withdrawal';
+            rawOps.push({ acc: 'ING', ty, d: dt.d, ms: dt.ms, amt, curr: 'PLN', cmt: desc });
+            if (ym) flowsMonthly[ym] = (flowsMonthly[ym] || 0) + amt;
+          }
+          return;
+        }
+
+        if (/dywidend/i.test(cat)) {
+          income += amt;
+          if (ym) {
+            incomeMonthly[ym] = (incomeMonthly[ym] || 0) + amt;
+            divMonthly[ym] = (divMonthly[ym] || 0) + amt;
+          }
+          const mIsin = desc.match(/\b([A-Z]{2}[A-Z0-9]{9}\d)\b/);
+          const isin = mIsin ? mIsin[1] : '';
+          const sym = isin ? resolveIngTicker('', isin, dynIsinToName) : 'ING';
+          divPayers[sym] = (divPayers[sym] || 0) + amt;
+          divOps.push({ ym, sym, amt, curr: 'PLN' });
+          return;
+        }
+
+        if (/inne\s+operacje/i.test(cat)) {
+          if (/^WJPP/i.test(desc) && amt < 0) {
+            const mW = desc.match(/\b([A-Z]{2}[A-Z0-9]{9}\d)\*(\d+(?:[.,]\d+)?)\*(\d+(?:[.,]\d+)?)/);
+            if (mW) {
+              const isin = mW[1], qty = parseIngNum(mW[2]), px = parseIngNum(mW[3]);
+              if (qty > 0 && dt.d) {
+                const ticker = resolveIngTicker('', isin, dynIsinToName);
+                const dispName = resolveIngDisplayName('', isin, dynIsinToName);
+                trades.push({
+                  ts: dt.ts, date: dt.d, idx: 100000 + idx, name: dispName, ticker,
+                  side: 'BUY', qty, px: px || (Math.abs(amt) / qty), gross: Math.abs(amt), comm: 0, net: Math.abs(amt)
+                });
+                wjppCount++;
+              }
+            }
+          } else if (amt !== 0 && !/blokad|przelew/i.test(desc)) {
+            income += amt;
+            if (ym) incomeMonthly[ym] = (incomeMonthly[ym] || 0) + amt;
+          }
+        }
+      });
+
+      // Chronological FIFO reconstruction (commissions included in buy cost & deducted from sell proceeds)
+      trades.sort((a, b) => a.ts.localeCompare(b.ts) || (a.side === b.side ? a.idx - b.idx : (a.side === 'BUY' ? -1 : 1)));
+
+      const openQueues = {};
+      const lastPxByTicker = {};
+      const nameByTicker = {};
+      const closedMonthly = {};
+      const lots = [];
+      let realized = 0;
+      const unmatchedSells = [];
+
+      trades.forEach(tr => {
+        const tk = tr.ticker;
+        lastPxByTicker[tk] = tr.px;
+        if (tr.name) nameByTicker[tk] = tr.name;
+        if (!openQueues[tk]) openQueues[tk] = [];
+
+        if (tr.side === 'BUY') {
+          // Commission ADDED to purchase cost -> effective purchase price per share
+          const effBuyPx = tr.net / tr.qty;
+          openQueues[tk].push({
+            acc: 'ING', ticker: tk, name: tr.name, vol: tr.qty,
+            openPrice: effBuyPx, openFx: 1, openDate: tr.date, closeDate: null, curr: 'PLN'
+          });
+        } else {
+          // Commission DEDUCTED from sale proceeds -> effective sale price per share
+          let rem = tr.qty;
+          const effSellPx = tr.net / tr.qty;
+          const q = openQueues[tk];
+          while (rem > 1e-8 && q.length > 0) {
+            const lot = q[0];
+            const take = Math.min(rem, lot.vol);
+            const pnl = take * (effSellPx - lot.openPrice);
+            realized += pnl;
+            const cYm = tr.date.slice(0, 7);
+            closedMonthly[cYm] = (closedMonthly[cYm] || 0) + pnl;
+            lots.push({
+              acc: 'ING', ticker: tk, vol: take, openPrice: Number(lot.openPrice.toFixed(4)),
+              openFx: 1, openDate: lot.openDate, closeDate: tr.date, curr: 'PLN'
+            });
+            lot.vol -= take;
+            rem -= take;
+            if (lot.vol <= 1e-8) q.shift();
+          }
+          if (rem > 1e-8) unmatchedSells.push({ ticker: tk, qty: rem, date: tr.date });
+        }
+      });
+
+      // Build open positions + remaining open lots
+      const pos = [];
+      Object.entries(openQueues).forEach(([tk, q]) => {
+        if (!q.length) return;
+        let totalVol = 0, totalCost = 0;
+        q.forEach(l => {
+          totalVol += l.vol;
+          totalCost += l.vol * l.openPrice;
+          lots.push({
+            acc: 'ING', ticker: tk, vol: l.vol, openPrice: Number(l.openPrice.toFixed(4)),
+            openFx: 1, openDate: l.openDate, closeDate: null, curr: 'PLN'
+          });
+        });
+        if (totalVol > 1e-8) {
+          const avg = totalCost / totalVol;
+          const isEtf = tk.startsWith('ETFB') || tk.includes('ETF');
+          const old = state.positions.find(x => x.ticker.toUpperCase() === tk && x.account === 'ING');
+          pos.push({
+            id: `imp_ING_${tk}`, account: 'ING', ticker: tk,
+            name: nameByTicker[tk] || tk.split('.')[0],
+            type: isEtf ? 'ETF' : 'STOCK',
+            vol: Number(totalVol.toFixed(4)),
+            avg: Number(avg.toFixed(4)),
+            currentPrice: Number((old?.currentPrice || lastPxByTicker[tk] || avg).toFixed(4)),
+            curr: 'PLN',
+            costPLN: Number(totalCost.toFixed(2)),
+            thesis: old?.thesis || ''
+          });
+        }
+      });
+
+      pendingIng = {
+        pos, realized, income, cashBal, lots, rawOps, divOps, totalComm,
+        flowsMonthly, closedMonthly, incomeMonthly, divMonthly, divPayers,
+        txFilesCount, finFilesCount, wjppCount, startBal, unmatchedCount: unmatchedSells.length
+      };
+
+      const depCount = rawOps.filter(x => x.ty === 'Deposit').length;
+      const wdCount = rawOps.filter(x => x.ty === 'Withdrawal').length;
+      let html = `<div><strong>ING Makler (GPW)</strong>: ${pos.length} otwartych pozycji • Transakcji: ${txDedup.length}${wjppCount ? ` (+${wjppCount} WJPP)` : ''}</div>`;
+      html += `<div>Wpłaty/wypłaty: ${depCount}/${wdCount} • Gotówka: ${cashBal !== null ? fmtPLN(cashBal) : 'brak pliku finansowego'} • Prowizje: ${fmtPLN(totalComm)}</div>`;
+      html += `<div>Zysk zreal. (netto): ${fmtPLN(realized, true)} • Dywidendy netto: ${fmtPLN(income, true)}</div>`;
+      if (txFilesCount === 0 || finFilesCount === 0) {
+        html += `<div class="text-amber-500 font-semibold">⚠️ Wgrano tylko ${txFilesCount ? 'historię transakcji' : 'historię finansową'} — dla pełnych danych (wpłaty, dywidendy, gotówka, pozycje) zaznacz oba pliki CSV naraz.</div>`;
+      }
+      if (startBal > 0.01 || unmatchedSells.length > 0) {
+        html += `<div class="text-amber-500 font-semibold">ℹ️ Wykryto saldo początkowe (${fmtPLN(startBal)}) lub sprzedaż akcji kupionych wcześniej (${unmatchedSells.length} operacji). Dla 100% zgodności wgraj raport za cały okres od otwarcia rachunku.</div>`;
+      }
+
+      document.getElementById('ing-preview-body').innerHTML = html;
+      document.getElementById('ing-preview').classList.remove('hidden');
+      e.target.value = '';
+    }
+
+    function cancelIngUpload() { pendingIng = null; document.getElementById('ing-preview').classList.add('hidden'); }
+
+    async function applyIngUpload() {
+      if (!pendingIng) return;
+      const btn = document.getElementById('btn-apply-ing');
+      if (btn) { btn.disabled = true; btn.textContent = 'Zapisuję ING i pobieram kursy GPW...'; }
+
+      try {
+        const replaceAll = !!document.getElementById('ing-replace-all')?.checked;
+        if (replaceAll) {
+          state.positions = [];
+          state.xtbCash = { IKE: 0, PLN: 0, USD: 0, OKI: 0, ING: 0 };
+          state.realizedStats = { IKE: 0, PLN: 0, USD: 0, OKI: 0, ING: 0 };
+          state.incomeStats = { IKE: 0, PLN: 0, USD: 0, OKI: 0, ING: 0 };
+          state.ikeDepositsByYear = { 2025: 0, 2026: 0, 2027: 0 };
+          state.xtbCashflows = [];
+          state.usdExtDeposits = [];
+          state.xtbLots = [];
+          state.closedByMonth = {};
+          state.closedByMonthByAcc = {};
+          state.divMonthlyMap = {};
+          state.divMonthlyByAcc = {};
+          state.divPayersByAcc = {};
+          state.accFlowsByMonth = {};
+          state.accIncByMonth = {};
+          state.xtbRawOps = {};
+          state.xtbAccFlows = {};
+          state.xtbClosedByAccMonth = {};
+          state.xtbIncByAccMonth = {};
+          state.xtbDivByAcc = {};
+          state.benchCache = {};
+          state.history = [];
+          state.dividendsMonthly = [];
+          state.dividendPayers = [];
+        }
+
+        const d = pendingIng;
+        if (d.txFilesCount > 0) {
+          state.positions = state.positions.filter(p => p.account !== 'ING').concat(d.pos);
+          state.xtbLots = (state.xtbLots || []).filter(l => (l.acc || l.account) !== 'ING').concat(d.lots || []);
+          state.realizedStats.ING = Number(d.realized.toFixed(2));
+          state.xtbClosedByAccMonth.ING = d.closedMonthly || {};
+          state.closedByMonthByAcc.ING = d.closedMonthly || {};
+          state.ingCommissions = Number((d.totalComm || 0).toFixed(2));
+        }
+
+        if (d.finFilesCount > 0) {
+          if (d.cashBal !== null) state.xtbCash.ING = Number(d.cashBal.toFixed(2));
+          state.incomeStats.ING = Number(d.income.toFixed(2));
+          state.xtbRawOps.ING = d.rawOps || [];
+          state.xtbAccFlows.ING = d.flowsMonthly || {};
+          state.accFlowsByMonth.ING = d.flowsMonthly || {};
+          state.xtbIncByAccMonth.ING = d.incomeMonthly || {};
+          state.accIncByMonth.ING = d.incomeMonthly || {};
+          state.xtbDivByAcc.ING = d.divOps || [];
+          state.divMonthlyByAcc.ING = d.divMonthly || {};
+          state.divPayersByAcc.ING = d.divPayers || {};
+        }
+
+        recomputeExternalCashflows();
+        recomputeDividendsFromAccounts();
+
+        state.lastSyncText = 'Stan: ' + new Date().toLocaleDateString('pl-PL');
+        saveState();
+
+        // Fetch live GPW prices + 1D prevClose for newly imported ING positions, then compute archival history
+        await refreshAllLive(false);
+        await recalcHistoryFromWorker(false);
+
+        showToast(`Zaimportowano ING Makler: ${d.pos.length} pozycji • prowizje wliczone w cenę`);
+        cancelIngUpload();
+        closeModal('settings-drawer');
+        renderCurrentTab();
+      } catch (err) {
+        showToast('Błąd zapisu importu ING: ' + (err?.message || 'nieznany błąd'));
+        saveState();
+        renderCurrentTab();
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = 'Zastosuj ING i pobierz kursy'; }
+        const cb = document.getElementById('ing-replace-all');
+        if (cb) cb.checked = false;
+      }
+    }
+
+    async function clearIngOnly() {
+      state.positions = state.positions.filter(p => p.account !== 'ING');
+      state.xtbLots = (state.xtbLots || []).filter(l => (l.acc || l.account) !== 'ING');
+      state.xtbCash.ING = 0;
+      state.realizedStats.ING = 0;
+      state.incomeStats.ING = 0;
+      state.ingCommissions = 0;
+      delete state.xtbRawOps.ING;
+      delete state.xtbAccFlows.ING;
+      delete state.accFlowsByMonth.ING;
+      delete state.xtbClosedByAccMonth.ING;
+      delete state.closedByMonthByAcc.ING;
+      delete state.xtbIncByAccMonth.ING;
+      delete state.accIncByMonth.ING;
+      delete state.xtbDivByAcc.ING;
+      delete state.divMonthlyByAcc.ING;
+      delete state.divPayersByAcc.ING;
+      if (assetFilter === 'ING' || assetFilter === 'XTB') assetFilter = 'ALL';
+
+      recomputeExternalCashflows();
+      recomputeDividendsFromAccounts();
+      saveState();
+
+      if (state.positions.length > 0 || state.xtbCashflows.length > 0) {
+        await recalcHistoryFromWorker(false);
+      } else {
+        state.history = [];
+        saveState();
+      }
+      setImportBrokerTab('ing');
+      renderCurrentTab();
+      showToast('Usunięto dane konta ING Makler');
+    }
+
+
     // ==================== NAVIGATION & RENDERERS ====================
     function switchTab(t) {
       activeTab = t;
@@ -2710,6 +3336,7 @@
           { label: 'OKI (XTB)', val: s.okiXtbTotal },
           { label: 'PLN (XTB)', val: s.plnTotal },
           { label: 'USD (XTB)', val: s.usdTotal },
+          { label: 'ING Makler', val: s.ingTotal },
           { label: 'Obligacje / Bank', val: s.bondsVal + s.bankTotal }
         ].filter(x => x.val > 0);
       } else {
@@ -2797,6 +3424,11 @@
 
       document.getElementById('kpi-realized').textContent = fmtPLN(s.realizedPLN, true);
       document.getElementById('kpi-income').textContent = fmtPLN(s.xtbIncomePLN + s.bondsNet, true);
+      const brokerLbl = (s.hasXTB && s.hasING) ? 'XTB + ING' : (s.hasING ? 'ING Makler' : 'XTB');
+      const krSub = document.getElementById('kpi-realized-sub');
+      const kiSub = document.getElementById('kpi-income-sub');
+      if (krSub) krSub.textContent = `Zamknięte pozycje ${brokerLbl}`;
+      if (kiSub) kiSub.textContent = `${brokerLbl} netto + Obligacje`;
       const ku = document.getElementById('kpi-unrealized');
       ku.textContent = fmtPLN(s.unrealized, true);
       ku.className = `text-base sm:text-lg font-extrabold tabular-nums ${s.unrealized >= 0 ? 'text-emerald-500' : 'text-rose-500'}`;
@@ -2805,17 +3437,31 @@
 
       renderPieChart();
 
-      const accs = [
-        { n: 'IKE', v: s.ikeTotal, c: 'text-emerald-500' }, { n: 'PLN', v: s.plnTotal, c: 'text-indigo-500' },
-        { n: 'USD', v: s.usdTotal, c: 'text-blue-500' }, { n: 'OKI', v: s.oki100Used, c: 'text-cyan-500' },
-        { n: 'Obligacje', v: s.bondsVal, c: 'text-teal-500' }, { n: 'Gotówka bank', v: s.bankTotal, c: 'text-amber-500' }
-      ];
-      document.getElementById('pulpit-accounts').innerHTML = accs.map(a => `
-        <div class="rounded-xl p-2.5 bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B]">
-          <p class="text-[10px] font-bold uppercase ${a.c}">${a.n}</p>
-          <p class="text-xs sm:text-sm font-extrabold tabular-nums mt-0.5">${fmtShort(a.v)}</p>
-        </div>
-      `).join('');
+      const allAccs = [
+        { n: 'IKE', v: s.ikeTotal, c: 'text-emerald-500', show: s.ikeTotal > 0.005 || state.positions.some(p => p.account === 'IKE') },
+        { n: 'PLN', v: s.plnTotal, c: 'text-indigo-500', show: s.plnTotal > 0.005 || state.positions.some(p => p.account === 'PLN') },
+        { n: 'USD', v: s.usdTotal, c: 'text-blue-500', show: s.usdTotal > 0.005 || state.positions.some(p => p.account === 'USD') },
+        { n: 'OKI', v: s.oki100Used, c: 'text-cyan-500', show: s.hasOKI },
+        { n: 'ING Makler', v: s.ingTotal, c: 'text-orange-500', show: s.hasING && (s.ingTotal > 0.005 || state.positions.some(p => p.account === 'ING')) },
+        { n: 'Obligacje', v: s.bondsVal, c: 'text-teal-500', show: s.bondsVal > 0.005 || state.bonds.length > 0 },
+        { n: 'Gotówka bank', v: s.bankTotal, c: 'text-amber-500', show: s.bankTotal > 0.005 }
+      ].filter(a => a.show);
+
+      const accGridEl = document.getElementById('pulpit-accounts');
+      if (allAccs.length === 0) {
+        accGridEl.classList.add('hidden');
+        accGridEl.innerHTML = '';
+      } else {
+        accGridEl.classList.remove('hidden');
+        const lgCols = allAccs.length <= 2 ? 'lg:grid-cols-2' : (allAccs.length === 3 ? 'lg:grid-cols-3' : (allAccs.length === 4 ? 'lg:grid-cols-4' : (allAccs.length === 5 ? 'lg:grid-cols-5' : 'lg:grid-cols-6')));
+        accGridEl.className = `grid grid-cols-2 sm:grid-cols-3 ${lgCols} gap-2.5`;
+        accGridEl.innerHTML = allAccs.map(a => `
+          <div class="rounded-xl p-2.5 bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B]">
+            <p class="text-[10px] font-bold uppercase ${a.c}">${a.n}</p>
+            <p class="text-xs sm:text-sm font-extrabold tabular-nums mt-0.5">${fmtShort(a.v)}</p>
+          </div>
+        `).join('');
+      }
 
       document.querySelectorAll('#movers-mode-bar button').forEach(b => {
         b.className = `px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${b.dataset.mm === topMoversMode ? 'bg-blue-600 text-white shadow-sm' : 'text-slate-500'}`;
@@ -3065,14 +3711,64 @@
       const s = computeSummary();
       document.getElementById('btn-av-merged').className = `px-3 py-1 rounded-lg text-xs font-bold ${assetView === 'merged' ? 'bg-blue-600 text-white' : 'text-slate-500'}`;
       document.getElementById('btn-av-accounts').className = `px-3 py-1 rounded-lg text-xs font-bold ${assetView === 'accounts' ? 'bg-blue-600 text-white' : 'text-slate-500'}`;
-      const filters = ['ALL', 'IKE', 'OKI', 'PLN', 'USD', 'ETF', 'ETC/ETN'];
-      document.getElementById('asset-filter-bar').innerHTML = filters.map(f => `<button onclick="setAssetFilter('${f}')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-semibold whitespace-nowrap ${assetFilter === f ? 'bg-blue-600 text-white' : 'bg-white dark:bg-[#111827] text-slate-500 border border-slate-200 dark:border-[#1E293B]'}">${f === 'ALL' ? 'Wszystkie' : f}</button>`).join('');
+      const hasPosAcc = (acc) => state.positions.some(p => p.account === acc);
+      const hasXtbPos = state.positions.some(p => ['IKE', 'OKI', 'PLN', 'USD'].includes(p.account));
+      const hasIngPos = hasPosAcc('ING');
+      const filters = [{ k: 'ALL', l: (hasXtbPos && hasIngPos) ? 'Wszystkie (XTB + ING)' : 'Wszystkie' }];
+      if (hasXtbPos && hasIngPos) {
+        filters.push({ k: 'XTB', l: 'Tylko XTB' });
+        filters.push({ k: 'ING', l: 'Tylko ING' });
+      } else if (hasIngPos) {
+        filters.push({ k: 'ING', l: 'ING' });
+      }
+      ['IKE', 'OKI', 'PLN', 'USD'].forEach(a => { if (hasPosAcc(a)) filters.push({ k: a, l: a }); });
+      if (state.positions.some(p => p.type === 'ETF')) filters.push({ k: 'ETF', l: 'ETF' });
+      if (state.positions.some(p => ['ETC', 'ETN', 'ETP'].includes(p.type))) filters.push({ k: 'ETC/ETN', l: 'ETC/ETN' });
 
-      let list = assetView === 'merged' ? getMergedPositions() : state.positions.map(p => ({ ...p, accounts: [p.account], ...calcPos(p) }));
+      if (!filters.some(f => f.k === assetFilter)) assetFilter = 'ALL';
+      document.getElementById('asset-filter-bar').innerHTML = filters.map(f => `<button onclick="setAssetFilter('${f.k}')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-semibold whitespace-nowrap transition ${assetFilter === f.k ? (f.k === 'ING' ? 'bg-orange-600 text-white' : 'bg-blue-600 text-white') : 'bg-white dark:bg-[#111827] text-slate-500 border border-slate-200 dark:border-[#1E293B]'}">${f.l}</button>`).join('');
+
+      const filterPosBySource = (p) => {
+        if (assetFilter === 'XTB') return ['IKE', 'OKI', 'PLN', 'USD'].includes(p.account);
+        if (['IKE', 'OKI', 'PLN', 'USD', 'ING'].includes(assetFilter)) return p.account === assetFilter;
+        return true;
+      };
+
+      const mergeFiltered = (arr) => {
+        const map = {};
+        arr.forEach(p => {
+          const m = calcPos(p), k = (p.ticker || '').toUpperCase();
+          if (!map[k]) {
+            map[k] = {
+              ...p, accounts: [p.account], valPLN: m.valPLN, costPLN: m.costPLN, pnlPLN: m.pnlPLN,
+              prevValPLN: m.prevValPLN, dayPnlPLN: m.dayPnlPLN, hasPrevClose: m.hasPrevClose,
+              marketOpen: m.marketOpen, dayActive: m.dayActive, totalVol: p.vol, rawIds: [p.id]
+            };
+          } else {
+            const ex = map[k];
+            if (!ex.accounts.includes(p.account)) ex.accounts.push(p.account);
+            ex.valPLN += m.valPLN; ex.costPLN += m.costPLN; ex.pnlPLN += m.pnlPLN;
+            ex.prevValPLN += m.prevValPLN; ex.dayPnlPLN += m.dayPnlPLN;
+            ex.hasPrevClose = ex.hasPrevClose || m.hasPrevClose;
+            ex.marketOpen = ex.marketOpen || m.marketOpen;
+            ex.dayActive = ex.dayActive || m.dayActive;
+            ex.totalVol += p.vol; ex.rawIds.push(p.id);
+            if (!ex.thesis && p.thesis) ex.thesis = p.thesis;
+          }
+        });
+        return Object.values(map).map(x => ({
+          ...x, vol: x.totalVol,
+          avg: x.totalVol > 0 ? (x.costPLN / getFxRate(x.curr)) / x.totalVol : x.avg,
+          pnlPct: x.costPLN > 0 ? (x.pnlPLN / x.costPLN) * 100 : 0,
+          dayPnlPct: (x.dayActive && x.prevValPLN > 0) ? (x.dayPnlPLN / x.prevValPLN) * 100 : 0
+        }));
+      };
+
+      const scopedPos = state.positions.filter(filterPosBySource);
+      let list = assetView === 'merged' ? mergeFiltered(scopedPos) : scopedPos.map(p => ({ ...p, accounts: [p.account], ...calcPos(p) }));
       const q = (document.getElementById('asset-search').value || '').toLowerCase();
       list = list.filter(it => {
         if (q && !it.name.toLowerCase().includes(q) && !it.ticker.toLowerCase().includes(q)) return false;
-        if (['IKE', 'OKI', 'PLN', 'USD'].includes(assetFilter) && !it.accounts.includes(assetFilter)) return false;
         if (assetFilter === 'ETF' && it.type !== 'ETF') return false;
         if (assetFilter === 'ETC/ETN' && !['ETC', 'ETN', 'ETP'].includes(it.type)) return false;
         return true;
@@ -3107,7 +3803,7 @@
                 <div class="flex items-center gap-1 flex-wrap">
                   <span class="px-1.5 py-0.5 rounded text-[10px] font-extrabold bg-blue-500/15 text-blue-500">${escapeHtml(it.ticker)}</span>
                   ${isEtx ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-extrabold bg-amber-500/15 text-amber-500">${escapeHtml(it.type)}</span>` : ''}
-                  ${it.accounts.map(a => `<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-500">${escapeHtml(a)}</span>`).join('')}
+                  ${it.accounts.map(a => `<span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${a === 'ING' ? 'bg-orange-500/15 text-orange-500' : 'bg-slate-100 dark:bg-slate-800 text-slate-500'}">${escapeHtml(a)}</span>`).join('')}
                   ${it.thesis ? `<span title="Teza inwestycyjna">📝</span>` : ''}
                   ${over ? `<span title="Przekracza limit ${state.globalMaxWeight}%">⚠️</span>` : ''}
                 </div>
@@ -3144,6 +3840,18 @@
       document.getElementById('inp-cash-xtb-pln').value = Number((state.xtbCash.PLN || 0).toFixed(2));
       document.getElementById('inp-cash-xtb-usd').value = Number((state.xtbCash.USD || 0).toFixed(2));
       document.getElementById('inp-cash-xtb-oki').value = Number((state.xtbCash.OKI || 0).toFixed(2));
+      const ingCashInp = document.getElementById('inp-cash-ing');
+      if (ingCashInp) ingCashInp.value = Number((state.xtbCash.ING || 0).toFixed(2));
+
+      const showWrap = (id, cond) => { const el = document.getElementById(id); if (el) el.classList.toggle('hidden', !cond); };
+      const showXtbCash = s.hasXTB || !s.hasING;
+      showWrap('wrap-cash-oki-bank', s.hasOKI || state.okiSimulated);
+      showWrap('wrap-cash-xtb-ike', showXtbCash && (s.ikeTotal > 0.005 || state.positions.some(p => p.account === 'IKE') || !s.hasXTB));
+      showWrap('wrap-cash-xtb-pln', showXtbCash && (s.plnTotal > 0.005 || state.positions.some(p => p.account === 'PLN') || !s.hasXTB));
+      showWrap('wrap-cash-xtb-usd', showXtbCash && (s.usdTotal > 0.005 || state.positions.some(p => p.account === 'USD') || !s.hasXTB));
+      showWrap('wrap-cash-xtb-oki', s.hasOKI || state.okiSimulated);
+      showWrap('wrap-cash-ing', s.hasING);
+
       document.getElementById('em-slider').value = state.emergencyTarget;
       updateEmergencyUI();
 
@@ -3167,6 +3875,8 @@
       state.xtbCash.PLN = Math.max(0, parseFloat(document.getElementById('inp-cash-xtb-pln').value) || 0);
       state.xtbCash.USD = Math.max(0, parseFloat(document.getElementById('inp-cash-xtb-usd').value) || 0);
       state.xtbCash.OKI = Math.max(0, parseFloat(document.getElementById('inp-cash-xtb-oki').value) || 0);
+      const ingEl = document.getElementById('inp-cash-ing');
+      if (ingEl) state.xtbCash.ING = Math.max(0, parseFloat(ingEl.value) || 0);
       saveState(); updateEmergencyUI(); showToast('Zapisano gotówkę');
     }
     function updateEmergency(v) { state.emergencyTarget = parseFloat(v) || 0; saveState(); updateEmergencyUI(); }
@@ -3415,7 +4125,7 @@
     }
 
     // --- SETTINGS & MODALS CRUD ---
-    function openSettingsDrawer() { syncSettingsInputs(); document.getElementById('settings-drawer').classList.remove('hidden'); safeIcons(); }
+    function openSettingsDrawer() { syncSettingsInputs(); setImportBrokerTab(importBrokerTab); document.getElementById('settings-drawer').classList.remove('hidden'); safeIcons(); }
     function syncSettingsInputs() {
       const d = state.theme === 'dark';
       document.getElementById('btn-th-dark').className = `py-2.5 rounded-xl border-2 font-bold ${d ? 'border-blue-500 bg-blue-500/10' : 'border-slate-200 dark:border-[#1E293B]'}`;
