@@ -2,13 +2,13 @@
 <html lang="pl" class="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#0B1120" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta id="meta-theme-color" name="theme-color" content="#0B1120" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="MójPortfel" />
-  <title>MójPortfel 4.5 — Fintech Tracker</title>
+  <title>MójPortfel 4.5.4 — Fintech Tracker</title>
 
   <!-- Dynamic PWA Manifest & iOS Touch Icon -->
   <link id="pwa-manifest" rel="manifest" href="" />
@@ -69,7 +69,7 @@
         <div class="flex flex-col">
           <div class="flex items-center gap-1.5">
             <span onclick="switchTab('pulpit')" class="font-extrabold text-sm sm:text-base tracking-tight cursor-pointer">MójPortfel</span>
-            <span class="px-1.5 py-0.5 rounded-md text-[10px] font-extrabold bg-blue-600 text-white leading-none">4.5</span>
+            <span class="px-1.5 py-0.5 rounded-md text-[10px] font-extrabold bg-blue-600 text-white leading-none">4.5.4</span>
             <button onclick="fetchNbpOnly(true)" id="header-usd-pill" class="ml-0.5 px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-blue-600 dark:text-blue-400 border border-slate-200 dark:border-slate-700 tabular-nums hover:border-blue-500 transition" title="Odśwież kurs USD/PLN z NBP">
               USD 4,13 zł
             </button>
@@ -128,9 +128,15 @@
           <div>
             <p class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Łączny majątek finansowy</p>
             <h2 id="hero-wealth" class="text-3xl sm:text-4xl font-extrabold tracking-tight tabular-nums mt-1">0,00 zł</h2>
-            <div class="flex items-center gap-2 mt-2 text-xs">
-              <span class="text-slate-400">Zysk netto:</span>
-              <span id="hero-profit" class="font-bold text-emerald-400 tabular-nums">+0,00 zł (0,00%)</span>
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5 mt-2 text-xs">
+              <div class="flex items-center gap-1.5">
+                <span class="text-slate-400">Zysk netto:</span>
+                <span id="hero-profit" class="font-bold text-emerald-400 tabular-nums">+0,00 zł (0,00%)</span>
+              </div>
+              <div id="hero-day-wrap" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-lg bg-white/5 border border-white/10" title="Dzienna zmiana portfela od poprzedniego zamknięcia (akcje/ETF + FX + obligacje)">
+                <span class="text-[11px] text-slate-400 font-semibold">Dziś (1D):</span>
+                <span id="hero-day-change" class="font-bold text-slate-300 tabular-nums">0,00 zł (0,00%)</span>
+              </div>
             </div>
           </div>
           <div class="flex flex-col items-end gap-1.5">
@@ -222,14 +228,23 @@
       <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5" id="pulpit-accounts"></div>
 
       <!-- Top Gainers & Top Losers -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-        <div class="rounded-2xl p-4 bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] shadow-sm space-y-2.5">
-          <h3 class="font-bold text-xs uppercase tracking-wider text-emerald-500 flex items-center gap-1.5"><i data-lucide="arrow-up-right" class="w-4 h-4"></i> Top Zyskujące</h3>
-          <div id="top-gainers" class="space-y-2 text-xs"></div>
+      <div class="space-y-2.5">
+        <div class="flex items-center justify-between px-0.5">
+          <span class="text-xs font-bold text-slate-500 dark:text-slate-400">Liderzy i maruderzy portfela</span>
+          <div class="inline-flex p-0.5 rounded-xl bg-slate-200/70 dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B]" id="movers-mode-bar">
+            <button onclick="setTopMoversMode('total')" data-mm="total" class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition">Całość</button>
+            <button onclick="setTopMoversMode('day')" data-mm="day" class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition">Dziś (1D)</button>
+          </div>
         </div>
-        <div class="rounded-2xl p-4 bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] shadow-sm space-y-2.5">
-          <h3 class="font-bold text-xs uppercase tracking-wider text-rose-500 flex items-center gap-1.5"><i data-lucide="arrow-down-right" class="w-4 h-4"></i> Top Tracące</h3>
-          <div id="top-losers" class="space-y-2 text-xs"></div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          <div class="rounded-2xl p-4 bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] shadow-sm space-y-2.5">
+            <h3 id="top-gainers-title" class="font-bold text-xs uppercase tracking-wider text-emerald-500 flex items-center gap-1.5"><i data-lucide="arrow-up-right" class="w-4 h-4"></i> Top Zyskujące</h3>
+            <div id="top-gainers" class="space-y-2 text-xs"></div>
+          </div>
+          <div class="rounded-2xl p-4 bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] shadow-sm space-y-2.5">
+            <h3 id="top-losers-title" class="font-bold text-xs uppercase tracking-wider text-rose-500 flex items-center gap-1.5"><i data-lucide="arrow-down-right" class="w-4 h-4"></i> Top Tracące</h3>
+            <div id="top-losers" class="space-y-2 text-xs"></div>
+          </div>
         </div>
       </div>
     </section>
@@ -408,7 +423,7 @@
         <!-- Bank Cash & Emergency Fund Slider -->
         <div class="rounded-2xl p-4 bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] space-y-3.5">
           <h4 class="font-bold text-sm flex items-center gap-2"><i data-lucide="wallet" class="w-4 h-4 text-amber-500"></i> Gotówka bankowa i poduszka bezpieczeństwa</h4>
-          <div class="grid grid-cols-2 gap-2.5 text-xs">
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs">
             <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-[#1E293B]">
               <label class="text-slate-500 font-semibold">Bank zwykły (PLN)</label>
               <input type="number" step="100" id="inp-cash-bank" onchange="saveCashInputs()" class="w-full mt-1 px-2.5 py-1.5 rounded-lg bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-700 font-bold tabular-nums outline-none" />
@@ -418,12 +433,20 @@
               <input type="number" step="100" id="inp-cash-oki-bank" onchange="saveCashInputs()" class="w-full mt-1 px-2.5 py-1.5 rounded-lg bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-700 font-bold tabular-nums outline-none" />
             </div>
             <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-[#1E293B]">
-              <label class="text-slate-500 font-semibold">Wolne XTB IKE/PLN (zł)</label>
+              <label class="text-emerald-500 font-semibold">Wolne XTB IKE (zł)</label>
+              <input type="number" step="10" id="inp-cash-xtb-ike" onchange="saveCashInputs()" class="w-full mt-1 px-2.5 py-1.5 rounded-lg bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-700 font-bold tabular-nums outline-none" />
+            </div>
+            <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-[#1E293B]">
+              <label class="text-slate-500 font-semibold">Wolne XTB PLN (zł)</label>
               <input type="number" step="10" id="inp-cash-xtb-pln" onchange="saveCashInputs()" class="w-full mt-1 px-2.5 py-1.5 rounded-lg bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-700 font-bold tabular-nums outline-none" />
             </div>
             <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-[#1E293B]">
-              <label class="text-slate-500 font-semibold">Wolne XTB USD ($)</label>
+              <label class="text-blue-500 font-semibold">Wolne XTB USD ($)</label>
               <input type="number" step="10" id="inp-cash-xtb-usd" onchange="saveCashInputs()" class="w-full mt-1 px-2.5 py-1.5 rounded-lg bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-700 font-bold tabular-nums outline-none" />
+            </div>
+            <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-cyan-500/30">
+              <label class="text-cyan-500 font-semibold">Wolne XTB OKI (zł)</label>
+              <input type="number" step="10" id="inp-cash-xtb-oki" onchange="saveCashInputs()" class="w-full mt-1 px-2.5 py-1.5 rounded-lg bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-700 font-bold tabular-nums outline-none" />
             </div>
           </div>
           <div class="pt-2 border-t border-slate-100 dark:border-[#1E293B]">
@@ -596,10 +619,10 @@
   </nav>
 
   <!-- ================= SETTINGS DRAWER (⚙️) ================= -->
-  <div id="settings-drawer" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex justify-end">
+  <div id="settings-drawer" onclick="if(event.target===this) closeModal('settings-drawer')" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex justify-end">
     <div class="w-full max-w-lg bg-slate-50 dark:bg-[#0B1120] h-full overflow-y-auto p-4 sm:p-5 safe-top safe-bottom space-y-5 shadow-2xl border-l border-slate-200 dark:border-[#1E293B]">
       <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-[#1E293B]">
-        <h2 class="font-extrabold text-base flex items-center gap-2"><i data-lucide="settings" class="w-4 h-4 text-blue-500"></i> Ustawienia (v4.5)</h2>
+        <h2 class="font-extrabold text-base flex items-center gap-2"><i data-lucide="settings" class="w-4 h-4 text-blue-500"></i> Ustawienia (v4.5.4)</h2>
         <button onclick="closeModal('settings-drawer')" class="p-2 rounded-xl bg-slate-200/70 dark:bg-slate-800"><i data-lucide="x" class="w-4 h-4"></i></button>
       </div>
 
@@ -612,8 +635,12 @@
           <span class="text-xs font-bold">Wybierz pliki .xlsx z XTB</span>
           <input type="file" id="xtb-file-inp" accept=".xlsx,.xls" multiple class="hidden" onchange="handleXtbUpload(event)" />
         </label>
-        <div id="xtb-preview" class="hidden rounded-xl p-3 bg-blue-500/10 border border-blue-500/30 space-y-2 text-xs">
+        <div id="xtb-preview" class="hidden rounded-xl p-3 bg-blue-500/10 border border-blue-500/30 space-y-2.5 text-xs">
           <div id="xtb-preview-body" class="space-y-1"></div>
+          <label class="flex items-center gap-2 pt-1 text-[11px] text-slate-600 dark:text-slate-300 cursor-pointer select-none">
+            <input type="checkbox" id="xtb-replace-all" class="w-3.5 h-3.5 accent-blue-600 rounded" />
+            <span>Zastąp cały obecny portfel (wyczyść poprzednie konta i historię przed importem)</span>
+          </label>
           <div class="flex gap-2">
             <button onclick="applyXtbUpload()" id="btn-apply-xtb" class="flex-1 py-2 rounded-lg bg-blue-600 text-white font-bold">Zastosuj i przelicz z cen archiwalnych</button>
             <button onclick="cancelXtbUpload()" class="px-3 py-2 rounded-lg bg-slate-200 dark:bg-slate-800 font-semibold">Anuluj</button>
@@ -640,7 +667,7 @@
 
         <details class="rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-[#1E293B]">
           <summary class="p-3 font-bold cursor-pointer text-blue-500 flex justify-between list-none">
-            <span>📋 Kod worker.js (v4.5.1: GBp/100 + waluty + historia + newsy)</span><span>▼</span>
+            <span>📋 Kod worker.js (v4.5.4: 1D prevClose + godziny sesji + GBp/100 + historia + newsy)</span><span>▼</span>
           </summary>
           <div class="p-3 pt-0 space-y-2 border-t border-slate-200 dark:border-[#1E293B]">
             <button onclick="copyWorkerCode()" class="w-full mt-2 py-1.5 rounded-lg bg-indigo-600 text-white font-bold">Kopiuj kod worker.js</button>
@@ -681,11 +708,14 @@
       return { scale: isPence ? 0.01 : 1, currency: isPence ? "GBP" : (rawCurr || "") };
     };
 
-    // 1. LIVE QUOTES: /?tickers=XTB.PL,NVDA.US
+    // 1. LIVE QUOTES + PREV CLOSE + MARKET TIME (1D): /?tickers=XTB.PL,NVDA.US
     const tickersParam = url.searchParams.get("tickers");
     if (tickersParam) {
       const list = tickersParam.split(",").map(t =&gt; t.trim()).filter(Boolean).slice(0, 35);
       const prices = {};
+      const prevCloses = {};
+      const marketTimes = {};
+      const timezones = {};
       const currencies = {};
       await Promise.all(list.map(async (t) =&gt; {
         try {
@@ -693,14 +723,20 @@
           const j = await r.json();
           const meta = j?.chart?.result?.[0]?.meta;
           const p = meta?.regularMarketPrice;
+          const prev = meta?.chartPreviousClose ?? meta?.previousClose;
+          const mTime = meta?.regularMarketTime;
+          const tz = meta?.exchangeTimezoneName;
           if (p) {
             const { scale, currency } = normalizeCurrency(meta?.currency);
             prices[t] = Number((p * scale).toFixed(4));
+            if (prev &amp;&amp; prev &gt; 0) prevCloses[t] = Number((prev * scale).toFixed(4));
+            if (mTime &amp;&amp; mTime &gt; 0) marketTimes[t] = Number(mTime);
+            if (tz) timezones[t] = tz;
             if (currency) currencies[t] = currency;
           }
         } catch (e) {}
       }));
-      return new Response(JSON.stringify({ version: "4.5.1", prices, currencies }), { headers: cors });
+      return new Response(JSON.stringify({ version: "4.5.4", prices, prevCloses, marketTimes, timezones, currencies }), { headers: cors });
     }
 
     // 2. HISTORICAL PRICES (1mo / 1d): /?history=XTB.PL,IQE.UK,USDPLN=X&amp;interval=1mo&amp;range=2y
@@ -733,7 +769,7 @@
           else failed.push(t);
         } catch (e) { failed.push(t); }
       }));
-      return new Response(JSON.stringify({ version: "4.5.1", interval, range, history, failed }), { headers: cors });
+      return new Response(JSON.stringify({ version: "4.5.4", interval, range, history, failed }), { headers: cors });
     }
 
     // 3. LIVE NEWS RSS: /?news=XTB.PL,SNT.PL,NVDA.US
@@ -767,7 +803,7 @@
       return new Response(JSON.stringify({ news }), { headers: cors });
     }
 
-    return new Response(JSON.stringify({ status: "OK", version: "4.5.1" }), { headers: cors });
+    return new Response(JSON.stringify({ status: "OK", version: "4.5.4" }), { headers: cors });
   }
 };</pre>
           </div>
@@ -806,7 +842,7 @@
 
   <!-- ================= MODALS ================= -->
   <!-- Daily AI Briefing Modal -->
-  <div id="brief-modal" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="brief-modal" onclick="if(event.target===this) closeModal('brief-modal')" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="w-full max-w-md rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] p-5 space-y-3.5 shadow-2xl max-h-[85vh] overflow-y-auto">
       <div class="flex items-center justify-between">
         <h3 class="font-bold text-base text-violet-500 flex items-center gap-2"><i data-lucide="sparkles" class="w-4 h-4"></i> Podsumowanie dnia AI</h3>
@@ -818,13 +854,14 @@
   </div>
 
   <!-- Asset Edit & Thesis Modal -->
-  <div id="asset-modal" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="asset-modal" onclick="if(event.target===this) closeModal('asset-modal')" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="w-full max-w-md rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] p-5 space-y-3 shadow-2xl max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between">
         <h3 id="am-title" class="font-bold text-base">Edytuj pozycję</h3>
         <button onclick="closeModal('asset-modal')" class="p-1 text-slate-400"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <input type="hidden" id="am-id" />
+      <div id="am-multi-acc" class="hidden p-2 rounded-xl bg-blue-500/10 border border-blue-500/25 flex items-center gap-1.5 flex-wrap text-[11px]"></div>
       <div id="am-oki-warn" class="hidden p-2.5 rounded-xl bg-amber-500/15 border border-amber-500/30 text-[11px] text-amber-500 font-semibold">
         ⚠️ OKI_0: 0,85%/rok — zagraniczny walor na OKI nie korzysta ze zwolnienia podatkowego.
       </div>
@@ -880,7 +917,7 @@
   </div>
 
   <!-- Bond Modal -->
-  <div id="bond-modal" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="bond-modal" onclick="if(event.target===this) closeModal('bond-modal')" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="w-full max-w-md rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] p-5 space-y-3 shadow-2xl">
       <div class="flex items-center justify-between">
         <h3 id="bm-title" class="font-bold text-base">Obligacje skarbowe</h3>
@@ -903,7 +940,7 @@
   </div>
 
   <!-- Manual History Modal -->
-  <div id="hist-modal" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="hist-modal" onclick="if(event.target===this) closeModal('hist-modal')" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="w-full max-w-sm rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] p-5 space-y-3 shadow-2xl">
       <div class="flex items-center justify-between">
         <h3 class="font-bold text-base">Dodaj wpis historyczny</h3>
@@ -919,10 +956,10 @@
   </div>
 
   <!-- Reset Modal -->
-  <div id="reset-modal" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="reset-modal" onclick="if(event.target===this) closeModal('reset-modal')" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="w-full max-w-sm rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] p-5 space-y-4 shadow-2xl">
       <h3 class="font-bold text-base text-rose-500">Wyczyścić wszystkie dane?</h3>
-      <p class="text-xs text-slate-500">Wszystkie pozycje, obligacje i historia zostaną usunięte. Twój URL Workera pozostanie zapisany.</p>
+      <p class="text-xs text-slate-500">Wszystkie pozycje, obligacje i historia zostaną usunięte. Twój URL Workera i klucz Gemini API pozostaną zapisane.</p>
       <div class="flex gap-2">
         <button onclick="closeModal('reset-modal')" class="flex-1 py-2 rounded-xl bg-slate-100 dark:bg-[#0B1120] text-xs font-semibold">Anuluj</button>
         <button onclick="confirmCleanReset()" class="flex-1 py-2 rounded-xl bg-rose-600 text-white text-xs font-semibold">Wyczyść wszystko</button>
@@ -998,6 +1035,10 @@
         chfPln: 4.60,
         sekPln: 0.39,
         nokPln: 0.38,
+        prevFx: {},
+        nbpDate: '',
+        prevCloseDate: '',
+        benchCache: {},
         lastSyncText: 'Stan: gotowy',
         newsUpdatedAt: '',
         theme: 'dark',
@@ -1062,6 +1103,10 @@
             if (!merged.xtbIncByAccMonth) merged.xtbIncByAccMonth = {};
             if (!merged.xtbDivByAcc) merged.xtbDivByAcc = {};
             if (!merged.xtbTransferStats) merged.xtbTransferStats = { crossPairs: 0, samePairs: 0, extPln: 0, extUsd: 0 };
+            if (!merged.prevFx || typeof merged.prevFx !== 'object') merged.prevFx = {};
+            if (typeof merged.nbpDate !== 'string') merged.nbpDate = '';
+            if (!merged.benchCache || typeof merged.benchCache !== 'object') merged.benchCache = {};
+            if (typeof merged.prevCloseDate !== 'string') merged.prevCloseDate = '';
             if (!Array.isArray(merged.usdExtDeposits)) merged.usdExtDeposits = [];
             if (Array.isArray(merged.positions)) {
               merged.positions = merged.positions.map(p => ({
@@ -1087,6 +1132,7 @@
     let state = loadState();
     let activeTab = 'pulpit';
     let pieMode = 'stocks';
+    let topMoversMode = 'total';
     let histSub = 'benchmarks', histRange = 'ALL', benchMeasure = 'twr';
     let benchToggles = { bAcwi: true, bSpx: true, bWig: true, b8020: true, bBonds: false };
     let valToggles = { totalPortfolio: true, capital: true, equitiesTotal: true, bonds: false };
@@ -1113,6 +1159,23 @@
     function fmtNum(v, dec = 2) {
       return Number(v || 0).toLocaleString('pl-PL', { minimumFractionDigits: dec, maximumFractionDigits: dec });
     }
+    function escapeHtml(s) {
+      return String(s == null ? '' : s)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+    function safeHttpUrl(u) {
+      const s = String(u || '').trim();
+      if (!s) return '';
+      try {
+        const parsed = new URL(s);
+        if (parsed.protocol === 'https:' || parsed.protocol === 'http:') return parsed.href;
+      } catch (e) {}
+      return '';
+    }
     function showToast(msg) {
       const el = document.getElementById('toast');
       if (!el) return;
@@ -1120,6 +1183,39 @@
       el.classList.remove('hidden');
       clearTimeout(window._t);
       window._t = setTimeout(() => el.classList.add('hidden'), 3800);
+    }
+    async function fetchWithTimeout(url, opts = {}, timeoutMs = 9000) {
+      if (typeof AbortController === 'undefined') return fetch(url, opts);
+      const ctrl = new AbortController();
+      const tid = setTimeout(() => ctrl.abort(), timeoutMs);
+      try {
+        return await fetch(url, { ...opts, signal: ctrl.signal });
+      } finally {
+        clearTimeout(tid);
+      }
+    }
+    async function ensureXlsxLoaded() {
+      if (typeof XLSX !== 'undefined') return true;
+      const cdns = [
+        'https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js',
+        'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js',
+        'https://unpkg.com/xlsx@0.18.5/dist/xlsx.full.min.js'
+      ];
+      for (const src of cdns) {
+        try {
+          await new Promise((resolve, reject) => {
+            const s = document.createElement('script');
+            s.src = src;
+            s.async = true;
+            const t = setTimeout(() => reject(new Error('timeout')), 7000);
+            s.onload = () => { clearTimeout(t); resolve(); };
+            s.onerror = () => { clearTimeout(t); reject(new Error('load error')); };
+            document.head.appendChild(s);
+          });
+          if (typeof XLSX !== 'undefined') return true;
+        } catch (e) {}
+      }
+      return typeof XLSX !== 'undefined';
     }
 
     // --- Core Math ---
@@ -1134,6 +1230,107 @@
       if (c === 'SEK') return state.sekPln || 0.39;
       if (c === 'NOK') return state.nokPln || 0.38;
       return 1;
+    }
+    function getZonedDateInfo(dateObj = new Date(), timeZone = undefined) {
+      try {
+        const opts = {
+          year: 'numeric', month: '2-digit', day: '2-digit',
+          hour: '2-digit', minute: '2-digit', weekday: 'short', hourCycle: 'h23'
+        };
+        if (timeZone) opts.timeZone = timeZone;
+        const parts = new Intl.DateTimeFormat('en-US', opts).formatToParts(dateObj);
+        const get = (t) => parts.find(p => p.type === t)?.value || '';
+        const y = get('year'), m = get('month'), d = get('day');
+        let h = parseInt(get('hour'), 10) || 0;
+        if (h === 24) h = 0;
+        const min = parseInt(get('minute'), 10) || 0;
+        const wd = get('weekday');
+        return { ymd: `${y}-${m}-${d}`, mins: h * 60 + min, isWeekend: wd === 'Sat' || wd === 'Sun' };
+      } catch (e) {
+        const day = dateObj.getDay();
+        return {
+          ymd: dateObj.toISOString().slice(0, 10),
+          mins: dateObj.getHours() * 60 + dateObj.getMinutes(),
+          isWeekend: day === 0 || day === 6
+        };
+      }
+    }
+    function getExchangeSchedule(ticker, curr) {
+      const tk = String(ticker || '').trim().toUpperCase();
+      if (tk.endsWith('.PL')) return { tz: 'Europe/Warsaw', openMin: 9 * 60, name: 'GPW' };
+      if (tk.endsWith('.US')) return { tz: 'America/New_York', openMin: 9 * 60 + 30, name: 'USA' };
+      if (tk.endsWith('.UK')) return { tz: 'Europe/London', openMin: 8 * 60, name: 'LSE' };
+      if (/\.(DE|NL|FR|IT|ES|BE|CH|DK|SE|NO)$/.test(tk)) return { tz: 'Europe/Berlin', openMin: 9 * 60, name: 'EU' };
+      if (tk.endsWith('.FI')) return { tz: 'Europe/Helsinki', openMin: 10 * 60, name: 'OMX' };
+      if (tk.endsWith('.PT')) return { tz: 'Europe/Lisbon', openMin: 8 * 60, name: 'EU' };
+      const c = String(curr || '').toUpperCase();
+      if (c === 'PLN') return { tz: 'Europe/Warsaw', openMin: 9 * 60, name: 'GPW' };
+      if (c === 'GBP') return { tz: 'Europe/London', openMin: 8 * 60, name: 'LSE' };
+      if (['EUR', 'CHF', 'DKK', 'SEK', 'NOK'].includes(c)) return { tz: 'Europe/Berlin', openMin: 9 * 60, name: 'EU' };
+      return { tz: 'America/New_York', openMin: 9 * 60 + 30, name: 'USA' };
+    }
+    function hasMarketOpenedToday(ticker, curr, now = new Date()) {
+      const localNow = getZonedDateInfo(now);
+      if (localNow.isWeekend) return false;
+      const sched = getExchangeSchedule(ticker, curr);
+      const exNow = getZonedDateInfo(now, sched.tz);
+      if (exNow.isWeekend) return false;
+      if (exNow.ymd !== localNow.ymd) return false;
+      return exNow.mins >= sched.openMin;
+    }
+    function isPositionActiveToday(p, now = new Date()) {
+      if (!p || !(Number(p.prevClose) > 0)) return false;
+      if (!hasMarketOpenedToday(p.ticker, p.curr, now)) return false;
+      const sched = getExchangeSchedule(p.ticker, p.curr);
+      const exNow = getZonedDateInfo(now, sched.tz);
+      if (p.quoteDate) return p.quoteDate === exNow.ymd;
+      return p.prevCloseDate === exNow.ymd;
+    }
+    function getPrevFxRate(curr) {
+      const c = String(curr || 'PLN').toUpperCase();
+      if (c === 'PLN') return 1;
+      const todayPl = getZonedDateInfo(new Date(), 'Europe/Warsaw').ymd;
+      if (state.nbpDate !== todayPl) return getFxRate(c);
+      const pv = state.prevFx && Number(state.prevFx[c]);
+      return (pv && pv > 0) ? pv : getFxRate(c);
+    }
+    function getRefBenchmarkForYm(ym) {
+      if (REF_BENCHMARKS[ym]) return REF_BENCHMARKS[ym];
+      const keys = Object.keys(REF_BENCHMARKS).sort();
+      if (!keys.length || ym < keys[0]) {
+        return { bAcwi: 0, bSpx: 0, bWig: 0, bBonds: 0, b8020: 0 };
+      }
+      let bestKey = keys[0];
+      for (const k of keys) { if (k <= ym) bestKey = k; }
+      const base = REF_BENCHMARKS[bestKey];
+      if (ym > bestKey) {
+        const [by, bm] = bestKey.split('-').map(Number);
+        const [ty, tm] = ym.split('-').map(Number);
+        const mDiff = Math.max(0, (ty - by) * 12 + (tm - bm));
+        const bBonds = Number((((1 + (base.bBonds || 0) / 100) * Math.pow(1.055, mDiff / 12) - 1) * 100).toFixed(2));
+        return { ...base, bBonds, b8020: Number((0.8 * (base.bAcwi || 0) + 0.2 * bBonds).toFixed(2)) };
+      }
+      return base;
+    }
+    function getBenchmarkForYm(ym) {
+      const cache = state.benchCache || {};
+      const cKeys = Object.keys(cache).sort();
+      if (cKeys.length > 0) {
+        if (cache[ym]) return cache[ym];
+        if (ym < cKeys[0]) return { bAcwi: 0, bSpx: 0, bWig: 0, bBonds: 0, b8020: 0 };
+        let bestKey = cKeys[0];
+        for (const k of cKeys) { if (k <= ym) bestKey = k; }
+        const base = cache[bestKey];
+        if (ym > bestKey) {
+          const [by, bm] = bestKey.split('-').map(Number);
+          const [ty, tm] = ym.split('-').map(Number);
+          const mDiff = Math.max(0, (ty - by) * 12 + (tm - bm));
+          const bBonds = Number((((1 + (base.bBonds || 0) / 100) * Math.pow(1.055, mDiff / 12) - 1) * 100).toFixed(2));
+          return { ...base, bBonds, b8020: Number((0.8 * (base.bAcwi || 0) + 0.2 * bBonds).toFixed(2)) };
+        }
+        return base;
+      }
+      return getRefBenchmarkForYm(ym);
     }
 
     function inferCurrencyFromXtb(tick, acc, convRate) {
@@ -1169,15 +1366,18 @@
 
     function calcBondValue(b, asOfMs = Date.now()) {
       const nom = (Number(b.qty) || 0) * 100, rate = (Number(b.rate) || 0) / 100;
+      const bType = String(b.type || 'TOS').toUpperCase();
+      const capitalizing = !['COI', 'ROR', 'DOR'].includes(bType);
+      const isOki = b.account === 'OKI_PKO' || b.oki === true;
       let val = nom;
       if (b.buyDate && nom > 0) {
         const buyMs = new Date(b.buyDate).getTime();
-        if (asOfMs < buyMs) return { nom: 0, val: 0, gross: 0, net: 0, isOki: b.account === 'OKI_PKO' || b.oki === true };
-        const days = Math.max(0, (asOfMs - buyMs) / 86400000);
-        val = nom * Math.pow(1 + rate, days / 365.25);
+        if (asOfMs < buyMs) return { nom: 0, val: 0, gross: 0, net: 0, isOki, capitalizing };
+        const years = Math.max(0, (asOfMs - buyMs) / (365.25 * 86400000));
+        val = capitalizing ? (nom * Math.pow(1 + rate, years)) : (nom * (1 + rate * years));
       }
-      const gross = val - nom, isOki = b.account === 'OKI_PKO' || b.oki === true;
-      return { nom, val, gross, net: isOki ? gross : gross * 0.81, isOki };
+      const gross = val - nom;
+      return { nom, val, gross, net: isOki ? gross : gross * 0.81, isOki, capitalizing };
     }
 
     function calcXIRR(cfs) {
@@ -1197,11 +1397,19 @@
 
     function calcPos(p) {
       const mult = getFxRate(p.curr);
+      const prevMult = getPrevFxRate(p.curr);
       const valPLN = p.vol * p.currentPrice * mult;
       const costPLN = (p.costPLN && p.costPLN > 0) ? p.costPLN : (p.vol * p.avg * mult);
       const pnlPLN = valPLN - costPLN;
       const pnlPct = costPLN > 0 ? (pnlPLN / costPLN) * 100 : 0;
-      return { valPLN, costPLN, pnlPLN, pnlPct };
+      const hasPrevClose = Number(p.prevClose) > 0;
+      const marketOpen = hasMarketOpenedToday(p.ticker, p.curr);
+      const dayActive = isPositionActiveToday(p);
+      const prevPx = (dayActive && hasPrevClose) ? Number(p.prevClose) : p.currentPrice;
+      const prevValPLN = dayActive ? (p.vol * prevPx * prevMult) : valPLN;
+      const dayPnlPLN = dayActive ? (valPLN - prevValPLN) : 0;
+      const dayPnlPct = (dayActive && prevValPLN > 0) ? (dayPnlPLN / prevValPLN) * 100 : 0;
+      return { valPLN, costPLN, pnlPLN, pnlPct, prevValPLN, dayPnlPLN, dayPnlPct, hasPrevClose, marketOpen, dayActive };
     }
 
     function getMergedPositions() {
@@ -1209,18 +1417,29 @@
       state.positions.forEach(p => {
         const m = calcPos(p), k = (p.ticker || '').toUpperCase();
         if (!map[k]) {
-          map[k] = { ...p, accounts: [p.account], valPLN: m.valPLN, costPLN: m.costPLN, pnlPLN: m.pnlPLN, totalVol: p.vol, rawIds: [p.id] };
+          map[k] = {
+            ...p, accounts: [p.account], valPLN: m.valPLN, costPLN: m.costPLN, pnlPLN: m.pnlPLN,
+            prevValPLN: m.prevValPLN, dayPnlPLN: m.dayPnlPLN, hasPrevClose: m.hasPrevClose,
+            marketOpen: m.marketOpen, dayActive: m.dayActive,
+            totalVol: p.vol, rawIds: [p.id]
+          };
         } else {
           const ex = map[k];
           if (!ex.accounts.includes(p.account)) ex.accounts.push(p.account);
-          ex.valPLN += m.valPLN; ex.costPLN += m.costPLN; ex.pnlPLN += m.pnlPLN; ex.totalVol += p.vol; ex.rawIds.push(p.id);
+          ex.valPLN += m.valPLN; ex.costPLN += m.costPLN; ex.pnlPLN += m.pnlPLN;
+          ex.prevValPLN += m.prevValPLN; ex.dayPnlPLN += m.dayPnlPLN;
+          ex.hasPrevClose = ex.hasPrevClose || m.hasPrevClose;
+          ex.marketOpen = ex.marketOpen || m.marketOpen;
+          ex.dayActive = ex.dayActive || m.dayActive;
+          ex.totalVol += p.vol; ex.rawIds.push(p.id);
           if (!ex.thesis && p.thesis) ex.thesis = p.thesis;
         }
       });
       return Object.values(map).map(x => ({
         ...x, vol: x.totalVol,
         avg: x.totalVol > 0 ? (x.costPLN / getFxRate(x.curr)) / x.totalVol : x.avg,
-        pnlPct: x.costPLN > 0 ? (x.pnlPLN / x.costPLN) * 100 : 0
+        pnlPct: x.costPLN > 0 ? (x.pnlPLN / x.costPLN) * 100 : 0,
+        dayPnlPct: (x.dayActive && x.prevValPLN > 0) ? (x.dayPnlPLN / x.prevValPLN) * 100 : 0
       }));
     }
 
@@ -1229,11 +1448,14 @@
       let accPos = { IKE: 0, OKI: 0, PLN: 0, USD: 0 };
       let byClass = { 'Akcje GPW': 0, 'ETF / Akcje Zagr.': 0, 'Obligacje': 0, 'Gotówka': 0 };
       let byCurr = { 'PLN': 0, 'USD': 0, 'EUR / Inne': 0 };
-      let unrealized = 0, okiXtbQual = 0;
+      let unrealized = 0, okiXtbQual = 0, posDayPnlPLN = 0, posActiveDayCount = 0, posOpenMarketCount = 0;
 
       state.positions.forEach(p => {
         const m = calcPos(p);
         unrealized += m.pnlPLN;
+        posDayPnlPLN += m.dayPnlPLN;
+        if (m.dayActive) posActiveDayCount++;
+        if (m.marketOpen) posOpenMarketCount++;
         accPos[p.account] = (accPos[p.account] || 0) + m.valPLN;
 
         const isPlStock = p.ticker.endsWith('.PL') && p.type === 'STOCK';
@@ -1254,10 +1476,12 @@
       byCurr['PLN'] += (cIke + cPln + cOki + bankTotal);
       byCurr['USD'] += cUsd;
 
-      let bondsVal = 0, bondsNom = 0, bondsGross = 0, bondsNet = 0, bondsOkiVal = 0;
+      let bondsVal = 0, bondsValPrev = 0, bondsNom = 0, bondsGross = 0, bondsNet = 0, bondsOkiVal = 0;
+      const nowMs = Date.now(), prevDayMs = nowMs - 86400000;
       state.bonds.forEach(b => {
-        const c = calcBondValue(b);
-        bondsVal += c.val; bondsNom += c.nom; bondsGross += c.gross; bondsNet += c.net;
+        const c = calcBondValue(b, nowMs);
+        const cPrev = calcBondValue(b, prevDayMs);
+        bondsVal += c.val; bondsValPrev += cPrev.val; bondsNom += c.nom; bondsGross += c.gross; bondsNet += c.net;
         if (c.isOki) bondsOkiVal += c.val;
       });
       byClass['Obligacje'] = bondsVal;
@@ -1296,6 +1520,13 @@
       const safe = bondsVal + xtbCashTotal + bankTotal;
       const oki25Used = bondsOkiVal + (state.okiBankCash || 0) + cOki + (state.okiSimulated ? 20000 : 0);
       const oki100Used = oki25Used + okiXtbQual;
+      const usdCashFxDayPLN = (state.xtbCash.USD || 0) * (fx - getPrevFxRate('USD'));
+      const bondsDayPLN = bondsVal - bondsValPrev;
+      const dayChangePLN = posDayPnlPLN + usdCashFxDayPLN + bondsDayPLN;
+      const prevTotalWealth = totalWealth - dayChangePLN;
+      const dayChangePct = prevTotalWealth > 0 ? (dayChangePLN / prevTotalWealth) * 100 : 0;
+      const hasDayData = posActiveDayCount > 0 || Math.abs(usdCashFxDayPLN) > 0.005 || Math.abs(bondsDayPLN) > 0.005;
+
       const isEmpty = state.positions.length === 0 && state.bonds.length === 0 && totalWealth === 0;
       const lastH = state.history[state.history.length - 1];
 
@@ -1303,6 +1534,7 @@
         isEmpty, totalWealth, invested, totalProfit, totalProfitPct, totalCap, extDeps,
         xtbTotal, ikeTotal, okiXtbTotal, plnTotal, usdTotal, bankTotal, xtbCashTotal,
         bondsVal, bondsNom, bondsGross, bondsNet, realizedPLN, xtbIncomePLN, unrealized, xirr,
+        dayChangePLN, dayChangePct, hasDayData, posActiveDayCount, posOpenMarketCount, posDayPnlPLN, usdCashFxDayPLN, bondsDayPLN,
         twrLatest: lastH ? (lastH.twrPct || 0) : 0, byClass, byCurr, risky, safe,
         riskyPct: totalWealth > 0 ? (risky / totalWealth) * 100 : 0,
         safePct: totalWealth > 0 ? (safe / totalWealth) * 100 : 0,
@@ -1318,17 +1550,20 @@
       const startStr = (minDateStr && /^\d{4}-\d{2}-\d{2}$/.test(minDateStr)) ? minDateStr : '2025-01-01';
       const todayStr = new Date().toISOString().slice(0, 10);
 
-      // 1. Official daily Table A mid rates from NBP API in max 360-day chunks
+      // 1. Official daily Table A mid rates from NBP API in parallel 360-day chunks (with timeout)
       try {
         let curMs = Date.parse(startStr + 'T00:00:00Z');
         const endMs = Date.parse(todayStr + 'T00:00:00Z');
         const chunkMs = 360 * 86400000;
+        const ranges = [];
         while (!isNaN(curMs) && curMs <= endMs) {
           const chunkEndMs = Math.min(endMs, curMs + chunkMs);
-          const sDate = new Date(curMs).toISOString().slice(0, 10);
-          const eDate = new Date(chunkEndMs).toISOString().slice(0, 10);
+          ranges.push([new Date(curMs).toISOString().slice(0, 10), new Date(chunkEndMs).toISOString().slice(0, 10)]);
+          curMs = chunkEndMs + 86400000;
+        }
+        await Promise.all(ranges.map(async ([sDate, eDate]) => {
           try {
-            const r = await fetch(`https://api.nbp.pl/api/exchangerates/rates/a/usd/${sDate}/${eDate}/?format=json`);
+            const r = await fetchWithTimeout(`https://api.nbp.pl/api/exchangerates/rates/a/usd/${sDate}/${eDate}/?format=json`, {}, 7000);
             if (r.ok) {
               const j = await r.json();
               (j?.rates || []).forEach(rt => {
@@ -1336,14 +1571,13 @@
               });
             }
           } catch (e) {}
-          curMs = chunkEndMs + 86400000;
-        }
+        }));
       } catch (e) {}
 
-      // 2. Monthly fallback rates from Cloudflare Worker (supports both legacy and v4.5.1 { c, d } format)
+      // 2. Monthly fallback rates from Cloudflare Worker (supports both legacy and v4.5.x { c, d } format)
       try {
         const cleanUrl = (workerUrl || state.workerUrl || DEFAULT_WORKER_URL).trim().replace(/\/+$/, '');
-        const r = await fetch(`${cleanUrl}/?history=USDPLN=X&months=24`);
+        const r = await fetchWithTimeout(`${cleanUrl}/?history=USDPLN=X&interval=1mo&range=max`, {}, 8000);
         if (r.ok) {
           const j = await r.json();
           const raw = j?.history?.['USDPLN=X'];
@@ -1487,12 +1721,22 @@
     // ==================== LIVE REFRESH: NBP + WORKER PRICES + NEWS ====================
     async function fetchNbpOnly(notify = false) {
       try {
-        const r = await fetch('https://api.nbp.pl/api/exchangerates/tables/a/?format=json');
+        let r = await fetchWithTimeout('https://api.nbp.pl/api/exchangerates/tables/a/last/2/?format=json', {}, 7000);
+        if (!r.ok) r = await fetchWithTimeout('https://api.nbp.pl/api/exchangerates/tables/a/?format=json', {}, 7000);
         if (r.ok) {
           const arr = await r.json();
-          const rates = arr?.[0]?.rates || [];
-          const findMid = (code) => { const f = rates.find(x => x.code === code); return f?.mid ? Number(f.mid) : null; };
-          const usd = findMid('USD'), eur = findMid('EUR'), gbp = findMid('GBP'), dkk = findMid('DKK'), chf = findMid('CHF'), sek = findMid('SEK'), nok = findMid('NOK');
+          const latestObj = arr?.[arr.length - 1];
+          const latest = latestObj?.rates || [];
+          const prevTbl = arr.length >= 2 ? (arr[arr.length - 2]?.rates || []) : [];
+          if (latestObj?.effectiveDate) state.nbpDate = String(latestObj.effectiveDate).slice(0, 10);
+          const findMid = (list, code) => { const f = list.find(x => x.code === code); return f?.mid ? Number(f.mid) : null; };
+          const codes = ['USD', 'EUR', 'GBP', 'DKK', 'CHF', 'SEK', 'NOK'];
+          if (prevTbl.length) {
+            if (!state.prevFx) state.prevFx = {};
+            codes.forEach(c => { const v = findMid(prevTbl, c); if (v) state.prevFx[c] = v; });
+          }
+          const usd = findMid(latest, 'USD'), eur = findMid(latest, 'EUR'), gbp = findMid(latest, 'GBP'),
+                dkk = findMid(latest, 'DKK'), chf = findMid(latest, 'CHF'), sek = findMid(latest, 'SEK'), nok = findMid(latest, 'NOK');
           if (usd) state.usdPln = usd;
           if (eur) state.eurPln = eur;
           if (gbp) state.gbpPln = gbp;
@@ -1585,26 +1829,110 @@
 
       if (cleanUrl && uniqueTickers.length > 0) {
         try {
+          const now = new Date();
           const map = {};
+          const prevMap = {};
+          const quoteDateMap = {};
+          const currByTicker = {};
+          state.positions.forEach(p => { currByTicker[(p.ticker || '').trim().toUpperCase()] = p.curr; });
+
           for (let i = 0; i < uniqueTickers.length; i += 20) {
             const chunk = uniqueTickers.slice(i, i + 20);
-            const res = await fetch(`${cleanUrl}/?tickers=${encodeURIComponent(chunk.join(','))}`);
+            const res = await fetchWithTimeout(`${cleanUrl}/?tickers=${encodeURIComponent(chunk.join(','))}`, {}, 9000);
             if (!res.ok) throw new Error(`HTTP ${res.status}`);
             const data = await res.json();
             const rawPrices = data.prices || data.quotes || {};
             Object.entries(rawPrices).forEach(([k, v]) => { const n = Number(v); if (!isNaN(n) && n > 0) map[k.trim().toUpperCase()] = n; });
+            const rawPrevs = data.prevCloses || data.previousCloses || {};
+            Object.entries(rawPrevs).forEach(([k, v]) => { const n = Number(v); if (!isNaN(n) && n > 0) prevMap[k.trim().toUpperCase()] = n; });
+            const rawTimes = data.marketTimes || {};
+            const rawTzs = data.timezones || {};
+            Object.entries(rawTimes).forEach(([k, sec]) => {
+              const key = k.trim().toUpperCase();
+              const ts = Number(sec);
+              if (ts > 0) {
+                const tz = rawTzs[k] || rawTzs[key] || getExchangeSchedule(key, currByTicker[key]).tz;
+                quoteDateMap[key] = getZonedDateInfo(new Date(ts * 1000), tz).ymd;
+              }
+            });
+          }
+
+          // Fallback for Worker v4.5.1 / v4.5.2 (without marketTimes): check 1d bars ONLY for exchanges already open today
+          const need1dCheck = uniqueTickers.filter(t => {
+            const k = t.trim().toUpperCase();
+            if (!hasMarketOpenedToday(k, currByTicker[k], now)) return false;
+            if (quoteDateMap[k] && prevMap[k] > 0) return false;
+            const sched = getExchangeSchedule(k, currByTicker[k]);
+            const exYmd = getZonedDateInfo(now, sched.tz).ymd;
+            const existing = state.positions.find(p => (p.ticker || '').trim().toUpperCase() === k);
+            return !(existing && existing.quoteDate === exYmd && Number(existing.prevClose) > 0);
+          });
+          if (need1dCheck.length > 0) {
+            for (let i = 0; i < need1dCheck.length; i += 15) {
+              const chunk = need1dCheck.slice(i, i + 15);
+              try {
+                const hr = await fetchWithTimeout(`${cleanUrl}/?history=${encodeURIComponent(chunk.join(','))}&interval=1d&range=1y`, {}, 9000);
+                if (hr.ok) {
+                  const hd = await hr.json();
+                  Object.entries(hd.history || {}).forEach(([k, obj]) => {
+                    const key = k.trim().toUpperCase();
+                    const dMap = (obj && obj.d && typeof obj.d === 'object') ? obj.d : (obj && typeof obj === 'object' ? obj : {});
+                    const isPence = obj && (obj.c === 'GBp' || obj.c === 'GBX');
+                    const scale = isPence ? 0.01 : 1;
+                    const days = Object.keys(dMap).filter(dk => Number(dMap[dk]) > 0).sort();
+                    if (days.length >= 1) {
+                      const lastDay = days[days.length - 1];
+                      quoteDateMap[key] = lastDay;
+                      const sched = getExchangeSchedule(key, currByTicker[key]);
+                      const exYmd = getZonedDateInfo(now, sched.tz).ymd;
+                      if (lastDay === exYmd && days.length >= 2) {
+                        const prevVal = Number(dMap[days[days.length - 2]]) * scale;
+                        if (prevVal > 0) prevMap[key] = prevVal;
+                      } else if (lastDay !== exYmd) {
+                        // Exchange is closed today (e.g. holiday) — do not use yesterday's session return
+                        prevMap[key] = map[key] || (Number(dMap[lastDay]) * scale);
+                      }
+                    }
+                  });
+                }
+              } catch (e) {}
+            }
           }
 
           const matched = new Set();
+          const localTodayYmd = getZonedDateInfo(now).ymd;
           state.positions.forEach(p => {
             const k = (p.ticker || '').trim().toUpperCase();
+            const sched = getExchangeSchedule(k, p.curr);
+            const exYmd = getZonedDateInfo(now, sched.tz).ymd;
+            const openToday = hasMarketOpenedToday(k, p.curr, now);
+
             if (map[k] !== undefined) {
               let px = map[k];
               if (p.avg > 0 && px / p.avg > 25 && px / p.avg < 400) px = px / 100;
               p.currentPrice = Number(px.toFixed(4));
               matched.add(k);
             }
+            if (quoteDateMap[k]) {
+              p.quoteDate = quoteDateMap[k];
+            }
+            if (!openToday) {
+              // Market has not opened today — reset today's prevCloseDate so next refresh after open fetches fresh 1D baseline
+              p.prevCloseDate = '';
+              if (!quoteDateMap[k] && p.quoteDate === exYmd) p.quoteDate = '';
+            } else if (prevMap[k] !== undefined) {
+              if (!quoteDateMap[k] || quoteDateMap[k] === exYmd) {
+                let ppx = prevMap[k];
+                const refPx = p.currentPrice || p.avg || 0;
+                if (refPx > 0 && ppx / refPx > 25 && ppx / refPx < 400) ppx = ppx / 100;
+                p.prevClose = Number(ppx.toFixed(4));
+                p.prevCloseDate = exYmd;
+              } else {
+                p.prevCloseDate = '';
+              }
+            }
           });
+          if (Object.keys(prevMap).length > 0) state.prevCloseDate = localTodayYmd;
           updatedCount = matched.size;
         } catch (err) { workerErr = err.message || 'Błąd sieci'; }
       }
@@ -1666,26 +1994,31 @@
     }
 
     async function handleXtbUpload(e) {
-      if (typeof XLSX === 'undefined') {
-        showToast('Biblioteka Excel (SheetJS) jeszcze się ładuje — spróbuj za chwilę.');
-        e.target.value = '';
-        return;
-      }
-      const files = Array.from(e.target.files);
+      const files = Array.from(e.target.files || []);
       if (!files.length) return;
+      if (typeof XLSX === 'undefined') {
+        showToast('Ładuję bibliotekę Excel (SheetJS)...');
+        const ok = await ensureXlsxLoaded();
+        if (!ok) {
+          showToast('Nie udało się załadować biblioteki Excel (sprawdź połączenie z internetem lub bloker reklam).');
+          e.target.value = '';
+          return;
+        }
+      }
       pendingXtb = { accounts: {} };
       let html = '';
 
       for (const f of files) {
         try {
-          const wb = XLSX.read(await f.arrayBuffer(), { type: 'array' });
+          const buf = f.arrayBuffer ? await f.arrayBuffer() : await new Response(f).arrayBuffer();
+          const wb = XLSX.read(buf, { type: 'array' });
           const fn = f.name.toUpperCase();
           const acc = fn.includes('IKE') ? 'IKE' : (fn.includes('USD') ? 'USD' : (fn.includes('OKI') ? 'OKI' : 'PLN'));
           const pos = [], lots = [], flowsMonthly = {}, closedMonthly = {}, incomeMonthly = {}, divMonthly = {}, divPayers = {}, plnExtDeposits = [], usdExtDeposits = [], ikeByYear = {};
           let realized = 0, income = 0, cashBal = null;
 
           // 1. Open Positions
-          const openS = wb.SheetNames.find(n => n.toLowerCase().includes('open'));
+          const openS = wb.SheetNames.find(n => { const nl = n.toLowerCase(); return nl.includes('open') || nl.includes('otwart'); });
           if (openS) {
             const rows = XLSX.utils.sheet_to_json(wb.Sheets[openS], { header: 1, defval: '' });
             const hIdx = rows.findIndex(r => r.some(c => String(c).toLowerCase().includes('instrument/position') || String(c).toLowerCase().includes('ticker')));
@@ -1790,7 +2123,7 @@
           }
 
           // 2. Closed Positions (prioritize exact ticker/symbol and close time)
-          const closedS = wb.SheetNames.find(n => n.toLowerCase().includes('closed'));
+          const closedS = wb.SheetNames.find(n => { const nl = n.toLowerCase(); return nl.includes('closed') || nl.includes('zamkni'); });
           if (closedS) {
             const rows = XLSX.utils.sheet_to_json(wb.Sheets[closedS], { header: 1, defval: '' });
             const hIdx = rows.findIndex(r => r.some(c => String(c).toLowerCase().includes('profit/loss') || String(c).toLowerCase() === 'profit'));
@@ -1834,7 +2167,7 @@
           }
 
           // 3. Cash Operations
-          const cashS = wb.SheetNames.find(n => n.toLowerCase().includes('cash'));
+          const cashS = wb.SheetNames.find(n => { const nl = n.toLowerCase(); return nl.includes('cash') || nl.includes('gotówk') || nl.includes('operacj'); });
           const rawOps = [], divOps = [];
           if (cashS) {
             const rows = XLSX.utils.sheet_to_json(wb.Sheets[cashS], { header: 1, defval: '' });
@@ -1890,13 +2223,14 @@
           }
 
           pendingXtb.accounts[acc] = {
-            pos, realized, income, cashBal, lots, rawOps, divOps,
+            pos, hasOpenSheet: !!openS, realized, income, cashBal, lots, rawOps, divOps,
             flowsMonthly, closedMonthly, incomeMonthly, divMonthly, divPayers, ikeByYear
           };
           const etcEtnCount = pos.filter(x => x.type === 'ETC' || x.type === 'ETN' || x.type === 'ETP').length;
           const depCount = rawOps.filter(x => x.ty === 'Deposit' && x.amt > 0).length;
-          html += `<div><strong>${acc}</strong>: ${pos.length} pozycji${etcEtnCount > 0 ? ` (w tym ${etcEtnCount} ETC/ETN/ETP)` : ''} • Wpłat: ${depCount}${acc === 'USD' ? ' USD (kursy NBP/Worker)' : ''} • Zreal.: ${fmtNum(realized, 2)} • Dyw./Ods.: ${fmtNum(income, 2)}</div>`;
-        } catch (err) { html += `<div class="text-rose-500">Błąd ${f.name}: ${err.message}</div>`; }
+          const noSheetsWarn = (!openS && !closedS && !cashS) ? ` <span class="text-amber-500">(brak arkuszy XTB; znaleziono: ${escapeHtml(wb.SheetNames.join(', '))})</span>` : '';
+          html += `<div><strong>${acc}</strong>: ${pos.length} pozycji${etcEtnCount > 0 ? ` (w tym ${etcEtnCount} ETC/ETN/ETP)` : ''} • Wpłat: ${depCount}${acc === 'USD' ? ' USD (kursy NBP/Worker)' : ''} • Zreal.: ${fmtNum(realized, 2)} • Dyw./Ods.: ${fmtNum(income, 2)}${noSheetsWarn}</div>`;
+        } catch (err) { html += `<div class="text-rose-500">Błąd ${escapeHtml(f.name)}: ${escapeHtml(err.message)}</div>`; }
       }
 
       document.getElementById('xtb-preview-body').innerHTML = html;
@@ -1919,18 +2253,33 @@
         return;
       }
 
+      const hasPlnExtPre = state.xtbCashflows && state.xtbCashflows.length > 0;
+      const extListPre = hasPlnExtPre ? state.xtbCashflows : (state.usdExtDeposits || []);
+      const preDates = [
+        ...extListPre.map(f => f.d),
+        ...(state.xtbLots || []).map(l => l.openDate)
+      ].filter(Boolean);
+      accKeys.forEach(a => Object.keys(state.accFlowsByMonth[a] || {}).forEach(ym => preDates.push(`${ym}-01`)));
+      preDates.sort();
+      const todayPre = new Date().toISOString().slice(0, 10);
+      const firstPreYm = preDates.length ? preDates[0].slice(0, 7) : todayPre.slice(0, 7);
+      const [py1, pm1] = firstPreYm.split('-').map(Number);
+      const [py2, pm2] = todayPre.slice(0, 7).split('-').map(Number);
+      const spanMonths = Math.max(1, (py2 - py1) * 12 + (pm2 - pm1) + 1);
+      const histRangeParam = spanMonths <= 10 ? '1y' : (spanMonths <= 20 ? '2y' : (spanMonths <= 54 ? '5y' : 'max'));
+
       const tickerSet = new Set();
       (state.xtbLots || []).forEach(l => { if (l.ticker) tickerSet.add(l.ticker.toUpperCase()); });
       state.positions.forEach(p => { if (p.ticker) tickerSet.add(p.ticker.toUpperCase()); });
       const stockTickers = [...tickerSet];
-      const fxBatch = ['USDPLN=X', 'EURPLN=X', 'GBPPLN=X', 'DKKPLN=X'];
+      const fxBenchBatch = ['USDPLN=X', 'EURPLN=X', 'GBPPLN=X', 'DKKPLN=X', '^GSPC', 'WIG.WA', '^WIG', 'ACWI'];
 
       const cleanUrl = (state.workerUrl || DEFAULT_WORKER_URL).trim().replace(/\/+$/, '');
       const rawArchival = {};
 
       const fetchBatch = async (arr) => {
         try {
-          const res = await fetch(`${cleanUrl}/?history=${encodeURIComponent(arr.join(','))}&interval=1mo&range=2y`);
+          const res = await fetchWithTimeout(`${cleanUrl}/?history=${encodeURIComponent(arr.join(','))}&interval=1mo&range=${histRangeParam}`, {}, 9000);
           if (res.ok) {
             const data = await res.json();
             Object.entries(data.history || {}).forEach(([k, v]) => {
@@ -1943,7 +2292,7 @@
         } catch (e) {}
       };
 
-      const batches = [fxBatch];
+      const batches = [fxBenchBatch];
       for (let i = 0; i < stockTickers.length; i += 12) batches.push(stockTickers.slice(i, i + 12));
       for (let i = 0; i < batches.length; i += 2) {
         await Promise.all(batches.slice(i, i + 2).map(fetchBatch));
@@ -1982,6 +2331,11 @@
       const getFxAtMonth = (curr, ym) => {
         const c = String(curr || 'PLN').toUpperCase();
         if (c === 'PLN') return 1;
+        if (fxMaps[c] && fxMaps[c][ym] > 0) return fxMaps[c][ym];
+        if (c === 'USD') {
+          const nbp = lookupHistUsdPln(`${ym}-28`);
+          if (nbp && nbp.src !== 'live' && nbp.rate > 0) return nbp.rate;
+        }
         return getMonthlyVal(fxMaps[c], ym, getFxRate(c));
       };
 
@@ -2009,6 +2363,50 @@
       const useMultiAcc = accKeys.length > 0;
       const cumFlows = {}, cumClosed = {}, cumInc = {};
       accKeys.forEach(a => { cumFlows[a] = 0; cumClosed[a] = 0; cumInc[a] = 0; });
+
+      // Compute dynamic monthly benchmarks in PLN from Worker (^GSPC, WIG.WA/^WIG, ACWI), fallback to REF_BENCHMARKS
+      const dynBench = {};
+      const spxMap = archival['^GSPC']?.d || {};
+      const wigMap = (archival['WIG.WA']?.d && Object.keys(archival['WIG.WA'].d).length)
+        ? archival['WIG.WA'].d
+        : (archival['^WIG']?.d || {});
+      const acwiMap = archival['ACWI']?.d || {};
+
+      const buildBenchSeries = (rawMap, isUsd) => {
+        const validKeys = Object.keys(rawMap || {}).filter(k => rawMap[k] > 0).sort();
+        if (validKeys.length < 2) return null;
+        const earliest = validKeys[0];
+        const anchorYm = months[0] >= earliest ? months[0] : earliest;
+        const baseRaw = getMonthlyVal(rawMap, anchorYm, null);
+        if (!baseRaw || baseRaw <= 0) return null;
+        const baseVal = baseRaw * (isUsd ? getFxAtMonth('USD', anchorYm) : 1);
+        const res = {};
+        months.forEach(ym => {
+          if (ym < earliest) {
+            res[ym] = 0;
+          } else {
+            const v = getMonthlyVal(rawMap, ym, null);
+            const curVal = v ? v * (isUsd ? getFxAtMonth('USD', ym) : 1) : baseVal;
+            res[ym] = Number(((curVal / baseVal - 1) * 100).toFixed(2));
+          }
+        });
+        return res;
+      };
+
+      const spxSer = buildBenchSeries(spxMap, true);
+      const wigSer = buildBenchSeries(wigMap, false);
+      const acwiSer = buildBenchSeries(acwiMap, true);
+
+      months.forEach((ym, idx) => {
+        const fb = getRefBenchmarkForYm(ym);
+        const bSpx = spxSer ? spxSer[ym] : fb.bSpx;
+        const bWig = wigSer ? wigSer[ym] : fb.bWig;
+        const bAcwi = acwiSer ? acwiSer[ym] : fb.bAcwi;
+        const bBonds = Number(((Math.pow(1.055, idx / 12) - 1) * 100).toFixed(2));
+        const b8020 = Number((0.8 * bAcwi + 0.2 * bBonds).toFixed(2));
+        dynBench[ym] = { bAcwi, bSpx, bWig, bBonds, b8020 };
+      });
+      state.benchCache = dynBench;
 
       const hist = [];
       let cumCap = 0, cumReal = 0, cumDiv = 0, cumTwr = 1.0, outlierCount = 0;
@@ -2116,7 +2514,7 @@
           cumTwr *= (1 + Math.max(-0.85, Math.min(1.5, periodR)));
         }
 
-        const ref = REF_BENCHMARKS[ym] || REF_BENCHMARKS['2026-12'];
+        const ref = dynBench[ym] || getBenchmarkForYm(ym);
         hist.push({
           date: endOfMonthDate, label: ym,
           capital: Number(cap.toFixed(2)), totalPortfolio: Number(val.toFixed(2)),
@@ -2146,63 +2544,103 @@
       const btn = document.getElementById('btn-apply-xtb');
       if (btn) { btn.disabled = true; btn.textContent = 'Pobieram kursy NBP i przeliczam...'; }
 
-      const uploadedAccs = Object.keys(pendingXtb.accounts);
-      let mergedLots = (state.xtbLots || []).filter(l => {
-        const la = l.acc || l.account;
-        if (la && uploadedAccs.includes(la)) return false;
-        if (!la && uploadedAccs.length >= 2) return false;
-        return true;
-      });
-
-      uploadedAccs.forEach(acc => {
-        const d = pendingXtb.accounts[acc];
-        if (d.pos.length) state.positions = state.positions.filter(p => p.account !== acc).concat(d.pos);
-        if (d.cashBal !== null) state.xtbCash[acc] = Number(d.cashBal.toFixed(2));
-        state.realizedStats[acc] = Number(d.realized.toFixed(2));
-        state.incomeStats[acc] = Number(d.income.toFixed(2));
-
-        mergedLots = mergedLots.concat(d.lots || []);
-        state.xtbRawOps[acc] = d.rawOps || [];
-        state.xtbAccFlows[acc] = d.flowsMonthly || {};
-        state.xtbClosedByAccMonth[acc] = d.closedMonthly || {};
-        state.xtbIncByAccMonth[acc] = d.incomeMonthly || {};
-        state.xtbDivByAcc[acc] = d.divOps || [];
-
-        // Keep legacy mirrors synchronized
-        state.accFlowsByMonth[acc] = d.flowsMonthly || {};
-        state.closedByMonthByAcc[acc] = d.closedMonthly || {};
-        state.accIncByMonth[acc] = d.incomeMonthly || {};
-        state.divMonthlyByAcc[acc] = d.divMonthly || {};
-        state.divPayersByAcc[acc] = d.divPayers || {};
-
-        if (Object.keys(d.ikeByYear || {}).length) {
-          Object.entries(d.ikeByYear).forEach(([yr, v]) => { state.ikeDepositsByYear[yr] = Number(v.toFixed(2)); });
+      try {
+        const replaceAll = !!document.getElementById('xtb-replace-all')?.checked;
+        if (replaceAll) {
+          state.positions = [];
+          state.xtbCash = { IKE: 0, PLN: 0, USD: 0, OKI: 0 };
+          state.realizedStats = { IKE: 0, PLN: 0, USD: 0, OKI: 0 };
+          state.incomeStats = { IKE: 0, PLN: 0, USD: 0, OKI: 0 };
+          state.ikeDepositsByYear = { 2025: 0, 2026: 0, 2027: 0 };
+          state.xtbCashflows = [];
+          state.usdExtDeposits = [];
+          state.xtbLots = [];
+          state.closedByMonth = {};
+          state.closedByMonthByAcc = {};
+          state.divMonthlyMap = {};
+          state.divMonthlyByAcc = {};
+          state.divPayersByAcc = {};
+          state.accFlowsByMonth = {};
+          state.accIncByMonth = {};
+          state.xtbRawOps = {};
+          state.xtbAccFlows = {};
+          state.xtbClosedByAccMonth = {};
+          state.xtbIncByAccMonth = {};
+          state.xtbDivByAcc = {};
+          state.benchCache = {};
+          state.history = [];
+          state.dividendsMonthly = [];
+          state.dividendPayers = [];
         }
-      });
 
-      state.xtbLots = mergedLots;
+        const uploadedAccs = Object.keys(pendingXtb.accounts);
+        let mergedLots = (state.xtbLots || []).filter(l => {
+          const la = l.acc || l.account;
+          if (la && uploadedAccs.includes(la)) return false;
+          if (!la && uploadedAccs.length >= 2) return false;
+          return true;
+        });
 
-      // Determine earliest deposit date across all saved accounts to load official daily NBP USD/PLN rates
-      const allDepDates = [];
-      Object.values(state.xtbRawOps || {}).forEach(arr => (arr || []).forEach(op => { if (op.d) allDepDates.push(op.d); }));
-      allDepDates.sort();
-      await fetchHistoricalUsdFxRates(allDepDates[0] || '2025-01-01', state.workerUrl);
+        uploadedAccs.forEach(acc => {
+          const d = pendingXtb.accounts[acc];
+          if (d.hasOpenSheet || d.pos.length) {
+            state.positions = state.positions.filter(p => p.account !== acc).concat(d.pos);
+          }
+          if (d.cashBal !== null) state.xtbCash[acc] = Number(d.cashBal.toFixed(2));
+          state.realizedStats[acc] = Number(d.realized.toFixed(2));
+          state.incomeStats[acc] = Number(d.income.toFixed(2));
 
-      recomputeExternalCashflows();
-      recomputeDividendsFromAccounts();
+          mergedLots = mergedLots.concat(d.lots || []);
+          state.xtbRawOps[acc] = d.rawOps || [];
+          state.xtbAccFlows[acc] = d.flowsMonthly || {};
+          state.xtbClosedByAccMonth[acc] = d.closedMonthly || {};
+          state.xtbIncByAccMonth[acc] = d.incomeMonthly || {};
+          state.xtbDivByAcc[acc] = d.divOps || [];
 
-      state.lastSyncText = 'Stan: ' + new Date().toLocaleDateString('pl-PL');
-      saveState();
+          // Keep legacy mirrors synchronized
+          state.accFlowsByMonth[acc] = d.flowsMonthly || {};
+          state.closedByMonthByAcc[acc] = d.closedMonthly || {};
+          state.accIncByMonth[acc] = d.incomeMonthly || {};
+          state.divMonthlyByAcc[acc] = d.divMonthly || {};
+          state.divPayersByAcc[acc] = d.divPayers || {};
 
-      await recalcHistoryFromWorker(false);
+          if (Object.keys(d.ikeByYear || {}).length) {
+            Object.entries(d.ikeByYear).forEach(([yr, v]) => { state.ikeDepositsByYear[yr] = Number(v.toFixed(2)); });
+          }
+        });
 
-      const st = state.xtbTransferStats || { crossPairs: 0, samePairs: 0, extPln: 0, extUsd: 0 };
-      showToast(`Zastosowano • Zewn.: ${fmtShort(st.extPln)} + ${fmtNum(st.extUsd, 0)} $ (pary eWallet: ${st.crossPairs + st.samePairs})`);
+        state.xtbLots = mergedLots;
 
-      if (btn) { btn.disabled = false; btn.textContent = 'Zastosuj i przelicz z cen archiwalnych'; }
-      cancelXtbUpload();
-      closeModal('settings-drawer');
-      renderCurrentTab();
+        // Determine earliest deposit/lot date across all saved accounts to load official daily NBP USD/PLN rates
+        const allDepDates = [];
+        Object.values(state.xtbRawOps || {}).forEach(arr => (arr || []).forEach(op => { if (op.d) allDepDates.push(op.d); }));
+        (state.xtbLots || []).forEach(l => { if (l.openDate) allDepDates.push(l.openDate); });
+        allDepDates.sort();
+        await fetchHistoricalUsdFxRates(allDepDates[0] || '2025-01-01', state.workerUrl);
+
+        recomputeExternalCashflows();
+        recomputeDividendsFromAccounts();
+
+        state.lastSyncText = 'Stan: ' + new Date().toLocaleDateString('pl-PL');
+        saveState();
+
+        await recalcHistoryFromWorker(false);
+
+        const st = state.xtbTransferStats || { crossPairs: 0, samePairs: 0, extPln: 0, extUsd: 0 };
+        showToast(`Zastosowano • Zewn.: ${fmtShort(st.extPln)} + ${fmtNum(st.extUsd, 0)} $ (pary eWallet: ${st.crossPairs + st.samePairs})`);
+
+        cancelXtbUpload();
+        closeModal('settings-drawer');
+        renderCurrentTab();
+      } catch (err) {
+        showToast('Błąd zapisu importu XTB: ' + (err?.message || 'nieznany błąd'));
+        saveState();
+        renderCurrentTab();
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = 'Zastosuj i przelicz z cen archiwalnych'; }
+        const cb = document.getElementById('xtb-replace-all');
+        if (cb) cb.checked = false;
+      }
     }
 
     // ==================== NAVIGATION & RENDERERS ====================
@@ -2231,7 +2669,7 @@
     }
 
     function togglePrivacy() { state.privacy = !state.privacy; saveState(); renderCurrentTab(); showToast(state.privacy ? 'Tryb prywatny włączony' : 'Tryb prywatny wyłączony'); }
-    function setTheme(m) { state.theme = m; document.documentElement.classList.toggle('dark', m === 'dark'); saveState(); syncSettingsInputs(); renderCurrentTab(); }
+    function setTheme(m) { state.theme = m; const isDark = m === 'dark'; document.documentElement.classList.toggle('dark', isDark); const mt = document.getElementById('meta-theme-color'); if (mt) mt.setAttribute('content', isDark ? '#0B1120' : '#F8FAFC'); saveState(); syncSettingsInputs(); renderCurrentTab(); }
     function destroyChart(k) { if (charts[k]) { try { charts[k].destroy(); } catch (e) {} charts[k] = null; } }
     function getChartColors() { const d = document.documentElement.classList.contains('dark'); return { grid: d ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)', text: d ? '#94A3B8' : '#64748B' }; }
 
@@ -2304,7 +2742,7 @@
         <div class="flex items-center justify-between gap-2 py-0.5">
           <span class="flex items-center gap-2 truncate">
             <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${colors[i]}"></span>
-            <span class="font-medium truncate">${it.label}</span>
+            <span class="font-medium truncate">${escapeHtml(it.label)}</span>
           </span>
           <span class="flex items-center gap-2 shrink-0 tabular-nums">
             <span class="text-slate-500 dark:text-slate-400 text-[11px]">${fmtShort(it.val)}</span>
@@ -2314,6 +2752,8 @@
       `).join('');
     }
 
+    function setTopMoversMode(m) { topMoversMode = m; renderPulpit(); safeIcons(); }
+
     function renderPulpit() {
       const s = computeSummary();
       document.getElementById('pulpit-onboarding').classList.toggle('hidden', !s.isEmpty);
@@ -2321,6 +2761,33 @@
       const hp = document.getElementById('hero-profit');
       hp.textContent = `${fmtPLN(s.totalProfit, true)} (${fmtPct(s.totalProfitPct, true)})`;
       hp.className = `font-bold tabular-nums ${s.totalProfit >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
+
+      const hd = document.getElementById('hero-day-change');
+      const hdw = document.getElementById('hero-day-wrap');
+      if (hd && hdw) {
+        const closedCount = Math.max(0, state.positions.length - s.posActiveDayCount);
+        const dayHint = s.posOpenMarketCount === 0 && state.positions.length > 0
+          ? 'Giełdy nieczynne — brak zmian cen akcji/ETF dziś'
+          : `Aktywne dziś: ${s.posActiveDayCount}/${state.positions.length} pozycji` + (closedCount > 0 ? ` (${closedCount} czeka na otwarcie/zamknięte)` : '');
+        hdw.title = dayHint;
+
+        if (s.isEmpty) {
+          hd.textContent = '0,00 zł (0,00%)';
+          hd.className = 'font-bold text-slate-400 tabular-nums';
+          hdw.className = 'inline-flex items-center gap-1.5 px-2 py-0.5 rounded-lg bg-white/5 border border-white/10';
+        } else if (s.posOpenMarketCount > 0 && s.posActiveDayCount === 0 && !s.hasDayData) {
+          hd.textContent = 'Odśwież 🔄';
+          hd.className = 'font-bold text-slate-400 tabular-nums';
+          hdw.className = 'inline-flex items-center gap-1.5 px-2 py-0.5 rounded-lg bg-white/5 border border-white/10 cursor-pointer';
+        } else {
+          const isUp = s.dayChangePLN > 0.005;
+          const isDown = s.dayChangePLN < -0.005;
+          hd.textContent = `${fmtPLN(s.dayChangePLN, true)} (${fmtPct(s.dayChangePct, true)})`;
+          hd.className = `font-bold tabular-nums ${isUp ? 'text-emerald-400' : (isDown ? 'text-rose-400' : 'text-slate-300')}`;
+          hdw.className = `inline-flex items-center gap-1.5 px-2 py-0.5 rounded-lg border ${isUp ? 'bg-emerald-500/15 border-emerald-500/30' : (isDown ? 'bg-rose-500/15 border-rose-500/30' : 'bg-white/5 border-white/10')}`;
+        }
+      }
+
       document.getElementById('hero-xirr').innerHTML = `<i data-lucide="zap" class="w-3.5 h-3.5"></i> XIRR ${fmtPct(s.xirr, true)} r/r`;
       document.getElementById('hero-twr').textContent = `TWR ${fmtPct(s.twrLatest, true)}`;
       document.getElementById('bar-risky-pct').textContent = fmtPct(s.riskyPct, false, 1);
@@ -2350,15 +2817,28 @@
         </div>
       `).join('');
 
+      document.querySelectorAll('#movers-mode-bar button').forEach(b => {
+        b.className = `px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${b.dataset.mm === topMoversMode ? 'bg-blue-600 text-white shadow-sm' : 'text-slate-500'}`;
+      });
+      const isDayMode = topMoversMode === 'day';
+      const gt = document.getElementById('top-gainers-title');
+      const lt = document.getElementById('top-losers-title');
+      if (gt) gt.innerHTML = `<i data-lucide="arrow-up-right" class="w-4 h-4"></i> ${isDayMode ? 'Top Zyskujące (1D)' : 'Top Zyskujące'}`;
+      if (lt) lt.innerHTML = `<i data-lucide="arrow-down-right" class="w-4 h-4"></i> ${isDayMode ? 'Top Tracące (1D)' : 'Top Tracące'}`;
+
       const merged = getMergedPositions();
-      const gainers = [...merged].filter(x => x.pnlPct > 0).sort((a, b) => b.pnlPct - a.pnlPct).slice(0, 3);
-      const losers = [...merged].filter(x => x.pnlPct < 0).sort((a, b) => a.pnlPct - b.pnlPct).slice(0, 3);
+      const pctField = isDayMode ? 'dayPnlPct' : 'pnlPct';
+      const plnField = isDayMode ? 'dayPnlPLN' : 'pnlPLN';
+      const pool = isDayMode ? merged.filter(x => x.dayActive) : merged;
+      const gainers = [...pool].filter(x => x[pctField] > 0.005).sort((a, b) => b[pctField] - a[pctField]).slice(0, 3);
+      const losers = [...pool].filter(x => x[pctField] < -0.005).sort((a, b) => a[pctField] - b[pctField]).slice(0, 3);
+      const emptyDayMsg = s.posOpenMarketCount === 0 ? 'Giełdy nieczynne — brak zmian 1D.' : 'Brak zmian dla otwartych rynków.';
       document.getElementById('top-gainers').innerHTML = gainers.length ? gainers.map(g => `
-        <div class="flex justify-between items-center"><span class="font-semibold">${g.name} <span class="text-[10px] text-slate-400">${g.ticker}</span></span><span class="font-bold text-emerald-500 tabular-nums">${fmtPct(g.pnlPct, true, 1)}</span></div>
-      `).join('') : `<p class="text-slate-400">Brak pozycji na plusie.</p>`;
+        <div class="flex justify-between items-center gap-2"><span class="font-semibold truncate">${escapeHtml(g.name)} <span class="text-[10px] text-slate-400">${escapeHtml(g.ticker)}</span></span><span class="font-bold text-emerald-500 tabular-nums shrink-0">${isDayMode ? `${fmtShort(g[plnField], true)} (${fmtPct(g[pctField], true, 1)})` : fmtPct(g[pctField], true, 1)}</span></div>
+      `).join('') : `<p class="text-slate-400">${isDayMode ? emptyDayMsg : 'Brak pozycji na plusie.'}</p>`;
       document.getElementById('top-losers').innerHTML = losers.length ? losers.map(l => `
-        <div class="flex justify-between items-center"><span class="font-semibold">${l.name} <span class="text-[10px] text-slate-400">${l.ticker}</span></span><span class="font-bold text-rose-500 tabular-nums">${fmtPct(l.pnlPct, true, 1)}</span></div>
-      `).join('') : `<p class="text-slate-400">Brak pozycji na minusie.</p>`;
+        <div class="flex justify-between items-center gap-2"><span class="font-semibold truncate">${escapeHtml(l.name)} <span class="text-[10px] text-slate-400">${escapeHtml(l.ticker)}</span></span><span class="font-bold text-rose-500 tabular-nums shrink-0">${isDayMode ? `${fmtShort(l[plnField], true)} (${fmtPct(l[pctField], true, 1)})` : fmtPct(l[pctField], true, 1)}</span></div>
+      `).join('') : `<p class="text-slate-400">${isDayMode ? emptyDayMsg : 'Brak pozycji na minusie.'}</p>`;
     }
 
     // --- TAB 2: HISTORIA ---
@@ -2370,8 +2850,9 @@
 
     function rebaseSeries(arr, field) {
       if (!arr.length) return [];
-      const base = 1 + (arr[0][field] || 0) / 100;
-      return arr.map(r => Number((((1 + (r[field] || 0) / 100) / base - 1) * 100).toFixed(2)));
+      const base = 1 + (Number(arr[0][field]) || 0) / 100;
+      if (!Number.isFinite(base) || base <= 0.01) return arr.map(() => 0);
+      return arr.map(r => Number((((1 + (Number(r[field]) || 0) / 100) / base - 1) * 100).toFixed(2)));
     }
     function calcDD(arr, field) {
       let peak = -Infinity;
@@ -2482,7 +2963,11 @@
         if (typeof Chart !== 'undefined') {
           charts.value = new Chart(document.getElementById('chart-value').getContext('2d'), {
             type: 'line', data: { labels, datasets: vDefs.filter(v => valToggles[v.k]).map(v => ({ label: v.label, data: data.map(d => d[v.k] || 0), borderColor: v.color, backgroundColor: v.fill ? 'rgba(59,130,246,0.12)' : 'transparent', fill: !!v.fill, borderDash: v.dash || [], tension: 0.25, borderWidth: 2 })) },
-            options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { grid: { display: false }, ticks: { color: cc.text } }, y: { grid: { color: cc.grid }, ticks: { color: cc.text, callback: v => (v / 1000) + 'k' } } } }
+            options: {
+              responsive: true, maintainAspectRatio: false,
+              plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => ` ${c.dataset.label}: ${fmtShort(c.raw)}` } } },
+              scales: { x: { grid: { display: false }, ticks: { color: cc.text } }, y: { grid: { color: cc.grid }, ticks: { color: cc.text, callback: v => state.privacy ? '••••' : (v / 1000) + 'k' } } }
+            }
           });
         }
 
@@ -2491,7 +2976,11 @@
         if (typeof Chart !== 'undefined') {
           charts.deposits = new Chart(document.getElementById('chart-deposits').getContext('2d'), {
             type: 'bar', data: { labels, datasets: [{ label: 'Wpłaty (PLN)', data: deps, backgroundColor: '#6366F1', borderRadius: 5 }] },
-            options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { grid: { display: false }, ticks: { color: cc.text, font: { size: 9 } } }, y: { grid: { color: cc.grid }, ticks: { color: cc.text, callback: v => (v / 1000) + 'k' } } } }
+            options: {
+              responsive: true, maintainAspectRatio: false,
+              plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => ` Wpłaty: ${fmtShort(c.raw)}` } } },
+              scales: { x: { grid: { display: false }, ticks: { color: cc.text, font: { size: 9 } } }, y: { grid: { color: cc.grid }, ticks: { color: cc.text, callback: v => state.privacy ? '••••' : (v / 1000) + 'k' } } }
+            }
           });
         }
       }
@@ -2521,12 +3010,16 @@
         if (typeof Chart !== 'undefined') {
           charts.div = new Chart(document.getElementById('chart-dividends').getContext('2d'), {
             type: 'bar', data: { labels: state.dividendsMonthly.map(d => d.ym), datasets: [{ label: 'Dywidendy netto (zł)', data: state.dividendsMonthly.map(d => d.val), backgroundColor: '#10B981', borderRadius: 5 }] },
-            options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { grid: { display: false }, ticks: { color: cc.text, font: { size: 9 } } }, y: { grid: { color: cc.grid }, ticks: { color: cc.text } } } }
+            options: {
+              responsive: true, maintainAspectRatio: false,
+              plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => ` Dywidendy: ${fmtPLN(c.raw)}` } } },
+              scales: { x: { grid: { display: false }, ticks: { color: cc.text, font: { size: 9 } } }, y: { grid: { color: cc.grid }, ticks: { color: cc.text, callback: v => state.privacy ? '••••' : v } } }
+            }
           });
         }
         const maxP = state.dividendPayers[0]?.val || 1;
         document.getElementById('div-payers-list').innerHTML = state.dividendPayers.length ? state.dividendPayers.map(p => `
-          <div><div class="flex justify-between text-xs mb-1"><span class="font-semibold">${p.name}</span><span class="font-bold text-emerald-500 tabular-nums">${fmtPLN(p.val)}</span></div><div class="h-1.5 rounded-full bg-slate-100 dark:bg-[#0B1120] overflow-hidden"><div class="h-full bg-emerald-500" style="width:${(p.val / maxP) * 100}%"></div></div></div>
+          <div><div class="flex justify-between text-xs mb-1"><span class="font-semibold">${escapeHtml(p.name)}</span><span class="font-bold text-emerald-500 tabular-nums">${fmtPLN(p.val)}</span></div><div class="h-1.5 rounded-full bg-slate-100 dark:bg-[#0B1120] overflow-hidden"><div class="h-full bg-emerald-500" style="width:${(p.val / maxP) * 100}%"></div></div></div>
         `).join('') : `<p class="text-xs text-slate-400">Brak dywidend — wgraj raporty XTB.</p>`;
       }
     }
@@ -2540,7 +3033,7 @@
         const r = denom > 0 ? (s.invested - prev.totalPortfolio - cf) / denom : 0;
         twr = ((1 + (prev.twrPct || 0) / 100) * (1 + r) - 1) * 100;
       }
-      const ref = REF_BENCHMARKS[ym] || REF_BENCHMARKS['2026-12'];
+      const ref = getBenchmarkForYm(ym);
       const snap = { date: today, label: ym, capital: Number(s.totalCap.toFixed(2)), totalPortfolio: Number(s.invested.toFixed(2)), equitiesTotal: Number(s.risky.toFixed(2)), bonds: Number(s.bondsVal.toFixed(2)), profit: Number(s.totalProfit.toFixed(2)), roiPct: Number(s.totalProfitPct.toFixed(2)), twrPct: Number(twr.toFixed(2)), ...ref };
       const idx = state.history.findIndex(h => h.date === today);
       if (idx > -1) state.history[idx] = snap; else state.history.push(snap);
@@ -2552,7 +3045,7 @@
     function saveManualHistEntry() {
       const d = document.getElementById('hm-date').value, cap = parseFloat(document.getElementById('hm-cap').value) || 0, val = parseFloat(document.getElementById('hm-val').value) || 0;
       if (!d || val <= 0) return showToast('Podaj datę i wartość');
-      const prof = val - cap, roi = cap > 0 ? (prof / cap) * 100 : 0, ref = REF_BENCHMARKS[d.slice(0, 7)] || REF_BENCHMARKS['2026-12'];
+      const prof = val - cap, roi = cap > 0 ? (prof / cap) * 100 : 0, ref = getBenchmarkForYm(d.slice(0, 7));
       state.history.push({ date: d, label: d.slice(0, 7), capital: cap, totalPortfolio: val, equitiesTotal: val, bonds: 0, profit: prof, roiPct: Number(roi.toFixed(2)), twrPct: Number(roi.toFixed(2)), ...ref });
       saveState(); closeModal('hist-modal'); renderHistoria(); showToast('Dodano wpis historyczny');
     }
@@ -2601,24 +3094,30 @@
         const oki0 = it.accounts.includes('OKI') && !it.ticker.endsWith('.PL');
         const isEtx = ['ETC', 'ETN', 'ETP'].includes(it.type);
         const cid = assetView === 'accounts' ? it.id : it.rawIds[0];
+        const safeCid = escapeHtml(cid);
+        const multiArg = (assetView === 'merged' && it.rawIds && it.rawIds.length > 1) ? escapeHtml(it.ticker) : '';
         const sym = it.curr === 'PLN' ? 'zł' : (it.curr === 'EUR' ? '€' : (it.curr === 'GBP' ? '£' : (it.curr === 'DKK' ? 'kr' : '$')));
+        const dayBadge = it.dayActive
+          ? `<span class="text-[10px] font-bold ${it.dayPnlPLN > 0.005 ? 'text-emerald-500' : (it.dayPnlPLN < -0.005 ? 'text-rose-500' : 'text-slate-400')}">1D: ${fmtPct(it.dayPnlPct, true, 1)}</span>`
+          : (!it.marketOpen ? `<span class="text-[10px] font-semibold text-slate-400">1D: 0,0% (zamknięta)</span>` : '');
         return `
-          <div onclick="openAssetModal('${cid}')" class="rounded-2xl p-3.5 bg-white dark:bg-[#111827] border ${over ? 'border-amber-500/50' : 'border-slate-200 dark:border-[#1E293B]'} hover:border-blue-500/60 cursor-pointer shadow-sm">
+          <div onclick="openAssetModal('${safeCid}', '${multiArg}')" class="rounded-2xl p-3.5 bg-white dark:bg-[#111827] border ${over ? 'border-amber-500/50' : 'border-slate-200 dark:border-[#1E293B]'} hover:border-blue-500/60 cursor-pointer shadow-sm">
             <div class="flex justify-between items-start gap-2">
               <div>
                 <div class="flex items-center gap-1 flex-wrap">
-                  <span class="px-1.5 py-0.5 rounded text-[10px] font-extrabold bg-blue-500/15 text-blue-500">${it.ticker}</span>
-                  ${isEtx ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-extrabold bg-amber-500/15 text-amber-500">${it.type}</span>` : ''}
-                  ${it.accounts.map(a => `<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-500">${a}</span>`).join('')}
+                  <span class="px-1.5 py-0.5 rounded text-[10px] font-extrabold bg-blue-500/15 text-blue-500">${escapeHtml(it.ticker)}</span>
+                  ${isEtx ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-extrabold bg-amber-500/15 text-amber-500">${escapeHtml(it.type)}</span>` : ''}
+                  ${it.accounts.map(a => `<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-500">${escapeHtml(a)}</span>`).join('')}
                   ${it.thesis ? `<span title="Teza inwestycyjna">📝</span>` : ''}
                   ${over ? `<span title="Przekracza limit ${state.globalMaxWeight}%">⚠️</span>` : ''}
                 </div>
-                <h4 class="font-bold text-sm mt-1">${it.name}</h4>
+                <h4 class="font-bold text-sm mt-1">${escapeHtml(it.name)}</h4>
                 ${oki0 ? `<span class="inline-block mt-0.5 px-1.5 py-0.5 rounded text-[9px] font-bold bg-amber-500/15 text-amber-500">OKI_0: 0,85%/rok</span>` : ''}
               </div>
               <div class="text-right tabular-nums">
                 <p class="font-extrabold text-sm">${fmtPLN(it.valPLN)}</p>
                 <p class="text-xs font-bold ${it.pnlPLN >= 0 ? 'text-emerald-500' : 'text-rose-500'}">${fmtPLN(it.pnlPLN, true)} (${fmtPct(it.pnlPct, true, 1)})</p>
+                ${dayBadge ? `<p class="leading-tight mt-0.5">${dayBadge}</p>` : ''}
               </div>
             </div>
             <div class="mt-2 pt-2 border-t border-slate-100 dark:border-[#1E293B] flex justify-between text-[11px] text-slate-500 tabular-nums">
@@ -2639,22 +3138,24 @@
         { l: 'Odsetki netto', v: fmtPLN(s.bondsNet, true), c: 'text-emerald-500' }
       ].map(x => `<div class="rounded-2xl p-3 bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B]"><p class="text-[10px] text-slate-500">${x.l}</p><p class="text-sm font-extrabold ${x.c} tabular-nums mt-0.5">${x.v}</p></div>`).join('');
 
-      document.getElementById('inp-cash-bank').value = state.bankCashOutsideOKI;
-      document.getElementById('inp-cash-oki-bank').value = state.okiBankCash;
-      document.getElementById('inp-cash-xtb-pln').value = Number(((state.xtbCash.IKE || 0) + (state.xtbCash.PLN || 0)).toFixed(2));
-      document.getElementById('inp-cash-xtb-usd').value = state.xtbCash.USD || 0;
+      document.getElementById('inp-cash-bank').value = state.bankCashOutsideOKI || 0;
+      document.getElementById('inp-cash-oki-bank').value = state.okiBankCash || 0;
+      document.getElementById('inp-cash-xtb-ike').value = Number((state.xtbCash.IKE || 0).toFixed(2));
+      document.getElementById('inp-cash-xtb-pln').value = Number((state.xtbCash.PLN || 0).toFixed(2));
+      document.getElementById('inp-cash-xtb-usd').value = Number((state.xtbCash.USD || 0).toFixed(2));
+      document.getElementById('inp-cash-xtb-oki').value = Number((state.xtbCash.OKI || 0).toFixed(2));
       document.getElementById('em-slider').value = state.emergencyTarget;
       updateEmergencyUI();
 
       document.getElementById('bonds-grid').innerHTML = state.bonds.length ? state.bonds.map(b => {
         const c = calcBondValue(b);
         return `
-          <div onclick="openBondModal('${b.id}')" class="rounded-2xl p-3.5 bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] hover:border-emerald-500/60 cursor-pointer flex justify-between items-center">
+          <div onclick="openBondModal('${escapeHtml(b.id)}')" class="rounded-2xl p-3.5 bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] hover:border-emerald-500/60 cursor-pointer flex justify-between items-center gap-2">
             <div>
-              <div class="flex items-center gap-1.5"><span class="font-bold text-sm">${b.series}</span><span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-500/15 text-emerald-500">${b.type}</span><span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${c.isOki ? 'bg-cyan-500/15 text-cyan-500' : 'bg-slate-100 dark:bg-slate-800 text-slate-500'}">${c.isOki ? 'OKI PKO (0%)' : 'Zwykłe'}</span></div>
-              <p class="text-[11px] text-slate-500 mt-0.5">${b.qty} szt. (${fmtShort(c.nom)}) • ${b.rate}% • Zakup: ${b.buyDate}</p>
+              <div class="flex items-center gap-1.5 flex-wrap"><span class="font-bold text-sm">${escapeHtml(b.series)}</span><span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-500/15 text-emerald-500">${escapeHtml(b.type)}</span><span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${c.isOki ? 'bg-cyan-500/15 text-cyan-500' : 'bg-slate-100 dark:bg-slate-800 text-slate-500'}">${c.isOki ? 'OKI PKO (0%)' : 'Zwykłe'}</span></div>
+              <p class="text-[11px] text-slate-500 mt-0.5">${b.qty} szt. (${fmtShort(c.nom)}) • ${b.rate}% (${c.capitalizing ? 'kapitalizacja' : 'wypłata odsetek'}) • ${escapeHtml(b.buyDate)}</p>
             </div>
-            <div class="text-right tabular-nums"><p class="font-bold text-sm">${fmtPLN(c.val)}</p><p class="text-xs font-semibold text-emerald-500">${fmtPLN(c.net, true)} netto</p></div>
+            <div class="text-right tabular-nums shrink-0"><p class="font-bold text-sm">${fmtPLN(c.val)}</p><p class="text-xs font-semibold text-emerald-500">${fmtPLN(c.net, true)} netto</p></div>
           </div>`;
       }).join('') : `<div class="md:col-span-2 p-6 text-center rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] text-xs text-slate-400">Brak obligacji skarbowych. Kliknij <strong>+ Dodaj serię</strong>.</div>`;
     }
@@ -2662,9 +3163,10 @@
     function saveCashInputs() {
       state.bankCashOutsideOKI = Math.max(0, parseFloat(document.getElementById('inp-cash-bank').value) || 0);
       state.okiBankCash = Math.max(0, parseFloat(document.getElementById('inp-cash-oki-bank').value) || 0);
+      state.xtbCash.IKE = Math.max(0, parseFloat(document.getElementById('inp-cash-xtb-ike').value) || 0);
       state.xtbCash.PLN = Math.max(0, parseFloat(document.getElementById('inp-cash-xtb-pln').value) || 0);
-      state.xtbCash.IKE = 0;
       state.xtbCash.USD = Math.max(0, parseFloat(document.getElementById('inp-cash-xtb-usd').value) || 0);
+      state.xtbCash.OKI = Math.max(0, parseFloat(document.getElementById('inp-cash-xtb-oki').value) || 0);
       saveState(); updateEmergencyUI(); showToast('Zapisano gotówkę');
     }
     function updateEmergency(v) { state.emergencyTarget = parseFloat(v) || 0; saveState(); updateEmergencyUI(); }
@@ -2702,9 +3204,26 @@
     function addIke2027() { const v = parseFloat(document.getElementById('inp-ike27').value); if (!v) return; state.ikeDepositsByYear['2027'] = Math.max(0, (state.ikeDepositsByYear['2027'] || 0) + v); saveState(); renderLimits(); showToast('Zaktualizowano IKE 2027'); }
 
     function adjustTargetWeights(ch) {
-      let e = parseInt(document.getElementById('tw-etf').value, 10), p = parseInt(document.getElementById('tw-pl').value, 10), sf = parseInt(document.getElementById('tw-safe').value, 10);
-      const d = (e + p + sf) - 100;
-      if (d !== 0) { if (ch === 'etf') { p = Math.max(10, p - d); sf = 100 - e - p; } else if (ch === 'pl') { e = Math.max(10, e - d); sf = 100 - e - p; } else { e = Math.max(10, e - d); p = 100 - e - sf; } }
+      const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+      let e = clamp(parseInt(document.getElementById('tw-etf').value, 10) || 50, 10, 80);
+      let p = clamp(parseInt(document.getElementById('tw-pl').value, 10) || 30, 10, 80);
+      let sf = clamp(parseInt(document.getElementById('tw-safe').value, 10) || 20, 5, 60);
+      let d = (e + p + sf) - 100;
+      if (d !== 0) {
+        if (ch === 'etf') {
+          const pNew = clamp(p - d, 10, 80); d -= (p - pNew); p = pNew;
+          const sfNew = clamp(sf - d, 5, 60); d -= (sf - sfNew); sf = sfNew;
+          e = clamp(e - d, 10, 80);
+        } else if (ch === 'pl') {
+          const eNew = clamp(e - d, 10, 80); d -= (e - eNew); e = eNew;
+          const sfNew = clamp(sf - d, 5, 60); d -= (sf - sfNew); sf = sfNew;
+          p = clamp(p - d, 10, 80);
+        } else {
+          const eNew = clamp(e - d, 10, 80); d -= (e - eNew); e = eNew;
+          const pNew = clamp(p - d, 10, 80); d -= (p - pNew); p = pNew;
+          sf = clamp(sf - d, 5, 60);
+        }
+      }
       document.getElementById('tw-etf').value = e; document.getElementById('tw-pl').value = p; document.getElementById('tw-safe').value = sf;
       document.getElementById('tw-etf-lbl').textContent = e + '%'; document.getElementById('tw-pl-lbl').textContent = p + '%'; document.getElementById('tw-safe-lbl').textContent = sf + '%';
       renderAssistant();
@@ -2753,7 +3272,11 @@
       if (typeof Chart !== 'undefined') {
         charts.sim = new Chart(document.getElementById('chart-sim').getContext('2d'), {
           type: 'line', data: { labels, datasets: [{ label: 'Nominalnie', data: nom, borderColor: '#3B82F6', backgroundColor: 'rgba(59,130,246,0.12)', fill: true, tension: 0.3, borderWidth: 2.5 }, { label: 'Realnie', data: real, borderColor: '#10B981', borderDash: [5, 5], tension: 0.3, borderWidth: 2 }, { label: 'Kapitał', data: cap, borderColor: '#64748B', borderDash: [2, 3], tension: 0.1, borderWidth: 1.5 }] },
-          options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: cc.text, boxWidth: 10, font: { size: 10 } } } }, scales: { x: { grid: { display: false }, ticks: { color: cc.text } }, y: { grid: { color: cc.grid }, ticks: { color: cc.text, callback: v => (v / 1000) + 'k' } } } }
+          options: {
+            responsive: true, maintainAspectRatio: false,
+            plugins: { legend: { labels: { color: cc.text, boxWidth: 10, font: { size: 10 } } }, tooltip: { callbacks: { label: c => ` ${c.dataset.label}: ${fmtShort(c.raw)}` } } },
+            scales: { x: { grid: { display: false }, ticks: { color: cc.text } }, y: { grid: { color: cc.grid }, ticks: { color: cc.text, callback: v => state.privacy ? '••••' : (v / 1000) + 'k' } } }
+          }
         });
       }
     }
@@ -2776,12 +3299,12 @@
         : 'Kliknij „Pobierz świeże newsy” lub 🔄 w nagłówku, aby pobrać newsy dla spółek z portfela.';
 
       const uniq = [...new Set(state.positions.map(p => p.ticker.toUpperCase()))];
-      document.getElementById('portfolio-tickers-list').innerHTML = uniq.map(t => `<option value="${t}">`).join('');
+      document.getElementById('portfolio-tickers-list').innerHTML = uniq.map(t => `<option value="${escapeHtml(t)}">`).join('');
       const basePills = [{ k: 'ALL', l: 'Wszystkie' }, { k: 'NEG', l: '🔥 Ryzyko' }, { k: 'POS', l: '🟢 Pozytywne' }, ...uniq.map(t => ({ k: t, l: t.split('.')[0] }))];
       document.getElementById('news-filter-bar').innerHTML = basePills.map(p => `
-        <button onclick="setNewsFilter('${p.k}')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-semibold whitespace-nowrap transition ${
+        <button onclick="setNewsFilter('${escapeHtml(p.k)}')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-semibold whitespace-nowrap transition ${
           newsFilter === p.k ? 'bg-violet-600 text-white' : 'bg-white dark:bg-[#111827] text-slate-500 border border-slate-200 dark:border-[#1E293B]'
-        }">${p.l}</button>
+        }">${escapeHtml(p.l)}</button>
       `).join('');
 
       const list = state.news.filter(n => {
@@ -2792,27 +3315,30 @@
       });
 
       document.getElementById('news-feed').innerHTML = list.length ? list.map(n => {
-        const scColor = n.score >= 7 ? 'bg-emerald-500/15 text-emerald-500 border-emerald-500/30' : (n.score <= 3 ? 'bg-rose-500/15 text-rose-500 border-rose-500/30' : 'bg-blue-500/15 text-blue-400 border-blue-500/30');
+        const sc = Math.max(1, Math.min(10, Number(n.score) || 5));
+        const scColor = sc >= 7 ? 'bg-emerald-500/15 text-emerald-500 border-emerald-500/30' : (sc <= 3 ? 'bg-rose-500/15 text-rose-500 border-rose-500/30' : 'bg-blue-500/15 text-blue-400 border-blue-500/30');
         const sentLbl = n.sentiment === 'POS' ? 'Pozytywny' : (n.sentiment === 'NEG' ? 'Ryzyko' : 'Neutralny');
+        const safeLink = safeHttpUrl(n.link);
+        const safeId = escapeHtml(n.id);
         return `
           <article class="rounded-2xl p-4 bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] shadow-sm space-y-2.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex items-center gap-1.5 flex-wrap">
-                <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-blue-500/15 text-blue-500">${n.ticker}</span>
-                <span class="text-xs font-bold text-slate-700 dark:text-slate-200">${n.name || n.ticker}</span>
-                <span class="text-[10px] text-slate-400">• ${n.source || 'RSS'} • ${n.date}</span>
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-blue-500/15 text-blue-500">${escapeHtml(n.ticker)}</span>
+                <span class="text-xs font-bold text-slate-700 dark:text-slate-200">${escapeHtml(n.name || n.ticker)}</span>
+                <span class="text-[10px] text-slate-400">• ${escapeHtml(n.source || 'RSS')} • ${escapeHtml(n.date)}</span>
               </div>
-              <span class="px-2 py-0.5 rounded-lg text-[11px] font-extrabold border tabular-nums ${scColor}">AI: ${n.score}/10 • ${sentLbl}</span>
+              <span class="px-2 py-0.5 rounded-lg text-[11px] font-extrabold border tabular-nums ${scColor}">AI: ${sc}/10 • ${sentLbl}</span>
             </div>
-            ${n.link
-              ? `<a href="${n.link}" target="_blank" rel="noopener noreferrer" class="block font-bold text-sm leading-snug hover:text-blue-500 transition">${n.title} <span class="text-blue-500 text-xs">↗</span></a>`
-              : `<h3 class="font-bold text-sm leading-snug">${n.title}</h3>`}
-            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${n.summary}</p>
+            ${safeLink
+              ? `<a href="${escapeHtml(safeLink)}" target="_blank" rel="noopener noreferrer" class="block font-bold text-sm leading-snug hover:text-blue-500 transition">${escapeHtml(n.title)} <span class="text-blue-500 text-xs">↗</span></a>`
+              : `<h3 class="font-bold text-sm leading-snug">${escapeHtml(n.title)}</h3>`}
+            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${escapeHtml(n.summary)}</p>
             ${n.deepDive ? `
-              <div class="p-3 rounded-xl bg-violet-500/10 border border-violet-500/25 text-xs text-slate-700 dark:text-slate-200 whitespace-pre-line leading-relaxed">${n.deepDive}</div>
+              <div class="p-3 rounded-xl bg-violet-500/10 border border-violet-500/25 text-xs text-slate-700 dark:text-slate-200 whitespace-pre-line leading-relaxed">${escapeHtml(n.deepDive)}</div>
             ` : `
               <div class="flex justify-end">
-                <button onclick="deepDiveNewsAI('${n.id}')" id="btn-dd-${n.id}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-violet-500/10 hover:bg-violet-500/20 text-violet-500 text-xs font-bold transition">
+                <button onclick="deepDiveNewsAI('${safeId}')" id="btn-dd-${safeId}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-violet-500/10 hover:bg-violet-500/20 text-violet-500 text-xs font-bold transition">
                   ✨ Pogłęb analizę AI
                 </button>
               </div>
@@ -2824,13 +3350,13 @@
     async function callGeminiAPI(prompt, schema = null) {
       const apiKey = (state.geminiKey || '').trim();
       if (!apiKey) return null;
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+      const url = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent';
       const payload = { contents: [{ parts: [{ text: prompt }] }], systemInstruction: { parts: [{ text: 'Jesteś zwięzłym, profesjonalnym analitykiem giełdowym GPW i USA. Odpowiadaj po polsku.' }] } };
       if (schema) payload.generationConfig = { responseMimeType: 'application/json', responseSchema: schema };
       const delays = [1000, 2000];
       for (let i = 0; i <= delays.length; i++) {
         try {
-          const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+          const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey }, body: JSON.stringify(payload) });
           if (r.ok) { const j = await r.json(); const t = j?.candidates?.[0]?.content?.parts?.[0]?.text; if (t) return t; }
           if (r.status === 400 || r.status === 403) break;
         } catch (e) {}
@@ -2907,18 +3433,22 @@
       document.getElementById('set-worker-url').value = state.workerUrl;
       saveState(); showToast('Zapisano ustawienia Workera i AI!');
     }
-    function copyWorkerCode() {
+    async function copyWorkerCode() {
+      const code = document.getElementById('worker-code-pre').textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        try { await navigator.clipboard.writeText(code); showToast('Skopiowano kod worker.js (v4.5.4)!'); return; } catch (e) {}
+      }
       const ta = document.createElement('textarea');
-      ta.value = document.getElementById('worker-code-pre').textContent;
+      ta.value = code;
       document.body.appendChild(ta);
       ta.select();
-      try { document.execCommand('copy'); showToast('Skopiowano kod worker.js (v4.5.1)!'); } catch (e) { showToast('Nie udało się skopiować.'); }
+      try { document.execCommand('copy'); showToast('Skopiowano kod worker.js (v4.5.4)!'); } catch (e) { showToast('Nie udało się skopiować.'); }
       document.body.removeChild(ta);
     }
 
     function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
     function checkOkiWarn() { const a = document.getElementById('am-acc').value, t = (document.getElementById('am-ticker').value || '').trim().toUpperCase(); document.getElementById('am-oki-warn').classList.toggle('hidden', !(a === 'OKI' && t && !t.endsWith('.PL'))); }
-    function openAssetModal(id = null) {
+    function openAssetModal(id = null, multiTicker = '') {
       const p = id ? state.positions.find(x => x.id === id) : null;
       document.getElementById('am-title').textContent = p ? `Edytuj: ${p.name}` : 'Dodaj pozycję';
       document.getElementById('am-id').value = p ? p.id : '';
@@ -2932,6 +3462,19 @@
       document.getElementById('am-avg').value = p ? p.avg : '';
       document.getElementById('am-thesis').value = p ? (p.thesis || '') : '';
       document.getElementById('am-del').classList.toggle('hidden', !p);
+
+      const multiBox = document.getElementById('am-multi-acc');
+      const siblings = p ? state.positions.filter(x => (x.ticker || '').toUpperCase() === (multiTicker || p.ticker || '').toUpperCase()) : [];
+      if (multiBox && siblings.length > 1) {
+        multiBox.innerHTML = `<span class="text-blue-400 font-semibold">Konto:</span>` + siblings.map(sp => `
+          <button type="button" onclick="openAssetModal('${escapeHtml(sp.id)}', '${escapeHtml(sp.ticker)}')" class="px-2 py-0.5 rounded-lg font-bold transition ${sp.id === p.id ? 'bg-blue-600 text-white' : 'bg-white/70 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-blue-500/20'}">${escapeHtml(sp.account)} (${fmtNum(sp.vol, sp.vol % 1 === 0 ? 0 : 2)})</button>
+        `).join('');
+        multiBox.classList.remove('hidden');
+      } else if (multiBox) {
+        multiBox.classList.add('hidden');
+        multiBox.innerHTML = '';
+      }
+
       checkOkiWarn();
       document.getElementById('asset-modal').classList.remove('hidden');
     }
@@ -2947,8 +3490,16 @@
         avg: parseFloat(document.getElementById('am-avg').value) || 0,
         thesis: document.getElementById('am-thesis').value.trim()
       };
-      if (id) { const idx = state.positions.findIndex(x => x.id === id); if (idx > -1) state.positions[idx] = { ...state.positions[idx], ...obj }; }
-      else state.positions.push(obj);
+      if (id) {
+        const idx = state.positions.findIndex(x => x.id === id);
+        if (idx > -1) {
+          const prev = state.positions[idx];
+          const costChanged = prev.vol !== obj.vol || prev.avg !== obj.avg || prev.curr !== obj.curr || prev.account !== obj.account;
+          state.positions[idx] = { ...prev, ...obj, costPLN: costChanged ? null : prev.costPLN };
+        }
+      } else {
+        state.positions.push(obj);
+      }
       saveState(); closeModal('asset-modal'); renderCurrentTab(); showToast('Zapisano pozycję');
     }
     function deleteAsset() { state.positions = state.positions.filter(x => x.id !== document.getElementById('am-id').value); saveState(); closeModal('asset-modal'); renderCurrentTab(); showToast('Usunięto pozycję'); }
@@ -3003,7 +3554,7 @@
       r.readAsText(f); e.target.value = '';
     }
     function openResetModal() { document.getElementById('reset-modal').classList.remove('hidden'); }
-    function confirmCleanReset() { state = createEmptyState(); saveState(); closeModal('reset-modal'); closeModal('settings-drawer'); switchTab('pulpit'); showToast('Wyczyszczono dane (Worker URL zachowany)'); }
+    function confirmCleanReset() { const keepWorker = state.workerUrl || DEFAULT_WORKER_URL, keepGemini = state.geminiKey || '', keepTheme = state.theme || 'dark'; state = createEmptyState(); state.workerUrl = keepWorker; state.geminiKey = keepGemini; state.theme = keepTheme; saveState(); closeModal('reset-modal'); closeModal('settings-drawer'); switchTab('pulpit'); showToast('Wyczyszczono dane (Worker URL i klucz AI zachowane)'); }
 
     // --- Boot (Instant Preview Safe) ---
     function initApp() {
@@ -3016,7 +3567,18 @@
         if (manEl) manEl.setAttribute('href', 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifest)));
       } catch (e) {}
 
-      document.documentElement.classList.toggle('dark', state.theme !== 'light');
+      const isDark = state.theme !== 'light';
+      document.documentElement.classList.toggle('dark', isDark);
+      const mt = document.getElementById('meta-theme-color');
+      if (mt) mt.setAttribute('content', isDark ? '#0B1120' : '#F8FAFC');
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          ['settings-drawer', 'brief-modal', 'asset-modal', 'bond-modal', 'hist-modal', 'reset-modal'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el && !el.classList.contains('hidden')) closeModal(id);
+          });
+        }
+      });
       switchTab('pulpit');
       if (state.positions.length > 0) refreshAllLive(false);
     }
