@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="MójPortfel" />
-  <title>MójPortfel 5.0.4 — Fintech Tracker</title>
+  <title>MójPortfel 5.0.6 — Fintech Tracker</title>
 
   <!-- Dynamic PWA Manifest & iOS Touch Icon -->
   <link id="pwa-manifest" rel="manifest" href="" />
@@ -69,7 +69,7 @@
         <div class="flex flex-col">
           <div class="flex items-center gap-1.5">
             <span onclick="switchTab('pulpit')" class="font-extrabold text-sm sm:text-base tracking-tight cursor-pointer">MójPortfel</span>
-            <span class="px-1.5 py-0.5 rounded-md text-[10px] font-extrabold bg-blue-600 text-white leading-none">5.0.4</span>
+            <span class="px-1.5 py-0.5 rounded-md text-[10px] font-extrabold bg-blue-600 text-white leading-none">5.0.6</span>
             <button onclick="fetchNbpOnly(true)" id="header-usd-pill" class="ml-0.5 px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-blue-600 dark:text-blue-400 border border-slate-200 dark:border-slate-700 tabular-nums hover:border-blue-500 transition" title="Odśwież kurs USD/PLN z NBP">
               USD 4,13 zł
             </button>
@@ -80,7 +80,7 @@
 
       <!-- Right: 3 Clean Icon Buttons (Refresh All, Privacy, Settings) -->
       <div class="flex items-center gap-1.5">
-        <button onclick="refreshAllLive(true)" class="p-2.5 rounded-xl bg-slate-100 dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] hover:border-blue-500/60 text-blue-600 dark:text-blue-400 transition active:scale-95" title="Odśwież NBP + Kursy Live + Newsy RSS">
+        <button onclick="refreshAllLive(true)" class="p-2.5 rounded-xl bg-slate-100 dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] hover:border-blue-500/60 text-blue-600 dark:text-blue-400 transition active:scale-95" title="Odśwież wszystko: NBP + Kursy Live + Historia archiwalna + Newsy + Kalendarz">
           <i data-lucide="refresh-cw" id="icon-live-refresh" class="w-4 h-4"></i>
         </button>
         <button onclick="togglePrivacy()" id="btn-privacy-top" class="p-2.5 rounded-xl bg-slate-100 dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] hover:border-blue-500/60 text-slate-600 dark:text-slate-300 transition active:scale-95" title="Tryb prywatny (ukryj kwoty)">
@@ -103,9 +103,9 @@
       <div id="pulpit-onboarding" class="rounded-3xl p-5 sm:p-6 bg-gradient-to-br from-blue-950 via-[#111827] to-slate-900 text-white border border-blue-500/30 shadow-xl space-y-4">
         <div>
           <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blue-500/20 text-blue-300 text-[11px] font-bold mb-2">
-            <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Wersja 5.0.4 • 100% prywatna
+            <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Wersja 5.0.6 • 100% prywatna
           </span>
-          <h2 class="text-xl font-extrabold tracking-tight">Witaj w MójPortfel 5.0.4</h2>
+          <h2 class="text-xl font-extrabold tracking-tight">Witaj w MójPortfel 5.0.6</h2>
           <p class="text-xs text-slate-300 mt-1">Twoje dane zapisują się wyłącznie lokalnie. Aplikacja obsługuje import XTB (.xlsx) i ING Makler (.csv), auto-obligacje skarbowe, analizę TUW/Sharpe, PIT-38/TLH, wykresy z transakcjami, skaner fundamentalny, ESPI, alerty cenowe i majątek netto.</p>
         </div>
         <div class="flex flex-wrap gap-2">
@@ -813,7 +813,7 @@
   <div id="settings-drawer" onclick="if(event.target===this) closeModal('settings-drawer')" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex justify-end">
     <div class="w-full max-w-lg bg-slate-50 dark:bg-[#0B1120] h-full overflow-y-auto p-4 sm:p-5 safe-top safe-bottom space-y-5 shadow-2xl border-l border-slate-200 dark:border-[#1E293B]">
       <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-[#1E293B]">
-        <h2 class="font-extrabold text-base flex items-center gap-2"><i data-lucide="settings" class="w-4 h-4 text-blue-500"></i> Ustawienia (v5.0.4)</h2>
+        <h2 class="font-extrabold text-base flex items-center gap-2"><i data-lucide="settings" class="w-4 h-4 text-blue-500"></i> Ustawienia (v5.0.6)</h2>
         <button onclick="closeModal('settings-drawer')" class="p-2 rounded-xl bg-slate-200/70 dark:bg-slate-800"><i data-lucide="x" class="w-4 h-4"></i></button>
       </div>
 
@@ -936,7 +936,9 @@
 
     const url = new URL(request.url);
     const toYahoo = (t) =&gt; {
-      const u = t.trim().toUpperCase().replace(/_\d+$/, "");
+      let u = t.trim().toUpperCase().replace(/_\d+$/, "");
+      const ALIASES = { "CCC.PL": "MDV.PL", "CCC.WA": "MDV.WA", "MODIVO.PL": "MDV.PL" };
+      if (ALIASES[u]) u = ALIASES[u];
       if (u.startsWith("^") || u.endsWith("=X")) return u;
       if (u.endsWith(".PL")) return u.replace(/\.PL$/, ".WA");
       if (u.endsWith(".UK")) return u.replace(/\.UK$/, ".L");
@@ -994,7 +996,7 @@
           }
         } catch (e) {}
       }));
-      return new Response(JSON.stringify({ version: "5.0.1", prices, prevCloses, marketTimes, timezones, currencies }), { headers: cors });
+      return new Response(JSON.stringify({ version: "5.0.6", prices, prevCloses, marketTimes, timezones, currencies }), { headers: cors });
     }
 
     // 2. HISTORICAL PRICES (1mo / 1d): /?history=XTB.PL,IQE.UK,USDPLN=X&amp;interval=1mo&amp;range=2y
@@ -1027,7 +1029,7 @@
           else failed.push(t);
         } catch (e) { failed.push(t); }
       }));
-      return new Response(JSON.stringify({ version: "5.0.1", interval, range, history, failed }), { headers: cors });
+      return new Response(JSON.stringify({ version: "5.0.6", interval, range, history, failed }), { headers: cors });
     }
 
     // 3. LIVE NEWS RSS (v5.0.1: CompanyName+Ticker precision + exact timestamp + Macro feed)
@@ -1085,7 +1087,7 @@
 
       await Promise.all(tasks);
       news.sort((a, b) =&gt; (b.pubTs || 0) - (a.pubTs || 0));
-      return new Response(JSON.stringify({ version: "5.0.1", news }), { headers: cors });
+      return new Response(JSON.stringify({ version: "5.0.6", news }), { headers: cors });
     }
 
     // 4. POLISH TREASURY BONDS AUTO-LOOKUP: /?bond=TOS0528
@@ -1107,7 +1109,7 @@
       const earlyFees = { OTS: 0, ROR: 0.50, DOR: 0.70, TOS: isNewFee ? 1.00 : 0.70, COI: isNewFee ? 2.00 : 0.70, ROS: isNewFee ? 2.00 : 0.70, EDO: isNewFee ? 3.00 : 2.00, ROD: isNewFee ? 3.00 : 2.00 };
 
       let rate1 = null, margin = defMargins[type], source = "offline";
-      const parsePct = (s) =&gt; { const n = parseFloat(String(s || "").replace(",", ".")); return (!isNaN(n) &amp;&amp; n &gt; 0 &amp;&amp; n &lt; 25) ? n : null; };
+      const parsePct = (s) =&gt; { const n = parseFloat(String(s || "").replace(",", ".")); return (!isNaN(n) &amp;&amp; n &gt;= 0.5 &amp;&amp; n &lt;= 9.0) ? n : null; };
 
       try {
         const r = await fetchT(`https://www.obligacjeskarbowe.pl/listy-emisyjne/?id=${code.toLowerCase()}`, { headers: { "User-Agent": "Mozilla/5.0" } }, 5000);
@@ -1130,7 +1132,7 @@
         } catch (e) {}
       }
 
-      return new Response(JSON.stringify({ version: "5.0.1", series: code, type, rate1, margin, earlyFee: earlyFees[type], maturityYm, emissionYm, source }), { headers: cors });
+      return new Response(JSON.stringify({ version: "5.0.6", series: code, type, rate1, margin, earlyFee: earlyFees[type], maturityYm, emissionYm, source }), { headers: cors });
     }
 
     // 5. FUNDAMENTALS + EARNINGS / EX-DIVIDEND DATES (cached Yahoo Crumb): /?fundamentals=XTB.PL,NVDA.US
@@ -1212,7 +1214,7 @@
         } catch (e) {}
         fundamentals[t] = info;
       }));
-      return new Response(JSON.stringify({ version: "5.0.1", fundamentals }), { headers: cors });
+      return new Response(JSON.stringify({ version: "5.0.6", fundamentals }), { headers: cors });
     }
 
     // 6. ESPI / INSIDERS / SHORT SELLING FEED (v5.0.1: CompanyName precision + safe dates): /?espi=CAR.PL|Inter Cars
@@ -1254,10 +1256,10 @@
           }
         }
       } catch (e) {}
-      return new Response(JSON.stringify({ version: "5.0.1", ticker: t, items }), { headers: cors });
+      return new Response(JSON.stringify({ version: "5.0.6", ticker: t, items }), { headers: cors });
     }
 
-    return new Response(JSON.stringify({ status: "OK", version: "5.0.1" }), { headers: cors });
+    return new Response(JSON.stringify({ status: "OK", version: "5.0.6" }), { headers: cors });
   }
 };</pre>
           </div>
@@ -1766,8 +1768,14 @@
       return '$';
     }
 
+    const TICKER_ALIASES = { 'CCC.PL': 'MDV.PL', 'CCC': 'MDV.PL', 'MODIVO.PL': 'MDV.PL', 'MODIVO': 'MDV.PL' };
+    function normalizeTicker(t) {
+      const u = String(t || '').trim().toUpperCase();
+      return TICKER_ALIASES[u] || u;
+    }
+
     function toYahooSymbol(t) {
-      const u = String(t || '').trim().toUpperCase().replace(/_\d+$/, '');
+      const u = normalizeTicker(t).replace(/_\d+$/, '');
       if (u.startsWith('^') || u.endsWith('=X')) return u;
       if (u.endsWith('.PL')) return u.replace(/\.PL$/, '.WA');
       if (u.endsWith('.UK')) return u.replace(/\.UK$/, '.L');
@@ -1926,12 +1934,34 @@
       ['positions', 'bonds', 'watchlist', 'extraAssets', 'liabilities', 'xtbCashflows', 'usdExtDeposits', 'xtbLots', 'history', 'dividendsMonthly', 'dividendPayers', 'news'].forEach(k => {
         if (!Array.isArray(merged[k])) merged[k] = [];
       });
-      merged.positions = merged.positions.map(p => ({
-        ...p,
-        currentPrice: Number(p.currentPrice || p.price || p.avg || 0),
-        avg: Number(p.avg || p.openPrice || 0),
-        account: ['IKE', 'PLN', 'USD', 'ING'].includes(p.account) ? p.account : 'PLN'
-      }));
+      merged.positions = merged.positions.map(p => {
+        const normTk = normalizeTicker(p.ticker);
+        const migrated = normTk !== String(p.ticker || '').trim().toUpperCase();
+        const nm = (migrated && normTk === 'MDV.PL' && (!p.name || String(p.name).trim().toUpperCase() === 'CCC')) ? 'MODIVO' : p.name;
+        return {
+          ...p,
+          ticker: normTk,
+          name: nm,
+          currentPrice: Number(p.currentPrice || p.price || p.avg || 0),
+          avg: Number(p.avg || p.openPrice || 0),
+          account: ['IKE', 'PLN', 'USD', 'ING'].includes(p.account) ? p.account : 'PLN'
+        };
+      });
+      merged.watchlist = merged.watchlist.map(w => {
+        const normTk = normalizeTicker(w.ticker);
+        const migrated = normTk !== String(w.ticker || '').trim().toUpperCase();
+        const nm = (migrated && normTk === 'MDV.PL' && (!w.name || String(w.name).trim().toUpperCase() === 'CCC')) ? 'MODIVO' : w.name;
+        return { ...w, ticker: normTk, name: nm };
+      });
+      merged.xtbLots = merged.xtbLots.map(l => ({ ...l, ticker: normalizeTicker(l.ticker) }));
+      merged.news = merged.news.map(n => {
+        if (!n.ticker || String(n.ticker).toUpperCase() === 'MAKRO') return n;
+        const normTk = normalizeTicker(n.ticker);
+        return normTk !== n.ticker ? { ...n, ticker: normTk, name: normTk === 'MDV.PL' ? 'MODIVO' : n.name } : n;
+      });
+      if (merged.fundamentalsCache && merged.fundamentalsCache['CCC.PL']) {
+        delete merged.fundamentalsCache['CCC.PL'];
+      }
       merged.bonds = merged.bonds.map(b => ({
         ...b,
         account: (b.account === 'IKE_PKO' || b.account === 'PKO') ? b.account : 'PKO'
@@ -2569,6 +2599,7 @@
       'LPP.PL': { s: 'Handel i Konsumpcja', r: { Polska: 0.6, Europa: 0.4 } },
       'ALE.PL': { s: 'Handel i Konsumpcja', r: { Polska: 1 } },
       'CCC.PL': { s: 'Handel i Konsumpcja', r: { Polska: 0.7, Europa: 0.3 } },
+      'MDV.PL': { s: 'Handel i Konsumpcja', r: { Polska: 0.7, Europa: 0.3 } },
       'PCO.PL': { s: 'Handel i Konsumpcja', r: { Europa: 1 } },
       'ZAB.PL': { s: 'Handel i Konsumpcja', r: { Polska: 1 } },
       'BFT.PL': { s: 'Handel i Konsumpcja', r: { Polska: 1 } },
@@ -3343,7 +3374,7 @@
       return added;
     }
 
-    async function refreshAllLive(notify = false) {
+    async function refreshAllLive(notify = false, includeArchival = true) {
       if (_isRefreshingLive) { if (notify) showToast('Odświeżanie już trwa...'); return; }
       _isRefreshingLive = true;
       const ic = document.getElementById('icon-live-refresh');
@@ -3484,15 +3515,24 @@
       }
 
       try {
-        const newNewsCount = (uniqueTickers.length > 0 || state.news.length > 0) ? await fetchLiveNews(false) : 0;
+        const hasPortfolioData = state.positions.length > 0 || state.xtbCashflows.length > 0 || (state.usdExtDeposits && state.usdExtDeposits.length > 0);
+        const [newsRes] = await Promise.all([
+          (uniqueTickers.length > 0 || state.news.length > 0) ? fetchLiveNews(false).catch(() => 0) : Promise.resolve(0),
+          (includeArchival && hasPortfolioData) ? recalcHistoryFromWorker(false).catch(() => {}) : Promise.resolve(),
+          (includeArchival && state.positions.length > 0) ? fetchAllCorporateEvents(false).catch(() => {}) : Promise.resolve()
+        ]);
+        const newNewsCount = Number(newsRes) || 0;
 
-        if (nbpOk || updatedCount > 0 || newNewsCount > 0) {
+        if (nbpOk || updatedCount > 0 || newNewsCount > 0 || (includeArchival && hasPortfolioData)) {
           state.lastSyncText = `Odświeżono: ${new Date().toTimeString().slice(0, 5)}`;
           saveState(); renderCurrentTab();
         }
         if (notify) {
           if (workerErr) showToast(`Błąd Workera (${workerErr}) • USD ${fmtNum(state.usdPln, 2)} zł`);
-          else { const trAl = getTriggeredAlerts().length; showToast(`Kursy: ${updatedCount}/${uniqueTickers.length} • USD ${fmtNum(state.usdPln, 2)} zł` + (newNewsCount ? ` • +${newNewsCount} newsów` : '') + (trAl ? ` • 🔔 ${trAl} alert!` : '')); }
+          else {
+            const trAl = getTriggeredAlerts().length;
+            showToast(`Odświeżono wszystko: ${updatedCount}/${uniqueTickers.length} kursów • historia • USD ${fmtNum(state.usdPln, 2)} zł` + (newNewsCount ? ` • +${newNewsCount} newsów` : '') + (trAl ? ` • 🔔 ${trAl} alert!` : ''));
+          }
         }
       } finally {
         _isRefreshingLive = false;
@@ -3514,7 +3554,7 @@
         const d = await r.json();
         const p = d.prices || {};
         const ver = d.version || 'starsza';
-        const outdated = ver !== '5.0.1';
+        const outdated = !['5.0.1', '5.0.6'].includes(ver);
         box.className = outdated
           ? 'p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-500 text-[11px] font-mono'
           : 'p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-500 text-[11px] font-mono';
@@ -3596,7 +3636,7 @@
               let ctxTick = '';
               for (let i = hIdx + 1; i < rows.length; i++) {
                 const r = rows[i];
-                const rt = String(r[iT > -1 ? iT : iN] || '').trim().toUpperCase();
+                const rt = normalizeTicker(r[iT > -1 ? iT : iN]);
                 const cat = iCat > -1 ? String(r[iCat] || '').trim().toUpperCase() : '';
                 const typ = iType > -1 ? String(r[iType] || '').trim().toUpperCase() : '';
                 if (rt && SPOT_CATS.has(cat)) ctxTick = rt;
@@ -3611,7 +3651,7 @@
               for (let i = hIdx + 1; i < rows.length; i++) {
                 const r = rows[i];
                 const cat = iCat > -1 ? String(r[iCat] || '').trim().toUpperCase() : '';
-                const tick = String(r[iT > -1 ? iT : iN] || '').trim().toUpperCase();
+                const tick = normalizeTicker(r[iT > -1 ? iT : iN]);
                 const vol = parseFloat(r[iVol]);
                 if (tick && SPOT_CATS.has(cat) && !isNaN(vol) && vol > 0) {
                   const openP = parseFloat(r[iOpen]) || 0;
@@ -3660,7 +3700,7 @@
               let ctxAllowed = true;
               for (let i = hIdx + 1; i < rows.length; i++) {
                 const r = rows[i];
-                const rt = String(r[iT > -1 ? iT : iN] || '').trim().toUpperCase();
+                const rt = normalizeTicker(r[iT > -1 ? iT : iN]);
                 const cat = iCat > -1 ? String(r[iCat] || '').trim().toUpperCase() : '';
                 const typ = iType > -1 ? String(r[iType] || '').trim().toUpperCase() : '';
                 if (cat) { ctxTick = rt; ctxAllowed = SPOT_CATS.has(cat); }
@@ -3711,7 +3751,7 @@
                 }
                 if (oDate && cDate && iVol > -1) {
                   const lVol = parseFloat(r[iVol]), lOpen = parseFloat(r[iOpenP]) || 0;
-                  const tk = lbl.toUpperCase();
+                  const tk = normalizeTicker(lbl);
                   if (!isNaN(lVol) && lVol > 0 && tk.includes('.')) {
                     const cr = iOpenFx > -1 ? (parseFloat(r[iOpenFx]) || 1) : 1;
                     lots.push({
@@ -4225,7 +4265,7 @@
       'ASBIS': 'ASB.PL', 'ASSECOBS': 'ABS.PL', 'ASSECOPOL': 'ACP.PL', 'ASSECOSEE': 'ASE.PL', 'ATAL': '1AT.PL',
       'ATREM': 'ATR.PL', 'AUTOPARTN': 'APR.PL', 'BENEFIT': 'BFT.PL', 'BIOCELTIX': 'BCX.PL', 'BIOMEDLUB': 'BML.PL',
       'BNPPPL': 'BNP.PL', 'BOGDANKA': 'LWB.PL', 'BORYSZEW': 'BRS.PL', 'BOS': 'BOS.PL', 'BUDIMEX': 'BDX.PL',
-      'BUMECH': 'BMC.PL', 'CAPTOR': 'CTX.PL', 'CCC': 'CCC.PL', 'CDPROJEKT': 'CDR.PL', 'CELONPHAR': 'CLN.PL',
+      'BUMECH': 'BMC.PL', 'CAPTOR': 'CTX.PL', 'CCC': 'MDV.PL', 'MODIVO': 'MDV.PL', 'MDV': 'MDV.PL', 'CDPROJEKT': 'CDR.PL', 'CELONPHAR': 'CLN.PL',
       'CIGAMES': 'CIG.PL', 'CLNPHARMA': 'CLN.PL', 'COGNOR': 'COG.PL', 'COMARCH': 'CMR.PL', 'COMP': 'CMP.PL',
       'CREEPYJAR': 'CRJ.PL', 'CREOTECH': 'CRI.PL', 'CYBERFLKS': 'CBF.PL', 'CYFRPLSAT': 'CPS.PL', 'DADELO': 'DAD.PL',
       'DATAWALK': 'DAT.PL', 'DECORA': 'DCR.PL', 'DEVELIA': 'DVL.PL', 'DIAG': 'DIA.PL', 'DIGITANET': 'DIG.PL',
@@ -4263,7 +4303,7 @@
       'CY1000031710': { t: 'ASB.PL', n: 'ASBIS' },
       'PLSOFTB00016': { t: 'ACP.PL', n: 'ASSECOPOL' },
       'PLBUDMX00013': { t: 'BDX.PL', n: 'BUDIMEX' },
-      'PLCCC0000016': { t: 'CCC.PL', n: 'CCC' },
+      'PLCCC0000016': { t: 'MDV.PL', n: 'MODIVO' },
       'PLCOGNR00018': { t: 'COG.PL', n: 'COGNOR' },
       'PLR220000018': { t: 'CBF.PL', n: 'CYBERFLKS' },
       'PLCFRPT00013': { t: 'CPS.PL', n: 'CYFRPLSAT' },
@@ -4635,7 +4675,7 @@
           const old = state.positions.find(x => x.ticker.toUpperCase() === tk && x.account === 'ING');
           pos.push({
             id: `imp_ING_${tk}`, account: 'ING', ticker: tk,
-            name: nameByTicker[tk] || tk.split('.')[0],
+            name: (tk === 'MDV.PL' && (!nameByTicker[tk] || nameByTicker[tk] === 'CCC')) ? 'MODIVO' : (nameByTicker[tk] || tk.split('.')[0]),
             type: isEtf ? 'ETF' : 'STOCK',
             vol: Number(totalVol.toFixed(4)),
             avg: Number(avg.toFixed(4)),
@@ -4741,7 +4781,7 @@
         saveState();
 
         // Fetch live GPW prices + 1D prevClose for newly imported ING positions, then compute archival history
-        await refreshAllLive(false);
+        await refreshAllLive(false, false);
         await recalcHistoryFromWorker(false);
 
         showToast(`Zaimportowano ING Makler: ${d.pos.length} pozycji • prowizje wliczone w cenę`);
@@ -5743,7 +5783,7 @@
 
     async function saveWatchItem() {
       const id = document.getElementById('wm-id').value;
-      const ticker = (document.getElementById('wm-ticker').value || '').trim().toUpperCase();
+      const ticker = normalizeTicker(document.getElementById('wm-ticker').value);
       if (!ticker) return showToast('Podaj ticker (np. CDR.PL lub MSFT.US)');
       const obj = {
         id: id || 'w_' + Date.now(),
@@ -7342,7 +7382,7 @@
     }
     function saveAsset() {
       const id = document.getElementById('am-id').value;
-      const ticker = document.getElementById('am-ticker').value.trim().toUpperCase();
+      const ticker = normalizeTicker(document.getElementById('am-ticker').value);
       const vol = parseFloat(document.getElementById('am-vol').value);
       const currentPrice = parseFloat(document.getElementById('am-price').value);
       const avg = parseFloat(document.getElementById('am-avg').value);
@@ -7998,7 +8038,7 @@
     function exportJson() {
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
       const u = URL.createObjectURL(blob), a = document.createElement('a');
-      a.href = u; a.download = `mojportfel_v504_${new Date().toISOString().slice(0, 10)}.json`; a.click(); URL.revokeObjectURL(u);
+      a.href = u; a.download = `mojportfel_v506_${new Date().toISOString().slice(0, 10)}.json`; a.click(); URL.revokeObjectURL(u);
       showToast('Pobrano kopię zapasową .json');
     }
     function importJson(e) {
@@ -8026,7 +8066,7 @@
         const svgIcon = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180"><rect width="180" height="180" rx="40" fill="#2563EB"/><path d="M40 120 L78 82 L106 102 L144 54" stroke="white" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>');
         const iosIconEl = document.getElementById('ios-icon');
         if (iosIconEl) iosIconEl.setAttribute('href', svgIcon);
-        const manifest = { name: 'MójPortfel 5.0.4', short_name: 'MójPortfel', start_url: '.', display: 'standalone', background_color: '#0B1120', theme_color: '#0B1120', icons: [{ src: svgIcon, sizes: '192x192', type: 'image/svg+xml' }] };
+        const manifest = { name: 'MójPortfel 5.0.6', short_name: 'MójPortfel', start_url: '.', display: 'standalone', background_color: '#0B1120', theme_color: '#0B1120', icons: [{ src: svgIcon, sizes: '192x192', type: 'image/svg+xml' }] };
         const manEl = document.getElementById('pwa-manifest');
         if (manEl) manEl.setAttribute('href', 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifest)));
       } catch (e) {}
