@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- MójPortfel v5.1.2 — Autor: Jakub Kasprzak (© 2026) -->
 <html lang="pl" class="dark">
 <head>
   <meta charset="UTF-8" />
@@ -8,7 +9,8 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="MójPortfel" />
-  <title>MójPortfel 5.1.0 — Fintech Tracker</title>
+  <meta name="author" content="Jakub Kasprzak" />
+  <title>MójPortfel 5.1.2 — Fintech Tracker</title>
 
   <!-- Dynamic PWA Manifest & iOS Touch Icon -->
   <link id="pwa-manifest" rel="manifest" href="" />
@@ -53,6 +55,16 @@
     .tab-view { animation: fadeIn 0.16s ease-out; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
     input[type="range"] { accent-color: #3B82F6; }
+    details[open] > summary .acc-chevron { transform: rotate(180deg); }
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visible, summary:focus-visible {
+      outline: 2px solid #3B82F6;
+      outline-offset: 2px;
+    }
+    /* High-contrast typography in Light Mode while preserving always-dark gradient cards */
+    html:not(.dark) .text-slate-400:not(.always-dark):not(.always-dark *) { color: #64748B; }
+    html:not(.dark) .text-emerald-500:not(.always-dark):not(.always-dark *) { color: #059669; }
+    html:not(.dark) .text-amber-500:not(.always-dark):not(.always-dark *) { color: #D97706; }
+    html:not(.dark) .text-indigo-400:not(.always-dark):not(.always-dark *) { color: #4F46E5; }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-[#0B1120] dark:text-slate-100 min-h-screen main-pad-bottom transition-colors duration-200">
@@ -61,26 +73,26 @@
   <header class="sticky top-0 z-40 safe-top backdrop-blur-xl bg-white/90 dark:bg-[#0B1120]/90 border-b border-slate-200/80 dark:border-[#1E293B]/80">
     <div class="max-w-4xl mx-auto px-3.5 sm:px-4 h-14 flex items-center justify-between gap-2">
       <!-- Left: Logo + Version Badge + USD/PLN Pill -->
-      <div class="flex items-center gap-2.5">
+      <div class="flex items-center gap-2 sm:gap-2.5 min-w-0">
         <div onclick="switchTab('pulpit')" class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-blue-500/20 cursor-pointer shrink-0">
           <i data-lucide="trending-up" class="w-5 h-5 text-white"></i>
         </div>
-        <div class="flex flex-col">
-          <div class="flex items-center gap-1.5">
-            <span onclick="switchTab('pulpit')" class="font-extrabold text-sm sm:text-base tracking-tight cursor-pointer">MójPortfel</span>
-            <span class="px-1.5 py-0.5 rounded-md text-[10px] font-extrabold bg-blue-600 text-white leading-none">5.1.0</span>
-            <button onclick="fetchNbpOnly(true)" id="header-usd-pill" aria-label="Odśwież kurs USD/PLN z NBP" class="ml-0.5 px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-blue-600 dark:text-blue-400 border border-slate-200 dark:border-slate-700 tabular-nums hover:border-blue-500 transition" title="Odśwież kurs USD/PLN z NBP">
+        <div class="flex flex-col min-w-0">
+          <div class="flex items-center gap-1 sm:gap-1.5 min-w-0">
+            <span onclick="switchTab('pulpit')" class="font-extrabold text-sm sm:text-base tracking-tight cursor-pointer truncate">MójPortfel</span>
+            <span class="px-1.5 py-0.5 rounded-md text-[10px] font-extrabold bg-blue-600 text-white leading-none shrink-0">5.1.2</span>
+            <button onclick="fetchNbpOnly(true)" id="header-usd-pill" aria-label="Odśwież kurs USD/PLN z NBP" class="px-1.5 sm:px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-blue-600 dark:text-blue-400 border border-slate-200 dark:border-slate-700 tabular-nums whitespace-nowrap shrink-0 hover:border-blue-500 transition" title="Odśwież kurs USD/PLN z NBP">
               USD 4,13 zł
             </button>
           </div>
-          <span id="header-sync-lbl" class="text-[10px] text-slate-500 dark:text-slate-400 leading-none mt-1">Stan: gotowy</span>
+          <span id="header-sync-lbl" class="text-[10px] text-slate-500 dark:text-slate-400 leading-none mt-1 truncate">Stan: gotowy</span>
         </div>
       </div>
 
       <!-- Right: 3 Clean Icon Buttons (Refresh All, Privacy, Settings) -->
-      <div class="flex items-center gap-1.5">
+      <div class="flex items-center gap-1.5 shrink-0">
         <button onclick="refreshAllLive(true)" id="btn-live-refresh" aria-label="Odśwież wszystkie dane (limit 30 s, skrót R)" class="p-2.5 rounded-xl bg-slate-100 dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] hover:border-blue-500/60 text-blue-600 dark:text-blue-400 transition active:scale-95" title="Odśwież wszystko: NBP + Kursy Live + Historia + Newsy + Kalendarz (limit 30 s, skrót R)">
-          <i data-lucide="refresh-cw" id="icon-live-refresh" class="w-4 h-4"></i>
+          <span id="icon-live-refresh" class="inline-flex items-center justify-center"><i data-lucide="refresh-cw" class="w-4 h-4"></i></span>
         </button>
         <button onclick="togglePrivacy()" id="btn-privacy-top" aria-label="Tryb prywatny (ukryj kwoty)" class="p-2.5 rounded-xl bg-slate-100 dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] hover:border-blue-500/60 text-slate-600 dark:text-slate-300 transition active:scale-95" title="Tryb prywatny (ukryj kwoty)">
           <i data-lucide="eye" id="icon-privacy-eye" class="w-4 h-4"></i>
@@ -99,12 +111,12 @@
     <section id="view-pulpit" class="tab-view space-y-4">
 
       <!-- Clean Welcome Card (visible when portfolio is empty) -->
-      <div id="pulpit-onboarding" class="rounded-3xl p-5 sm:p-6 bg-gradient-to-br from-blue-950 via-[#111827] to-slate-900 text-white border border-blue-500/30 shadow-xl space-y-4">
+      <div id="pulpit-onboarding" class="always-dark rounded-3xl p-5 sm:p-6 bg-gradient-to-br from-blue-950 via-[#111827] to-slate-900 text-white border border-blue-500/30 shadow-xl space-y-4">
         <div>
           <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blue-500/20 text-blue-300 text-[11px] font-bold mb-2">
-            <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Wersja 5.1.0 • 100% prywatna
+            <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Wersja 5.1.2 • 100% prywatna
           </span>
-          <h2 class="text-xl font-extrabold tracking-tight">Witaj w MójPortfel 5.1.0</h2>
+          <h2 class="text-xl font-extrabold tracking-tight">Witaj w MójPortfel 5.1.2</h2>
           <p class="text-xs text-slate-300 mt-1">Twoje dane zapisują się wyłącznie lokalnie. Aplikacja obsługuje import XTB (.xlsx) i ING Makler (.csv), auto-obligacje skarbowe, analizę TUW/Sharpe, PIT-38/TLH, wykresy z transakcjami, skaner fundamentalny, ESPI, alerty cenowe i majątek netto.</p>
         </div>
         <div class="flex flex-wrap gap-2">
@@ -130,7 +142,7 @@
       </div>
 
       <!-- Hero Wealth Card -->
-      <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-[#111827] to-indigo-950 text-white border border-[#1E293B] shadow-xl relative overflow-hidden">
+      <div class="always-dark rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-[#111827] to-indigo-950 text-white border border-[#1E293B] shadow-xl relative overflow-hidden">
         <div class="absolute -right-10 -top-10 w-44 h-44 bg-blue-500/15 rounded-full blur-3xl pointer-events-none"></div>
         <div class="flex flex-wrap items-start justify-between gap-3">
           <div>
@@ -315,12 +327,9 @@
         </div>
         <div class="flex flex-wrap items-center gap-1.5">
           <button onclick="recalcHistoryFromWorker(true)" id="btn-recalc-hist" title="Przelicz historię portfela z cen archiwalnych (limit 30 s)" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-blue-600/15 hover:bg-blue-600/25 text-blue-500 border border-blue-500/30 text-xs font-bold transition">
-            <i data-lucide="history" id="icon-hist-spin" class="w-3.5 h-3.5"></i> Przelicz z cen archiwalnych
+            <span id="icon-hist-spin" class="inline-flex items-center justify-center"><i data-lucide="history" class="w-3.5 h-3.5"></i></span> Przelicz z cen archiwalnych
           </button>
-          <button onclick="openHistEntryModal()" class="px-2.5 py-1.5 rounded-xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] text-xs font-semibold hover:border-blue-500 transition">+ Wpis ręczny</button>
-          <button onclick="saveTodaySnapshot(true)" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-sm transition">
-            📸 Snapshot
-          </button>
+          <button onclick="openHistEntryModal()" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] text-xs font-semibold hover:border-blue-500 transition"><i data-lucide="plus" class="w-3.5 h-3.5"></i> Wpis ręczny</button>
         </div>
       </div>
 
@@ -443,8 +452,8 @@
               <button type="button" onclick="setDivCalMode('forecast')" data-dcm="forecast" class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition">Prognoza / Plan</button>
             </div>
             <div id="div-cal-forecast-actions" class="hidden flex items-center gap-1.5">
-              <button type="button" onclick="fetchAllCorporateEvents(true)" class="px-2.5 py-1 rounded-xl bg-indigo-600/15 hover:bg-indigo-600/25 text-indigo-500 border border-indigo-500/30 text-[11px] font-bold transition" title="Pobierz rynkowe stopy dywidend i daty Ex-Div z serwera">🔄 Pobierz szacunki</button>
-              <button type="button" onclick="openDivPlanModal()" class="px-2.5 py-1 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold transition">+ Zaplanuj</button>
+              <button type="button" onclick="fetchAllCorporateEvents(true)" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-indigo-600/15 hover:bg-indigo-600/25 text-indigo-500 border border-indigo-500/30 text-[11px] font-bold transition" title="Pobierz rynkowe stopy dywidend i daty Ex-Div z serwera"><i data-lucide="refresh-cw" class="w-3 h-3"></i> Pobierz szacunki</button>
+              <button type="button" onclick="openDivPlanModal()" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold transition"><i data-lucide="plus" class="w-3 h-3"></i> Zaplanuj</button>
             </div>
           </div>
           <p id="div-cal-desc" class="text-[10px] text-slate-400">Prognoza miesięcy wypłat dla spółek nadal obecnych w portfelu na podstawie zeszłorocznych dywidend.</p>
@@ -457,7 +466,7 @@
         <div class="rounded-2xl p-4 bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] shadow-sm space-y-2.5">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <h3 class="font-bold text-xs uppercase tracking-wider text-indigo-500 flex items-center gap-1.5"><i data-lucide="calendar-days" class="w-3.5 h-3.5"></i> Kalendarz spółek: Wyniki (Earnings) i Ex-Dividend</h3>
-            <button onclick="fetchAllCorporateEvents(true)" id="btn-fetch-events" class="px-2.5 py-1 rounded-xl bg-indigo-600/15 hover:bg-indigo-600/25 text-indigo-500 border border-indigo-500/30 text-[11px] font-bold transition">🔄 Pobierz daty</button>
+            <button onclick="fetchAllCorporateEvents(true)" id="btn-fetch-events" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-indigo-600/15 hover:bg-indigo-600/25 text-indigo-500 border border-indigo-500/30 text-[11px] font-bold transition"><i data-lucide="refresh-cw" class="w-3 h-3"></i> Pobierz daty</button>
           </div>
           <p class="text-[10px] text-slate-400">Najbliższe terminy raportów kwartalnych i dni ustalenia prawa do dywidendy.</p>
           <div id="corp-events-list" class="space-y-2 text-xs"></div>
@@ -529,7 +538,7 @@
         <details open class="rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] shadow-sm overflow-hidden">
           <summary class="p-4 cursor-pointer flex items-center justify-between gap-2 list-none select-none hover:bg-slate-50 dark:hover:bg-slate-800/40 transition">
             <span class="font-bold text-sm flex items-center gap-2"><i data-lucide="wallet" class="w-4 h-4 text-amber-500"></i> Gotówka i poduszka bezpieczeństwa</span>
-            <span id="sec-hdr-cash" class="text-xs font-extrabold text-amber-500 tabular-nums">0 zł ▾</span>
+            <span class="inline-flex items-center gap-1.5"><span id="sec-hdr-cash" class="text-xs font-extrabold text-amber-500 tabular-nums">0 zł</span><i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 transition-transform duration-200 acc-chevron"></i></span>
           </summary>
           <div class="p-4 pt-2 border-t border-slate-100 dark:border-[#1E293B] space-y-3.5">
             <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs">
@@ -568,7 +577,7 @@
         <details open class="rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] shadow-sm overflow-hidden">
           <summary class="p-4 cursor-pointer flex items-center justify-between gap-2 list-none select-none hover:bg-slate-50 dark:hover:bg-slate-800/40 transition">
             <span class="font-bold text-sm flex items-center gap-2"><i data-lucide="shield-check" class="w-4 h-4 text-emerald-500"></i> Obligacje Skarbowe (OTS–ROD)</span>
-            <span id="sec-hdr-bonds" class="text-xs font-extrabold text-emerald-500 tabular-nums">0 zł ▾</span>
+            <span class="inline-flex items-center gap-1.5"><span id="sec-hdr-bonds" class="text-xs font-extrabold text-emerald-500 tabular-nums">0 zł</span><i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 transition-transform duration-200 acc-chevron"></i></span>
           </summary>
           <div class="p-4 pt-2 border-t border-slate-100 dark:border-[#1E293B] space-y-3.5">
             <div class="grid grid-cols-3 gap-2.5" id="bonds-summary-grid"></div>
@@ -576,7 +585,7 @@
             <details id="bonds-calendar-card" class="hidden rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-[#1E293B] overflow-hidden">
               <summary class="p-3 cursor-pointer flex items-center justify-between gap-2 list-none text-xs font-bold text-emerald-500">
                 <span class="flex items-center gap-1.5"><i data-lucide="calendar-clock" class="w-3.5 h-3.5"></i> Kalendarz wykupów i zamiany (99,90 zł)</span>
-                <span class="text-[10px] text-slate-400">Rozwiń ▾</span>
+                <span class="inline-flex items-center gap-1 text-[10px] text-slate-400">Kalendarz <i data-lucide="chevron-down" class="w-3.5 h-3.5 transition-transform duration-200 acc-chevron"></i></span>
               </summary>
               <div id="bonds-calendar-list" class="p-3 pt-1 space-y-2 text-xs border-t border-slate-200/70 dark:border-[#1E293B]"></div>
             </details>
@@ -587,7 +596,7 @@
         <details open class="rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] shadow-sm overflow-hidden">
           <summary class="p-4 cursor-pointer flex items-center justify-between gap-2 list-none select-none hover:bg-slate-50 dark:hover:bg-slate-800/40 transition">
             <span class="font-bold text-sm flex items-center gap-2"><i data-lucide="landmark" class="w-4 h-4 text-indigo-500"></i> Lokaty, majątek pozagiełdowy i zobowiązania</span>
-            <span id="sec-hdr-nw" class="text-xs font-extrabold text-indigo-500 tabular-nums">0 zł ▾</span>
+            <span class="inline-flex items-center gap-1.5"><span id="sec-hdr-nw" class="text-xs font-extrabold text-indigo-500 tabular-nums">0 zł</span><i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 transition-transform duration-200 acc-chevron"></i></span>
           </summary>
           <div class="p-4 pt-2 border-t border-slate-100 dark:border-[#1E293B] space-y-3.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
@@ -706,22 +715,22 @@
         </div>
         <div class="flex flex-wrap items-center gap-1.5">
           <button onclick="fetchLiveNews(true)" id="btn-fetch-news" class="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-sm transition">
-            <i data-lucide="refresh-cw" id="icon-news-spin" class="w-3.5 h-3.5"></i> Pobierz
+            <span id="icon-news-spin" class="inline-flex items-center justify-center"><i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i></span> Pobierz
           </button>
-          <button onclick="batchEvaluateNewsAI()" id="btn-batch-ai" class="inline-flex items-center gap-1 px-2.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition" title="Wyślij nieocenione newsy w jednym zapytaniu do Gemini (ocena 1-10 + tłumaczenie PL)">
-            ✨ Oceń AI
+          <button onclick="batchEvaluateNewsAI()" id="btn-batch-ai" class="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition" title="Wyślij nieocenione newsy w jednym zapytaniu do Gemini (ocena 1-10 + tłumaczenie PL)">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Oceń AI
           </button>
-          <button onclick="openDailyBriefModal()" class="inline-flex items-center gap-1 px-2.5 py-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-bold shadow-sm transition" title="Podsumowanie dnia przez Gemini">
-            📋 Brief
+          <button onclick="openDailyBriefModal()" class="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-bold shadow-sm transition" title="Podsumowanie dnia przez Gemini">
+            <i data-lucide="file-text" class="w-3.5 h-3.5"></i> Brief
           </button>
           <button onclick="openCustomNewsModal()" class="inline-flex items-center gap-1 px-2.5 py-2 rounded-xl bg-slate-200/80 dark:bg-[#111827] border border-slate-300 dark:border-[#1E293B] hover:border-violet-500 text-xs font-bold transition" title="Wklej własny news lub komunikat ESPI do oceny AI">
-            + Własny
+            <i data-lucide="plus" class="w-3.5 h-3.5"></i> Własny
           </button>
         </div>
       </div>
 
       <!-- Barometr Sentymentu (ważony portfelem + klikalne filtry) -->
-      <div class="rounded-2xl p-3.5 bg-gradient-to-r from-slate-900 via-[#131C31] to-indigo-950 text-white border border-[#1E293B] shadow-md">
+      <div class="always-dark rounded-2xl p-3.5 bg-gradient-to-r from-slate-900 via-[#131C31] to-indigo-950 text-white border border-[#1E293B] shadow-md">
         <div class="flex flex-wrap items-center justify-between gap-2.5">
           <div>
             <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Barometr Sentymentu (ważony wagą w portfelu)</p>
@@ -762,8 +771,8 @@
             <option value="pos_desc">Pozytywne (AI 10→1)</option>
             <option value="weight_desc">Wpływ (waga %)</option>
           </select>
-          <button type="button" onclick="toggleNewsFiltersDrawer()" id="btn-news-filters-toggle" class="px-3 py-2 rounded-xl text-xs font-bold bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] hover:border-violet-500 whitespace-nowrap transition">
-            🎛️ Filtry
+          <button type="button" onclick="toggleNewsFiltersDrawer()" id="btn-news-filters-toggle" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] hover:border-violet-500 whitespace-nowrap transition">
+            <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i> Filtry
           </button>
         </div>
       </div>
@@ -824,7 +833,7 @@
   <div id="settings-drawer" role="dialog" aria-modal="true" onclick="if(event.target===this) closeModal('settings-drawer')" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex justify-end">
     <div class="w-full max-w-lg bg-slate-50 dark:bg-[#0B1120] h-full overflow-y-auto p-4 sm:p-5 safe-top safe-bottom space-y-5 shadow-2xl border-l border-slate-200 dark:border-[#1E293B]">
       <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-[#1E293B]">
-        <h2 class="font-extrabold text-base flex items-center gap-2"><i data-lucide="settings" class="w-4 h-4 text-blue-500"></i> Ustawienia (v5.1.0)</h2>
+        <h2 class="font-extrabold text-base flex items-center gap-2"><i data-lucide="settings" class="w-4 h-4 text-blue-500"></i> Ustawienia (v5.1.2)</h2>
         <button aria-label="Zamknij" onclick="closeModal('settings-drawer')" class="p-2 rounded-xl bg-slate-200/70 dark:bg-slate-800"><i data-lucide="x" class="w-4 h-4"></i></button>
       </div>
 
@@ -880,6 +889,19 @@
             </div>
           </div>
           <button onclick="clearIngOnly()" id="btn-clear-ing" class="hidden w-full py-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-500 text-xs font-bold transition">Usuń tylko dane konta ING Makler</button>
+        </div>
+      </div>
+
+      <!-- Wesprzyj projekt (BuyCoffee) -->
+      <div class="rounded-2xl p-4 bg-white dark:bg-[#111827] border border-amber-500/30 space-y-2.5 text-center text-xs">
+        <div class="flex items-center justify-center gap-1.5 font-bold uppercase tracking-wider text-amber-500">
+          <i data-lucide="coffee" class="w-4 h-4"></i> Wesprzyj rozwój aplikacji
+        </div>
+        <p class="text-[11px] text-slate-500 dark:text-slate-400">Podoba Ci się MójPortfel? Aplikacja jest w 100% darmowa i prywatna — możesz postawić autorowi wirtualną kawę!</p>
+        <div class="flex justify-center pt-1">
+          <a href="https://buycoffee.to/kubson-1" target="_blank" rel="noopener noreferrer" class="inline-block rounded-xl overflow-hidden hover:opacity-90 active:scale-[0.98] transition shadow-md">
+            <img src="https://buycoffee.to/static/img/share/share-button-primary--pl.png" style="width: 243px; height: 63px" alt="Postaw kawę" />
+          </a>
         </div>
       </div>
 
@@ -941,35 +963,42 @@
             </select>
           </div>
         </div>
-        <button type="button" onclick="generatePoliceStatementFile()" id="btn-gen-police-stmt" class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold transition shadow-sm">
-          📄 Generuj oświadczenie majątkowe 2026
+        <button type="button" onclick="generatePoliceStatementFile()" id="btn-gen-police-stmt" class="w-full inline-flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold transition shadow-sm">
+          <i data-lucide="file-text" class="w-3.5 h-3.5"></i> Generuj oświadczenie majątkowe 2026
         </button>
       </div>
       <!-- 6. Diagnostyka i logi (Debug) -->
       <details class="rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] text-xs overflow-hidden">
         <summary class="p-4 font-bold uppercase tracking-wider text-slate-500 cursor-pointer flex items-center justify-between list-none">
           <span>6. Diagnostyka i logi</span>
-          <span id="diag-storage-pill" class="text-[10px] font-mono text-slate-400">0 KB</span>
+          <span class="inline-flex items-center gap-1.5"><span id="diag-storage-pill" class="text-[10px] font-mono text-slate-400">0 KB</span><i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 transition-transform duration-200 acc-chevron"></i></span>
         </summary>
         <div class="p-4 pt-2 border-t border-slate-100 dark:border-[#1E293B] space-y-2.5">
           <div id="diag-stats" class="text-[11px] text-slate-500 tabular-nums"></div>
-          <div id="diag-log-list" class="p-2.5 rounded-xl bg-slate-900 text-slate-300 font-mono text-[10px] max-h-40 overflow-y-auto space-y-1">Brak błędów w bieżącej sesji.</div>
+          <div id="diag-log-list" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 font-mono text-[10px] max-h-40 overflow-y-auto space-y-1">Brak błędów w bieżącej sesji.</div>
           <div class="flex gap-2">
             <button onclick="clearDebugLogs()" class="flex-1 py-1.5 rounded-lg bg-slate-100 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-700 font-semibold">Wyczyść logi</button>
             <button onclick="clearFundamentalsCache()" class="flex-1 py-1.5 rounded-lg bg-slate-100 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-700 font-semibold">Wyczyść cache AI/Fund.</button>
           </div>
         </div>
       </details>
+
+
+      <!-- Author Footer -->
+      <div class="pt-1 pb-3 text-center text-[11px] text-slate-500 dark:text-slate-400 space-y-0.5">
+        <p class="font-semibold">MójPortfel v5.1.2 • Autor: <span class="text-slate-700 dark:text-slate-200 font-bold">Jakub Kasprzak</span></p>
+        <p class="text-[10px] text-slate-400">© 2026 • Wszystkie dane przechowywane lokalnie w przeglądarce</p>
+      </div>
     </div>
   </div>
 
   <!-- ================= MODALS ================= -->
   <!-- Custom News Analyzer Modal -->
   <div id="custom-news-modal" role="dialog" aria-modal="true" onclick="if(event.target===this) closeModal('custom-news-modal')" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-md rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] p-5 space-y-3 shadow-2xl">
+    <div class="w-full max-w-md rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] p-5 space-y-3 shadow-2xl max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between">
         <h3 class="font-bold text-base text-violet-500 flex items-center gap-2"><i data-lucide="plus-circle" class="w-4 h-4"></i> Własny news lub ESPI do oceny AI</h3>
-        <button aria-label="Zamknij" onclick="closeModal('custom-news-modal')" class="p-1 text-slate-400"><i data-lucide="x" class="w-5 h-5"></i></button>
+        <button aria-label="Zamknij" onclick="closeModal('custom-news-modal')" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <div class="space-y-2.5 text-xs">
         <div>
@@ -991,7 +1020,7 @@
     <div class="w-full max-w-md rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] p-5 space-y-3.5 shadow-2xl max-h-[85vh] overflow-y-auto">
       <div class="flex items-center justify-between">
         <h3 class="font-bold text-base text-violet-500 flex items-center gap-2"><i data-lucide="sparkles" class="w-4 h-4"></i> Podsumowanie dnia AI</h3>
-        <button aria-label="Zamknij" onclick="closeModal('brief-modal')" class="p-1 text-slate-400"><i data-lucide="x" class="w-5 h-5"></i></button>
+        <button aria-label="Zamknij" onclick="closeModal('brief-modal')" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <div id="brief-modal-body" class="text-xs text-slate-700 dark:text-slate-200 whitespace-pre-line leading-relaxed"></div>
       <button onclick="closeModal('brief-modal')" class="w-full py-2.5 rounded-xl bg-violet-600 text-white text-xs font-bold">Zamknij</button>
@@ -1004,8 +1033,8 @@
       <div class="flex items-center justify-between gap-2">
         <h3 id="am-title" class="font-bold text-base truncate">Edytuj pozycję</h3>
         <div class="flex items-center gap-1 shrink-0">
-          <button type="button" id="am-btn-chart" onclick="openChartFromEditModal()" class="hidden px-2.5 py-1 rounded-lg bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-500 text-[11px] font-bold transition">📊 Wykres i ESPI</button>
-          <button aria-label="Zamknij" onclick="closeModal('asset-modal')" class="p-1 text-slate-400"><i data-lucide="x" class="w-5 h-5"></i></button>
+          <button type="button" id="am-btn-chart" onclick="openChartFromEditModal()" class="hidden inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-500 text-[11px] font-bold transition"><i data-lucide="bar-chart-2" class="w-3.5 h-3.5"></i> Wykres i ESPI</button>
+          <button aria-label="Zamknij" onclick="closeModal('asset-modal')" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition"><i data-lucide="x" class="w-5 h-5"></i></button>
         </div>
       </div>
       <input type="hidden" id="am-id" />
@@ -1087,10 +1116,10 @@
 
   <!-- Bond Modal -->
   <div id="bond-modal" role="dialog" aria-modal="true" onclick="if(event.target===this) closeModal('bond-modal')" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-md rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] p-5 space-y-3 shadow-2xl">
+    <div class="w-full max-w-md rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] p-5 space-y-3 shadow-2xl max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between">
         <h3 id="bm-title" class="font-bold text-base">Obligacje skarbowe</h3>
-        <button aria-label="Zamknij" onclick="closeModal('bond-modal')" class="p-1 text-slate-400"><i data-lucide="x" class="w-5 h-5"></i></button>
+        <button aria-label="Zamknij" onclick="closeModal('bond-modal')" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <input type="hidden" id="bm-id" />
       <div id="bm-fetch-status" class="hidden p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-[11px] text-emerald-500 font-semibold"></div>
@@ -1118,10 +1147,10 @@
 
   <!-- Manual History Modal -->
   <div id="hist-modal" role="dialog" aria-modal="true" onclick="if(event.target===this) closeModal('hist-modal')" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-sm rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] p-5 space-y-3 shadow-2xl">
+    <div class="w-full max-w-sm rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] p-5 space-y-3 shadow-2xl max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between">
         <h3 class="font-bold text-base">Dodaj wpis historyczny</h3>
-        <button aria-label="Zamknij" onclick="closeModal('hist-modal')" class="p-1 text-slate-400"><i data-lucide="x" class="w-5 h-5"></i></button>
+        <button aria-label="Zamknij" onclick="closeModal('hist-modal')" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <div class="space-y-2.5 text-xs">
         <div><label class="text-slate-500">Data</label><input type="date" id="hm-date" class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-700" /></div>
@@ -1148,7 +1177,7 @@
           <div id="sd-events-badges" class="hidden flex flex-wrap gap-1.5 mt-1.5 text-[10px] font-bold"></div>
         </div>
         <div class="flex items-center gap-1.5 shrink-0">
-          <button type="button" id="sd-btn-edit" onclick="openEditFromStockDetail()" class="hidden px-2.5 py-1.5 rounded-xl bg-blue-500/15 hover:bg-blue-500/25 text-blue-500 text-xs font-bold transition">✏️ Edytuj</button>
+          <button type="button" id="sd-btn-edit" onclick="openEditFromStockDetail()" class="hidden inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-blue-500/15 hover:bg-blue-500/25 text-blue-500 text-xs font-bold transition"><i data-lucide="pencil" class="w-3.5 h-3.5"></i> Edytuj</button>
           <button aria-label="Zamknij" onclick="closeModal('stock-detail-modal')" class="p-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-400"><i data-lucide="x" class="w-5 h-5"></i></button>
         </div>
       </div>
@@ -1271,10 +1300,10 @@
 
   <!-- Net Worth Asset / Liability Modal -->
   <div id="nw-modal" role="dialog" aria-modal="true" onclick="if(event.target===this) closeModal('nw-modal')" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-md rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] p-5 space-y-3 shadow-2xl">
+    <div class="w-full max-w-md rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] p-5 space-y-3 shadow-2xl max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between">
         <h3 id="nwm-title" class="font-bold text-base">Dodaj aktywo / zobowiązanie</h3>
-        <button aria-label="Zamknij" onclick="closeModal('nw-modal')" class="p-1 text-slate-400"><i data-lucide="x" class="w-5 h-5"></i></button>
+        <button aria-label="Zamknij" onclick="closeModal('nw-modal')" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <input type="hidden" id="nwm-id" />
       <input type="hidden" id="nwm-kind" />
@@ -1314,10 +1343,10 @@
 
   <!-- Watchlist Modal -->
   <div id="watch-modal" role="dialog" aria-modal="true" onclick="if(event.target===this) closeModal('watch-modal')" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-md rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] p-5 space-y-3 shadow-2xl">
+    <div class="w-full max-w-md rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] p-5 space-y-3 shadow-2xl max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between">
         <h3 id="wm-title" class="font-bold text-base">Obserwuj spółkę / ETF</h3>
-        <button aria-label="Zamknij" onclick="closeModal('watch-modal')" class="p-1 text-slate-400"><i data-lucide="x" class="w-5 h-5"></i></button>
+        <button aria-label="Zamknij" onclick="closeModal('watch-modal')" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <input type="hidden" id="wm-id" />
       <div class="grid grid-cols-2 gap-2.5 text-xs">
@@ -1357,10 +1386,10 @@
 
   <!-- Planned Dividend Modal -->
   <div id="div-plan-modal" role="dialog" aria-modal="true" onclick="if(event.target===this) closeModal('div-plan-modal')" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-md rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] p-5 space-y-3 shadow-2xl">
+    <div class="w-full max-w-md rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] p-5 space-y-3 shadow-2xl max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between">
         <h3 id="dpm-title" class="font-bold text-base text-emerald-500">Zaplanuj dywidendę</h3>
-        <button aria-label="Zamknij" onclick="closeModal('div-plan-modal')" class="p-1 text-slate-400"><i data-lucide="x" class="w-5 h-5"></i></button>
+        <button aria-label="Zamknij" onclick="closeModal('div-plan-modal')" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <input type="hidden" id="dpm-id" />
       <div class="grid grid-cols-2 gap-2.5 text-xs">
@@ -1429,7 +1458,7 @@
   </div>
 
   <!-- Toast -->
-  <div id="toast" class="fixed top-16 right-4 z-50 hidden max-w-xs px-4 py-3 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-semibold shadow-2xl border border-slate-700 dark:border-slate-200"></div>
+  <div id="toast" class="fixed top-16 left-4 right-4 sm:left-auto sm:right-4 z-[60] hidden sm:max-w-xs mx-auto sm:mx-0 px-4 py-3 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-semibold shadow-2xl border border-slate-700 dark:border-slate-200 text-center sm:text-left"></div>
 
   <!-- ================= APPLICATION LOGIC ================= -->
   <script>
@@ -1494,6 +1523,10 @@
       try {
         if (window.lucide && typeof lucide.createIcons === 'function') lucide.createIcons();
       } catch (e) {}
+    }
+    function setIconSpin(id, spinning) {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle('animate-spin', !!spinning);
     }
     function safeStorageGet(k) {
       try { return window.localStorage.getItem(k); } catch (e) { return _memStore[k] || null; }
@@ -1699,6 +1732,83 @@
 
     let state = loadState();
     let activeTab = 'pulpit';
+    let _openModalStack = [];
+    let _viewBackStack = [];
+
+    function getCurrentSubTab(tab = activeTab) {
+      if (tab === 'historia') return histSub;
+      if (tab === 'aktywa') return aktSub;
+      if (tab === 'plan') return planSub;
+      return '';
+    }
+    function pushAppHistory(kind) {
+      try {
+        if (window.history && typeof window.history.pushState === 'function') {
+          window.history.pushState({ mp: true, root: false, kind }, '');
+        }
+      } catch (e) {}
+    }
+    function recordViewForBack(tab, sub) {
+      const last = _viewBackStack[_viewBackStack.length - 1];
+      if (!last || last.tab !== tab || last.sub !== sub) {
+        _viewBackStack.push({ tab, sub });
+        if (_viewBackStack.length > 30) _viewBackStack.shift();
+      }
+    }
+    function handleSystemBack(e) {
+      // 1. Close topmost open modal/drawer first
+      _openModalStack = _openModalStack.filter(id => {
+        const el = document.getElementById(id);
+        return el && !el.classList.contains('hidden');
+      });
+      if (_openModalStack.length > 0) {
+        const topId = _openModalStack[_openModalStack.length - 1];
+        closeModal(topId);
+        return;
+      }
+      const fallbackModal = [...ALL_MODAL_IDS].reverse().find(id => {
+        const el = document.getElementById(id);
+        return el && !el.classList.contains('hidden');
+      });
+      if (fallbackModal) {
+        closeModal(fallbackModal);
+        return;
+      }
+
+      // 2. Close open Newsy AI advanced filters drawer if open
+      if (activeTab === 'newsy' && newsFiltersOpen) {
+        toggleNewsFiltersDrawer();
+        return;
+      }
+
+      // 3. Navigate back through previously opened tabs / sub-tabs
+      const curSub = getCurrentSubTab(activeTab);
+      while (_viewBackStack.length > 0) {
+        const prev = _viewBackStack.pop();
+        if (prev.tab !== activeTab || prev.sub !== curSub) {
+          if (prev.tab === 'historia' && prev.sub) histSub = prev.sub;
+          if (prev.tab === 'aktywa' && prev.sub) aktSub = prev.sub;
+          if (prev.tab === 'plan' && prev.sub) planSub = prev.sub;
+          switchTab(prev.tab, true);
+          return;
+        }
+      }
+
+      // 4. If still not on Pulpit, return to Pulpit instead of exiting
+      if (activeTab !== 'pulpit') {
+        switchTab('pulpit', true);
+        return;
+      }
+
+      // 5. Already on Pulpit with no modals open: skip stale UI-closed entries down to root
+      if (e && e.state && e.state.mp && !e.state.root) {
+        try { window.history.back(); } catch (err) {}
+        return;
+      }
+      if (e && e.state && e.state.root) {
+        showToast('Naciśnij Wstecz jeszcze raz, aby zamknąć aplikację.');
+      }
+    }
     let pieMode = 'stocks';
     let allocViz = 'pie';
     let topMoversMode = 'total';
@@ -2985,8 +3095,7 @@
         targets.push({ tk, name: (w.name || '').replace(/[|,]/g, ' ').trim() });
       });
 
-      const ic = document.getElementById('icon-news-spin');
-      if (ic) ic.classList.add('animate-spin');
+      if (notify) setIconSpin('icon-news-spin', true);
 
       const cleanUrl = (state.workerUrl || DEFAULT_WORKER_URL).trim().replace(/\/+$/, '');
       let added = 0, totalFetched = 0;
@@ -3079,7 +3188,7 @@
         if (notify) showToast('Błąd pobierania newsów — spróbuj ponownie za chwilę.');
       } finally {
         _isFetchingNews = false;
-        if (ic) ic.classList.remove('animate-spin');
+        setIconSpin('icon-news-spin', false);
       }
       return added;
     }
@@ -3116,9 +3225,9 @@
       if (recordCooldown) {
         markActionCooldown(includeArchival ? ['all', 'nbp', 'history', 'news', 'events'] : ['all', 'nbp']);
       }
-      const ic = document.getElementById('icon-live-refresh');
-      if (ic) ic.classList.add('animate-spin');
+      if (notify) setIconSpin('icon-live-refresh', true);
 
+      try {
       const nbpOk = await fetchNbpOnly(false);
       let workerErr = '', updatedCount = 0;
       const uniqueTickers = [...new Set([...state.positions.map(p => (p.ticker || '').trim()), ...(state.watchlist || []).map(w => (w.ticker || '').trim())].filter(Boolean))];
@@ -3253,7 +3362,6 @@
         } catch (err) { workerErr = err.message || 'Błąd sieci'; logDebug('quotes', workerErr); }
       }
 
-      try {
         const hasPortfolioData = state.positions.length > 0 || state.xtbCashflows.length > 0 || (state.usdExtDeposits && state.usdExtDeposits.length > 0);
         const [newsRes] = await Promise.all([
           (includeArchival && (uniqueTickers.length > 0 || state.news.length > 0)) ? fetchLiveNews(false, true).catch(() => 0) : Promise.resolve(0),
@@ -3275,7 +3383,7 @@
         }
       } finally {
         _isRefreshingLive = false;
-        if (ic) ic.classList.remove('animate-spin');
+        setIconSpin('icon-live-refresh', false);
       }
       return true;
     }
@@ -3598,9 +3706,9 @@
 
       _isRecalcingHist = true;
       if (!bypassCooldown) markActionCooldown('history');
-      const ic = document.getElementById('icon-hist-spin');
-      if (ic) ic.classList.add('animate-spin');
+      if (notify) setIconSpin('icon-hist-spin', true);
 
+      try {
       const hasPlnExtPre = state.xtbCashflows && state.xtbCashflows.length > 0;
       const extListPre = hasPlnExtPre ? state.xtbCashflows : (state.usdExtDeposits || []);
       const preDates = [
@@ -3880,13 +3988,15 @@
       state.lastHistDiag = `Archiwalne: ${gotTickers}/${stockTickers.length} serii • Pominięte anomalie: ${outlierCount}`;
       state.history = hist;
       saveState();
-      _isRecalcingHist = false;
-      if (ic) ic.classList.remove('animate-spin');
       renderCurrentTab();
 
       if (notify) {
         if (gotTickers > 0) showToast(`Przeliczono historię (${gotTickers}/${stockTickers.length} serii archiwalnych)!`);
         else showToast('Nie udało się pobrać części cen archiwalnych — spróbuj ponownie później.');
+      }
+      } finally {
+        _isRecalcingHist = false;
+        setIconSpin('icon-hist-spin', false);
       }
     }
 
@@ -4579,7 +4689,11 @@
 
 
     // ==================== NAVIGATION & RENDERERS ====================
-    function switchTab(t) {
+    function switchTab(t, fromPop = false) {
+      if (!fromPop && t !== activeTab) {
+        recordViewForBack(activeTab, getCurrentSubTab(activeTab));
+        pushAppHistory('tab');
+      }
       activeTab = t;
       document.querySelectorAll('.tab-view').forEach(el => el.classList.add('hidden'));
       document.getElementById('view-' + t).classList.remove('hidden');
@@ -5000,7 +5114,7 @@
     }
 
     // --- TAB 2: HISTORIA ---
-    function setHistSub(s) { histSub = s; renderHistoria(); }
+    function setHistSub(s, fromPop = false) { if (!fromPop && s !== histSub) { recordViewForBack('historia', histSub); pushAppHistory('sub'); } histSub = s; renderHistoria(); }
     function setHistRange(r) { histRange = r; renderHistoria(); }
     function setBenchMeasure(m) { benchMeasure = m; renderHistoria(); }
     function toggleBench(k) { benchToggles[k] = !benchToggles[k]; renderHistoria(); }
@@ -5018,7 +5132,7 @@
     }
 
     function renderHistoria() {
-      document.querySelectorAll('#hist-subnav button').forEach(b => b.className = `py-2 rounded-xl text-xs font-bold transition ${b.dataset.hsub === histSub ? 'bg-white dark:bg-blue-600 text-blue-600 dark:text-white shadow-sm' : 'text-slate-500'}`);
+      document.querySelectorAll('#hist-subnav button').forEach(b => b.className = `py-2 px-1 rounded-xl text-[11px] sm:text-xs font-bold transition truncate ${b.dataset.hsub === histSub ? 'bg-white dark:bg-blue-600 text-blue-600 dark:text-white shadow-sm' : 'text-slate-500'}`);
       document.querySelectorAll('#hist-range-bar button').forEach(b => b.className = `px-2.5 py-1 rounded-lg text-xs font-bold transition ${b.dataset.hr === histRange ? 'bg-blue-600 text-white' : 'text-slate-500'}`);
       ['benchmarks', 'value', 'drawdown', 'dividends'].forEach(k => document.getElementById('hsec-' + k).classList.toggle('hidden', histSub !== k));
 
@@ -5104,7 +5218,7 @@
         if (typeof Chart !== 'undefined') {
           charts.bench = new Chart(document.getElementById('chart-bench').getContext('2d'), {
             type: 'line', data: { labels, datasets: ds },
-            options: { responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false }, plugins: { legend: { display: false } }, scales: { x: { grid: { display: false }, ticks: { color: cc.text, font: { size: 10 } } }, y: { grid: { color: cc.grid }, ticks: { color: cc.text, font: { size: 10 }, callback: v => v + '%' } } } }
+            options: { responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false }, plugins: { legend: { display: false } }, scales: { x: { grid: { display: false }, ticks: { color: cc.text, font: { size: 10 } } }, y: { grid: { color: ctx => ctx.tick && ctx.tick.value === 0 ? (document.documentElement.classList.contains('dark') ? 'rgba(148,163,184,0.42)' : 'rgba(100,116,139,0.45)') : cc.grid, lineWidth: ctx => ctx.tick && ctx.tick.value === 0 ? 1.5 : 1 }, ticks: { color: cc.text, font: { size: 10 }, callback: v => v + '%' } } } }
           });
         }
         document.getElementById('alpha-body').innerHTML = rows.map(r => `
@@ -5482,7 +5596,7 @@
               <span class="font-bold text-slate-700 dark:text-slate-200">${u.label}</span>
               <div class="flex flex-wrap items-center gap-1.5 mt-1">
                 ${u.entries.map(e => e.clickable
-                  ? `<button type="button" onclick="openDivPlanModal('${escapeHtml(e.ticker)}')" class="inline-flex items-center gap-1 text-[11px] text-slate-600 dark:text-slate-300 hover:text-emerald-500 transition cursor-pointer" title="Kliknij, aby dostosować prognozę dywidendy dla ${escapeHtml(e.ticker)}"><span>${escapeHtml(e.ticker)} (${fmtShort(e.val)})</span>${e.tag ? `<span class="px-1 py-0.2 rounded text-[9px] font-bold ${tagCls(e.tag)}">${e.tag}</span>` : ''}</button>`
+                  ? `<button type="button" onclick="openDivPlanModal('${escapeHtml(e.ticker)}')" class="inline-flex items-center gap-1 text-[11px] text-slate-600 dark:text-slate-300 hover:text-emerald-500 transition cursor-pointer" title="Kliknij, aby dostosować prognozę dywidendy dla ${escapeHtml(e.ticker)}"><span>${escapeHtml(e.ticker)} (${fmtShort(e.val)})</span>${e.tag ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${tagCls(e.tag)}">${e.tag}</span>` : ''}</button>`
                   : `<span class="text-[11px] text-slate-500">${escapeHtml(e.ticker)} (${fmtShort(e.val)})</span>`
                 ).join('<span class="text-slate-400 text-[10px]">•</span>')}
               </div>
@@ -5753,28 +5867,11 @@
       saveState();
       renderDividendCalendar();
       renderCorporateEventsCard();
-      if (btn) { btn.disabled = false; btn.textContent = '🔄 Pobierz daty'; }
+      if (btn) { btn.disabled = false; btn.innerHTML = '<i data-lucide="refresh-cw" class="w-3 h-3"></i> Pobierz daty'; safeIcons(); }
       if (notify) {
         if (foundEvents > 0) showToast(`Pobrano terminy Earnings / Ex-Div dla ${foundEvents} spółek!`);
         else showToast('Brak nadchodzących dat wyników i dywidend dla obecnych spółek.');
       }
-    }
-
-    function saveTodaySnapshot(notify = true) {
-      const s = computeSummary(), today = new Date().toISOString().slice(0, 10), ym = today.slice(0, 7);
-      const prev = state.history[state.history.length - 1];
-      let twr = s.totalProfitPct;
-      if (prev && prev.date !== today) {
-        const cf = s.totalCap - prev.capital, denom = prev.totalPortfolio + 0.5 * cf;
-        const r = denom > 0 ? (s.invested - prev.totalPortfolio - cf) / denom : 0;
-        twr = ((1 + (prev.twrPct || 0) / 100) * (1 + r) - 1) * 100;
-      }
-      const ref = getBenchmarkForYm(ym);
-      const snap = { date: today, label: ym, capital: Number(s.totalCap.toFixed(2)), totalPortfolio: Number(s.invested.toFixed(2)), equitiesTotal: Number(s.risky.toFixed(2)), bonds: Number(s.bondsVal.toFixed(2)), profit: Number(s.totalProfit.toFixed(2)), roiPct: Number(s.totalProfitPct.toFixed(2)), twrPct: Number(twr.toFixed(2)), ...ref };
-      const idx = state.history.findIndex(h => h.date === today);
-      if (idx > -1) state.history[idx] = snap; else state.history.push(snap);
-      saveState(); if (activeTab === 'historia') renderHistoria();
-      if (notify) showToast(`Zapisano snapshot (${today})`);
     }
 
     function openHistEntryModal() { document.getElementById('hm-date').value = new Date().toISOString().slice(0, 10); document.getElementById('hm-cap').value = ''; document.getElementById('hm-val').value = ''; openModal('hist-modal'); }
@@ -5787,7 +5884,7 @@
     }
 
     // --- TAB 3: AKTYWA ---
-    function setAktSub(s) { aktSub = s; renderAktywa(); }
+    function setAktSub(s, fromPop = false) { if (!fromPop && s !== aktSub) { recordViewForBack('aktywa', aktSub); pushAppHistory('sub'); } aktSub = s; renderAktywa(); }
     function setAssetView(v) { assetView = v; renderStocks(); }
     function setAssetFilter(f) { assetFilter = f; renderStocks(); }
     function renderAktywa() {
@@ -5834,7 +5931,7 @@
             <div class="pt-2 border-t border-slate-100 dark:border-[#1E293B] flex items-center justify-between gap-2 text-[11px] tabular-nums">
               <span class="text-slate-500">${target > 0 ? `Cel: <strong class="text-emerald-500">${fmtNum(target, 2)} ${sym}</strong>${distPct !== null ? ` (${fmtPct(distPct, true, 1)})` : ''}` : 'Brak celu wejścia'}</span>
               <div class="flex items-center gap-1.5">
-                <button type="button" onclick="event.stopPropagation(); openWatchModal('${escapeHtml(w.id)}')" class="px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-blue-500 font-bold text-[10px]" title="Edytuj alert i notatkę">✏️</button>
+                <button type="button" onclick="event.stopPropagation(); openWatchModal('${escapeHtml(w.id)}')" class="inline-flex items-center justify-center p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-blue-500 transition" title="Edytuj alert i notatkę" aria-label="Edytuj obserwowane"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
                 <button type="button" onclick="event.stopPropagation(); promoteWatchToPortfolio('${escapeHtml(w.id)}')" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[10px] transition">+ Kup → Portfel</button>
               </div>
             </div>
@@ -5999,7 +6096,7 @@
               <span>Kurs: <strong class="text-slate-700 dark:text-slate-200">${fmtNum(it.currentPrice, 2)} ${sym}</strong></span>
               <span class="flex items-center gap-1.5">
                 <span>${fmtPct(pct, false, 1)}</span>
-                <button type="button" onclick="event.stopPropagation(); openAssetModal('${safeCid}', '${multiArg}')" class="px-1.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 hover:bg-blue-500/20 text-slate-500 hover:text-blue-500 text-[10px] font-bold transition" title="Edytuj pozycję, alerty i tezę">✏️</button>
+                <button type="button" onclick="event.stopPropagation(); openAssetModal('${safeCid}', '${multiArg}')" class="inline-flex items-center justify-center p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-blue-500/20 text-slate-500 hover:text-blue-500 transition" title="Edytuj pozycję, alerty i tezę" aria-label="Edytuj pozycję"><i data-lucide="pencil" class="w-3 h-3"></i></button>
               </span>
             </div>
           </div>`;
@@ -6010,8 +6107,8 @@
       const s = computeSummary();
       const hdrCash = document.getElementById('sec-hdr-cash');
       const hdrBonds = document.getElementById('sec-hdr-bonds');
-      if (hdrCash) hdrCash.textContent = `${fmtShort(s.bankTotal + s.xtbCashTotal)} ▾`;
-      if (hdrBonds) hdrBonds.textContent = `${fmtShort(s.bondsVal)} (${state.bonds.length}) ▾`;
+      if (hdrCash) hdrCash.textContent = fmtShort(s.bankTotal + s.xtbCashTotal);
+      if (hdrBonds) hdrBonds.textContent = `${fmtShort(s.bondsVal)} (${state.bonds.length})`;
       document.getElementById('bonds-summary-grid').innerHTML = [
         { l: 'Wartość obligacji', v: fmtPLN(s.bondsVal), c: '' },
         { l: 'Odsetki brutto', v: fmtPLN(s.bondsGross, true), c: 'text-emerald-500' },
@@ -6095,7 +6192,7 @@
       const hdrNw = document.getElementById('sec-hdr-nw');
       if (hdrNw) {
         const netDiff = s.extraAssetsVal - s.liabilitiesTotal;
-        hdrNw.textContent = `${(state.extraAssets.length || state.liabilities.length) ? fmtShort(netDiff, true) : '0 zł'} ▾`;
+        hdrNw.textContent = (state.extraAssets.length || state.liabilities.length) ? fmtShort(netDiff, true) : '0 zł';
         hdrNw.className = `text-xs font-extrabold tabular-nums ${netDiff < -0.005 ? 'text-rose-500' : 'text-indigo-500'}`;
       }
       const bar = document.getElementById('nw-summary-bar');
@@ -6230,7 +6327,7 @@
     }
 
     // --- TAB 4: PLANY (3 podzakładki: PIT-38 | Koszty TER | Stress Test) ---
-    function setPlanSub(sub) { planSub = sub; renderPlan(); }
+    function setPlanSub(sub, fromPop = false) { if (!fromPop && sub !== planSub) { recordViewForBack('plan', planSub); pushAppHistory('sub'); } planSub = sub; renderPlan(); }
     function renderPlan() {
       document.querySelectorAll('#plan-subnav button').forEach(b => {
         b.className = `py-2 rounded-xl text-xs font-bold transition ${b.dataset.psub === planSub ? 'bg-white dark:bg-blue-600 text-blue-600 dark:text-white shadow-sm' : 'text-slate-500'}`;
@@ -6521,6 +6618,7 @@
         <h2>Otwarte pozycje (${merged.length})</h2>
         <table><thead><tr><th>Walor</th><th>Konta</th><th class="num">Ilość</th><th class="num">Wartość</th><th class="num">Wynik</th><th class="num">Udział</th></tr></thead><tbody>${posRows || '<tr><td colspan="6">Brak pozycji</td></tr>'}</tbody></table>
         ${state.bonds.length ? `<h2>Obligacje skarbowe (${state.bonds.length})</h2><table><thead><tr><th>Seria</th><th>Konto</th><th class="num">Sztuk</th><th class="num">Wartość</th><th class="num">Odsetki netto</th><th class="num">Wykup</th></tr></thead><tbody>${bondRows}</tbody></table>` : ''}
+        <p style="margin-top:24px;padding-top:10px;border-top:1px solid #e2e8f0;font-size:10px;color:#64748b">Wygenerowano w MójPortfel v5.1.2 • Autor: Jakub Kasprzak • © 2026</p>
       </body></html>`;
       win.document.open(); win.document.write(html); win.document.close();
       setTimeout(() => { try { win.focus(); win.print(); } catch (e) {} }, 350);
@@ -6535,7 +6633,7 @@
     function updateStmtBtnLabel() {
       const yr = document.getElementById('set-stmt-year')?.value || '2026';
       const btn = document.getElementById('btn-gen-police-stmt');
-      if (btn && !btn.disabled) btn.textContent = `📄 Generuj oświadczenie majątkowe ${yr}`;
+      if (btn && !btn.disabled) { btn.innerHTML = `<i data-lucide="file-text" class="w-3.5 h-3.5"></i> Generuj oświadczenie majątkowe ${yr}`; safeIcons(); }
     }
 
     async function generatePoliceStatementFile() {
@@ -6797,7 +6895,7 @@
               </tr>
             </tbody>
           </table>
-          <p class="muted">Wygenerowano z MójPortfel 5.1.0 dnia ${new Date().toLocaleString('pl-PL')}. Pamiętaj, aby w Części A V (Inne) dopisać również przychód ze stosunku służbowego (PIT-11).</p>
+          <p class="muted">Wygenerowano z MójPortfel 5.1.2 (Autor: Jakub Kasprzak) dnia ${new Date().toLocaleString('pl-PL')}. Pamiętaj, aby w Części A V (Inne) dopisać również przychód ze stosunku służbowego (PIT-11).</p>
         </body></html>`;
 
         // Download as standalone HTML file (works on mobile & desktop without popup blockers)
@@ -6830,10 +6928,11 @@
       const btn = document.getElementById('btn-news-filters-toggle');
       if (!btn) return;
       const activeCnt = (newsTimeRange !== 'ALL' ? 1 : 0) + (newsOnlyUnread ? 1 : 0) + (newsOnlySaved ? 1 : 0) + (newsFilter !== 'ALL' ? 1 : 0);
-      btn.textContent = `🎛️ Filtry${activeCnt ? ` (${activeCnt})` : ''}`;
-      btn.className = `px-3 py-2 rounded-xl text-xs font-bold border whitespace-nowrap transition ${
+      btn.innerHTML = `<i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i> Filtry${activeCnt ? ` (${activeCnt})` : ''}`;
+      btn.className = `inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold border whitespace-nowrap transition ${
         (newsFiltersOpen || activeCnt > 0) ? 'bg-violet-600 text-white border-transparent' : 'bg-white dark:bg-[#111827] text-slate-600 dark:text-slate-300 border-slate-200 dark:border-[#1E293B] hover:border-violet-500'
       }`;
+      safeIcons();
     }
     function openCustomNewsModal() {
       openModal('custom-news-modal');
@@ -6940,7 +7039,7 @@
       // Lightweight in-place DOM update (no scroll jump!)
       const card = document.querySelector(`article[data-nid="${CSS.escape ? CSS.escape(id) : id}"]`);
       if (card) {
-        card.classList.add('opacity-85');
+        card.classList.add('opacity-75');
         card.classList.remove('border-blue-500/35');
         if (!n.saved) card.classList.add('border-slate-200', 'dark:border-[#1E293B]');
         const dot = card.querySelector('.news-unread-dot');
@@ -7043,7 +7142,7 @@
 
       // 2. Scope bar, Time bar, Unread/Saved buttons, Sort dropdown
       document.querySelectorAll('#news-scope-bar button').forEach(b => {
-        b.className = `py-1.5 rounded-xl text-xs font-bold transition ${b.dataset.ns === newsScope ? 'bg-white dark:bg-violet-600 text-violet-600 dark:text-white shadow-sm' : 'text-slate-500'}`;
+        b.className = `py-1.5 px-1 rounded-xl text-[11px] sm:text-xs font-bold transition truncate ${b.dataset.ns === newsScope ? 'bg-white dark:bg-violet-600 text-violet-600 dark:text-white shadow-sm' : 'text-slate-500'}`;
       });
       document.querySelectorAll('#news-time-bar button').forEach(b => {
         b.className = `px-2 py-1 rounded-lg text-[11px] font-bold transition ${b.dataset.nt === newsTimeRange ? 'bg-violet-600 text-white' : 'text-slate-500'}`;
@@ -7171,7 +7270,7 @@
           </div>` : '';
 
         return `
-          <article data-nid="${safeId}" class="rounded-2xl p-4 bg-white dark:bg-[#111827] border ${n.saved ? 'border-amber-500/45' : (!n.read ? 'border-blue-500/35' : 'border-slate-200 dark:border-[#1E293B]')} shadow-sm space-y-2 transition ${n.read ? 'opacity-85' : ''}">
+          <article data-nid="${safeId}" class="rounded-2xl p-4 bg-white dark:bg-[#111827] border ${n.saved ? 'border-amber-500/45' : (!n.read ? 'border-blue-500/35' : 'border-slate-200 dark:border-[#1E293B]')} shadow-sm space-y-2 transition ${n.read ? 'opacity-75' : ''}">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex items-center gap-1.5 flex-wrap">
                 ${!n.read ? `<span class="news-unread-dot w-2 h-2 rounded-full bg-blue-500 shrink-0" title="Nieprzeczytany"></span>` : ''}
@@ -7302,7 +7401,7 @@
         }
       } catch (e) {}
 
-      if (btn) { btn.disabled = false; btn.textContent = '✨ Oceń AI'; }
+      if (btn) { btn.disabled = false; btn.innerHTML = '<i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Oceń AI'; safeIcons(); }
       showToast(updated > 0 ? `✨ AI oceniło i przetłumaczyło ${updated} newsów!` : `Błąd AI: ${_lastGeminiErr || 'sprawdź klucz w Ustawieniach ⚙️'}`);
     }
 
@@ -7415,12 +7514,18 @@
     }
     function openModal(id) {
       const el = document.getElementById(id);
-      if (el) el.classList.remove('hidden');
+      if (!el) return;
+      const wasHidden = el.classList.contains('hidden');
+      el.classList.remove('hidden');
+      _openModalStack = _openModalStack.filter(x => x !== id);
+      _openModalStack.push(id);
+      if (wasHidden) pushAppHistory('modal');
       syncBodyScrollLock();
     }
     function closeModal(id) {
       const el = document.getElementById(id);
       if (el) el.classList.add('hidden');
+      _openModalStack = _openModalStack.filter(x => x !== id);
       syncBodyScrollLock();
     }
     function openAssetModal(id = null, multiTicker = '') {
@@ -8126,7 +8231,7 @@
       const { workerUrl: _wUrl, ...safeExport } = state;
       const blob = new Blob([JSON.stringify(safeExport, null, 2)], { type: 'application/json' });
       const u = URL.createObjectURL(blob), a = document.createElement('a');
-      a.href = u; a.download = `mojportfel_v510_${new Date().toISOString().slice(0, 10)}.json`; a.click(); URL.revokeObjectURL(u);
+      a.href = u; a.download = `mojportfel_v512_${new Date().toISOString().slice(0, 10)}.json`; a.click(); URL.revokeObjectURL(u);
       showToast('Pobrano kopię zapasową .json');
     }
     function importJson(e) {
@@ -8137,7 +8242,7 @@
           const p = JSON.parse(ev.target.result);
           if (p && typeof p === 'object' && (Array.isArray(p.positions) || Array.isArray(p.bonds))) {
             state = normalizeState(p);
-            saveState(); closeModal('settings-drawer'); switchTab('pulpit'); showToast('Przywrócono dane z kopii JSON!');
+            saveState(); _viewBackStack = []; closeModal('settings-drawer'); switchTab('pulpit', true); showToast('Przywrócono dane z kopii JSON!');
           } else {
             showToast('Plik JSON nie zawiera danych portfela.');
           }
@@ -8146,7 +8251,7 @@
       r.readAsText(f); e.target.value = '';
     }
     function openResetModal() { openModal('reset-modal'); }
-    function confirmCleanReset() { const keepWorker = state.workerUrl || DEFAULT_WORKER_URL, keepGemini = state.geminiKey || '', keepTheme = state.theme || 'dark'; state = createEmptyState(); state.workerUrl = keepWorker; state.geminiKey = keepGemini; state.theme = keepTheme; saveState(); closeModal('reset-modal'); closeModal('settings-drawer'); switchTab('pulpit'); showToast('Wyczyszczono dane (klucz AI zachowany)'); }
+    function confirmCleanReset() { const keepWorker = state.workerUrl || DEFAULT_WORKER_URL, keepGemini = state.geminiKey || '', keepTheme = state.theme || 'dark'; state = createEmptyState(); state.workerUrl = keepWorker; state.geminiKey = keepGemini; state.theme = keepTheme; saveState(); _viewBackStack = []; closeModal('reset-modal'); closeModal('settings-drawer'); switchTab('pulpit', true); showToast('Wyczyszczono dane (klucz AI zachowany)'); }
 
     // --- Boot (Instant Preview Safe) ---
     function initApp() {
@@ -8163,12 +8268,27 @@
       document.documentElement.classList.toggle('dark', isDark);
       const mt = document.getElementById('meta-theme-color');
       if (mt) mt.setAttribute('content', isDark ? '#0B1120' : '#F8FAFC');
+      try {
+        if (window.history && typeof window.history.replaceState === 'function') {
+          window.history.replaceState({ mp: true, root: true }, '');
+        }
+      } catch (e) {}
+      window.addEventListener('popstate', handleSystemBack);
+
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
-          ALL_MODAL_IDS.forEach(id => {
+          _openModalStack = _openModalStack.filter(id => {
             const el = document.getElementById(id);
-            if (el && !el.classList.contains('hidden')) closeModal(id);
+            return el && !el.classList.contains('hidden');
           });
+          if (_openModalStack.length > 0) {
+            closeModal(_openModalStack[_openModalStack.length - 1]);
+          } else {
+            ALL_MODAL_IDS.forEach(id => {
+              const el = document.getElementById(id);
+              if (el && !el.classList.contains('hidden')) closeModal(id);
+            });
+          }
         } else if ((e.key === 'r' || e.key === 'R') && !e.ctrlKey && !e.metaKey && !e.altKey) {
           const tag = (e.target && e.target.tagName || '').toUpperCase();
           if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (e.target && e.target.isContentEditable)) return;
@@ -8176,7 +8296,7 @@
           if (!anyModalOpen) refreshAllLive(true);
         }
       });
-      switchTab('pulpit');
+      switchTab('pulpit', true);
       if (state.positions.length > 0 || (state.watchlist && state.watchlist.length > 0)) refreshAllLive(false, false, true, false);
     }
 
