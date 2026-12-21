@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- MójPortfel v5.1.2 — Autor: Jakub Kasprzak (© 2026) -->
+<!-- MójPortfel v5.1.3 — Autor: Jakub Kasprzak (© 2026) -->
 <html lang="pl" class="dark">
 <head>
   <meta charset="UTF-8" />
@@ -10,7 +10,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="MójPortfel" />
   <meta name="author" content="Jakub Kasprzak" />
-  <title>MójPortfel 5.1.2 — Fintech Tracker</title>
+  <title>MójPortfel 5.1.3 — Fintech Tracker</title>
 
   <!-- Dynamic PWA Manifest & iOS Touch Icon -->
   <link id="pwa-manifest" rel="manifest" href="" />
@@ -80,7 +80,7 @@
         <div class="flex flex-col min-w-0">
           <div class="flex items-center gap-1 sm:gap-1.5 min-w-0">
             <span onclick="switchTab('pulpit')" class="font-extrabold text-sm sm:text-base tracking-tight cursor-pointer truncate">MójPortfel</span>
-            <span class="px-1.5 py-0.5 rounded-md text-[10px] font-extrabold bg-blue-600 text-white leading-none shrink-0">5.1.2</span>
+            <span class="px-1.5 py-0.5 rounded-md text-[10px] font-extrabold bg-blue-600 text-white leading-none shrink-0">5.1.3</span>
             <button onclick="fetchNbpOnly(true)" id="header-usd-pill" aria-label="Odśwież kurs USD/PLN z NBP" class="px-1.5 sm:px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-blue-600 dark:text-blue-400 border border-slate-200 dark:border-slate-700 tabular-nums whitespace-nowrap shrink-0 hover:border-blue-500 transition" title="Odśwież kurs USD/PLN z NBP">
               USD 4,13 zł
             </button>
@@ -114,9 +114,9 @@
       <div id="pulpit-onboarding" class="always-dark rounded-3xl p-5 sm:p-6 bg-gradient-to-br from-blue-950 via-[#111827] to-slate-900 text-white border border-blue-500/30 shadow-xl space-y-4">
         <div>
           <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blue-500/20 text-blue-300 text-[11px] font-bold mb-2">
-            <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Wersja 5.1.2 • 100% prywatna
+            <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Wersja 5.1.3 • 100% prywatna
           </span>
-          <h2 class="text-xl font-extrabold tracking-tight">Witaj w MójPortfel 5.1.2</h2>
+          <h2 class="text-xl font-extrabold tracking-tight">Witaj w MójPortfel 5.1.3</h2>
           <p class="text-xs text-slate-300 mt-1">Twoje dane zapisują się wyłącznie lokalnie. Aplikacja obsługuje import XTB (.xlsx) i ING Makler (.csv), auto-obligacje skarbowe, analizę TUW/Sharpe, PIT-38/TLH, wykresy z transakcjami, skaner fundamentalny, ESPI, alerty cenowe i majątek netto.</p>
         </div>
         <div class="flex flex-wrap gap-2">
@@ -318,7 +318,7 @@
       </div>
 
       <!-- Time Range Pills + Actions -->
-      <div class="flex flex-wrap items-center justify-between gap-2">
+      <div id="hist-toolbar" class="flex flex-wrap items-center justify-between gap-2">
         <div class="inline-flex p-1 rounded-xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B]" id="hist-range-bar">
           <button onclick="setHistRange('3M')" data-hr="3M" class="px-2.5 py-1 rounded-lg text-xs font-bold transition">3M</button>
           <button onclick="setHistRange('6M')" data-hr="6M" class="px-2.5 py-1 rounded-lg text-xs font-bold transition">6M</button>
@@ -452,7 +452,7 @@
               <button type="button" onclick="setDivCalMode('forecast')" data-dcm="forecast" class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition">Prognoza / Plan</button>
             </div>
             <div id="div-cal-forecast-actions" class="hidden flex items-center gap-1.5">
-              <button type="button" onclick="fetchAllCorporateEvents(true)" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-indigo-600/15 hover:bg-indigo-600/25 text-indigo-500 border border-indigo-500/30 text-[11px] font-bold transition" title="Pobierz rynkowe stopy dywidend i daty Ex-Div z serwera"><i data-lucide="refresh-cw" class="w-3 h-3"></i> Pobierz szacunki</button>
+              <button type="button" onclick="fetchAllCorporateEvents(true)" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-indigo-600/15 hover:bg-indigo-600/25 text-indigo-500 border border-indigo-500/30 text-[11px] font-bold transition" title="Pobierz rynkowe stopy dywidend i daty Ex-Div / Earnings"><i data-lucide="refresh-cw" class="w-3 h-3"></i> Odśwież dane</button>
               <button type="button" onclick="openDivPlanModal()" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold transition"><i data-lucide="plus" class="w-3 h-3"></i> Zaplanuj</button>
             </div>
           </div>
@@ -535,7 +535,7 @@
         </div>
 
         <!-- Blok 1: Gotówka i Poduszka bezpieczeństwa -->
-        <details open class="rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] shadow-sm overflow-hidden">
+        <details id="acc-bonds-cash" open class="rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] shadow-sm overflow-hidden">
           <summary class="p-4 cursor-pointer flex items-center justify-between gap-2 list-none select-none hover:bg-slate-50 dark:hover:bg-slate-800/40 transition">
             <span class="font-bold text-sm flex items-center gap-2"><i data-lucide="wallet" class="w-4 h-4 text-amber-500"></i> Gotówka i poduszka bezpieczeństwa</span>
             <span class="inline-flex items-center gap-1.5"><span id="sec-hdr-cash" class="text-xs font-extrabold text-amber-500 tabular-nums">0 zł</span><i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 transition-transform duration-200 acc-chevron"></i></span>
@@ -574,7 +574,7 @@
         </details>
 
         <!-- Blok 2: Obligacje Skarbowe -->
-        <details open class="rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] shadow-sm overflow-hidden">
+        <details id="acc-bonds-list" open class="rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] shadow-sm overflow-hidden">
           <summary class="p-4 cursor-pointer flex items-center justify-between gap-2 list-none select-none hover:bg-slate-50 dark:hover:bg-slate-800/40 transition">
             <span class="font-bold text-sm flex items-center gap-2"><i data-lucide="shield-check" class="w-4 h-4 text-emerald-500"></i> Obligacje Skarbowe (OTS–ROD)</span>
             <span class="inline-flex items-center gap-1.5"><span id="sec-hdr-bonds" class="text-xs font-extrabold text-emerald-500 tabular-nums">0 zł</span><i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 transition-transform duration-200 acc-chevron"></i></span>
@@ -593,7 +593,7 @@
         </details>
 
         <!-- Blok 3: Lokaty, majątek pozagiełdowy i zobowiązania (Net Worth) -->
-        <details open class="rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] shadow-sm overflow-hidden">
+        <details id="acc-bonds-nw" open class="rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] shadow-sm overflow-hidden">
           <summary class="p-4 cursor-pointer flex items-center justify-between gap-2 list-none select-none hover:bg-slate-50 dark:hover:bg-slate-800/40 transition">
             <span class="font-bold text-sm flex items-center gap-2"><i data-lucide="landmark" class="w-4 h-4 text-indigo-500"></i> Lokaty, majątek pozagiełdowy i zobowiązania</span>
             <span class="inline-flex items-center gap-1.5"><span id="sec-hdr-nw" class="text-xs font-extrabold text-indigo-500 tabular-nums">0 zł</span><i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 transition-transform duration-200 acc-chevron"></i></span>
@@ -833,7 +833,7 @@
   <div id="settings-drawer" role="dialog" aria-modal="true" onclick="if(event.target===this) closeModal('settings-drawer')" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex justify-end">
     <div class="w-full max-w-lg bg-slate-50 dark:bg-[#0B1120] h-full overflow-y-auto p-4 sm:p-5 safe-top safe-bottom space-y-5 shadow-2xl border-l border-slate-200 dark:border-[#1E293B]">
       <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-[#1E293B]">
-        <h2 class="font-extrabold text-base flex items-center gap-2"><i data-lucide="settings" class="w-4 h-4 text-blue-500"></i> Ustawienia (v5.1.2)</h2>
+        <h2 class="font-extrabold text-base flex items-center gap-2"><i data-lucide="settings" class="w-4 h-4 text-blue-500"></i> Ustawienia (v5.1.3)</h2>
         <button aria-label="Zamknij" onclick="closeModal('settings-drawer')" class="p-2 rounded-xl bg-slate-200/70 dark:bg-slate-800"><i data-lucide="x" class="w-4 h-4"></i></button>
       </div>
 
@@ -986,7 +986,7 @@
 
       <!-- Author Footer -->
       <div class="pt-1 pb-3 text-center text-[11px] text-slate-500 dark:text-slate-400 space-y-0.5">
-        <p class="font-semibold">MójPortfel v5.1.2 • Autor: <span class="text-slate-700 dark:text-slate-200 font-bold">Jakub Kasprzak</span></p>
+        <p class="font-semibold">MójPortfel v5.1.3 • Autor: <span class="text-slate-700 dark:text-slate-200 font-bold">Jakub Kasprzak</span></p>
         <p class="text-[10px] text-slate-400">© 2026 • Wszystkie dane przechowywane lokalnie w przeglądarce</p>
       </div>
     </div>
@@ -1733,37 +1733,27 @@
     let state = loadState();
     let activeTab = 'pulpit';
     let _openModalStack = [];
-    let _viewBackStack = [];
+    let _bondsAccInit = false;
 
-    function getCurrentSubTab(tab = activeTab) {
-      if (tab === 'historia') return histSub;
-      if (tab === 'aktywa') return aktSub;
-      if (tab === 'plan') return planSub;
-      return '';
-    }
-    function pushAppHistory(kind) {
+    function ensureBackGuard() {
       try {
         if (window.history && typeof window.history.pushState === 'function') {
-          window.history.pushState({ mp: true, root: false, kind }, '');
+          if (!window.history.state || !window.history.state.guard) {
+            window.history.pushState({ mp: true, guard: true }, '');
+          }
         }
       } catch (e) {}
     }
-    function recordViewForBack(tab, sub) {
-      const last = _viewBackStack[_viewBackStack.length - 1];
-      if (!last || last.tab !== tab || last.sub !== sub) {
-        _viewBackStack.push({ tab, sub });
-        if (_viewBackStack.length > 30) _viewBackStack.shift();
-      }
-    }
-    function handleSystemBack(e) {
+
+    function handleSystemBack() {
       // 1. Close topmost open modal/drawer first
       _openModalStack = _openModalStack.filter(id => {
         const el = document.getElementById(id);
         return el && !el.classList.contains('hidden');
       });
       if (_openModalStack.length > 0) {
-        const topId = _openModalStack[_openModalStack.length - 1];
-        closeModal(topId);
+        closeModal(_openModalStack[_openModalStack.length - 1]);
+        ensureBackGuard();
         return;
       }
       const fallbackModal = [...ALL_MODAL_IDS].reverse().find(id => {
@@ -1772,42 +1762,26 @@
       });
       if (fallbackModal) {
         closeModal(fallbackModal);
+        ensureBackGuard();
         return;
       }
 
       // 2. Close open Newsy AI advanced filters drawer if open
       if (activeTab === 'newsy' && newsFiltersOpen) {
         toggleNewsFiltersDrawer();
+        ensureBackGuard();
         return;
       }
 
-      // 3. Navigate back through previously opened tabs / sub-tabs
-      const curSub = getCurrentSubTab(activeTab);
-      while (_viewBackStack.length > 0) {
-        const prev = _viewBackStack.pop();
-        if (prev.tab !== activeTab || prev.sub !== curSub) {
-          if (prev.tab === 'historia' && prev.sub) histSub = prev.sub;
-          if (prev.tab === 'aktywa' && prev.sub) aktSub = prev.sub;
-          if (prev.tab === 'plan' && prev.sub) planSub = prev.sub;
-          switchTab(prev.tab, true);
-          return;
-        }
-      }
-
-      // 4. If still not on Pulpit, return to Pulpit instead of exiting
+      // 3. Any tab other than Pulpit -> 1 Back returns straight to Pulpit
       if (activeTab !== 'pulpit') {
         switchTab('pulpit', true);
+        ensureBackGuard();
         return;
       }
 
-      // 5. Already on Pulpit with no modals open: skip stale UI-closed entries down to root
-      if (e && e.state && e.state.mp && !e.state.root) {
-        try { window.history.back(); } catch (err) {}
-        return;
-      }
-      if (e && e.state && e.state.root) {
-        showToast('Naciśnij Wstecz jeszcze raz, aby zamknąć aplikację.');
-      }
+      // 4. Already on Pulpit (pointer is now at root) -> second Back exits app
+      showToast('Naciśnij Wstecz jeszcze raz, aby zamknąć aplikację.');
     }
     let pieMode = 'stocks';
     let allocViz = 'pie';
@@ -4690,10 +4664,7 @@
 
     // ==================== NAVIGATION & RENDERERS ====================
     function switchTab(t, fromPop = false) {
-      if (!fromPop && t !== activeTab) {
-        recordViewForBack(activeTab, getCurrentSubTab(activeTab));
-        pushAppHistory('tab');
-      }
+      if (!fromPop && t !== 'pulpit') ensureBackGuard();
       activeTab = t;
       document.querySelectorAll('.tab-view').forEach(el => el.classList.add('hidden'));
       document.getElementById('view-' + t).classList.remove('hidden');
@@ -5114,7 +5085,7 @@
     }
 
     // --- TAB 2: HISTORIA ---
-    function setHistSub(s, fromPop = false) { if (!fromPop && s !== histSub) { recordViewForBack('historia', histSub); pushAppHistory('sub'); } histSub = s; renderHistoria(); }
+    function setHistSub(s) { histSub = s; renderHistoria(); }
     function setHistRange(r) { histRange = r; renderHistoria(); }
     function setBenchMeasure(m) { benchMeasure = m; renderHistoria(); }
     function toggleBench(k) { benchToggles[k] = !benchToggles[k]; renderHistoria(); }
@@ -5136,16 +5107,21 @@
       document.querySelectorAll('#hist-range-bar button').forEach(b => b.className = `px-2.5 py-1 rounded-lg text-xs font-bold transition ${b.dataset.hr === histRange ? 'bg-blue-600 text-white' : 'text-slate-500'}`);
       ['benchmarks', 'value', 'drawdown', 'dividends'].forEach(k => document.getElementById('hsec-' + k).classList.toggle('hidden', histSub !== k));
 
+      const isDiv = histSub === 'dividends';
       const sorted = [...state.history].sort((a, b) => a.date.localeCompare(b.date));
       const hasHist = sorted.length > 0;
-      document.getElementById('hist-empty-box').classList.toggle('hidden', hasHist || histSub === 'dividends');
+      const hTb = document.getElementById('hist-toolbar');
+      const hRec = document.getElementById('hist-records-grid');
+      if (hTb) hTb.classList.toggle('hidden', isDiv);
+      if (hRec) hRec.classList.toggle('hidden', isDiv || !hasHist);
+      document.getElementById('hist-empty-box').classList.toggle('hidden', hasHist || isDiv);
 
       let data = sorted;
       if (histRange === '3M') data = sorted.slice(-4);
       else if (histRange === '6M') data = sorted.slice(-7);
       else if (histRange === '1R') data = sorted.slice(-13);
 
-      if (hasHist) {
+      if (hasHist && !isDiv) {
         const maxP = data.reduce((b, r) => r.profit > b.profit ? r : b, data[0]);
         const maxTwr = data.reduce((b, r) => r.twrPct > b.twrPct ? r : b, data[0]);
         const maxRoi = data.reduce((b, r) => r.roiPct > b.roiPct ? r : b, data[0]);
@@ -5175,7 +5151,7 @@
 
       const diagEl = document.getElementById('hist-diag-line');
       if (diagEl) {
-        if (state.lastHistDiag) { diagEl.textContent = state.lastHistDiag; diagEl.classList.remove('hidden'); }
+        if (state.lastHistDiag && !isDiv) { diagEl.textContent = state.lastHistDiag; diagEl.classList.remove('hidden'); }
         else diagEl.classList.add('hidden');
       }
 
@@ -5607,7 +5583,7 @@
       } else {
         calList.innerHTML = mode === 'history'
           ? `<div class="p-4 text-center rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-[#1E293B] text-[11px] text-slate-400">Brak wypłat z ostatnich 12 mies. dla obecnych spółek. Przełącz na <strong>Prognoza / Plan</strong>, aby zobaczyć szacunki rynkowe lub dodać własne plany.</div>`
-          : `<div class="p-4 text-center rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-[#1E293B] text-[11px] text-slate-400">Brak pobranych szacunków dywidend. Kliknij <strong>🔄 Pobierz szacunki</strong> lub dodaj spółkę ręcznie przez <strong>+ Zaplanuj</strong>.</div>`;
+          : `<div class="p-4 text-center rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-[#1E293B] text-[11px] text-slate-400">Brak pobranych szacunków dywidend. Kliknij <strong>Odśwież dane</strong> lub dodaj spółkę ręcznie przez <strong>+ Zaplanuj</strong>.</div>`;
       }
     }
 
@@ -5815,7 +5791,7 @@
       });
       events.sort((a, b) => a.date.localeCompare(b.date));
       if (!events.length) {
-        box.innerHTML = `<p class="text-slate-400 text-[11px]">Brak pobranych nadchodzących dat. Kliknij <strong>🔄 Pobierz daty</strong> powyżej.</p>`;
+        box.innerHTML = `<p class="text-slate-400 text-[11px]">Brak pobranych nadchodzących dat. Kliknij <strong>Pobierz daty</strong> powyżej.</p>`;
         return;
       }
       box.innerHTML = events.slice(0, 16).map(ev => {
@@ -5884,7 +5860,7 @@
     }
 
     // --- TAB 3: AKTYWA ---
-    function setAktSub(s, fromPop = false) { if (!fromPop && s !== aktSub) { recordViewForBack('aktywa', aktSub); pushAppHistory('sub'); } aktSub = s; renderAktywa(); }
+    function setAktSub(s) { aktSub = s; renderAktywa(); }
     function setAssetView(v) { assetView = v; renderStocks(); }
     function setAssetFilter(f) { assetFilter = f; renderStocks(); }
     function renderAktywa() {
@@ -6090,21 +6066,48 @@
                 ${dayBadge ? `<p class="leading-tight mt-0.5">${dayBadge}</p>` : ''}
               </div>
             </div>
-            <div class="mt-2 pt-2 border-t border-slate-100 dark:border-[#1E293B] flex items-center justify-between gap-1 text-[11px] text-slate-500 tabular-nums">
-              <span>Ilość: ${fmtNum(it.vol, it.vol % 1 === 0 ? 0 : 4)}</span>
-              <span>Śr: ${fmtNum(it.avg, 2)} ${sym}</span>
-              <span>Kurs: <strong class="text-slate-700 dark:text-slate-200">${fmtNum(it.currentPrice, 2)} ${sym}</strong></span>
-              <span class="flex items-center gap-1.5">
-                <span>${fmtPct(pct, false, 1)}</span>
-                <button type="button" onclick="event.stopPropagation(); openAssetModal('${safeCid}', '${multiArg}')" class="inline-flex items-center justify-center p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-blue-500/20 text-slate-500 hover:text-blue-500 transition" title="Edytuj pozycję, alerty i tezę" aria-label="Edytuj pozycję"><i data-lucide="pencil" class="w-3 h-3"></i></button>
-              </span>
+            <div class="mt-2.5 pt-2 border-t border-slate-100 dark:border-[#1E293B] flex items-center justify-between gap-2 text-[11px] tabular-nums">
+              <div class="grid grid-cols-3 gap-2 flex-1 min-w-0">
+                <div class="min-w-0">
+                  <span class="block text-[10px] text-slate-400 leading-tight">Ilość</span>
+                  <span class="font-semibold text-slate-700 dark:text-slate-200 truncate block">${fmtNum(it.vol, it.vol % 1 === 0 ? 0 : 4)}</span>
+                </div>
+                <div class="min-w-0">
+                  <span class="block text-[10px] text-slate-400 leading-tight">Śr. zakup</span>
+                  <span class="font-semibold text-slate-700 dark:text-slate-200 truncate block">${fmtNum(it.avg, 2)} ${sym}</span>
+                </div>
+                <div class="min-w-0">
+                  <span class="block text-[10px] text-slate-400 leading-tight">Kurs</span>
+                  <span class="font-bold text-slate-800 dark:text-slate-100 truncate block">${fmtNum(it.currentPrice, 2)} ${sym}</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-2 shrink-0 pl-2 border-l border-slate-100 dark:border-[#1E293B]">
+                <div class="text-right">
+                  <span class="block text-[10px] text-slate-400 leading-tight">Udział</span>
+                  <span class="font-bold text-slate-600 dark:text-slate-300">${fmtPct(pct, false, 1)}</span>
+                </div>
+                <button type="button" onclick="event.stopPropagation(); openAssetModal('${safeCid}', '${multiArg}')" class="inline-flex items-center justify-center p-2 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-blue-500/20 text-slate-500 hover:text-blue-500 transition" title="Edytuj pozycję, alerty i tezę" aria-label="Edytuj pozycję"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
+              </div>
             </div>
           </div>`;
-      }).join('') : `<div class="md:col-span-2 p-8 text-center rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] text-xs text-slate-400">Brak pozycji. Wgraj raporty XTB / ING w Ustawieniach ⚙️ lub dodaj ręcznie.</div>`;
+      }).join('') : `<div class="md:col-span-2 p-8 text-center rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] text-xs text-slate-400">Brak pozycji. Wgraj raporty XTB / ING w Ustawieniach lub dodaj ręcznie.</div>`;
+      safeIcons();
     }
 
     function renderBondsSec() {
       const s = computeSummary();
+      if (!_bondsAccInit) {
+        const bCash = document.getElementById('acc-bonds-cash');
+        const bList = document.getElementById('acc-bonds-list');
+        const bNw = document.getElementById('acc-bonds-nw');
+        const hasCash = (s.bankTotal + s.xtbCashTotal) > 0.005;
+        const hasBonds = state.bonds.length > 0;
+        const hasNw = (state.extraAssets && state.extraAssets.length > 0) || (state.liabilities && state.liabilities.length > 0);
+        if (bCash) bCash.open = hasCash || (!hasBonds && !hasNw);
+        if (bList) bList.open = hasBonds;
+        if (bNw) bNw.open = hasNw;
+        _bondsAccInit = true;
+      }
       const hdrCash = document.getElementById('sec-hdr-cash');
       const hdrBonds = document.getElementById('sec-hdr-bonds');
       if (hdrCash) hdrCash.textContent = fmtShort(s.bankTotal + s.xtbCashTotal);
@@ -6185,6 +6188,7 @@
         }
       }
       renderNetWorthSec(s);
+      safeIcons();
     }
 
     function renderNetWorthSec(summary = null) {
@@ -6297,6 +6301,7 @@
       } else {
         state[key].push(obj);
       }
+      const bNwEl = document.getElementById('acc-bonds-nw'); if (bNwEl) bNwEl.open = true;
       saveState(); closeModal('nw-modal'); renderCurrentTab(); showToast('Zapisano w majątku netto');
     }
 
@@ -6327,7 +6332,7 @@
     }
 
     // --- TAB 4: PLANY (3 podzakładki: PIT-38 | Koszty TER | Stress Test) ---
-    function setPlanSub(sub, fromPop = false) { if (!fromPop && sub !== planSub) { recordViewForBack('plan', planSub); pushAppHistory('sub'); } planSub = sub; renderPlan(); }
+    function setPlanSub(sub) { planSub = sub; renderPlan(); }
     function renderPlan() {
       document.querySelectorAll('#plan-subnav button').forEach(b => {
         b.className = `py-2 rounded-xl text-xs font-bold transition ${b.dataset.psub === planSub ? 'bg-white dark:bg-blue-600 text-blue-600 dark:text-white shadow-sm' : 'text-slate-500'}`;
@@ -6618,7 +6623,7 @@
         <h2>Otwarte pozycje (${merged.length})</h2>
         <table><thead><tr><th>Walor</th><th>Konta</th><th class="num">Ilość</th><th class="num">Wartość</th><th class="num">Wynik</th><th class="num">Udział</th></tr></thead><tbody>${posRows || '<tr><td colspan="6">Brak pozycji</td></tr>'}</tbody></table>
         ${state.bonds.length ? `<h2>Obligacje skarbowe (${state.bonds.length})</h2><table><thead><tr><th>Seria</th><th>Konto</th><th class="num">Sztuk</th><th class="num">Wartość</th><th class="num">Odsetki netto</th><th class="num">Wykup</th></tr></thead><tbody>${bondRows}</tbody></table>` : ''}
-        <p style="margin-top:24px;padding-top:10px;border-top:1px solid #e2e8f0;font-size:10px;color:#64748b">Wygenerowano w MójPortfel v5.1.2 • Autor: Jakub Kasprzak • © 2026</p>
+        <p style="margin-top:24px;padding-top:10px;border-top:1px solid #e2e8f0;font-size:10px;color:#64748b">Wygenerowano w MójPortfel v5.1.3 • Autor: Jakub Kasprzak • © 2026</p>
       </body></html>`;
       win.document.open(); win.document.write(html); win.document.close();
       setTimeout(() => { try { win.focus(); win.print(); } catch (e) {} }, 350);
@@ -6895,7 +6900,7 @@
               </tr>
             </tbody>
           </table>
-          <p class="muted">Wygenerowano z MójPortfel 5.1.2 (Autor: Jakub Kasprzak) dnia ${new Date().toLocaleString('pl-PL')}. Pamiętaj, aby w Części A V (Inne) dopisać również przychód ze stosunku służbowego (PIT-11).</p>
+          <p class="muted">Wygenerowano z MójPortfel 5.1.3 (Autor: Jakub Kasprzak) dnia ${new Date().toLocaleString('pl-PL')}. Pamiętaj, aby w Części A V (Inne) dopisać również przychód ze stosunku służbowego (PIT-11).</p>
         </body></html>`;
 
         // Download as standalone HTML file (works on mobile & desktop without popup blockers)
@@ -6922,6 +6927,7 @@
       newsFiltersOpen = !newsFiltersOpen;
       const box = document.getElementById('news-adv-filters');
       if (box) box.classList.toggle('hidden', !newsFiltersOpen);
+      if (newsFiltersOpen) ensureBackGuard();
       updateNewsFiltersToggleBtn();
     }
     function updateNewsFiltersToggleBtn() {
@@ -7045,7 +7051,7 @@
         const dot = card.querySelector('.news-unread-dot');
         if (dot) dot.remove();
         const rBtn = card.querySelector('.news-read-btn');
-        if (rBtn) { rBtn.textContent = '↺'; rBtn.title = 'Oznacz jako nieprzeczytany'; }
+        if (rBtn) { rBtn.innerHTML = '<i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>'; rBtn.title = 'Oznacz jako nieprzeczytany'; safeIcons(); }
       }
     }
 
@@ -7236,22 +7242,23 @@
         const ctx = posMap[tkU];
         const relTime = formatRelativeNewsTime(n);
 
-        // Portfolio context badge (weight + 1D change) or Watchlist / Macro badge
+        // Portfolio context badge (compact weight + 1D) or Watchlist badge
         let ctxBadge = '';
         if (ctx && ctx.weight > 0.05) {
           const dClr = ctx.dayPct > 0.05 ? 'text-emerald-500' : (ctx.dayPct < -0.05 ? 'text-rose-500' : 'text-slate-400');
-          ctxBadge = `<span class="px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-slate-100 dark:bg-slate-800/90 text-slate-600 dark:text-slate-300 tabular-nums">${fmtPct(ctx.weight, false, 1)} portfela${ctx.dayActive ? ` • <span class="${dClr}">1D: ${fmtPct(ctx.dayPct, true, 1)}</span>` : ''}</span>`;
+          ctxBadge = `<span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 tabular-nums whitespace-nowrap">${fmtPct(ctx.weight, false, 1)}${ctx.dayActive ? ` · <span class="${dClr}">${fmtPct(ctx.dayPct, true, 1)}</span>` : ''}</span>`;
         } else if (scope === 'WATCHLIST') {
-          ctxBadge = `<span class="px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-cyan-500/15 text-cyan-500">👀 Obserwowane</span>`;
-        } else if (scope === 'MACRO') {
-          ctxBadge = `<span class="px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-amber-500/15 text-amber-500">🌍 Makro</span>`;
+          ctxBadge = `<span class="px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-cyan-500/15 text-cyan-500">Obserwowane</span>`;
         }
 
         const displayTitle = n.titlePl ? n.titlePl : n.title;
         const origSub = (n.titlePl && n.titlePl !== n.title) ? `<p class="text-[10px] text-slate-400 italic truncate" title="${escapeHtml(n.title)}">EN: ${escapeHtml(n.title)}</p>` : '';
         const tickerEl = scope === 'MACRO'
-          ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-amber-500/15 text-amber-500">MAKRO</span>`
-          : `<button type="button" onclick="openStockDetailModal('${escapeHtml(tkU)}')" class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-blue-500/15 hover:bg-blue-500/25 text-blue-500 transition cursor-pointer" title="Otwórz wykres i fundamenty ${escapeHtml(tkU)}">${escapeHtml(tkU)} 📊</button>`;
+          ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-amber-500/15 text-amber-500 shrink-0">MAKRO</span>`
+          : `<button type="button" onclick="openStockDetailModal('${escapeHtml(tkU)}')" class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-blue-500/15 hover:bg-blue-500/25 text-blue-500 transition cursor-pointer shrink-0" title="Otwórz wykres i fundamenty ${escapeHtml(tkU)}">${escapeHtml(tkU)}</button>`;
+        const cleanName = (n.name && n.name.toUpperCase() !== tkU && n.name.toUpperCase() !== tkU.split('.')[0] && scope !== 'MACRO')
+          ? `<span class="text-xs font-semibold text-slate-600 dark:text-slate-300 truncate">${escapeHtml(n.name)}</span>`
+          : '';
 
         const isExpanded = !!newsExpandedGroups[n.id];
         const relatedHtml = related.length > 0 ? `
@@ -7271,16 +7278,14 @@
 
         return `
           <article data-nid="${safeId}" class="rounded-2xl p-4 bg-white dark:bg-[#111827] border ${n.saved ? 'border-amber-500/45' : (!n.read ? 'border-blue-500/35' : 'border-slate-200 dark:border-[#1E293B]')} shadow-sm space-y-2 transition ${n.read ? 'opacity-75' : ''}">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex items-center gap-1.5 flex-wrap">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5 min-w-0">
                 ${!n.read ? `<span class="news-unread-dot w-2 h-2 rounded-full bg-blue-500 shrink-0" title="Nieprzeczytany"></span>` : ''}
                 ${tickerEl}
-                <span class="text-xs font-bold text-slate-700 dark:text-slate-200">${escapeHtml(n.name || tkU)}</span>
+                ${cleanName}
                 ${ctxBadge}
               </div>
-              <div class="flex items-center gap-1.5">
-                <span class="px-2 py-0.5 rounded-lg text-[11px] font-extrabold border tabular-nums ${scColor}">${n.aiScored ? '✨ ' : ''}AI: ${sc}/10 • ${sentLbl}</span>
-              </div>
+              <span class="px-2 py-0.5 rounded-lg text-[11px] font-extrabold border tabular-nums shrink-0 ${scColor}" title="${sentLbl}">${n.aiScored ? 'AI ' : ''}${sc}/10 • ${sentLbl}</span>
             </div>
             <div class="space-y-0.5">
               ${safeLink
@@ -7294,19 +7299,20 @@
               <div class="p-3 rounded-xl bg-violet-500/10 border border-violet-500/25 text-xs text-slate-700 dark:text-slate-200 whitespace-pre-line leading-relaxed">${escapeHtml(n.deepDive)}</div>
             ` : ''}
             ${relatedHtml}
-            <div class="flex items-center justify-between gap-2 pt-1">
-              <div class="flex items-center gap-1">
-                <button type="button" onclick="toggleSaveNews('${safeId}')" class="px-2 py-1 rounded-lg text-xs border transition ${n.saved ? 'bg-amber-500/15 border-amber-500/40 text-amber-500 font-bold' : 'bg-slate-50 dark:bg-[#0B1120] border-slate-200 dark:border-slate-700 text-slate-400 hover:text-amber-500'}" title="${n.saved ? 'Usuń z zapisanych' : 'Zapisz / przypnij'}">${n.saved ? '⭐ Zapisany' : '☆'}</button>
-                <button type="button" onclick="toggleReadNews('${safeId}')" class="news-read-btn px-2 py-1 rounded-lg text-xs border bg-slate-50 dark:bg-[#0B1120] border-slate-200 dark:border-slate-700 text-slate-400 hover:text-blue-500 transition" title="${n.read ? 'Oznacz jako nieprzeczytany' : 'Oznacz jako przeczytany'}">${n.read ? '↺' : '✓'}</button>
-                <button type="button" onclick="deleteNewsItem('${safeId}')" class="px-2 py-1 rounded-lg text-xs border bg-slate-50 dark:bg-[#0B1120] border-slate-200 dark:border-slate-700 text-slate-400 hover:text-rose-500 transition" title="Usuń artykuł">✕</button>
+            <div class="flex items-center justify-between gap-2 pt-1.5">
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="toggleSaveNews('${safeId}')" class="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-[11px] border transition ${n.saved ? 'bg-amber-500/15 border-amber-500/40 text-amber-500 font-bold' : 'bg-slate-50 dark:bg-[#0B1120] border-slate-200 dark:border-slate-700 text-slate-500 hover:text-amber-500'}" title="${n.saved ? 'Usuń z zapisanych' : 'Zapisz / przypnij'}" aria-label="${n.saved ? 'Usuń z zapisanych' : 'Zapisz'}"><i data-lucide="star" class="w-3.5 h-3.5 ${n.saved ? 'fill-current' : ''}"></i>${n.saved ? '<span>Zapisany</span>' : ''}</button>
+                <button type="button" onclick="toggleReadNews('${safeId}')" class="news-read-btn inline-flex items-center justify-center p-1.5 rounded-lg border bg-slate-50 dark:bg-[#0B1120] border-slate-200 dark:border-slate-700 text-slate-500 hover:text-blue-500 transition" title="${n.read ? 'Oznacz jako nieprzeczytany' : 'Oznacz jako przeczytany'}" aria-label="${n.read ? 'Oznacz jako nieprzeczytany' : 'Oznacz jako przeczytany'}"><i data-lucide="${n.read ? 'rotate-ccw' : 'check'}" class="w-3.5 h-3.5"></i></button>
+                <button type="button" onclick="deleteNewsItem('${safeId}')" class="inline-flex items-center justify-center p-1.5 rounded-lg border bg-slate-50 dark:bg-[#0B1120] border-slate-200 dark:border-slate-700 text-slate-500 hover:text-rose-500 transition" title="Usuń artykuł" aria-label="Usuń artykuł"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
               </div>
               ${!n.deepDive ? `
                 <button onclick="deepDiveNewsAI('${safeId}')" id="btn-dd-${safeId}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-violet-500/10 hover:bg-violet-500/20 text-violet-500 text-xs font-bold transition">
-                  ✨ Pogłęb analizę AI
-                </button>` : `<span class="text-[10px] font-semibold text-violet-400">✨ Przeanalizowano</span>`}
+                  <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Pogłęb analizę AI
+                </button>` : `<span class="inline-flex items-center gap-1 text-[11px] font-semibold text-violet-400"><i data-lucide="sparkles" class="w-3 h-3"></i> Przeanalizowano</span>`}
             </div>
           </article>`;
-      }).join('') : `<div class="p-8 text-center rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] text-xs text-slate-400">Brak newsów spełniających wybrane filtry. Zmień filtr lub kliknij <strong>Pobierz newsy</strong>.</div>`;
+      }).join('') : `<div class="p-8 text-center rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] text-xs text-slate-400">Brak newsów spełniających wybrane filtry. Zmień filtr lub kliknij <strong>Pobierz</strong>.</div>`;
+      safeIcons();
     }
 
     async function callGeminiAPI(prompt, schema = null) {
@@ -7519,7 +7525,7 @@
       el.classList.remove('hidden');
       _openModalStack = _openModalStack.filter(x => x !== id);
       _openModalStack.push(id);
-      if (wasHidden) pushAppHistory('modal');
+      if (wasHidden) ensureBackGuard();
       syncBodyScrollLock();
     }
     function closeModal(id) {
@@ -8223,6 +8229,7 @@
       };
       if (id) { const idx = state.bonds.findIndex(x => x.id === id); if (idx > -1) state.bonds[idx] = obj; }
       else state.bonds.push(obj);
+      const bListEl = document.getElementById('acc-bonds-list'); if (bListEl) bListEl.open = true;
       saveState(); closeModal('bond-modal'); renderCurrentTab(); showToast('Zapisano obligacje');
     }
     function deleteBond() { state.bonds = state.bonds.filter(x => x.id !== document.getElementById('bm-id').value); saveState(); closeModal('bond-modal'); renderCurrentTab(); showToast('Usunięto serię'); }
@@ -8231,7 +8238,7 @@
       const { workerUrl: _wUrl, ...safeExport } = state;
       const blob = new Blob([JSON.stringify(safeExport, null, 2)], { type: 'application/json' });
       const u = URL.createObjectURL(blob), a = document.createElement('a');
-      a.href = u; a.download = `mojportfel_v512_${new Date().toISOString().slice(0, 10)}.json`; a.click(); URL.revokeObjectURL(u);
+      a.href = u; a.download = `mojportfel_v513_${new Date().toISOString().slice(0, 10)}.json`; a.click(); URL.revokeObjectURL(u);
       showToast('Pobrano kopię zapasową .json');
     }
     function importJson(e) {
@@ -8242,7 +8249,7 @@
           const p = JSON.parse(ev.target.result);
           if (p && typeof p === 'object' && (Array.isArray(p.positions) || Array.isArray(p.bonds))) {
             state = normalizeState(p);
-            saveState(); _viewBackStack = []; closeModal('settings-drawer'); switchTab('pulpit', true); showToast('Przywrócono dane z kopii JSON!');
+            saveState(); closeModal('settings-drawer'); switchTab('pulpit', true); showToast('Przywrócono dane z kopii JSON!');
           } else {
             showToast('Plik JSON nie zawiera danych portfela.');
           }
@@ -8251,7 +8258,7 @@
       r.readAsText(f); e.target.value = '';
     }
     function openResetModal() { openModal('reset-modal'); }
-    function confirmCleanReset() { const keepWorker = state.workerUrl || DEFAULT_WORKER_URL, keepGemini = state.geminiKey || '', keepTheme = state.theme || 'dark'; state = createEmptyState(); state.workerUrl = keepWorker; state.geminiKey = keepGemini; state.theme = keepTheme; saveState(); _viewBackStack = []; closeModal('reset-modal'); closeModal('settings-drawer'); switchTab('pulpit', true); showToast('Wyczyszczono dane (klucz AI zachowany)'); }
+    function confirmCleanReset() { const keepWorker = state.workerUrl || DEFAULT_WORKER_URL, keepGemini = state.geminiKey || '', keepTheme = state.theme || 'dark'; state = createEmptyState(); state.workerUrl = keepWorker; state.geminiKey = keepGemini; state.theme = keepTheme; saveState(); closeModal('reset-modal'); closeModal('settings-drawer'); switchTab('pulpit', true); showToast('Wyczyszczono dane (klucz AI zachowany)'); }
 
     // --- Boot (Instant Preview Safe) ---
     function initApp() {
@@ -8272,6 +8279,7 @@
         if (window.history && typeof window.history.replaceState === 'function') {
           window.history.replaceState({ mp: true, root: true }, '');
         }
+        ensureBackGuard();
       } catch (e) {}
       window.addEventListener('popstate', handleSystemBack);
 
