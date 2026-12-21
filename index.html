@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="MójPortfel" />
-  <title>MójPortfel 5.0.6 — Fintech Tracker</title>
+  <title>MójPortfel 5.1.0 — Fintech Tracker</title>
 
   <!-- Dynamic PWA Manifest & iOS Touch Icon -->
   <link id="pwa-manifest" rel="manifest" href="" />
@@ -37,10 +37,9 @@
     };
   </script>
 
-  <!-- Lucide Icons, Chart.js 4.4.3, SheetJS 0.20.3 -->
+  <!-- Lucide Icons, Chart.js 4.4.3 (SheetJS lazy-loaded on XTB import) -->
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
-  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 
   <style>
     * { -webkit-tap-highlight-color: transparent; }
@@ -69,8 +68,8 @@
         <div class="flex flex-col">
           <div class="flex items-center gap-1.5">
             <span onclick="switchTab('pulpit')" class="font-extrabold text-sm sm:text-base tracking-tight cursor-pointer">MójPortfel</span>
-            <span class="px-1.5 py-0.5 rounded-md text-[10px] font-extrabold bg-blue-600 text-white leading-none">5.0.6</span>
-            <button onclick="fetchNbpOnly(true)" id="header-usd-pill" class="ml-0.5 px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-blue-600 dark:text-blue-400 border border-slate-200 dark:border-slate-700 tabular-nums hover:border-blue-500 transition" title="Odśwież kurs USD/PLN z NBP">
+            <span class="px-1.5 py-0.5 rounded-md text-[10px] font-extrabold bg-blue-600 text-white leading-none">5.1.0</span>
+            <button onclick="fetchNbpOnly(true)" id="header-usd-pill" aria-label="Odśwież kurs USD/PLN z NBP" class="ml-0.5 px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-blue-600 dark:text-blue-400 border border-slate-200 dark:border-slate-700 tabular-nums hover:border-blue-500 transition" title="Odśwież kurs USD/PLN z NBP">
               USD 4,13 zł
             </button>
           </div>
@@ -80,13 +79,13 @@
 
       <!-- Right: 3 Clean Icon Buttons (Refresh All, Privacy, Settings) -->
       <div class="flex items-center gap-1.5">
-        <button onclick="refreshAllLive(true)" class="p-2.5 rounded-xl bg-slate-100 dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] hover:border-blue-500/60 text-blue-600 dark:text-blue-400 transition active:scale-95" title="Odśwież wszystko: NBP + Kursy Live + Historia archiwalna + Newsy + Kalendarz">
+        <button onclick="refreshAllLive(true)" id="btn-live-refresh" aria-label="Odśwież wszystkie dane (limit 30 s, skrót R)" class="p-2.5 rounded-xl bg-slate-100 dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] hover:border-blue-500/60 text-blue-600 dark:text-blue-400 transition active:scale-95" title="Odśwież wszystko: NBP + Kursy Live + Historia + Newsy + Kalendarz (limit 30 s, skrót R)">
           <i data-lucide="refresh-cw" id="icon-live-refresh" class="w-4 h-4"></i>
         </button>
-        <button onclick="togglePrivacy()" id="btn-privacy-top" class="p-2.5 rounded-xl bg-slate-100 dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] hover:border-blue-500/60 text-slate-600 dark:text-slate-300 transition active:scale-95" title="Tryb prywatny (ukryj kwoty)">
+        <button onclick="togglePrivacy()" id="btn-privacy-top" aria-label="Tryb prywatny (ukryj kwoty)" class="p-2.5 rounded-xl bg-slate-100 dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] hover:border-blue-500/60 text-slate-600 dark:text-slate-300 transition active:scale-95" title="Tryb prywatny (ukryj kwoty)">
           <i data-lucide="eye" id="icon-privacy-eye" class="w-4 h-4"></i>
         </button>
-        <button onclick="openSettingsDrawer()" class="p-2.5 rounded-xl bg-slate-100 dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] hover:border-blue-500/60 text-slate-700 dark:text-slate-200 transition active:scale-95" title="Ustawienia, XTB i Worker">
+        <button onclick="openSettingsDrawer()" aria-label="Ustawienia i import raportów" class="p-2.5 rounded-xl bg-slate-100 dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] hover:border-blue-500/60 text-slate-700 dark:text-slate-200 transition active:scale-95" title="Ustawienia i import raportów">
           <i data-lucide="settings" class="w-4 h-4"></i>
         </button>
       </div>
@@ -103,9 +102,9 @@
       <div id="pulpit-onboarding" class="rounded-3xl p-5 sm:p-6 bg-gradient-to-br from-blue-950 via-[#111827] to-slate-900 text-white border border-blue-500/30 shadow-xl space-y-4">
         <div>
           <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blue-500/20 text-blue-300 text-[11px] font-bold mb-2">
-            <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Wersja 5.0.6 • 100% prywatna
+            <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Wersja 5.1.0 • 100% prywatna
           </span>
-          <h2 class="text-xl font-extrabold tracking-tight">Witaj w MójPortfel 5.0.6</h2>
+          <h2 class="text-xl font-extrabold tracking-tight">Witaj w MójPortfel 5.1.0</h2>
           <p class="text-xs text-slate-300 mt-1">Twoje dane zapisują się wyłącznie lokalnie. Aplikacja obsługuje import XTB (.xlsx) i ING Makler (.csv), auto-obligacje skarbowe, analizę TUW/Sharpe, PIT-38/TLH, wykresy z transakcjami, skaner fundamentalny, ESPI, alerty cenowe i majątek netto.</p>
         </div>
         <div class="flex flex-wrap gap-2">
@@ -315,7 +314,7 @@
           <button onclick="setHistRange('ALL')" data-hr="ALL" class="px-2.5 py-1 rounded-lg text-xs font-bold transition">Cały</button>
         </div>
         <div class="flex flex-wrap items-center gap-1.5">
-          <button onclick="recalcHistoryFromWorker(true)" id="btn-recalc-hist" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-blue-600/15 hover:bg-blue-600/25 text-blue-500 border border-blue-500/30 text-xs font-bold transition">
+          <button onclick="recalcHistoryFromWorker(true)" id="btn-recalc-hist" title="Przelicz historię portfela z cen archiwalnych (limit 30 s)" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-blue-600/15 hover:bg-blue-600/25 text-blue-500 border border-blue-500/30 text-xs font-bold transition">
             <i data-lucide="history" id="icon-hist-spin" class="w-3.5 h-3.5"></i> Przelicz z cen archiwalnych
           </button>
           <button onclick="openHistEntryModal()" class="px-2.5 py-1.5 rounded-xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] text-xs font-semibold hover:border-blue-500 transition">+ Wpis ręczny</button>
@@ -333,7 +332,7 @@
       <div id="hist-empty-box" class="hidden rounded-2xl p-6 bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] text-center space-y-2">
         <i data-lucide="line-chart" class="w-8 h-8 text-blue-500 mx-auto"></i>
         <h3 class="font-bold text-sm">Brak zapisanej historii</h3>
-        <p class="text-xs text-slate-500 max-w-md mx-auto">Wgraj raporty <strong>XTB (.xlsx)</strong> lub <strong>ING Makler (.csv)</strong> w Ustawieniach ⚙️, aby automatycznie pobrać archiwalne ceny miesięczne z Workera i wyliczyć prawdziwe ATH, TWR i Drawdown.</p>
+        <p class="text-xs text-slate-500 max-w-md mx-auto">Wgraj raporty <strong>XTB (.xlsx)</strong> lub <strong>ING Makler (.csv)</strong> w Ustawieniach ⚙️, aby automatycznie pobrać archiwalne ceny miesięczne i wyliczyć prawdziwe ATH, TWR i Drawdown.</p>
       </div>
 
       <!-- SUB 2A: BENCHMARKI -->
@@ -433,13 +432,25 @@
           <h3 class="font-bold text-xs uppercase tracking-wider text-slate-500">Top 10 płatników dywidend</h3>
           <div id="div-payers-list" class="space-y-2.5"></div>
         </div>
-        <div id="div-calendar-card" class="hidden rounded-2xl p-4 bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] shadow-sm space-y-2.5">
-          <div class="flex items-center justify-between gap-2">
+        <div id="div-calendar-card" class="rounded-2xl p-4 bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] shadow-sm space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
             <h3 class="font-bold text-xs uppercase tracking-wider text-emerald-500 flex items-center gap-1.5"><i data-lucide="calendar" class="w-3.5 h-3.5"></i> Szacowany kalendarz dywidend (12M)</h3>
             <span id="div-cal-total" class="text-[11px] font-bold text-emerald-500 tabular-nums"></span>
           </div>
-          <p class="text-[10px] text-slate-400">Prognoza miesięcy wypłat dla spółek nadal obecnych w portfelu na podstawie zeszłorocznych dywidend.</p>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="inline-flex p-0.5 rounded-xl bg-slate-100 dark:bg-[#0B1120] border border-slate-200 dark:border-[#1E293B]" id="div-cal-mode-bar">
+              <button type="button" onclick="setDivCalMode('history')" data-dcm="history" class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition">Poprzednie (historia)</button>
+              <button type="button" onclick="setDivCalMode('forecast')" data-dcm="forecast" class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition">Prognoza / Plan</button>
+            </div>
+            <div id="div-cal-forecast-actions" class="hidden flex items-center gap-1.5">
+              <button type="button" onclick="fetchAllCorporateEvents(true)" class="px-2.5 py-1 rounded-xl bg-indigo-600/15 hover:bg-indigo-600/25 text-indigo-500 border border-indigo-500/30 text-[11px] font-bold transition" title="Pobierz rynkowe stopy dywidend i daty Ex-Div z serwera">🔄 Pobierz szacunki</button>
+              <button type="button" onclick="openDivPlanModal()" class="px-2.5 py-1 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold transition">+ Zaplanuj</button>
+            </div>
+          </div>
+          <p id="div-cal-desc" class="text-[10px] text-slate-400">Prognoza miesięcy wypłat dla spółek nadal obecnych w portfelu na podstawie zeszłorocznych dywidend.</p>
+          <div id="div-cal-kpis" class="hidden grid grid-cols-3 gap-2 text-xs tabular-nums"></div>
           <div id="div-calendar-list" class="space-y-2 text-xs"></div>
+          <div id="div-plans-bar" class="hidden pt-2 border-t border-slate-100 dark:border-[#1E293B] space-y-1.5"></div>
         </div>
 
         <!-- Corporate Calendar: Earnings & Ex-Dividend Dates -->
@@ -448,7 +459,7 @@
             <h3 class="font-bold text-xs uppercase tracking-wider text-indigo-500 flex items-center gap-1.5"><i data-lucide="calendar-days" class="w-3.5 h-3.5"></i> Kalendarz spółek: Wyniki (Earnings) i Ex-Dividend</h3>
             <button onclick="fetchAllCorporateEvents(true)" id="btn-fetch-events" class="px-2.5 py-1 rounded-xl bg-indigo-600/15 hover:bg-indigo-600/25 text-indigo-500 border border-indigo-500/30 text-[11px] font-bold transition">🔄 Pobierz daty</button>
           </div>
-          <p class="text-[10px] text-slate-400">Najbliższe terminy raportów kwartalnych i dni ustalenia prawa do dywidendy (wymaga worker.js v5.0.1).</p>
+          <p class="text-[10px] text-slate-400">Najbliższe terminy raportów kwartalnych i dni ustalenia prawa do dywidendy.</p>
           <div id="corp-events-list" class="space-y-2 text-xs"></div>
         </div>
       </div>
@@ -810,11 +821,11 @@
   </nav>
 
   <!-- ================= SETTINGS DRAWER (⚙️) ================= -->
-  <div id="settings-drawer" onclick="if(event.target===this) closeModal('settings-drawer')" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex justify-end">
+  <div id="settings-drawer" role="dialog" aria-modal="true" onclick="if(event.target===this) closeModal('settings-drawer')" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex justify-end">
     <div class="w-full max-w-lg bg-slate-50 dark:bg-[#0B1120] h-full overflow-y-auto p-4 sm:p-5 safe-top safe-bottom space-y-5 shadow-2xl border-l border-slate-200 dark:border-[#1E293B]">
       <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-[#1E293B]">
-        <h2 class="font-extrabold text-base flex items-center gap-2"><i data-lucide="settings" class="w-4 h-4 text-blue-500"></i> Ustawienia (v5.0.6)</h2>
-        <button onclick="closeModal('settings-drawer')" class="p-2 rounded-xl bg-slate-200/70 dark:bg-slate-800"><i data-lucide="x" class="w-4 h-4"></i></button>
+        <h2 class="font-extrabold text-base flex items-center gap-2"><i data-lucide="settings" class="w-4 h-4 text-blue-500"></i> Ustawienia (v5.1.0)</h2>
+        <button aria-label="Zamknij" onclick="closeModal('settings-drawer')" class="p-2 rounded-xl bg-slate-200/70 dark:bg-slate-800"><i data-lucide="x" class="w-4 h-4"></i></button>
       </div>
 
       <!-- 1. Import raportów (XTB & ING Makler) -->
@@ -829,7 +840,7 @@
 
         <!-- 1A: XTB -->
         <div id="imp-panel-xtb" class="space-y-3">
-          <p class="text-[11px] text-slate-500">Wgraj pliki IKE, PLN, USD (w tym ETC/ETN/ETP/REIT). Parser odczytuje realną walutę z kolumn XTB, zachowuje historię pozostałych kont (w tym ING) i pobiera archiwalne ceny miesięczne z Workera.</p>
+          <p class="text-[11px] text-slate-500">Wgraj pliki IKE, PLN, USD (w tym ETC/ETN/ETP/REIT). Parser odczytuje realną walutę z kolumn XTB, zachowuje historię pozostałych kont (w tym ING) i automatycznie pobiera archiwalne ceny miesięczne.</p>
           <label for="xtb-file-inp" class="flex flex-col items-center justify-center p-5 rounded-xl border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-blue-500 bg-slate-50 dark:bg-[#0B1120] cursor-pointer transition text-center">
             <i data-lucide="upload-cloud" class="w-7 h-7 text-blue-500 mb-1.5"></i>
             <span class="text-xs font-bold">Wybierz pliki .xlsx z XTB</span>
@@ -872,398 +883,18 @@
         </div>
       </div>
 
-      <!-- 2. Cloudflare Worker & Gemini API -->
+      <!-- 2. Połączenie i Gemini API -->
       <div class="rounded-2xl p-4 bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] space-y-3 text-xs">
-        <h3 class="font-bold uppercase tracking-wider text-emerald-500">2. Cloudflare Worker &amp; Gemini API</h3>
-        <div>
-          <label class="text-slate-500">URL Twojego Cloudflare Workera:</label>
-          <input type="url" id="set-worker-url" class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-700 outline-none focus:border-blue-500 font-mono text-[11px]" />
-        </div>
+        <h3 class="font-bold uppercase tracking-wider text-emerald-500">2. Połączenie i Gemini API</h3>
         <div>
           <label class="text-slate-500">Klucz Gemini API (opcjonalnie, dla głębokich analiz AI):</label>
           <input type="password" id="set-gemini-key" placeholder="AIzaSy... (zapisywany tylko lokalnie)" class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-700 outline-none focus:border-violet-500 font-mono text-[11px]" />
         </div>
         <div class="grid grid-cols-2 gap-2">
-          <button onclick="saveApiSettings()" class="py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold transition">Zapisz</button>
+          <button onclick="saveApiSettings()" class="py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold transition">Zapisz klucz AI</button>
           <button onclick="testWorkerConnection()" id="btn-test-worker" class="py-2 rounded-xl bg-emerald-600/15 hover:bg-emerald-600/25 text-emerald-500 border border-emerald-500/30 font-bold transition">Testuj połączenie</button>
         </div>
         <div id="worker-test-result" class="hidden p-2.5 rounded-xl bg-slate-100 dark:bg-[#0B1120] text-[11px] font-mono"></div>
-
-        <details class="rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-[#1E293B]">
-          <summary class="p-3 font-bold cursor-pointer text-blue-500 flex justify-between list-none">
-            <span>📋 Kod worker.js (v5.0: precyzyjne newsy + godzina + Makro + Earnings/Ex-Div + fundamenty + ESPI)</span><span>▼</span>
-          </summary>
-          <div class="p-3 pt-0 space-y-2 border-t border-slate-200 dark:border-[#1E293B]">
-            <button onclick="copyWorkerCode()" class="w-full mt-2 py-1.5 rounded-lg bg-indigo-600 text-white font-bold">Kopiuj kod worker.js</button>
-            <pre id="worker-code-pre" class="p-2.5 rounded-lg bg-slate-900 text-slate-200 text-[10px] overflow-x-auto max-h-52">export default {
-  async fetch(request) {
-    const cors = {
-      "Access-Control-Allow-Origin": "*",
-      "Access-Control-Allow-Methods": "GET, OPTIONS",
-      "Content-Type": "application/json"
-    };
-    if (request.method === "OPTIONS") return new Response(null, { headers: cors });
-
-    const fetchT = async (u, opts = {}, ms = 6500) =&gt; {
-      const ctrl = new AbortController();
-      const tid = setTimeout(() =&gt; ctrl.abort(), ms);
-      try {
-        return await fetch(u, { ...opts, signal: ctrl.signal });
-      } finally {
-        clearTimeout(tid);
-      }
-    };
-
-    const decodeEntities = (s) =&gt; String(s || "")
-      .replace(/&lt;!\[CDATA\[|\]\]&gt;/g, "")
-      .replace(/&amp;amp;/g, "&amp;")
-      .replace(/&amp;quot;/g, '"')
-      .replace(/&amp;#39;|&amp;apos;|&amp;#x27;/g, "'")
-      .replace(/&amp;lt;/g, "&lt;")
-      .replace(/&amp;gt;/g, "&gt;")
-      .replace(/&amp;nbsp;/g, " ")
-      .replace(/&amp;ndash;/g, "–")
-      .replace(/&amp;mdash;/g, "—")
-      .trim();
-
-    const safePubDate = (raw) =&gt; {
-      const dt = new Date(raw);
-      const valid = !isNaN(dt.getTime());
-      const ts = valid ? dt.getTime() : Date.now();
-      const iso = valid ? dt.toISOString() : new Date().toISOString();
-      return { date: iso.slice(0, 10), pubIso: iso, pubTs: ts };
-    };
-
-    const url = new URL(request.url);
-    const toYahoo = (t) =&gt; {
-      let u = t.trim().toUpperCase().replace(/_\d+$/, "");
-      const ALIASES = { "CCC.PL": "MDV.PL", "CCC.WA": "MDV.WA", "MODIVO.PL": "MDV.PL" };
-      if (ALIASES[u]) u = ALIASES[u];
-      if (u.startsWith("^") || u.endsWith("=X")) return u;
-      if (u.endsWith(".PL")) return u.replace(/\.PL$/, ".WA");
-      if (u.endsWith(".UK")) return u.replace(/\.UK$/, ".L");
-      if (u.endsWith(".US")) return u.replace(/\.US$/, "").replace(/\./g, "-");
-      if (u.endsWith(".DK")) {
-        const m = u.match(/^([A-Z]{3,})([AB])\.DK$/);
-        return m ? `${m[1]}-${m[2]}.CO` : u.replace(/\.DK$/, ".CO");
-      }
-      if (u.endsWith(".NL")) return u.replace(/\.NL$/, ".AS");
-      if (u.endsWith(".FR")) return u.replace(/\.FR$/, ".PA");
-      if (u.endsWith(".IT")) return u.replace(/\.IT$/, ".MI");
-      if (u.endsWith(".ES")) return u.replace(/\.ES$/, ".MC");
-      if (u.endsWith(".CH")) return u.replace(/\.CH$/, ".SW");
-      if (u.endsWith(".SE")) return u.replace(/\.SE$/, ".ST");
-      if (u.endsWith(".BE")) return u.replace(/\.BE$/, ".BR");
-      if (u.endsWith(".NO")) return u.replace(/\.NO$/, ".OL");
-      if (u.endsWith(".FI")) return u.replace(/\.FI$/, ".HE");
-      if (u.endsWith(".PT")) return u.replace(/\.PT$/, ".LS");
-      return u;
-    };
-
-    const normalizeCurrency = (rawCurr) =&gt; {
-      const isPence = rawCurr === "GBp" || rawCurr === "GBX";
-      return { scale: isPence ? 0.01 : 1, currency: isPence ? "GBP" : (rawCurr || "") };
-    };
-
-    const cleanCompanyName = (rawName) =&gt; (rawName || "")
-      .trim()
-      .replace(/\b(S\.?A\.?|INC\.?|CORP\.?|PLC|LTD\.?|UCITS|ETF|ACC|USD|EUR)\b/gi, "")
-      .replace(/\s+/g, " ")
-      .trim();
-
-    // 1. LIVE QUOTES + PREV CLOSE + MARKET TIME (1D): /?tickers=XTB.PL,NVDA.US
-    const tickersParam = url.searchParams.get("tickers");
-    if (tickersParam) {
-      const list = tickersParam.split(",").map(t =&gt; t.trim()).filter(Boolean).slice(0, 35);
-      const prices = {}, prevCloses = {}, marketTimes = {}, timezones = {}, currencies = {};
-      await Promise.all(list.map(async (t) =&gt; {
-        try {
-          const r = await fetchT(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(toYahoo(t))}?interval=1d&amp;range=1d`, { headers: { "User-Agent": "Mozilla/5.0" } });
-          if (!r.ok) return;
-          const j = await r.json();
-          const meta = j?.chart?.result?.[0]?.meta;
-          const p = meta?.regularMarketPrice;
-          const prev = meta?.chartPreviousClose ?? meta?.previousClose;
-          const mTime = meta?.regularMarketTime;
-          const tz = meta?.exchangeTimezoneName;
-          if (p) {
-            const { scale, currency } = normalizeCurrency(meta?.currency);
-            prices[t] = Number((p * scale).toFixed(4));
-            if (prev &amp;&amp; prev &gt; 0) prevCloses[t] = Number((prev * scale).toFixed(4));
-            if (mTime &amp;&amp; mTime &gt; 0) marketTimes[t] = Number(mTime);
-            if (tz) timezones[t] = tz;
-            if (currency) currencies[t] = currency;
-          }
-        } catch (e) {}
-      }));
-      return new Response(JSON.stringify({ version: "5.0.6", prices, prevCloses, marketTimes, timezones, currencies }), { headers: cors });
-    }
-
-    // 2. HISTORICAL PRICES (1mo / 1d): /?history=XTB.PL,IQE.UK,USDPLN=X&amp;interval=1mo&amp;range=2y
-    const histParam = url.searchParams.get("history");
-    if (histParam) {
-      const list = histParam.split(",").map(t =&gt; t.trim()).filter(Boolean).slice(0, 30);
-      const interval = url.searchParams.get("interval") === "1d" ? "1d" : "1mo";
-      const reqRange = url.searchParams.get("range") || "2y";
-      const range = ["1y", "2y", "5y", "max"].includes(reqRange) ? reqRange : "2y";
-      const history = {}, failed = [];
-      await Promise.all(list.map(async (t) =&gt; {
-        try {
-          const r = await fetchT(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(toYahoo(t))}?interval=${interval}&amp;range=${range}`, { headers: { "User-Agent": "Mozilla/5.0" } });
-          if (!r.ok) { failed.push(t); return; }
-          const j = await r.json();
-          const res = j?.chart?.result?.[0];
-          const ts = res?.timestamp || [];
-          const closes = res?.indicators?.quote?.[0]?.close || [];
-          const { scale, currency } = normalizeCurrency(res?.meta?.currency);
-          const monthlyMap = {};
-          ts.forEach((sec, i) =&gt; {
-            if (closes[i] != null &amp;&amp; !isNaN(closes[i]) &amp;&amp; closes[i] &gt; 0) {
-              const key = interval === "1d"
-                ? new Date(sec * 1000).toISOString().slice(0, 10)
-                : new Date(sec * 1000).toISOString().slice(0, 7);
-              monthlyMap[key] = Number((closes[i] * scale).toFixed(4));
-            }
-          });
-          if (Object.keys(monthlyMap).length) history[t] = { c: currency, d: monthlyMap };
-          else failed.push(t);
-        } catch (e) { failed.push(t); }
-      }));
-      return new Response(JSON.stringify({ version: "5.0.6", interval, range, history, failed }), { headers: cors });
-    }
-
-    // 3. LIVE NEWS RSS (v5.0.1: CompanyName+Ticker precision + exact timestamp + Macro feed)
-    const newsParam = url.searchParams.get("news");
-    const macroParam = url.searchParams.get("macro");
-    if (newsParam || macroParam === "1") {
-      const perItemLimit = Math.min(4, Math.max(1, parseInt(url.searchParams.get("limit") || "3", 10) || 3));
-      const rawEntries = newsParam ? newsParam.split(",").map(s =&gt; s.trim()).filter(Boolean).slice(0, 15) : [];
-      const news = [];
-
-      const parseRssItems = (xml, ticker, category, maxCnt) =&gt; {
-        const re = /&lt;item&gt;[\s\S]*?&lt;title&gt;([\s\S]*?)&lt;\/title&gt;[\s\S]*?&lt;link&gt;([\s\S]*?)&lt;\/link&gt;[\s\S]*?&lt;pubDate&gt;([\s\S]*?)&lt;\/pubDate&gt;/g;
-        let m, count = 0;
-        while ((m = re.exec(xml)) !== null &amp;&amp; count &lt; maxCnt) {
-          const rawTitle = decodeEntities(m[1]);
-          const parts = rawTitle.split(" - ");
-          const source = parts.length &gt; 1 ? parts.pop().trim() : "Google News";
-          const title = parts.join(" - ").trim();
-          const { date, pubIso, pubTs } = safePubDate(m[3]);
-          news.push({ ticker, category, title, link: m[2].trim(), source, date, pubIso, pubTs });
-          count++;
-        }
-      };
-
-      const tasks = rawEntries.map(async (entry) =&gt; {
-        const [rawTk, rawName] = entry.split("|");
-        const t = (rawTk || "").trim().toUpperCase();
-        if (!t) return;
-        const clean = t.split(".")[0];
-        const compName = cleanCompanyName(rawName);
-        const isPL = t.endsWith(".PL");
-        const useName = compName &amp;&amp; compName.length &gt;= 3 &amp;&amp; compName.toUpperCase() !== clean;
-        const q = isPL
-          ? (useName ? `("${compName}" OR ${clean}) (giełda OR GPW OR akcje OR wyniki OR dywidenda)` : `${clean} giełda GPW akcje`)
-          : (useName ? `("${compName}" OR ${clean}) (stock OR shares OR earnings OR market)` : `${clean} stock news`);
-        const rssUrl = isPL
-          ? `https://news.google.com/rss/search?q=${encodeURIComponent(q)}&amp;hl=pl&amp;gl=PL&amp;ceid=PL:pl`
-          : `https://news.google.com/rss/search?q=${encodeURIComponent(q)}&amp;hl=en-US&amp;gl=US&amp;ceid=US:en`;
-        try {
-          const r = await fetchT(rssUrl, { headers: { "User-Agent": "Mozilla/5.0" } });
-          if (r.ok) parseRssItems(await r.text(), t, "equity", perItemLimit);
-        } catch (e) {}
-      });
-
-      if (macroParam === "1") {
-        tasks.push((async () =&gt; {
-          const mq = `(NBP OR "stopy procentowe" OR inflacja OR WIG20 OR Fed OR "S&amp;P 500") giełda`;
-          const rssUrl = `https://news.google.com/rss/search?q=${encodeURIComponent(mq)}&amp;hl=pl&amp;gl=PL&amp;ceid=PL:pl`;
-          try {
-            const r = await fetchT(rssUrl, { headers: { "User-Agent": "Mozilla/5.0" } });
-            if (r.ok) parseRssItems(await r.text(), "MAKRO", "macro", 6);
-          } catch (e) {}
-        })());
-      }
-
-      await Promise.all(tasks);
-      news.sort((a, b) =&gt; (b.pubTs || 0) - (a.pubTs || 0));
-      return new Response(JSON.stringify({ version: "5.0.6", news }), { headers: cors });
-    }
-
-    // 4. POLISH TREASURY BONDS AUTO-LOOKUP: /?bond=TOS0528
-    const bondParam = url.searchParams.get("bond");
-    if (bondParam) {
-      const code = bondParam.trim().toUpperCase();
-      const m = code.match(/^(OTS|ROR|DOR|TOS|COI|ROS|EDO|ROD)(\d{2})(\d{2})$/);
-      if (!m) return new Response(JSON.stringify({ error: "Invalid bond series" }), { status: 400, headers: cors });
-      const [, type, mm, yy] = m;
-      const tenors = { OTS: 0.25, ROR: 1, DOR: 2, TOS: 3, COI: 4, ROS: 6, EDO: 10, ROD: 12 };
-      const defMargins = { OTS: 0, ROR: 0, DOR: 0.15, TOS: 0, COI: 1.50, ROS: 2.00, EDO: 2.00, ROD: 2.50 };
-      const matYear = 2000 + parseInt(yy, 10), matMonth = parseInt(mm, 10);
-      let emMonth = matMonth, emYear = matYear;
-      if (type === "OTS") { emMonth -= 3; if (emMonth &lt;= 0) { emMonth += 12; emYear -= 1; } }
-      else { emYear -= tenors[type]; }
-      const emissionYm = `${emYear}-${String(emMonth).padStart(2, "0")}`;
-      const maturityYm = `${matYear}-${mm}`;
-      const isNewFee = emissionYm &gt;= "2024-09";
-      const earlyFees = { OTS: 0, ROR: 0.50, DOR: 0.70, TOS: isNewFee ? 1.00 : 0.70, COI: isNewFee ? 2.00 : 0.70, ROS: isNewFee ? 2.00 : 0.70, EDO: isNewFee ? 3.00 : 2.00, ROD: isNewFee ? 3.00 : 2.00 };
-
-      let rate1 = null, margin = defMargins[type], source = "offline";
-      const parsePct = (s) =&gt; { const n = parseFloat(String(s || "").replace(",", ".")); return (!isNaN(n) &amp;&amp; n &gt;= 0.5 &amp;&amp; n &lt;= 9.0) ? n : null; };
-
-      try {
-        const r = await fetchT(`https://www.obligacjeskarbowe.pl/listy-emisyjne/?id=${code.toLowerCase()}`, { headers: { "User-Agent": "Mozilla/5.0" } }, 5000);
-        if (r.ok) {
-          const plain = (await r.text()).replace(/&lt;[^&gt;]+&gt;/g, " ").replace(/&amp;nbsp;/g, " ").replace(/\s+/g, " ");
-          const rMatch = plain.match(/(?:wynosi|stopa procentowa[^\d]{0,60}|oprocentowanie[^\d]{0,60})(\d{1,2}[,.]\d{1,2})\s*%/i);
-          if (rMatch) { rate1 = parsePct(rMatch[1]); if (rate1) source = "obligacjeskarbowe.pl"; }
-          const mMatch = plain.match(/mar[zż][aąye][^\d]{0,40}(\d{1,2}[,.]\d{1,2})\s*(?:%|pkt|p\.p)/i);
-          if (mMatch) { const mv = parsePct(mMatch[1]); if (mv !== null) margin = mv; }
-        }
-      } catch (e) {}
-
-      if (rate1 === null) {
-        try {
-          const r2 = await fetchT(`https://edolabs.pl/zysk-z-obligacji-skarbowych-kalkulator/${type.toLowerCase()}/${mm}/${yy}`, { headers: { "User-Agent": "Mozilla/5.0" } }, 5000);
-          if (r2.ok) {
-            const m2 = (await r2.text()).match(/oprocentowanie[^\d]{0,30}(\d{1,2}[,.]\d{1,2})\s*%/i);
-            if (m2) { rate1 = parsePct(m2[1]); if (rate1) source = "edolabs.pl"; }
-          }
-        } catch (e) {}
-      }
-
-      return new Response(JSON.stringify({ version: "5.0.6", series: code, type, rate1, margin, earlyFee: earlyFees[type], maturityYm, emissionYm, source }), { headers: cors });
-    }
-
-    // 5. FUNDAMENTALS + EARNINGS / EX-DIVIDEND DATES (cached Yahoo Crumb): /?fundamentals=XTB.PL,NVDA.US
-    const fundParam = url.searchParams.get("fundamentals") || url.searchParams.get("events");
-    if (fundParam) {
-      const list = fundParam.split(",").map(t =&gt; t.trim()).filter(Boolean).slice(0, 20);
-      const fundamentals = {};
-      if (!globalThis.__yCrumbCache) globalThis.__yCrumbCache = { cookie: "", crumb: "", ts: 0 };
-      let yCookie = globalThis.__yCrumbCache.cookie;
-      let yCrumb = globalThis.__yCrumbCache.crumb;
-      if (!yCookie || !yCrumb || (Date.now() - globalThis.__yCrumbCache.ts) &gt; 15 * 60000) {
-        yCookie = ""; yCrumb = "";
-        try {
-          const cRes = await fetchT("https://fc.yahoo.com", { headers: { "User-Agent": "Mozilla/5.0" } }, 4500);
-          const sc = cRes.headers.get("set-cookie");
-          if (sc) yCookie = sc.split(";")[0];
-          if (yCookie) {
-            const crRes = await fetchT("https://query2.finance.yahoo.com/v1/test/getcrumb", { headers: { "User-Agent": "Mozilla/5.0", "Cookie": yCookie } }, 4500);
-            if (crRes.ok) {
-              yCrumb = (await crRes.text()).trim();
-              if (yCrumb) globalThis.__yCrumbCache = { cookie: yCookie, crumb: yCrumb, ts: Date.now() };
-            }
-          }
-        } catch (e) {}
-      }
-
-      const fmtEpoch = (sec) =&gt; {
-        const n = Number(sec);
-        return (n &amp;&amp; n &gt; 1e8) ? new Date(n * 1000).toISOString().slice(0, 10) : "";
-      };
-
-      await Promise.all(list.map(async (t) =&gt; {
-        const sym = toYahoo(t);
-        const info = { pe: null, fpe: null, pb: null, divYield: null, roe: null, margin: null, mcap: null, high52: null, low52: null, target: null, rec: "", currency: "", earningsDate: "", exDivDate: "", divPayDate: "" };
-        try {
-          if (yCrumb &amp;&amp; yCookie) {
-            const qsUrl = `https://query2.finance.yahoo.com/v10/finance/quoteSummary/${encodeURIComponent(sym)}?modules=summaryDetail,defaultKeyStatistics,financialData,calendarEvents&amp;crumb=${encodeURIComponent(yCrumb)}`;
-            const qr = await fetchT(qsUrl, { headers: { "User-Agent": "Mozilla/5.0", "Cookie": yCookie } });
-            if (qr.ok) {
-              const qj = await qr.json();
-              const res = qj?.quoteSummary?.result?.[0];
-              const sd = res?.summaryDetail || {}, ks = res?.defaultKeyStatistics || {}, fd = res?.financialData || {}, ce = res?.calendarEvents || {};
-              const { scale, currency } = normalizeCurrency(sd?.currency || fd?.financialCurrency);
-              if (sd.trailingPE?.raw) info.pe = Number(sd.trailingPE.raw.toFixed(2));
-              if (sd.forwardPE?.raw || ks.forwardPE?.raw) info.fpe = Number((sd.forwardPE?.raw || ks.forwardPE?.raw).toFixed(2));
-              if (ks.priceToBook?.raw) info.pb = Number(ks.priceToBook.raw.toFixed(2));
-              if (sd.dividendYield?.raw) info.divYield = Number((sd.dividendYield.raw * 100).toFixed(2));
-              if (fd.returnOnEquity?.raw) info.roe = Number((fd.returnOnEquity.raw * 100).toFixed(1));
-              if (fd.profitMargins?.raw || ks.profitMargins?.raw) info.margin = Number(((fd.profitMargins?.raw || ks.profitMargins?.raw) * 100).toFixed(1));
-              if (sd.marketCap?.raw) info.mcap = sd.marketCap.raw;
-              if (sd.fiftyTwoWeekHigh?.raw) info.high52 = Number((sd.fiftyTwoWeekHigh.raw * scale).toFixed(2));
-              if (sd.fiftyTwoWeekLow?.raw) info.low52 = Number((sd.fiftyTwoWeekLow.raw * scale).toFixed(2));
-              if (fd.targetMeanPrice?.raw) info.target = Number((fd.targetMeanPrice.raw * scale).toFixed(2));
-              if (fd.recommendationKey) info.rec = fd.recommendationKey;
-              if (currency) info.currency = currency;
-              const edRaw = ce?.earnings?.earningsDate?.[0]?.raw;
-              if (edRaw) info.earningsDate = fmtEpoch(edRaw);
-              const exRaw = ce?.exDividendDate?.raw || sd?.exDividendDate?.raw;
-              if (exRaw) info.exDivDate = fmtEpoch(exRaw);
-              const dpRaw = ce?.dividendDate?.raw;
-              if (dpRaw) info.divPayDate = fmtEpoch(dpRaw);
-            } else if (qr.status === 401) {
-              globalThis.__yCrumbCache.ts = 0;
-            }
-          }
-          if (info.high52 === null || info.low52 === null) {
-            const cr = await fetchT(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(sym)}?interval=1d&amp;range=1d`, { headers: { "User-Agent": "Mozilla/5.0" } });
-            if (cr.ok) {
-              const cj = await cr.json();
-              const meta = cj?.chart?.result?.[0]?.meta;
-              if (meta) {
-                const { scale, currency } = normalizeCurrency(meta.currency);
-                if (meta.fiftyTwoWeekHigh) info.high52 = Number((meta.fiftyTwoWeekHigh * scale).toFixed(2));
-                if (meta.fiftyTwoWeekLow) info.low52 = Number((meta.fiftyTwoWeekLow * scale).toFixed(2));
-                if (!info.currency &amp;&amp; currency) info.currency = currency;
-              }
-            }
-          }
-        } catch (e) {}
-        fundamentals[t] = info;
-      }));
-      return new Response(JSON.stringify({ version: "5.0.6", fundamentals }), { headers: cors });
-    }
-
-    // 6. ESPI / INSIDERS / SHORT SELLING FEED (v5.0.1: CompanyName precision + safe dates): /?espi=CAR.PL|Inter Cars
-    const espiParam = url.searchParams.get("espi");
-    if (espiParam) {
-      const [rawTk, rawName] = espiParam.split("|");
-      const t = (rawTk || "").trim().toUpperCase();
-      const clean = t.split(".")[0];
-      const compName = cleanCompanyName(rawName);
-      const isPL = t.endsWith(".PL");
-      const useName = compName &amp;&amp; compName.length &gt;= 3 &amp;&amp; compName.toUpperCase() !== clean;
-      const subject = useName ? `("${compName}" OR ${clean})` : clean;
-      const q = isPL
-        ? `${subject} (ESPI OR EBI OR dywidenda OR insider OR "krótka sprzedaż" OR rekomendacja OR raport)`
-        : `${subject} (SEC OR insider OR "short interest" OR earnings OR analyst target)`;
-      const rssUrl = isPL
-        ? `https://news.google.com/rss/search?q=${encodeURIComponent(q)}&amp;hl=pl&amp;gl=PL&amp;ceid=PL:pl`
-        : `https://news.google.com/rss/search?q=${encodeURIComponent(q)}&amp;hl=en-US&amp;gl=US&amp;ceid=US:en`;
-      const items = [];
-      try {
-        const r = await fetchT(rssUrl, { headers: { "User-Agent": "Mozilla/5.0" } });
-        if (r.ok) {
-          const xml = await r.text();
-          const re = /&lt;item&gt;[\s\S]*?&lt;title&gt;([\s\S]*?)&lt;\/title&gt;[\s\S]*?&lt;link&gt;([\s\S]*?)&lt;\/link&gt;[\s\S]*?&lt;pubDate&gt;([\s\S]*?)&lt;\/pubDate&gt;/g;
-          let m, count = 0;
-          while ((m = re.exec(xml)) !== null &amp;&amp; count &lt; 6) {
-            const rawTitle = decodeEntities(m[1]);
-            const parts = rawTitle.split(" - ");
-            const source = parts.length &gt; 1 ? parts.pop().trim() : "RSS";
-            const title = parts.join(" - ").trim();
-            const tl = title.toLowerCase();
-            const tag = tl.includes("espi") || tl.includes("ebi") || tl.includes("raport") ? "ESPI"
-              : (tl.includes("insider") || tl.includes("zarząd") || tl.includes("akcjonariusz") ? "INSIDER"
-              : (tl.includes("krótk") || tl.includes("short") ? "SHORT"
-              : (tl.includes("rekomendacj") || tl.includes("target") || tl.includes("cen") ? "REKOM." : "INFO")));
-            const { date } = safePubDate(m[3]);
-            items.push({ title, link: m[2].trim(), source, tag, date });
-            count++;
-          }
-        }
-      } catch (e) {}
-      return new Response(JSON.stringify({ version: "5.0.6", ticker: t, items }), { headers: cors });
-    }
-
-    return new Response(JSON.stringify({ status: "OK", version: "5.0.6" }), { headers: cors });
-  }
-};</pre>
-          </div>
-        </details>
       </div>
 
       <!-- 3. Wygląd i Alerty -->
@@ -1334,11 +965,11 @@
 
   <!-- ================= MODALS ================= -->
   <!-- Custom News Analyzer Modal -->
-  <div id="custom-news-modal" onclick="if(event.target===this) closeModal('custom-news-modal')" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="custom-news-modal" role="dialog" aria-modal="true" onclick="if(event.target===this) closeModal('custom-news-modal')" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="w-full max-w-md rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] p-5 space-y-3 shadow-2xl">
       <div class="flex items-center justify-between">
         <h3 class="font-bold text-base text-violet-500 flex items-center gap-2"><i data-lucide="plus-circle" class="w-4 h-4"></i> Własny news lub ESPI do oceny AI</h3>
-        <button onclick="closeModal('custom-news-modal')" class="p-1 text-slate-400"><i data-lucide="x" class="w-5 h-5"></i></button>
+        <button aria-label="Zamknij" onclick="closeModal('custom-news-modal')" class="p-1 text-slate-400"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <div class="space-y-2.5 text-xs">
         <div>
@@ -1356,11 +987,11 @@
   </div>
 
   <!-- Daily AI Briefing Modal -->
-  <div id="brief-modal" onclick="if(event.target===this) closeModal('brief-modal')" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="brief-modal" role="dialog" aria-modal="true" onclick="if(event.target===this) closeModal('brief-modal')" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="w-full max-w-md rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] p-5 space-y-3.5 shadow-2xl max-h-[85vh] overflow-y-auto">
       <div class="flex items-center justify-between">
         <h3 class="font-bold text-base text-violet-500 flex items-center gap-2"><i data-lucide="sparkles" class="w-4 h-4"></i> Podsumowanie dnia AI</h3>
-        <button onclick="closeModal('brief-modal')" class="p-1 text-slate-400"><i data-lucide="x" class="w-5 h-5"></i></button>
+        <button aria-label="Zamknij" onclick="closeModal('brief-modal')" class="p-1 text-slate-400"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <div id="brief-modal-body" class="text-xs text-slate-700 dark:text-slate-200 whitespace-pre-line leading-relaxed"></div>
       <button onclick="closeModal('brief-modal')" class="w-full py-2.5 rounded-xl bg-violet-600 text-white text-xs font-bold">Zamknij</button>
@@ -1368,13 +999,13 @@
   </div>
 
   <!-- Asset Edit & Thesis Modal -->
-  <div id="asset-modal" onclick="if(event.target===this) closeModal('asset-modal')" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="asset-modal" role="dialog" aria-modal="true" onclick="if(event.target===this) closeModal('asset-modal')" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="w-full max-w-md rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] p-5 space-y-3 shadow-2xl max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between gap-2">
         <h3 id="am-title" class="font-bold text-base truncate">Edytuj pozycję</h3>
         <div class="flex items-center gap-1 shrink-0">
           <button type="button" id="am-btn-chart" onclick="openChartFromEditModal()" class="hidden px-2.5 py-1 rounded-lg bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-500 text-[11px] font-bold transition">📊 Wykres i ESPI</button>
-          <button onclick="closeModal('asset-modal')" class="p-1 text-slate-400"><i data-lucide="x" class="w-5 h-5"></i></button>
+          <button aria-label="Zamknij" onclick="closeModal('asset-modal')" class="p-1 text-slate-400"><i data-lucide="x" class="w-5 h-5"></i></button>
         </div>
       </div>
       <input type="hidden" id="am-id" />
@@ -1455,11 +1086,11 @@
   </div>
 
   <!-- Bond Modal -->
-  <div id="bond-modal" onclick="if(event.target===this) closeModal('bond-modal')" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="bond-modal" role="dialog" aria-modal="true" onclick="if(event.target===this) closeModal('bond-modal')" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="w-full max-w-md rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] p-5 space-y-3 shadow-2xl">
       <div class="flex items-center justify-between">
         <h3 id="bm-title" class="font-bold text-base">Obligacje skarbowe</h3>
-        <button onclick="closeModal('bond-modal')" class="p-1 text-slate-400"><i data-lucide="x" class="w-5 h-5"></i></button>
+        <button aria-label="Zamknij" onclick="closeModal('bond-modal')" class="p-1 text-slate-400"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <input type="hidden" id="bm-id" />
       <div id="bm-fetch-status" class="hidden p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-[11px] text-emerald-500 font-semibold"></div>
@@ -1486,11 +1117,11 @@
   </div>
 
   <!-- Manual History Modal -->
-  <div id="hist-modal" onclick="if(event.target===this) closeModal('hist-modal')" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="hist-modal" role="dialog" aria-modal="true" onclick="if(event.target===this) closeModal('hist-modal')" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="w-full max-w-sm rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] p-5 space-y-3 shadow-2xl">
       <div class="flex items-center justify-between">
         <h3 class="font-bold text-base">Dodaj wpis historyczny</h3>
-        <button onclick="closeModal('hist-modal')" class="p-1 text-slate-400"><i data-lucide="x" class="w-5 h-5"></i></button>
+        <button aria-label="Zamknij" onclick="closeModal('hist-modal')" class="p-1 text-slate-400"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <div class="space-y-2.5 text-xs">
         <div><label class="text-slate-500">Data</label><input type="date" id="hm-date" class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-700" /></div>
@@ -1503,7 +1134,7 @@
 
 
   <!-- Stock Detail Modal (3 Sub-tabs: Wykres i DCA | Fundamenty | ESPI i Teza) -->
-  <div id="stock-detail-modal" onclick="if(event.target===this) closeModal('stock-detail-modal')" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4">
+  <div id="stock-detail-modal" role="dialog" aria-modal="true" onclick="if(event.target===this) closeModal('stock-detail-modal')" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4">
     <div class="w-full max-w-2xl rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] p-4 sm:p-5 space-y-3.5 shadow-2xl max-h-[92vh] overflow-y-auto">
       <div class="flex items-start justify-between gap-2">
         <div class="min-w-0">
@@ -1518,7 +1149,7 @@
         </div>
         <div class="flex items-center gap-1.5 shrink-0">
           <button type="button" id="sd-btn-edit" onclick="openEditFromStockDetail()" class="hidden px-2.5 py-1.5 rounded-xl bg-blue-500/15 hover:bg-blue-500/25 text-blue-500 text-xs font-bold transition">✏️ Edytuj</button>
-          <button onclick="closeModal('stock-detail-modal')" class="p-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-400"><i data-lucide="x" class="w-5 h-5"></i></button>
+          <button aria-label="Zamknij" onclick="closeModal('stock-detail-modal')" class="p-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-400"><i data-lucide="x" class="w-5 h-5"></i></button>
         </div>
       </div>
 
@@ -1547,7 +1178,7 @@
             </div>
           </div>
           <div class="h-56 sm:h-64 w-full relative">
-            <div id="sd-chart-loading" class="hidden absolute inset-0 flex items-center justify-center text-xs text-slate-400">Ładuję wykres kursu z Workera...</div>
+            <div id="sd-chart-loading" class="hidden absolute inset-0 flex items-center justify-center text-xs text-slate-400">Ładuję wykres kursu...</div>
             <canvas id="chart-stock-detail"></canvas>
           </div>
           <p id="sd-trades-note" class="text-[10px] text-slate-400 tabular-nums"></p>
@@ -1605,16 +1236,16 @@
   </div>
 
   <!-- Portfolio Fundamental Scanner Modal -->
-  <div id="scanner-modal" onclick="if(event.target===this) closeModal('scanner-modal')" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4">
+  <div id="scanner-modal" role="dialog" aria-modal="true" onclick="if(event.target===this) closeModal('scanner-modal')" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4">
     <div class="w-full max-w-3xl rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] p-4 sm:p-5 space-y-3.5 shadow-2xl max-h-[90vh] overflow-y-auto">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
           <h3 class="font-extrabold text-base flex items-center gap-2"><i data-lucide="radar" class="w-4 h-4 text-indigo-500"></i> Skaner Fundamentalny Portfela</h3>
-          <p class="text-[11px] text-slate-500">C/Z, C/WK, stopa dywidendy, marża netto i konsensus cen docelowych (wymaga worker.js v5.0.1)</p>
+          <p class="text-[11px] text-slate-500">C/Z, C/WK, stopa dywidendy, marża netto i konsensus cen docelowych</p>
         </div>
         <div class="flex items-center gap-1.5">
           <button onclick="runPortfolioScanner(true)" id="btn-run-scanner" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition">Odśwież dane</button>
-          <button onclick="closeModal('scanner-modal')" class="p-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-400"><i data-lucide="x" class="w-5 h-5"></i></button>
+          <button aria-label="Zamknij" onclick="closeModal('scanner-modal')" class="p-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-400"><i data-lucide="x" class="w-5 h-5"></i></button>
         </div>
       </div>
       <div id="scanner-status" class="text-[11px] text-slate-400"></div>
@@ -1639,11 +1270,11 @@
   </div>
 
   <!-- Net Worth Asset / Liability Modal -->
-  <div id="nw-modal" onclick="if(event.target===this) closeModal('nw-modal')" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="nw-modal" role="dialog" aria-modal="true" onclick="if(event.target===this) closeModal('nw-modal')" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="w-full max-w-md rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] p-5 space-y-3 shadow-2xl">
       <div class="flex items-center justify-between">
         <h3 id="nwm-title" class="font-bold text-base">Dodaj aktywo / zobowiązanie</h3>
-        <button onclick="closeModal('nw-modal')" class="p-1 text-slate-400"><i data-lucide="x" class="w-5 h-5"></i></button>
+        <button aria-label="Zamknij" onclick="closeModal('nw-modal')" class="p-1 text-slate-400"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <input type="hidden" id="nwm-id" />
       <input type="hidden" id="nwm-kind" />
@@ -1682,11 +1313,11 @@
 
 
   <!-- Watchlist Modal -->
-  <div id="watch-modal" onclick="if(event.target===this) closeModal('watch-modal')" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="watch-modal" role="dialog" aria-modal="true" onclick="if(event.target===this) closeModal('watch-modal')" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="w-full max-w-md rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] p-5 space-y-3 shadow-2xl">
       <div class="flex items-center justify-between">
         <h3 id="wm-title" class="font-bold text-base">Obserwuj spółkę / ETF</h3>
-        <button onclick="closeModal('watch-modal')" class="p-1 text-slate-400"><i data-lucide="x" class="w-5 h-5"></i></button>
+        <button aria-label="Zamknij" onclick="closeModal('watch-modal')" class="p-1 text-slate-400"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <input type="hidden" id="wm-id" />
       <div class="grid grid-cols-2 gap-2.5 text-xs">
@@ -1710,7 +1341,7 @@
         </div>
         <div>
           <label class="text-slate-500">Kurs (pobierze się auto)</label>
-          <input type="number" step="any" id="wm-price" placeholder="auto z Workera" class="w-full mt-1 px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-700 tabular-nums" />
+          <input type="number" step="any" id="wm-price" placeholder="pobierze się automatycznie" class="w-full mt-1 px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-700 tabular-nums" />
         </div>
         <div class="col-span-2">
           <label class="text-slate-500">Notatka / plan wejścia</label>
@@ -1724,11 +1355,72 @@
     </div>
   </div>
 
+  <!-- Planned Dividend Modal -->
+  <div id="div-plan-modal" role="dialog" aria-modal="true" onclick="if(event.target===this) closeModal('div-plan-modal')" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] p-5 space-y-3 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 id="dpm-title" class="font-bold text-base text-emerald-500">Zaplanuj dywidendę</h3>
+        <button aria-label="Zamknij" onclick="closeModal('div-plan-modal')" class="p-1 text-slate-400"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <input type="hidden" id="dpm-id" />
+      <div class="grid grid-cols-2 gap-2.5 text-xs">
+        <div class="col-span-2">
+          <label class="text-slate-500">Spółka z portfela (lub ticker)</label>
+          <select id="dpm-ticker-sel" onchange="onDivPlanTickerChange()" class="w-full mt-1 px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-700 font-bold outline-none"></select>
+        </div>
+        <div>
+          <label class="text-slate-500">Dywidenda brutto / 1 akcję</label>
+          <input type="number" step="0.01" id="dpm-dps" oninput="updateDivPlanPreview()" placeholder="np. 5.45" class="w-full mt-1 px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-700 tabular-nums font-bold outline-none focus:border-emerald-500" />
+        </div>
+        <div>
+          <label class="text-slate-500">Waluta</label>
+          <select id="dpm-curr" onchange="updateDivPlanPreview()" class="w-full mt-1 px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-700 outline-none">
+            <option value="PLN">PLN</option><option value="USD">USD</option><option value="EUR">EUR</option><option value="GBP">GBP</option><option value="DKK">DKK</option>
+          </select>
+        </div>
+        <div>
+          <label class="text-slate-500">Miesiąc wypłaty</label>
+          <select id="dpm-month" onchange="updateDivPlanPreview()" class="w-full mt-1 px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-700 outline-none">
+            <option value="1">Styczeń</option><option value="2">Luty</option><option value="3">Marzec</option>
+            <option value="4">Kwiecień</option><option value="5">Maj</option><option value="6">Czerwiec</option>
+            <option value="7">Lipiec</option><option value="8">Sierpień</option><option value="9">Wrzesień</option>
+            <option value="10">Październik</option><option value="11">Listopad</option><option value="12">Grudzień</option>
+          </select>
+        </div>
+        <div>
+          <label class="text-slate-500">Częstotliwość</label>
+          <select id="dpm-freq" onchange="updateDivPlanPreview()" class="w-full mt-1 px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-700 outline-none">
+            <option value="1">1× w roku (roczna)</option>
+            <option value="2">2× w roku (półroczna)</option>
+            <option value="4">4× w roku (kwartalna)</option>
+            <option value="12">12× w roku (miesięczna)</option>
+          </select>
+        </div>
+        <div class="col-span-2">
+          <label class="text-slate-500">Status prognozy</label>
+          <select id="dpm-status" class="w-full mt-1 px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-700 outline-none">
+            <option value="PLANNED">Planowana / Szacowana</option>
+            <option value="APPROVED">Uchwalona / Rekomendacja zarządu</option>
+          </select>
+        </div>
+        <div class="col-span-2">
+          <label class="text-slate-500">Notatka (opcjonalnie)</label>
+          <input type="text" id="dpm-note" placeholder="np. Rekomendacja zarządu za 2026 r." class="w-full mt-1 px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-700 outline-none" />
+        </div>
+      </div>
+      <div id="dpm-preview" class="p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-[11px] text-emerald-500 tabular-nums"></div>
+      <div class="flex gap-2 pt-1">
+        <button onclick="saveDivPlan()" class="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">Zapisz prognozę</button>
+        <button id="dpm-del" onclick="deleteDivPlan()" class="hidden px-4 py-2.5 rounded-xl bg-rose-500/15 text-rose-500 text-xs font-bold">Usuń</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Reset Modal -->
-  <div id="reset-modal" onclick="if(event.target===this) closeModal('reset-modal')" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="reset-modal" role="dialog" aria-modal="true" onclick="if(event.target===this) closeModal('reset-modal')" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="w-full max-w-sm rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] p-5 space-y-4 shadow-2xl">
       <h3 class="font-bold text-base text-rose-500">Wyczyścić wszystkie dane?</h3>
-      <p class="text-xs text-slate-500">Wszystkie pozycje, obligacje, obserwowane, lokaty, zobowiązania, historia i newsy zostaną usunięte. Twój URL Workera i klucz Gemini API pozostaną zapisane.</p>
+      <p class="text-xs text-slate-500">Wszystkie pozycje, obligacje, obserwowane, lokaty, zobowiązania, historia i newsy zostaną usunięte. Twój klucz Gemini API pozostanie zapisany.</p>
       <div class="flex gap-2">
         <button onclick="closeModal('reset-modal')" class="flex-1 py-2 rounded-xl bg-slate-100 dark:bg-[#0B1120] text-xs font-semibold">Anuluj</button>
         <button onclick="confirmCleanReset()" class="flex-1 py-2 rounded-xl bg-rose-600 text-white text-xs font-semibold">Wyczyść wszystko</button>
@@ -1742,7 +1434,7 @@
   <!-- ================= APPLICATION LOGIC ================= -->
   <script>
     const STORAGE_KEY = 'mojportfel_v45_state';
-    const DEFAULT_WORKER_URL = 'https://moj-portfel-api.fr4cturen.workers.dev';
+    const DEFAULT_WORKER_URL = (() => { try { return atob('aHR0cHM6Ly9tb2otcG9ydGZlbC1hcGkuZnI0Y3R1cmVuLndvcmtlcnMuZGV2'); } catch (e) { return ''; } })();
     const _memStore = {};
     const _debugLogs = [];
     let _lastGeminiErr = '';
@@ -1868,6 +1560,8 @@
         prevCloseDate: '',
         benchCache: {},
         lastSyncText: 'Stan: gotowy',
+        lastRefreshTs: 0,
+        refreshCooldowns: {},
         newsUpdatedAt: '',
         theme: 'dark',
         privacy: false,
@@ -1912,6 +1606,8 @@
         history: [],
         dividendsMonthly: [],
         dividendPayers: [],
+        dividendPlans: [],
+        divCalMode: 'history',
         news: []
       };
     }
@@ -1919,7 +1615,7 @@
     function normalizeState(parsed) {
       const base = createEmptyState();
       const merged = { ...base, ...(parsed && typeof parsed === 'object' ? parsed : {}) };
-      if (!merged.workerUrl || !String(merged.workerUrl).trim()) merged.workerUrl = DEFAULT_WORKER_URL;
+      merged.workerUrl = DEFAULT_WORKER_URL;
       const objKeys = ['closedByMonthByAcc', 'divMonthlyByAcc', 'divPayersByAcc', 'accFlowsByMonth', 'accIncByMonth', 'histFxUsd', 'xtbRawOps', 'xtbAccFlows', 'xtbClosedByAccMonth', 'xtbIncByAccMonth', 'xtbDivByAcc', 'prevFx', 'benchCache', 'fundamentalsCache'];
       objKeys.forEach(k => { if (!merged[k] || typeof merged[k] !== 'object' || Array.isArray(merged[k])) merged[k] = {}; });
       const acc4Keys = ['xtbCash', 'realizedStats', 'incomeStats', 'whtStats', 'xtbFeeStats'];
@@ -1927,11 +1623,13 @@
       if (!merged.xtbTransferStats || typeof merged.xtbTransferStats !== 'object') merged.xtbTransferStats = { crossPairs: 0, samePairs: 0, extPln: 0, extUsd: 0 };
       if (typeof merged.nbpDate !== 'string') merged.nbpDate = '';
       if (typeof merged.prevCloseDate !== 'string') merged.prevCloseDate = '';
+      if (typeof merged.lastRefreshTs !== 'number' || isNaN(merged.lastRefreshTs)) merged.lastRefreshTs = 0;
+      if (!merged.refreshCooldowns || typeof merged.refreshCooldowns !== 'object' || Array.isArray(merged.refreshCooldowns)) merged.refreshCooldowns = {};
       if (merged.bankCash === undefined) {
         merged.bankCash = (Number(merged['bankCashOutside' + 'OKI']) || 0) + (Number(merged['oki' + 'BankCash']) || 0);
       }
       if (typeof merged.ingCommissions !== 'number' || isNaN(merged.ingCommissions)) merged.ingCommissions = 0;
-      ['positions', 'bonds', 'watchlist', 'extraAssets', 'liabilities', 'xtbCashflows', 'usdExtDeposits', 'xtbLots', 'history', 'dividendsMonthly', 'dividendPayers', 'news'].forEach(k => {
+      ['positions', 'bonds', 'watchlist', 'extraAssets', 'liabilities', 'xtbCashflows', 'usdExtDeposits', 'xtbLots', 'history', 'dividendsMonthly', 'dividendPayers', 'dividendPlans', 'news'].forEach(k => {
         if (!Array.isArray(merged[k])) merged[k] = [];
       });
       merged.positions = merged.positions.map(p => {
@@ -1954,6 +1652,8 @@
         return { ...w, ticker: normTk, name: nm };
       });
       merged.xtbLots = merged.xtbLots.map(l => ({ ...l, ticker: normalizeTicker(l.ticker) }));
+      merged.dividendPlans = merged.dividendPlans.map(dp => ({ ...dp, ticker: normalizeTicker(dp.ticker) }));
+      if (merged.divCalMode !== 'history' && merged.divCalMode !== 'forecast') merged.divCalMode = 'history';
       merged.news = merged.news.map(n => {
         if (!n.ticker || String(n.ticker).toUpperCase() === 'MAKRO') return n;
         const normTk = normalizeTicker(n.ticker);
@@ -1985,7 +1685,7 @@
     }
 
     function saveState() {
-      if (!state.workerUrl || !state.workerUrl.trim()) state.workerUrl = DEFAULT_WORKER_URL;
+      state.workerUrl = DEFAULT_WORKER_URL;
       const json = JSON.stringify(state);
       if (!safeStorageSet(STORAGE_KEY, json)) {
         // Automatic cleanup on localStorage quota overflow
@@ -3186,7 +2886,12 @@
     }
 
     // ==================== LIVE REFRESH: NBP + WORKER PRICES + NEWS ====================
-    async function fetchNbpOnly(notify = false) {
+    async function fetchNbpOnly(notify = false, bypassCooldown = false) {
+      if (notify && !bypassCooldown) {
+        const remSec = getActionCooldownSec('nbp');
+        if (remSec > 0) { showToast(`Odczekaj jeszcze ${remSec} s przed kolejnym odświeżeniem NBP.`); return false; }
+        markActionCooldown('nbp');
+      }
       try {
         let r = await fetchWithTimeout('https://api.nbp.pl/api/exchangerates/tables/a/last/2/?format=json', {}, 7000);
         if (!r.ok) r = await fetchWithTimeout('https://api.nbp.pl/api/exchangerates/tables/a/?format=json', {}, 7000);
@@ -3248,8 +2953,13 @@
       state.news.sort((a, b) => getNewsTs(b) - getNewsTs(a));
     }
 
-    async function fetchLiveNews(notify = false) {
-      if (_isFetchingNews) return 0;
+    async function fetchLiveNews(notify = false, bypassCooldown = false) {
+      if (_isFetchingNews) { if (notify) showToast('Pobieranie newsów już trwa...'); return 0; }
+      if (notify && !bypassCooldown) {
+        const remSec = getActionCooldownSec('news');
+        if (remSec > 0) { showToast(`Odczekaj jeszcze ${remSec} s przed kolejnym pobraniem newsów.`); return 0; }
+        markActionCooldown('news');
+      }
       _isFetchingNews = true;
       // Order portfolio tickers by value descending, then append unique watchlist tickers (no 10-ticker cap!)
       const mergedPos = getMergedPositions().sort((a, b) => b.valPLN - a.valPLN);
@@ -3361,12 +3071,12 @@
         }
         if (notify) {
           if (added > 0) showToast(`Pobrano ${added} nowych newsów (Portfel + Obserwowane + Makro)!`);
-          else if (totalFetched === 0) showToast('Zaktualizuj kod worker.js (v5.0.1) w Ustawieniach ⚙️, aby pobierać newsy.');
+          else if (totalFetched === 0) showToast('Brak nowych artykułów z serwera newsów.');
           else showToast('Masz już najnowsze newsy.');
         }
       } catch (e) {
         logDebug('news', e?.message || 'Błąd pobierania newsów');
-        if (notify) showToast('Błąd pobierania newsów (sprawdź worker.js v5.0.1 w Ustawieniach ⚙️).');
+        if (notify) showToast('Błąd pobierania newsów — spróbuj ponownie za chwilę.');
       } finally {
         _isFetchingNews = false;
         if (ic) ic.classList.remove('animate-spin');
@@ -3374,9 +3084,38 @@
       return added;
     }
 
-    async function refreshAllLive(notify = false, includeArchival = true) {
-      if (_isRefreshingLive) { if (notify) showToast('Odświeżanie już trwa...'); return; }
+    const REFRESH_COOLDOWN_MS = 30000;
+    function getActionCooldownSec(key = 'all') {
+      const map = state.refreshCooldowns || {};
+      const ts = key === 'all'
+        ? Math.max(Number(state.lastRefreshTs) || 0, Number(map.all) || 0)
+        : (Number(map[key]) || 0);
+      const elapsed = Date.now() - ts;
+      return elapsed >= REFRESH_COOLDOWN_MS ? 0 : Math.ceil((REFRESH_COOLDOWN_MS - elapsed) / 1000);
+    }
+    function markActionCooldown(keys) {
+      if (!state.refreshCooldowns || typeof state.refreshCooldowns !== 'object') state.refreshCooldowns = {};
+      const now = Date.now();
+      (Array.isArray(keys) ? keys : [keys]).forEach(k => {
+        state.refreshCooldowns[k] = now;
+        if (k === 'all') state.lastRefreshTs = now;
+      });
+      safeStorageSet(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    async function refreshAllLive(notify = false, includeArchival = true, bypassCooldown = false, recordCooldown = true) {
+      if (_isRefreshingLive) { if (notify) showToast('Odświeżanie już trwa...'); return false; }
+      if (!bypassCooldown) {
+        const remSec = getActionCooldownSec('all');
+        if (remSec > 0) {
+          if (notify) showToast(`Odczekaj jeszcze ${remSec} s przed kolejnym odświeżeniem.`);
+          return false;
+        }
+      }
       _isRefreshingLive = true;
+      if (recordCooldown) {
+        markActionCooldown(includeArchival ? ['all', 'nbp', 'history', 'news', 'events'] : ['all', 'nbp']);
+      }
       const ic = document.getElementById('icon-live-refresh');
       if (ic) ic.classList.add('animate-spin');
 
@@ -3517,9 +3256,9 @@
       try {
         const hasPortfolioData = state.positions.length > 0 || state.xtbCashflows.length > 0 || (state.usdExtDeposits && state.usdExtDeposits.length > 0);
         const [newsRes] = await Promise.all([
-          (uniqueTickers.length > 0 || state.news.length > 0) ? fetchLiveNews(false).catch(() => 0) : Promise.resolve(0),
-          (includeArchival && hasPortfolioData) ? recalcHistoryFromWorker(false).catch(() => {}) : Promise.resolve(),
-          (includeArchival && state.positions.length > 0) ? fetchAllCorporateEvents(false).catch(() => {}) : Promise.resolve()
+          (includeArchival && (uniqueTickers.length > 0 || state.news.length > 0)) ? fetchLiveNews(false, true).catch(() => 0) : Promise.resolve(0),
+          (includeArchival && hasPortfolioData) ? recalcHistoryFromWorker(false, true).catch(() => {}) : Promise.resolve(),
+          (includeArchival && state.positions.length > 0) ? fetchAllCorporateEvents(false, true).catch(() => {}) : Promise.resolve()
         ]);
         const newNewsCount = Number(newsRes) || 0;
 
@@ -3528,7 +3267,7 @@
           saveState(); renderCurrentTab();
         }
         if (notify) {
-          if (workerErr) showToast(`Błąd Workera (${workerErr}) • USD ${fmtNum(state.usdPln, 2)} zł`);
+          if (workerErr) showToast(`Błąd serwera notowań (${workerErr}) • USD ${fmtNum(state.usdPln, 2)} zł`);
           else {
             const trAl = getTriggeredAlerts().length;
             showToast(`Odświeżono wszystko: ${updatedCount}/${uniqueTickers.length} kursów • historia • USD ${fmtNum(state.usdPln, 2)} zł` + (newNewsCount ? ` • +${newNewsCount} newsów` : '') + (trAl ? ` • 🔔 ${trAl} alert!` : ''));
@@ -3538,31 +3277,29 @@
         _isRefreshingLive = false;
         if (ic) ic.classList.remove('animate-spin');
       }
+      return true;
     }
 
     async function testWorkerConnection() {
       const btn = document.getElementById('btn-test-worker');
       const box = document.getElementById('worker-test-result');
-      const url = (document.getElementById('set-worker-url').value || DEFAULT_WORKER_URL).trim().replace(/\/+$/, '');
+      const url = DEFAULT_WORKER_URL.trim().replace(/\/+$/, '');
       btn.disabled = true; btn.textContent = 'Testuję...';
       box.classList.remove('hidden');
       box.className = 'p-2.5 rounded-xl bg-slate-100 dark:bg-[#0B1120] text-[11px] font-mono';
-      box.textContent = 'Łączenie z ' + url + '...';
+      box.textContent = 'Sprawdzanie połączenia z serwerem notowań...';
       try {
         const r = await fetchWithTimeout(`${url}/?tickers=XTB.PL,NVDA.US`, {}, 8000);
         if (!r.ok) throw new Error(`HTTP ${r.status}`);
         const d = await r.json();
         const p = d.prices || {};
-        const ver = d.version || 'starsza';
-        const outdated = !['5.0.1', '5.0.6'].includes(ver);
-        box.className = outdated
-          ? 'p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-500 text-[11px] font-mono'
-          : 'p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-500 text-[11px] font-mono';
-        box.textContent = `${outdated ? '⚠️' : '✅'} Worker ${ver} | XTB: ${p['XTB.PL'] || '—'} zł | NVDA: ${p['NVDA.US'] || '—'} $${outdated ? ' — zaktualizuj kod do v5.0.1 poniżej!' : ''}`;
+        const ver = d.version || 'OK';
+        box.className = 'p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-500 text-[11px] font-mono';
+        box.textContent = `✅ Połączenie OK (v${ver}) | XTB: ${p['XTB.PL'] || '—'} zł | NVDA: ${p['NVDA.US'] || '—'} $`;
       } catch (e) {
-        logDebug('workerTest', e?.message || 'Błąd sieci');
+        logDebug('apiTest', e?.message || 'Błąd sieci');
         box.className = 'p-2.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-500 text-[11px] font-mono';
-        box.textContent = `❌ Błąd: ${e.message || 'Timeout / brak połączenia'}`;
+        box.textContent = `❌ Błąd połączenia: ${e.message || 'Timeout / brak dostępu'}`;
       }
       btn.disabled = false; btn.textContent = 'Testuj połączenie';
     }
@@ -3830,7 +3567,7 @@
           const etcEtnCount = pos.filter(x => x.type === 'ETC' || x.type === 'ETN' || x.type === 'ETP').length;
           const depCount = rawOps.filter(x => x.ty === 'Deposit' && x.amt > 0).length;
           const noSheetsWarn = (!openS && !closedS && !cashS) ? ` <span class="text-amber-500">(brak arkuszy XTB; znaleziono: ${escapeHtml(wb.SheetNames.join(', '))})</span>` : '';
-          html += `<div><strong>${acc}</strong>: ${pos.length} pozycji${etcEtnCount > 0 ? ` (w tym ${etcEtnCount} ETC/ETN/ETP)` : ''} • Wpłat: ${depCount}${acc === 'USD' ? ' USD (kursy NBP/Worker)' : ''} • Zreal.: ${fmtNum(realized, 2)} • Dyw./Ods.: ${fmtNum(income, 2)}${noSheetsWarn}</div>`;
+          html += `<div><strong>${acc}</strong>: ${pos.length} pozycji${etcEtnCount > 0 ? ` (w tym ${etcEtnCount} ETC/ETN/ETP)` : ''} • Wpłat: ${depCount}${acc === 'USD' ? ' USD (kursy NBP)' : ''} • Zreal.: ${fmtNum(realized, 2)} • Dyw./Ods.: ${fmtNum(income, 2)}${noSheetsWarn}</div>`;
         } catch (err) { html += `<div class="text-rose-500">Błąd ${escapeHtml(f.name)}: ${escapeHtml(err.message)}</div>`; }
       }
 
@@ -3842,20 +3579,27 @@
     function cancelXtbUpload() { pendingXtb = null; document.getElementById('xtb-preview').classList.add('hidden'); }
 
     // Fetch archival monthly prices from Cloudflare Worker (batched <= 12) with double-layer GBp/100 & outlier guard
-    async function recalcHistoryFromWorker(notify = true) {
-      if (_isRecalcingHist) return;
-      _isRecalcingHist = true;
-      const ic = document.getElementById('icon-hist-spin');
-      if (ic) ic.classList.add('animate-spin');
+    async function recalcHistoryFromWorker(notify = true, bypassCooldown = false) {
+      if (_isRecalcingHist) { if (notify) showToast('Przeliczanie historii już trwa...'); return; }
+      if (!bypassCooldown) {
+        const remSec = getActionCooldownSec('history');
+        if (remSec > 0) {
+          if (notify) showToast(`Odczekaj jeszcze ${remSec} s przed kolejnym przeliczeniem historii.`);
+          return;
+        }
+      }
 
       const s = computeSummary();
       const accKeys = Object.keys(state.accFlowsByMonth || {});
       if (!state.xtbCashflows.length && !state.usdExtDeposits.length && !state.positions.length && !accKeys.length) {
-        _isRecalcingHist = false;
-        if (ic) ic.classList.remove('animate-spin');
         if (notify) showToast('Wgraj najpierw raporty XTB (.xlsx) lub ING (.csv), aby przeliczyć historię.');
         return;
       }
+
+      _isRecalcingHist = true;
+      if (!bypassCooldown) markActionCooldown('history');
+      const ic = document.getElementById('icon-hist-spin');
+      if (ic) ic.classList.add('animate-spin');
 
       const hasPlnExtPre = state.xtbCashflows && state.xtbCashflows.length > 0;
       const extListPre = hasPlnExtPre ? state.xtbCashflows : (state.usdExtDeposits || []);
@@ -4141,8 +3885,8 @@
       renderCurrentTab();
 
       if (notify) {
-        if (gotTickers > 0) showToast(`Przeliczono historię (${gotTickers}/${stockTickers.length} serii z Workera)!`);
-        else showToast('Zaktualizuj kod worker.js w Ustawieniach ⚙️, aby pobierać archiwalne ceny.');
+        if (gotTickers > 0) showToast(`Przeliczono historię (${gotTickers}/${stockTickers.length} serii archiwalnych)!`);
+        else showToast('Nie udało się pobrać części cen archiwalnych — spróbuj ponownie później.');
       }
     }
 
@@ -4238,7 +3982,7 @@
         state.lastSyncText = 'Stan: ' + new Date().toLocaleDateString('pl-PL');
         saveState();
 
-        await recalcHistoryFromWorker(false);
+        await recalcHistoryFromWorker(false, true);
 
         const st = state.xtbTransferStats || { crossPairs: 0, samePairs: 0, extPln: 0, extUsd: 0 };
         showToast(`Zastosowano • Zewn.: ${fmtShort(st.extPln)} + ${fmtNum(st.extUsd, 0)} $ (pary eWallet: ${st.crossPairs + st.samePairs})`);
@@ -4781,8 +4525,8 @@
         saveState();
 
         // Fetch live GPW prices + 1D prevClose for newly imported ING positions, then compute archival history
-        await refreshAllLive(false, false);
-        await recalcHistoryFromWorker(false);
+        await refreshAllLive(false, false, true, false);
+        await recalcHistoryFromWorker(false, true);
 
         showToast(`Zaimportowano ING Makler: ${d.pos.length} pozycji • prowizje wliczone w cenę`);
         cancelIngUpload();
@@ -4823,7 +4567,7 @@
       saveState();
 
       if (state.positions.length > 0 || state.xtbCashflows.length > 0) {
-        await recalcHistoryFromWorker(false);
+        await recalcHistoryFromWorker(false, true);
       } else {
         state.history = [];
         saveState();
@@ -5468,62 +5212,387 @@
           <div><div class="flex justify-between text-xs mb-1"><span class="font-semibold">${escapeHtml(p.name)}</span><span class="font-bold text-emerald-500 tabular-nums">${fmtPLN(p.val)}</span></div><div class="h-1.5 rounded-full bg-slate-100 dark:bg-[#0B1120] overflow-hidden"><div class="h-full bg-emerald-500" style="width:${(p.val / maxP) * 100}%"></div></div></div>
         `).join('') : `<p class="text-xs text-slate-400">Brak dywidend — wgraj raporty XTB lub ING.</p>`;
 
-        // Estimated upcoming 12M dividend calendar based on last 12M payouts for currently held tickers
-        const calCard = document.getElementById('div-calendar-card');
-        const calList = document.getElementById('div-calendar-list');
-        const calTot = document.getElementById('div-cal-total');
-        if (calCard && calList) {
-          const heldTickers = new Set(state.positions.map(p => (p.ticker || '').toUpperCase()));
-          const heldBases = new Set(state.positions.map(p => (p.ticker || '').toUpperCase().split('.')[0]));
-          const byMonthSym = {};
-          const nowYm = new Date().toISOString().slice(0, 7);
-          const cutoffYm = shiftYm(nowYm, -12);
-
-          Object.values(state.xtbDivByAcc || {}).forEach(arr => {
-            (arr || []).forEach(it => {
-              if (!it.ym || it.ym < cutoffYm) return;
-              const symU = String(it.sym || '').toUpperCase();
-              const baseU = symU.split('.')[0];
-              if (heldTickers.size > 0 && !heldTickers.has(symU) && !heldBases.has(baseU)) return;
-              const mo = it.ym.slice(5, 7);
-              const mul = it.curr === 'USD' ? (state.usdPln || 4.1349) : 1;
-              if (!byMonthSym[mo]) byMonthSym[mo] = {};
-              byMonthSym[mo][symU] = (byMonthSym[mo][symU] || 0) + (it.amt * mul);
-            });
-          });
-
-          const plMonths = ['Sty', 'Lut', 'Mar', 'Kwi', 'Maj', 'Cze', 'Lip', 'Sie', 'Wrz', 'Paź', 'Lis', 'Gru'];
-          const upcoming = [];
-          let estYearSum = 0;
-          for (let step = 1; step <= 12; step++) {
-            const targetYm = shiftYm(nowYm, step);
-            const mo = targetYm.slice(5, 7);
-            const entries = Object.entries(byMonthSym[mo] || {}).filter(([, v]) => v > 0.5).sort((a, b) => b[1] - a[1]);
-            if (entries.length) {
-              const mSum = entries.reduce((s, [, v]) => s + v, 0);
-              estYearSum += mSum;
-              upcoming.push({ label: `${plMonths[parseInt(mo, 10) - 1]} ${targetYm.slice(0, 4)}`, entries, mSum });
-            }
-          }
-
-          if (upcoming.length > 0) {
-            calCard.classList.remove('hidden');
-            if (calTot) calTot.textContent = `~${fmtShort(estYearSum)} / 12M`;
-            calList.innerHTML = upcoming.map(u => `
-              <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-[#1E293B] flex items-center justify-between gap-2">
-                <div class="min-w-0">
-                  <span class="font-bold text-slate-700 dark:text-slate-200">${u.label}</span>
-                  <p class="text-[11px] text-slate-500 truncate">${u.entries.map(([tk, v]) => `${escapeHtml(tk)} (${fmtShort(v)})`).join(' • ')}</p>
-                </div>
-                <span class="font-extrabold text-emerald-500 tabular-nums shrink-0">~${fmtShort(u.mSum)}</span>
-              </div>
-            `).join('');
-          } else {
-            calCard.classList.add('hidden');
-          }
-        }
+        renderDividendCalendar();
         renderCorporateEventsCard();
       }
+    }
+
+    function setDivCalMode(mode) {
+      state.divCalMode = mode === 'forecast' ? 'forecast' : 'history';
+      saveState();
+      renderDividendCalendar();
+    }
+
+    function getDividendTaxFactor(account, curr) {
+      const acc = String(account || 'PLN').toUpperCase();
+      const c = String(curr || 'PLN').toUpperCase();
+      if (c === 'PLN') return acc === 'IKE' ? 1.0 : 0.81;
+      if (c === 'USD') return acc === 'IKE' ? 0.85 : 0.81;
+      return 0.81;
+    }
+
+    function calcNetDividendPlnForTicker(ticker, grossDpsPerPayout, currOverride = '') {
+      const tk = normalizeTicker(ticker);
+      const matching = state.positions.filter(p => normalizeTicker(p.ticker) === tk && (Number(p.vol) || 0) > 0);
+      if (!matching.length) return { netPln: 0, totalVol: 0, ikeVol: 0, taxVol: 0, curr: currOverride || 'PLN' };
+      const curr = String(currOverride || matching[0].curr || 'PLN').toUpperCase();
+      const fx = getFxRate(curr);
+      let netPln = 0, totalVol = 0, ikeVol = 0, taxVol = 0;
+      matching.forEach(p => {
+        const v = Number(p.vol) || 0;
+        totalVol += v;
+        if (p.account === 'IKE') ikeVol += v;
+        else taxVol += v;
+        netPln += v * (Number(grossDpsPerPayout) || 0) * fx * getDividendTaxFactor(p.account, curr);
+      });
+      return { netPln, totalVol, ikeVol, taxVol, curr };
+    }
+
+    function getDistributedMonths(startMonth, freq) {
+      const m0 = Math.max(1, Math.min(12, parseInt(startMonth, 10) || 6));
+      const f = [1, 2, 4, 12].includes(Number(freq)) ? Number(freq) : 1;
+      const step = Math.round(12 / f);
+      const set = new Set();
+      for (let i = 0; i < f; i++) {
+        const mo = ((m0 - 1 + i * step) % 12) + 1;
+        set.add(String(mo).padStart(2, '0'));
+      }
+      return [...set];
+    }
+
+    function renderDividendCalendar() {
+      const calCard = document.getElementById('div-calendar-card');
+      const calList = document.getElementById('div-calendar-list');
+      const calTot = document.getElementById('div-cal-total');
+      const calDesc = document.getElementById('div-cal-desc');
+      const calKpis = document.getElementById('div-cal-kpis');
+      const actionsEl = document.getElementById('div-cal-forecast-actions');
+      const plansBar = document.getElementById('div-plans-bar');
+      if (!calCard || !calList) return;
+
+      const mode = state.divCalMode === 'forecast' ? 'forecast' : 'history';
+      document.querySelectorAll('#div-cal-mode-bar button').forEach(b => {
+        b.className = `px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${b.dataset.dcm === mode ? 'bg-emerald-600 text-white shadow-sm' : 'text-slate-500 hover:text-slate-700 dark:hover:text-slate-200'}`;
+      });
+      if (actionsEl) actionsEl.classList.toggle('hidden', mode !== 'forecast');
+
+      const s = computeSummary();
+      const merged = getMergedPositions();
+      const hasAnyData = merged.length > 0 || state.dividendsMonthly.length > 0 || (state.dividendPlans || []).length > 0;
+      calCard.classList.toggle('hidden', !hasAnyData);
+      if (!hasAnyData) return;
+
+      const plMonths = ['Sty', 'Lut', 'Mar', 'Kwi', 'Maj', 'Cze', 'Lip', 'Sie', 'Wrz', 'Paź', 'Lis', 'Gru'];
+      const nowDate = new Date();
+      const todayStr = nowDate.toISOString().slice(0, 10);
+      const nowYm = todayStr.slice(0, 7);
+      const cutoffYm = shiftYm(nowYm, -12);
+
+      // Build historical payout months per ticker from last 12M
+      const histMonthsByBase = {};
+      const histByMonthSym = {};
+      const heldTickers = new Set(state.positions.map(p => normalizeTicker(p.ticker)));
+      const heldBases = new Set(state.positions.map(p => normalizeTicker(p.ticker).split('.')[0]));
+
+      Object.values(state.xtbDivByAcc || {}).forEach(arr => {
+        (arr || []).forEach(it => {
+          if (!it.ym || it.ym < cutoffYm) return;
+          const symU = normalizeTicker(it.sym || '');
+          const baseU = symU.split('.')[0];
+          if (heldTickers.size > 0 && !heldTickers.has(symU) && !heldBases.has(baseU)) return;
+          const mo = it.ym.slice(5, 7);
+          const mul = it.curr === 'USD' ? (state.usdPln || 4.1349) : 1;
+          if (!histByMonthSym[mo]) histByMonthSym[mo] = {};
+          histByMonthSym[mo][symU] = (histByMonthSym[mo][symU] || 0) + (it.amt * mul);
+          if (it.amt > 0) {
+            if (!histMonthsByBase[baseU]) histMonthsByBase[baseU] = new Set();
+            histMonthsByBase[baseU].add(mo);
+          }
+        });
+      });
+
+      const upcoming = [];
+      let estYearSum = 0;
+
+      if (mode === 'history') {
+        if (calDesc) calDesc.textContent = 'Prognoza miesięcy wypłat dla spółek nadal obecnych w portfelu na podstawie zeszłorocznych dywidend netto.';
+        if (plansBar) plansBar.classList.add('hidden');
+        for (let step = 1; step <= 12; step++) {
+          const targetYm = shiftYm(nowYm, step);
+          const mo = targetYm.slice(5, 7);
+          const entries = Object.entries(histByMonthSym[mo] || {})
+            .filter(([, v]) => v > 0.5)
+            .sort((a, b) => b[1] - a[1])
+            .map(([tk, v]) => ({ ticker: tk, val: v, tag: '', clickable: false }));
+          if (entries.length) {
+            const mSum = entries.reduce((acc, x) => acc + x.val, 0);
+            estYearSum += mSum;
+            upcoming.push({ label: `${plMonths[parseInt(mo, 10) - 1]} ${targetYm.slice(0, 4)}`, entries, mSum });
+          }
+        }
+      } else {
+        if (calDesc) calDesc.textContent = 'Prognoza netto na 12M wg bieżącej liczby akcji (IKE 0% PL / 15% US, zwykłe 19%), stóp dywidend z rynku oraz Twoich planów. Kliknij spółkę, aby edytować plan.';
+        const byMonthItems = {};
+        const addForecastItem = (mo, item) => {
+          if (!byMonthItems[mo]) byMonthItems[mo] = [];
+          byMonthItems[mo].push(item);
+        };
+
+        const plansByTicker = {};
+        (state.dividendPlans || []).forEach(dp => {
+          const tk = normalizeTicker(dp.ticker);
+          if (tk) plansByTicker[tk] = dp;
+        });
+
+        // 1. User planned/approved dividends (highest priority)
+        const handledTickers = new Set();
+        Object.values(plansByTicker).forEach(dp => {
+          const tk = normalizeTicker(dp.ticker);
+          const res = calcNetDividendPlnForTicker(tk, dp.dps, dp.curr);
+          if (res.netPln <= 0.05) return;
+          handledTickers.add(tk);
+          const monthsArr = getDistributedMonths(dp.month, dp.freq);
+          const tag = dp.status === 'APPROVED' ? 'UCHWAL.' : 'PLAN';
+          monthsArr.forEach(mo => {
+            addForecastItem(mo, { ticker: tk, val: res.netPln, tag, clickable: true });
+          });
+        });
+
+        // 2. Automatic market forecast from fundamentalsCache (divRate / divYield + exDivDate / divPayDate)
+        merged.forEach(m => {
+          const tk = normalizeTicker(m.ticker);
+          if (handledTickers.has(tk)) return;
+          const f = state.fundamentalsCache?.[tk] || null;
+          if (!f) return;
+          const px = Number(m.currentPrice) || 0;
+          const annualGrossDps = (Number(f.divRate) > 0)
+            ? Number(f.divRate)
+            : ((Number(f.divYield) > 0 && px > 0) ? (px * Number(f.divYield) / 100) : 0);
+          if (annualGrossDps <= 0) return;
+
+          const baseU = tk.split('.')[0];
+          const histMos = histMonthsByBase[baseU] ? [...histMonthsByBase[baseU]].sort() : [];
+
+          // Infer payout frequency
+          let freq = tk.endsWith('.US') ? 4 : 1;
+          if (Number(f.divRate) > 0 && Number(f.lastDivVal) > 0) {
+            const ratio = Number(f.divRate) / Number(f.lastDivVal);
+            if (ratio >= 9) freq = 12;
+            else if (ratio >= 3) freq = 4;
+            else if (ratio >= 1.6) freq = 2;
+            else freq = 1;
+          } else if ([1, 2, 4, 12].includes(histMos.length)) {
+            freq = histMos.length;
+          }
+
+          // Infer payout months
+          let payMonths = [];
+          const hasFutureAnnounced = (f.divPayDate && f.divPayDate >= todayStr) || (f.exDivDate && f.exDivDate >= todayStr);
+          if (histMos.length === freq) {
+            payMonths = histMos;
+          } else if (f.divPayDate && /^\d{4}-\d{2}-\d{2}$/.test(f.divPayDate)) {
+            payMonths = getDistributedMonths(parseInt(f.divPayDate.slice(5, 7), 10), freq);
+          } else if (f.exDivDate && /^\d{4}-\d{2}-\d{2}$/.test(f.exDivDate)) {
+            const payYm = shiftYm(f.exDivDate.slice(0, 7), 1);
+            payMonths = getDistributedMonths(parseInt(payYm.slice(5, 7), 10), freq);
+          } else if (histMos.length > 0) {
+            payMonths = getDistributedMonths(parseInt(histMos[0], 10), freq);
+          } else if (f.lastDivDate && /^\d{4}-\d{2}-\d{2}$/.test(f.lastDivDate)) {
+            payMonths = getDistributedMonths(parseInt(f.lastDivDate.slice(5, 7), 10), freq);
+          } else {
+            payMonths = tk.endsWith('.US') ? ['03', '06', '09', '12'] : (tk.endsWith('.PL') ? ['06'] : ['05']);
+          }
+
+          const dpsPerPayout = annualGrossDps / payMonths.length;
+          const res = calcNetDividendPlnForTicker(tk, dpsPerPayout, f.currency || m.curr);
+          if (res.netPln <= 0.5) return;
+          const tag = hasFutureAnnounced ? 'ZAPOW.' : 'SZAC.';
+          payMonths.forEach(mo => {
+            addForecastItem(mo, { ticker: tk, val: res.netPln, tag, clickable: true });
+          });
+        });
+
+        for (let step = 1; step <= 12; step++) {
+          const targetYm = shiftYm(nowYm, step);
+          const mo = targetYm.slice(5, 7);
+          const entries = (byMonthItems[mo] || []).filter(x => x.val > 0.5).sort((a, b) => b.val - a.val);
+          if (entries.length) {
+            const mSum = entries.reduce((acc, x) => acc + x.val, 0);
+            estYearSum += mSum;
+            upcoming.push({ label: `${plMonths[parseInt(mo, 10) - 1]} ${targetYm.slice(0, 4)}`, entries, mSum });
+          }
+        }
+
+        // Render saved plans management bar
+        if (plansBar) {
+          const plans = state.dividendPlans || [];
+          if (plans.length > 0) {
+            plansBar.classList.remove('hidden');
+            plansBar.innerHTML = `
+              <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Twoje zaplanowane dywidendy (${plans.length}) — kliknij, aby edytować</p>
+              <div class="flex flex-wrap gap-1.5">
+                ${plans.map(dp => `
+                  <button type="button" onclick="openDivPlanModal('${escapeHtml(dp.ticker)}')" class="px-2 py-1 rounded-lg text-[10px] font-bold border transition ${dp.status === 'APPROVED' ? 'bg-emerald-500/15 border-emerald-500/35 text-emerald-500' : 'bg-blue-500/15 border-blue-500/35 text-blue-500'}">
+                    ${escapeHtml(dp.ticker)}: ${fmtNum(dp.dps, 2)} ${getCurrSym(dp.curr)} (${dp.freq}×/r • ${plMonths[(dp.month || 1) - 1]})
+                  </button>
+                `).join('')}
+              </div>`;
+          } else {
+            plansBar.classList.add('hidden');
+          }
+        }
+      }
+
+      if (calTot) calTot.textContent = estYearSum > 0 ? `~${fmtShort(estYearSum)} / 12M` : '';
+
+      if (calKpis) {
+        if (estYearSum > 0) {
+          const avgM = estYearSum / 12;
+          const eqVal = s.risky || 0;
+          const portYield = eqVal > 0 ? (estYearSum / eqVal) * 100 : 0;
+          calKpis.classList.remove('hidden');
+          calKpis.innerHTML = `
+            <div class="p-2 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-[#1E293B]">
+              <p class="text-[10px] text-slate-500">Łącznie 12M</p>
+              <p class="font-extrabold text-emerald-500 mt-0.5">~${fmtShort(estYearSum)}</p>
+            </div>
+            <div class="p-2 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-[#1E293B]">
+              <p class="text-[10px] text-slate-500">Średnio / mies.</p>
+              <p class="font-extrabold text-blue-500 mt-0.5">~${fmtShort(avgM)}</p>
+            </div>
+            <div class="p-2 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-[#1E293B]">
+              <p class="text-[10px] text-slate-500">Stopa dyw. netto</p>
+              <p class="font-extrabold text-indigo-500 mt-0.5">${fmtPct(portYield, false, 2)}</p>
+            </div>`;
+        } else {
+          calKpis.classList.add('hidden');
+        }
+      }
+
+      const tagCls = (tag) => {
+        if (tag === 'UCHWAL.' || tag === 'ZAPOW.') return 'bg-emerald-500/15 text-emerald-500';
+        if (tag === 'PLAN') return 'bg-blue-500/15 text-blue-500';
+        return 'bg-slate-200/70 dark:bg-slate-800 text-slate-500';
+      };
+
+      if (upcoming.length > 0) {
+        calList.innerHTML = upcoming.map(u => `
+          <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-[#1E293B] flex items-center justify-between gap-2">
+            <div class="min-w-0 flex-1">
+              <span class="font-bold text-slate-700 dark:text-slate-200">${u.label}</span>
+              <div class="flex flex-wrap items-center gap-1.5 mt-1">
+                ${u.entries.map(e => e.clickable
+                  ? `<button type="button" onclick="openDivPlanModal('${escapeHtml(e.ticker)}')" class="inline-flex items-center gap-1 text-[11px] text-slate-600 dark:text-slate-300 hover:text-emerald-500 transition cursor-pointer" title="Kliknij, aby dostosować prognozę dywidendy dla ${escapeHtml(e.ticker)}"><span>${escapeHtml(e.ticker)} (${fmtShort(e.val)})</span>${e.tag ? `<span class="px-1 py-0.2 rounded text-[9px] font-bold ${tagCls(e.tag)}">${e.tag}</span>` : ''}</button>`
+                  : `<span class="text-[11px] text-slate-500">${escapeHtml(e.ticker)} (${fmtShort(e.val)})</span>`
+                ).join('<span class="text-slate-400 text-[10px]">•</span>')}
+              </div>
+            </div>
+            <span class="font-extrabold text-emerald-500 tabular-nums shrink-0">~${fmtShort(u.mSum)}</span>
+          </div>
+        `).join('');
+      } else {
+        calList.innerHTML = mode === 'history'
+          ? `<div class="p-4 text-center rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-[#1E293B] text-[11px] text-slate-400">Brak wypłat z ostatnich 12 mies. dla obecnych spółek. Przełącz na <strong>Prognoza / Plan</strong>, aby zobaczyć szacunki rynkowe lub dodać własne plany.</div>`
+          : `<div class="p-4 text-center rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-[#1E293B] text-[11px] text-slate-400">Brak pobranych szacunków dywidend. Kliknij <strong>🔄 Pobierz szacunki</strong> lub dodaj spółkę ręcznie przez <strong>+ Zaplanuj</strong>.</div>`;
+      }
+    }
+
+    function openDivPlanModal(tickerPrefill = '') {
+      const merged = getMergedPositions().sort((a, b) => b.valPLN - a.valPLN);
+      const sel = document.getElementById('dpm-ticker-sel');
+      if (!sel) return;
+      if (!merged.length) return showToast('Dodaj najpierw spółki do portfela.');
+
+      sel.innerHTML = merged.map(m => `<option value="${escapeHtml(m.ticker)}">${escapeHtml(m.ticker)} — ${escapeHtml(m.name)}</option>`).join('');
+      const targetTk = normalizeTicker(tickerPrefill) || merged[0].ticker;
+      if ([...sel.options].some(o => o.value === targetTk)) sel.value = targetTk;
+
+      onDivPlanTickerChange();
+      openModal('div-plan-modal');
+      safeIcons();
+    }
+
+    function onDivPlanTickerChange() {
+      const tk = normalizeTicker(document.getElementById('dpm-ticker-sel')?.value || '');
+      const existing = (state.dividendPlans || []).find(x => normalizeTicker(x.ticker) === tk);
+      const pos = getMergedPositions().find(m => normalizeTicker(m.ticker) === tk);
+      const f = state.fundamentalsCache?.[tk] || {};
+
+      document.getElementById('dpm-title').textContent = existing ? `Edytuj plan: ${tk}` : `Zaplanuj dywidendę: ${tk}`;
+      document.getElementById('dpm-id').value = existing ? existing.id : '';
+      document.getElementById('dpm-del').classList.toggle('hidden', !existing);
+
+      if (existing) {
+        document.getElementById('dpm-dps').value = existing.dps;
+        document.getElementById('dpm-curr').value = existing.curr || pos?.curr || 'PLN';
+        document.getElementById('dpm-month').value = String(existing.month || 6);
+        document.getElementById('dpm-freq').value = String(existing.freq || 1);
+        document.getElementById('dpm-status').value = existing.status || 'PLANNED';
+        document.getElementById('dpm-note').value = existing.note || '';
+      } else {
+        const freq = tk.endsWith('.US') ? 4 : 1;
+        const estAnn = Number(f.divRate) > 0 ? Number(f.divRate) : (Number(f.divYield) > 0 && pos?.currentPrice ? pos.currentPrice * Number(f.divYield) / 100 : 0);
+        const estPerPay = estAnn > 0 ? Number((estAnn / freq).toFixed(2)) : '';
+        const estMo = (f.divPayDate && /^\d{4}-\d{2}/.test(f.divPayDate))
+          ? parseInt(f.divPayDate.slice(5, 7), 10)
+          : ((f.exDivDate && /^\d{4}-\d{2}/.test(f.exDivDate)) ? parseInt(shiftYm(f.exDivDate.slice(0, 7), 1).slice(5, 7), 10) : (tk.endsWith('.US') ? 3 : 6));
+        document.getElementById('dpm-dps').value = estPerPay;
+        document.getElementById('dpm-curr').value = f.currency || pos?.curr || 'PLN';
+        document.getElementById('dpm-month').value = String(estMo || 6);
+        document.getElementById('dpm-freq').value = String(freq);
+        document.getElementById('dpm-status').value = 'PLANNED';
+        document.getElementById('dpm-note').value = '';
+      }
+      updateDivPlanPreview();
+    }
+
+    function updateDivPlanPreview() {
+      const box = document.getElementById('dpm-preview');
+      if (!box) return;
+      const tk = normalizeTicker(document.getElementById('dpm-ticker-sel')?.value || '');
+      const dps = parseFloat(document.getElementById('dpm-dps')?.value) || 0;
+      const curr = document.getElementById('dpm-curr')?.value || 'PLN';
+      const freq = parseInt(document.getElementById('dpm-freq')?.value, 10) || 1;
+      const res = calcNetDividendPlnForTicker(tk, dps, curr);
+      const annNet = res.netPln * freq;
+      const splitTxt = res.ikeVol > 0 && res.taxVol > 0
+        ? `IKE: ${fmtNum(res.ikeVol, res.ikeVol % 1 === 0 ? 0 : 2)} • Zwykłe: ${fmtNum(res.taxVol, res.taxVol % 1 === 0 ? 0 : 2)}`
+        : (res.ikeVol > 0 ? `konto IKE (${curr === 'PLN' ? '0% podatku' : '15% WHT'})` : 'konto opodatkowane (19%)');
+      box.innerHTML = `Posiadasz <strong>${fmtNum(res.totalVol, res.totalVol % 1 === 0 ? 0 : 4)} szt.</strong> (${splitTxt})<br/>1 wypłata netto: <strong>~${fmtPLN(res.netPln)}</strong> • Rocznie (${freq}×): <strong>~${fmtPLN(annNet)}</strong>`;
+    }
+
+    function saveDivPlan() {
+      const tk = normalizeTicker(document.getElementById('dpm-ticker-sel')?.value || '');
+      const dps = parseFloat(document.getElementById('dpm-dps')?.value) || 0;
+      if (!tk || dps <= 0) return showToast('Podaj kwotę dywidendy brutto na 1 akcję (> 0).');
+      const obj = {
+        id: document.getElementById('dpm-id')?.value || ('dp_' + Date.now()),
+        ticker: tk,
+        dps: Number(dps.toFixed(4)),
+        curr: document.getElementById('dpm-curr')?.value || 'PLN',
+        month: parseInt(document.getElementById('dpm-month')?.value, 10) || 6,
+        freq: parseInt(document.getElementById('dpm-freq')?.value, 10) || 1,
+        status: document.getElementById('dpm-status')?.value || 'PLANNED',
+        note: (document.getElementById('dpm-note')?.value || '').trim()
+      };
+      if (!Array.isArray(state.dividendPlans)) state.dividendPlans = [];
+      const idx = state.dividendPlans.findIndex(x => normalizeTicker(x.ticker) === tk);
+      if (idx > -1) state.dividendPlans[idx] = obj;
+      else state.dividendPlans.push(obj);
+      state.divCalMode = 'forecast';
+      saveState();
+      closeModal('div-plan-modal');
+      renderDividendCalendar();
+      showToast(`Zapisano prognozę dywidendy dla ${tk}!`);
+    }
+
+    function deleteDivPlan() {
+      const tk = normalizeTicker(document.getElementById('dpm-ticker-sel')?.value || '');
+      state.dividendPlans = (state.dividendPlans || []).filter(x => normalizeTicker(x.ticker) !== tk);
+      saveState();
+      closeModal('div-plan-modal');
+      renderDividendCalendar();
+      showToast(`Usunięto własny plan dla ${tk}`);
     }
 
     function renderMonthlyHeatmap(allSorted) {
@@ -5632,7 +5701,7 @@
       });
       events.sort((a, b) => a.date.localeCompare(b.date));
       if (!events.length) {
-        box.innerHTML = `<p class="text-slate-400 text-[11px]">Brak pobranych nadchodzących dat. Kliknij <strong>🔄 Pobierz daty</strong> powyżej (wymaga zaktualizowanego <strong>worker.js v5.0.1</strong>).</p>`;
+        box.innerHTML = `<p class="text-slate-400 text-[11px]">Brak pobranych nadchodzących dat. Kliknij <strong>🔄 Pobierz daty</strong> powyżej.</p>`;
         return;
       }
       box.innerHTML = events.slice(0, 16).map(ev => {
@@ -5652,10 +5721,15 @@
       }).join('');
     }
 
-    async function fetchAllCorporateEvents(notify = true) {
+    async function fetchAllCorporateEvents(notify = true, bypassCooldown = false) {
+      if (notify && !bypassCooldown) {
+        const remSec = getActionCooldownSec('events');
+        if (remSec > 0) { showToast(`Odczekaj jeszcze ${remSec} s przed kolejnym pobraniem dat.`); return; }
+      }
       const btn = document.getElementById('btn-fetch-events');
       const merged = getMergedPositions();
       if (!merged.length) { if (notify) showToast('Dodaj spółki do portfela.'); return; }
+      if (notify && !bypassCooldown) markActionCooldown('events');
       if (btn) { btn.disabled = true; btn.textContent = 'Pobieram...'; }
       const tickers = merged.map(m => m.ticker.toUpperCase());
       const cleanUrl = (state.workerUrl || DEFAULT_WORKER_URL).trim().replace(/\/+$/, '');
@@ -5677,11 +5751,12 @@
         } catch (e) {}
       }
       saveState();
+      renderDividendCalendar();
       renderCorporateEventsCard();
       if (btn) { btn.disabled = false; btn.textContent = '🔄 Pobierz daty'; }
       if (notify) {
         if (foundEvents > 0) showToast(`Pobrano terminy Earnings / Ex-Div dla ${foundEvents} spółek!`);
-        else showToast('Brak nadchodzących dat z Workera — zaktualizuj kod worker.js (v5.0.1) w Ustawieniach ⚙️.');
+        else showToast('Brak nadchodzących dat wyników i dywidend dla obecnych spółek.');
       }
     }
 
@@ -5702,7 +5777,7 @@
       if (notify) showToast(`Zapisano snapshot (${today})`);
     }
 
-    function openHistEntryModal() { document.getElementById('hm-date').value = new Date().toISOString().slice(0, 10); document.getElementById('hm-cap').value = ''; document.getElementById('hm-val').value = ''; document.getElementById('hist-modal').classList.remove('hidden'); }
+    function openHistEntryModal() { document.getElementById('hm-date').value = new Date().toISOString().slice(0, 10); document.getElementById('hm-cap').value = ''; document.getElementById('hm-val').value = ''; openModal('hist-modal'); }
     function saveManualHistEntry() {
       const d = document.getElementById('hm-date').value, cap = parseFloat(document.getElementById('hm-cap').value) || 0, val = parseFloat(document.getElementById('hm-val').value) || 0;
       if (!d || val <= 0) return showToast('Podaj datę i wartość');
@@ -5778,7 +5853,7 @@
       document.getElementById('wm-price').value = (w && w.currentPrice) ? w.currentPrice : '';
       document.getElementById('wm-note').value = w ? (w.note || '') : '';
       document.getElementById('wm-del').classList.toggle('hidden', !w);
-      document.getElementById('watch-modal').classList.remove('hidden');
+      openModal('watch-modal');
     }
 
     async function saveWatchItem() {
@@ -5803,7 +5878,7 @@
       }
       saveState(); closeModal('watch-modal'); renderCurrentTab();
       showToast(`Dodano ${ticker} do obserwowanych — pobieram kurs...`);
-      await refreshAllLive(false);
+      await refreshAllLive(false, false, true, false);
     }
 
     function deleteWatchItem() {
@@ -6102,7 +6177,7 @@
       document.getElementById('nwm-enddate').value = item && item.endDate ? item.endDate : '';
       document.getElementById('nwm-del').classList.toggle('hidden', !item);
       syncNwModalFields();
-      document.getElementById('nw-modal').classList.remove('hidden');
+      openModal('nw-modal');
     }
 
     function saveNwItem() {
@@ -6722,7 +6797,7 @@
               </tr>
             </tbody>
           </table>
-          <p class="muted">Wygenerowano z MójPortfel 5.0.3 dnia ${new Date().toLocaleString('pl-PL')}. Pamiętaj, aby w Części A V (Inne) dopisać również przychód ze stosunku służbowego (PIT-11).</p>
+          <p class="muted">Wygenerowano z MójPortfel 5.1.0 dnia ${new Date().toLocaleString('pl-PL')}. Pamiętaj, aby w Części A V (Inne) dopisać również przychód ze stosunku służbowego (PIT-11).</p>
         </body></html>`;
 
         // Download as standalone HTML file (works on mobile & desktop without popup blockers)
@@ -6761,7 +6836,7 @@
       }`;
     }
     function openCustomNewsModal() {
-      document.getElementById('custom-news-modal').classList.remove('hidden');
+      openModal('custom-news-modal');
       safeIcons();
     }
     function toggleBaroFilter(sent) {
@@ -7083,7 +7158,7 @@
         const relatedHtml = related.length > 0 ? `
           <div class="pt-1.5 border-t border-slate-100 dark:border-[#1E293B]/70">
             <button type="button" onclick="toggleNewsGroup('${safeId}')" class="text-[11px] font-bold text-slate-500 hover:text-blue-500 transition flex items-center gap-1">
-              <span>${isExpanded ? '▾' : '▸'} +${related.length} ${related.length === 1 ? 'podobny artykuł' : 'podobne artykuły'} (${[...new Set(related.map(r => r.source))].slice(0, 2).join(', ')})</span>
+              <span>${isExpanded ? '▾' : '▸'} +${related.length} ${related.length === 1 ? 'podobny artykuł' : 'podobne artykuły'} (${[...new Set(related.map(r => escapeHtml(r.source || 'RSS')))].slice(0, 2).join(', ')})</span>
             </button>
             ${isExpanded ? `<div class="mt-2 space-y-1.5 pl-3 border-l-2 border-slate-200 dark:border-slate-700">${related.map(r => {
               const rLink = safeHttpUrl(r.link);
@@ -7248,7 +7323,7 @@
 
     async function openDailyBriefModal() {
       if (!state.news.length) return showToast('Najpierw pobierz świeże newsy.');
-      document.getElementById('brief-modal').classList.remove('hidden');
+      openModal('brief-modal');
       const body = document.getElementById('brief-modal-body');
       body.textContent = 'Syntetyzuję najważniejsze wydarzenia dla Twojego portfela...';
       const sortedRecent = [...state.news].sort((a, b) => getNewsTs(b) - getNewsTs(a));
@@ -7287,7 +7362,7 @@
     }
 
     // --- SETTINGS & MODALS CRUD ---
-    function openSettingsDrawer() { syncSettingsInputs(); setImportBrokerTab(importBrokerTab); renderDiagnostics(); document.getElementById('settings-drawer').classList.remove('hidden'); safeIcons(); }
+    function openSettingsDrawer() { syncSettingsInputs(); setImportBrokerTab(importBrokerTab); renderDiagnostics(); openModal('settings-drawer'); safeIcons(); }
     function renderDiagnostics() {
       const sizeKb = (new Blob([JSON.stringify(state)]).size / 1024).toFixed(1);
       const pill = document.getElementById('diag-storage-pill');
@@ -7311,7 +7386,6 @@
       document.getElementById('btn-th-light').className = `py-2.5 rounded-xl border-2 font-bold ${!d ? 'border-blue-500 bg-blue-500/10' : 'border-slate-200 dark:border-[#1E293B]'}`;
       document.getElementById('set-global-limit').value = state.globalMaxWeight;
       document.getElementById('set-limit-lbl').textContent = state.globalMaxWeight + '%';
-      document.getElementById('set-worker-url').value = state.workerUrl || DEFAULT_WORKER_URL;
       const sYr = document.getElementById('set-stmt-year');
       if (sYr && !sYr.dataset.inited) {
         const now = new Date();
@@ -7326,26 +7400,29 @@
     }
     function saveGlobalLimit(v) { state.globalMaxWeight = parseInt(v, 10) || 15; document.getElementById('set-limit-lbl').textContent = state.globalMaxWeight + '%'; saveState(); renderCurrentTab(); }
     function saveApiSettings() {
-      const v = (document.getElementById('set-worker-url').value || '').trim().replace(/\/+$/, '');
-      state.workerUrl = v || DEFAULT_WORKER_URL;
+      state.workerUrl = DEFAULT_WORKER_URL;
       state.geminiKey = (document.getElementById('set-gemini-key').value || '').trim();
-      document.getElementById('set-worker-url').value = state.workerUrl;
-      saveState(); showToast('Zapisano ustawienia Workera i AI!');
-    }
-    async function copyWorkerCode() {
-      const code = document.getElementById('worker-code-pre').textContent;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        try { await navigator.clipboard.writeText(code); showToast('Skopiowano kod worker.js (v5.0.1)!'); return; } catch (e) {}
-      }
-      const ta = document.createElement('textarea');
-      ta.value = code;
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand('copy'); showToast('Skopiowano kod worker.js (v5.0.1)!'); } catch (e) { showToast('Nie udało się skopiować.'); }
-      document.body.removeChild(ta);
+      saveState(); showToast('Zapisano klucz Gemini API!');
     }
 
-    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+    const ALL_MODAL_IDS = ['settings-drawer', 'brief-modal', 'custom-news-modal', 'asset-modal', 'bond-modal', 'hist-modal', 'reset-modal', 'stock-detail-modal', 'scanner-modal', 'nw-modal', 'watch-modal', 'div-plan-modal'];
+    function syncBodyScrollLock() {
+      const anyOpen = ALL_MODAL_IDS.some(id => {
+        const el = document.getElementById(id);
+        return el && !el.classList.contains('hidden');
+      });
+      document.body.style.overflow = anyOpen ? 'hidden' : '';
+    }
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.remove('hidden');
+      syncBodyScrollLock();
+    }
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.add('hidden');
+      syncBodyScrollLock();
+    }
     function openAssetModal(id = null, multiTicker = '') {
       const p = id ? state.positions.find(x => x.id === id) : null;
       document.getElementById('am-title').textContent = p ? `Edytuj: ${p.name}` : 'Dodaj pozycję';
@@ -7378,7 +7455,7 @@
         multiBox.innerHTML = '';
       }
 
-      document.getElementById('asset-modal').classList.remove('hidden');
+      openModal('asset-modal');
     }
     function saveAsset() {
       const id = document.getElementById('am-id').value;
@@ -7551,7 +7628,7 @@
         if (dcaBox) dcaBox.classList.add('hidden');
       }
 
-      document.getElementById('stock-detail-modal').classList.remove('hidden');
+      openModal('stock-detail-modal');
       safeIcons();
       await Promise.all([
         loadStockDetailChart(tk),
@@ -7636,7 +7713,7 @@
 
       if (!keys.length) {
         destroyChart('stockDetail');
-        if (noteEl) noteEl.textContent = 'Brak danych archiwalnych kursu dla tego tickera z Workera.';
+        if (noteEl) noteEl.textContent = 'Brak danych archiwalnych kursu dla tego tickera.';
         return;
       }
 
@@ -7725,6 +7802,11 @@
       const grid = document.getElementById('sd-fund-grid');
       const bar52 = document.getElementById('sd-52w-bar');
       if (!grid) return;
+      if (force) {
+        const remSec = getActionCooldownSec('fund_' + String(tk || '').toUpperCase());
+        if (remSec > 0) { showToast(`Odczekaj jeszcze ${remSec} s przed kolejnym odświeżeniem fundamentów.`); return; }
+        markActionCooldown('fund_' + String(tk || '').toUpperCase());
+      }
       let info = (!force && state.fundamentalsCache?.[tk]) ? state.fundamentalsCache[tk] : null;
       if (!info) {
         grid.innerHTML = `<div class="col-span-2 sm:col-span-4 text-center py-3 text-slate-400">Pobieram wskaźniki fundamentalne...</div>`;
@@ -7758,7 +7840,7 @@
       const recMap = { strong_buy: 'Mocne kupuj', buy: 'Kupuj', hold: 'Trzymaj', underperform: 'Poniżej rynku', sell: 'Sprzedaj' };
 
       if (!info || (info.pe === null && info.pb === null && info.high52 === null)) {
-        grid.innerHTML = `<div class="col-span-2 sm:col-span-4 p-3 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-[#1E293B] text-slate-400 text-center">Brak wskaźników — zaktualizuj kod <strong>worker.js (v5.0.1)</strong> w Ustawieniach ⚙️, aby odblokować skaner fundamentalny.</div>`;
+        grid.innerHTML = `<div class="col-span-2 sm:col-span-4 p-3 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-[#1E293B] text-slate-400 text-center">Brak wskaźników fundamentalnych dla tego waloru.</div>`;
         if (bar52) bar52.classList.add('hidden');
         return;
       }
@@ -7826,11 +7908,11 @@
         }
       } catch (e) { logDebug('espi', e?.message || tk); }
       if (activeDetailTicker !== tk) return;
-      box.innerHTML = `<p class="text-slate-400 text-[11px] py-1">Brak najnowszych wpisów ESPI/insiderów (upewnij się, że wdrożyłeś <strong>worker.js v5.0.1</strong> lub skorzystaj z szybkich linków powyżej).</p>`;
+      box.innerHTML = `<p class="text-slate-400 text-[11px] py-1">Brak najnowszych wpisów ESPI/insiderów — skorzystaj z szybkich linków powyżej.</p>`;
     }
 
     function openScannerModal() {
-      document.getElementById('scanner-modal').classList.remove('hidden');
+      openModal('scanner-modal');
       safeIcons();
       renderScannerTable();
       runPortfolioScanner(false);
@@ -7859,10 +7941,15 @@
     }
 
     async function runPortfolioScanner(force = false) {
+      if (force) {
+        const remSec = getActionCooldownSec('scanner');
+        if (remSec > 0) { showToast(`Odczekaj jeszcze ${remSec} s przed kolejnym odświeżeniem skanera.`); return; }
+      }
       const merged = getMergedPositions();
       const stEl = document.getElementById('scanner-status');
       const btn = document.getElementById('btn-run-scanner');
       const tickers = merged.map(m => m.ticker.toUpperCase()).filter(t => force || !state.fundamentalsCache?.[t]);
+      if (force && tickers.length) markActionCooldown('scanner');
       if (!tickers.length) {
         if (stEl) stEl.textContent = `Wyświetlono dane z pamięci podręcznej (${merged.length} walorów). Kliknij „Odśwież dane”, aby pobrać ponownie.`;
         return;
@@ -7892,7 +7979,7 @@
       renderScannerTable();
       if (stEl) stEl.textContent = loaded > 0
         ? `Pobrano wskaźniki dla ${loaded}/${tickers.length} walorów. Kliknij wiersz spółki, aby otworzyć wykres transakcji i ESPI.`
-        : 'Brak odpowiedzi z endpointu /?fundamentals= — zaktualizuj kod worker.js (v5.0.1) w Ustawieniach ⚙️.';
+        : 'Brak danych fundamentalnych z serwera — spróbuj ponownie później.';
       if (btn) { btn.disabled = false; btn.textContent = 'Odśwież dane'; }
     }
 
@@ -7985,7 +8072,7 @@
       }
       if (notify) {
         if (finalRate !== null) showToast(`Uzupełniono ${parsed.series}: ${fmtNum(finalRate, 2)}% (${usedSource || 'lokalnie'})`);
-        else showToast(`Rozpoznano typ ${parsed.type} — zaktualizuj worker.js (v5.0.1), aby pobierać starsze serie online.`);
+        else showToast(`Rozpoznano typ ${parsed.type} — użyto danych wbudowanych.`);
       }
       if (btn) { btn.disabled = false; btn.textContent = '🔍 Pobierz'; }
     }
@@ -8008,7 +8095,7 @@
       const stEl = document.getElementById('bm-fetch-status');
       if (stEl) stEl.classList.add('hidden');
       syncBondModalFields();
-      document.getElementById('bond-modal').classList.remove('hidden');
+      openModal('bond-modal');
     }
     function saveBond() {
       const id = document.getElementById('bm-id').value;
@@ -8036,9 +8123,10 @@
     function deleteBond() { state.bonds = state.bonds.filter(x => x.id !== document.getElementById('bm-id').value); saveState(); closeModal('bond-modal'); renderCurrentTab(); showToast('Usunięto serię'); }
 
     function exportJson() {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const { workerUrl: _wUrl, ...safeExport } = state;
+      const blob = new Blob([JSON.stringify(safeExport, null, 2)], { type: 'application/json' });
       const u = URL.createObjectURL(blob), a = document.createElement('a');
-      a.href = u; a.download = `mojportfel_v506_${new Date().toISOString().slice(0, 10)}.json`; a.click(); URL.revokeObjectURL(u);
+      a.href = u; a.download = `mojportfel_v510_${new Date().toISOString().slice(0, 10)}.json`; a.click(); URL.revokeObjectURL(u);
       showToast('Pobrano kopię zapasową .json');
     }
     function importJson(e) {
@@ -8057,8 +8145,8 @@
       };
       r.readAsText(f); e.target.value = '';
     }
-    function openResetModal() { document.getElementById('reset-modal').classList.remove('hidden'); }
-    function confirmCleanReset() { const keepWorker = state.workerUrl || DEFAULT_WORKER_URL, keepGemini = state.geminiKey || '', keepTheme = state.theme || 'dark'; state = createEmptyState(); state.workerUrl = keepWorker; state.geminiKey = keepGemini; state.theme = keepTheme; saveState(); closeModal('reset-modal'); closeModal('settings-drawer'); switchTab('pulpit'); showToast('Wyczyszczono dane (Worker URL i klucz AI zachowane)'); }
+    function openResetModal() { openModal('reset-modal'); }
+    function confirmCleanReset() { const keepWorker = state.workerUrl || DEFAULT_WORKER_URL, keepGemini = state.geminiKey || '', keepTheme = state.theme || 'dark'; state = createEmptyState(); state.workerUrl = keepWorker; state.geminiKey = keepGemini; state.theme = keepTheme; saveState(); closeModal('reset-modal'); closeModal('settings-drawer'); switchTab('pulpit'); showToast('Wyczyszczono dane (klucz AI zachowany)'); }
 
     // --- Boot (Instant Preview Safe) ---
     function initApp() {
@@ -8066,7 +8154,7 @@
         const svgIcon = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180"><rect width="180" height="180" rx="40" fill="#2563EB"/><path d="M40 120 L78 82 L106 102 L144 54" stroke="white" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>');
         const iosIconEl = document.getElementById('ios-icon');
         if (iosIconEl) iosIconEl.setAttribute('href', svgIcon);
-        const manifest = { name: 'MójPortfel 5.0.6', short_name: 'MójPortfel', start_url: '.', display: 'standalone', background_color: '#0B1120', theme_color: '#0B1120', icons: [{ src: svgIcon, sizes: '192x192', type: 'image/svg+xml' }] };
+        const manifest = { name: 'MójPortfel', short_name: 'MójPortfel', start_url: '.', display: 'standalone', background_color: '#0B1120', theme_color: '#0B1120', icons: [{ src: svgIcon, sizes: '192x192', type: 'image/svg+xml' }] };
         const manEl = document.getElementById('pwa-manifest');
         if (manEl) manEl.setAttribute('href', 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifest)));
       } catch (e) {}
@@ -8077,14 +8165,19 @@
       if (mt) mt.setAttribute('content', isDark ? '#0B1120' : '#F8FAFC');
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
-          ['settings-drawer', 'brief-modal', 'custom-news-modal', 'asset-modal', 'bond-modal', 'hist-modal', 'reset-modal', 'stock-detail-modal', 'scanner-modal', 'nw-modal', 'watch-modal'].forEach(id => {
+          ALL_MODAL_IDS.forEach(id => {
             const el = document.getElementById(id);
             if (el && !el.classList.contains('hidden')) closeModal(id);
           });
+        } else if ((e.key === 'r' || e.key === 'R') && !e.ctrlKey && !e.metaKey && !e.altKey) {
+          const tag = (e.target && e.target.tagName || '').toUpperCase();
+          if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (e.target && e.target.isContentEditable)) return;
+          const anyModalOpen = ALL_MODAL_IDS.some(id => { const el = document.getElementById(id); return el && !el.classList.contains('hidden'); });
+          if (!anyModalOpen) refreshAllLive(true);
         }
       });
       switchTab('pulpit');
-      if (state.positions.length > 0 || (state.watchlist && state.watchlist.length > 0)) refreshAllLive(false);
+      if (state.positions.length > 0 || (state.watchlist && state.watchlist.length > 0)) refreshAllLive(false, false, true, false);
     }
 
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initApp);
