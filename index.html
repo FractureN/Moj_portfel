@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- MójPortfel v5.1.5 — Autor: Jakub Kasprzak (© 2026) -->
+<!-- MójPortfel v5.1.6 — Autor: Jakub Kasprzak (© 2026) -->
 <html lang="pl" class="dark">
 <head>
   <meta charset="UTF-8" />
@@ -10,7 +10,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="MójPortfel" />
   <meta name="author" content="Jakub Kasprzak" />
-  <title>MójPortfel 5.1.5 — Fintech Tracker</title>
+  <title>MójPortfel 5.1.6 — Fintech Tracker</title>
 
   <!-- Dynamic PWA Manifest & iOS Touch Icon -->
   <link id="pwa-manifest" rel="manifest" href="" />
@@ -80,7 +80,7 @@
         <div class="flex flex-col min-w-0">
           <div class="flex items-center gap-1 sm:gap-1.5 min-w-0">
             <span onclick="switchTab('pulpit')" class="font-extrabold text-sm sm:text-base tracking-tight cursor-pointer truncate">MójPortfel</span>
-            <span class="px-1.5 py-0.5 rounded-md text-[10px] font-extrabold bg-blue-600 text-white leading-none shrink-0">5.1.5</span>
+            <span class="px-1.5 py-0.5 rounded-md text-[10px] font-extrabold bg-blue-600 text-white leading-none shrink-0">5.1.6</span>
             <button onclick="fetchNbpOnly(true)" id="header-usd-pill" aria-label="Odśwież kurs USD/PLN z NBP" class="px-1.5 sm:px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-blue-600 dark:text-blue-400 border border-slate-200 dark:border-slate-700 tabular-nums whitespace-nowrap shrink-0 hover:border-blue-500 transition" title="Odśwież kurs USD/PLN z NBP">
               USD 4,13 zł
             </button>
@@ -121,9 +121,9 @@
       <div id="pulpit-onboarding" class="always-dark rounded-3xl p-5 sm:p-6 bg-gradient-to-br from-blue-950 via-[#111827] to-slate-900 text-white border border-blue-500/30 shadow-xl space-y-4">
         <div>
           <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blue-500/20 text-blue-300 text-[11px] font-bold mb-2">
-            <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Wersja 5.1.5 • 100% prywatna
+            <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Wersja 5.1.6 • 100% prywatna
           </span>
-          <h2 class="text-xl font-extrabold tracking-tight">Witaj w MójPortfel 5.1.5</h2>
+          <h2 class="text-xl font-extrabold tracking-tight">Witaj w MójPortfel 5.1.6</h2>
           <p class="text-xs text-slate-300 mt-1">Twoje dane zapisują się wyłącznie lokalnie. Aplikacja obsługuje import XTB (.xlsx) i ING Makler (.csv), auto-obligacje skarbowe, analizę TUW/Sharpe, PIT-38/TLH, wykresy z transakcjami, skaner fundamentalny, ESPI, alerty cenowe i majątek netto.</p>
         </div>
         <div class="flex flex-wrap gap-2">
@@ -154,9 +154,8 @@
         <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
           <p id="hero-wealth-label" class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Łączny majątek finansowy</p>
           <div class="inline-flex p-0.5 rounded-xl bg-white/10 border border-white/10" id="hero-scope-bar">
-            <button type="button" onclick="setHeroScope('all')" data-hs="all" class="px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-bold transition">Całość</button>
+            <button type="button" onclick="setHeroScope('all')" data-hs="all" class="px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-bold transition">Cały portfel</button>
             <button type="button" onclick="setHeroScope('equities')" data-hs="equities" class="px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-bold transition">Akcje i ETF</button>
-            <button type="button" onclick="setHeroScope('bonds')" data-hs="bonds" class="px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-bold transition">Obligacje</button>
           </div>
         </div>
         <div class="flex flex-wrap items-start justify-between gap-3">
@@ -331,11 +330,10 @@
         <button onclick="setHistSub('dividends')" data-hsub="dividends" class="py-2 rounded-xl text-xs font-bold transition">Dywidendy</button>
       </div>
 
-      <!-- Asset Class Scope Switcher (Cały portfel | Akcje i ETF | Obligacje) -->
-      <div class="grid grid-cols-3 p-1 rounded-xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B]" id="hist-scope-bar">
+      <!-- Asset Class Scope Switcher (Cały portfel | Akcje i ETF) -->
+      <div class="grid grid-cols-2 p-1 rounded-xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B]" id="hist-scope-bar">
         <button type="button" onclick="setHistScope('all')" data-hsc="all" class="py-1.5 rounded-lg text-[11px] font-bold transition">Cały portfel</button>
         <button type="button" onclick="setHistScope('equities')" data-hsc="equities" class="py-1.5 rounded-lg text-[11px] font-bold transition">Akcje i ETF</button>
-        <button type="button" onclick="setHistScope('bonds')" data-hsc="bonds" class="py-1.5 rounded-lg text-[11px] font-bold transition">Obligacje</button>
       </div>
 
       <!-- Time Range Pills + Actions -->
@@ -685,13 +683,24 @@
       </div>
 
       <!-- SUB 4B: KOSZTY UKRYTE -->
-      <div id="psec-costs" class="hidden rounded-2xl p-4 bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] shadow-sm space-y-3.5">
-        <div>
-          <h3 class="font-bold text-sm flex items-center gap-1.5"><i data-lucide="coins" class="w-4 h-4 text-rose-500"></i> Koszty ukryte portfela (TER, prowizje i podatek WHT)</h3>
-          <p class="text-[11px] text-slate-500">Szacunkowy roczny koszt zarządzania ETF-ów (TER w PLN/rok) oraz realne prowizje i podatki u źródła</p>
+      <div id="psec-costs" class="hidden rounded-2xl p-4 bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="font-bold text-sm flex items-center gap-1.5"><i data-lucide="coins" class="w-4 h-4 text-rose-500"></i> Koszty ukryte portfela (TER, przewalutowanie, prowizje i WHT)</h3>
+            <p class="text-[11px] text-slate-500">Roczny koszt ETF-ów (TER), prowizje za przewalutowanie walut, prowizje maklerskie i podatek WHT</p>
+          </div>
+          <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-[#1E293B] text-[11px] font-semibold text-slate-500">
+            <span>Stawka FX:</span>
+            <input type="number" id="inp-fx-fee-rate" step="0.05" min="0" max="3" value="0.50" onchange="saveFxFeeRate(this.value)" class="w-12 text-right font-extrabold text-amber-500 bg-transparent outline-none tabular-nums" />
+            <span>%</span>
+          </label>
         </div>
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs tabular-nums" id="costs-kpis"></div>
-        <div id="costs-etf-list" class="space-y-1.5 text-xs"></div>
+        <div id="costs-fx-box" class="space-y-2.5 text-xs"></div>
+        <div class="space-y-1.5 text-xs">
+          <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Roczny koszt zarządzania ETF / ETC (TER)</p>
+          <div id="costs-etf-list" class="space-y-1.5"></div>
+        </div>
       </div>
 
       <!-- SUB 4C: STRESS TEST -->
@@ -854,7 +863,7 @@
   <div id="settings-drawer" role="dialog" aria-modal="true" onclick="if(event.target===this) closeModal('settings-drawer')" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex justify-end">
     <div class="w-full max-w-lg bg-slate-50 dark:bg-[#0B1120] h-full overflow-y-auto p-4 sm:p-5 safe-top safe-bottom space-y-5 shadow-2xl border-l border-slate-200 dark:border-[#1E293B]">
       <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-[#1E293B]">
-        <h2 class="font-extrabold text-base flex items-center gap-2"><i data-lucide="settings" class="w-4 h-4 text-blue-500"></i> Ustawienia (v5.1.5)</h2>
+        <h2 class="font-extrabold text-base flex items-center gap-2"><i data-lucide="settings" class="w-4 h-4 text-blue-500"></i> Ustawienia (v5.1.6)</h2>
         <button aria-label="Zamknij" onclick="closeModal('settings-drawer')" class="p-2 rounded-xl bg-slate-200/70 dark:bg-slate-800"><i data-lucide="x" class="w-4 h-4"></i></button>
       </div>
 
@@ -1007,7 +1016,7 @@
 
       <!-- Author Footer -->
       <div class="pt-1 pb-3 text-center text-[11px] text-slate-500 dark:text-slate-400 space-y-0.5">
-        <p class="font-semibold">MójPortfel v5.1.5 • Autor: <span class="text-slate-700 dark:text-slate-200 font-bold">Jakub Kasprzak</span></p>
+        <p class="font-semibold">MójPortfel v5.1.6 • Autor: <span class="text-slate-700 dark:text-slate-200 font-bold">Jakub Kasprzak</span></p>
         <p class="text-[10px] text-slate-400">© 2026 • Wszystkie dane przechowywane lokalnie w przeglądarce</p>
       </div>
     </div>
@@ -1629,6 +1638,8 @@
         incomeStats: { IKE: 0, PLN: 0, USD: 0, ING: 0 },
         whtStats: { IKE: 0, PLN: 0, USD: 0, ING: 0 },
         xtbFeeStats: { IKE: 0, PLN: 0, USD: 0, ING: 0 },
+        xtbFxFeeStats: { IKE: 0, PLN: 0, USD: 0, ING: 0 },
+        fxFeeRatePct: 0.50,
         ingCommissions: 0,
         totalXtbExternalDeposits: 0,
         ikeDepositsByYear: { 2025: 0, 2026: 0, 2027: 0 },
@@ -1672,7 +1683,7 @@
       merged.workerUrl = DEFAULT_WORKER_URL;
       const objKeys = ['closedByMonthByAcc', 'divMonthlyByAcc', 'divPayersByAcc', 'accFlowsByMonth', 'accIncByMonth', 'histFxUsd', 'xtbRawOps', 'xtbAccFlows', 'xtbClosedByAccMonth', 'xtbIncByAccMonth', 'xtbDivByAcc', 'prevFx', 'benchCache', 'fundamentalsCache'];
       objKeys.forEach(k => { if (!merged[k] || typeof merged[k] !== 'object' || Array.isArray(merged[k])) merged[k] = {}; });
-      const acc4Keys = ['xtbCash', 'realizedStats', 'incomeStats', 'whtStats', 'xtbFeeStats'];
+      const acc4Keys = ['xtbCash', 'realizedStats', 'incomeStats', 'whtStats', 'xtbFeeStats', 'xtbFxFeeStats'];
       acc4Keys.forEach(k => { merged[k] = { IKE: 0, PLN: 0, USD: 0, ING: 0, ...(merged[k] && typeof merged[k] === 'object' ? merged[k] : {}) }; });
       if (!merged.xtbTransferStats || typeof merged.xtbTransferStats !== 'object') merged.xtbTransferStats = { crossPairs: 0, samePairs: 0, extPln: 0, extUsd: 0 };
       if (typeof merged.nbpDate !== 'string') merged.nbpDate = '';
@@ -1683,6 +1694,7 @@
         merged.bankCash = (Number(merged['bankCashOutside' + 'OKI']) || 0) + (Number(merged['oki' + 'BankCash']) || 0);
       }
       if (typeof merged.ingCommissions !== 'number' || isNaN(merged.ingCommissions)) merged.ingCommissions = 0;
+      if (typeof merged.fxFeeRatePct !== 'number' || isNaN(merged.fxFeeRatePct) || merged.fxFeeRatePct < 0) merged.fxFeeRatePct = 0.50;
       ['positions', 'bonds', 'watchlist', 'extraAssets', 'liabilities', 'xtbCashflows', 'usdExtDeposits', 'xtbLots', 'history', 'dividendsMonthly', 'dividendPayers', 'dividendPlans', 'news'].forEach(k => {
         if (!Array.isArray(merged[k])) merged[k] = [];
       });
@@ -3566,7 +3578,7 @@
           const fn = f.name.toUpperCase();
           const acc = fn.includes('IKE') ? 'IKE' : (fn.includes('USD') ? 'USD' : 'PLN');
           const pos = [], lots = [], flowsMonthly = {}, closedMonthly = {}, incomeMonthly = {}, divMonthly = {}, divPayers = {}, ikeByYear = {};
-          let realized = 0, income = 0, whtPaid = 0, secFees = 0, cashBal = null;
+          let realized = 0, income = 0, whtPaid = 0, secFees = 0, explicitFxFees = 0, cashBal = null;
 
           // 1. Open Positions
           const openS = wb.SheetNames.find(n => { const nl = n.toLowerCase(); return nl.includes('open') || nl.includes('otwart'); });
@@ -3689,6 +3701,8 @@
               const iVol = h.findIndex(c => c.includes('volume') || c.includes('qty'));
               const iOpenP = h.findIndex(c => c.includes('open price'));
               const iOpenFx = h.findIndex(c => c.includes('open conversion rate'));
+              const iCloseP = h.findIndex(c => c.includes('close price'));
+              const iCloseFx = h.findIndex(c => c.includes('close conversion rate'));
               const iOpenT = h.findIndex(c => c.includes('open time'));
               let iCloseT = h.findIndex(c => c.includes('close time'));
               if (iCloseT === -1) iCloseT = h.findIndex(c => c.includes('time') && !c.includes('open'));
@@ -3709,9 +3723,12 @@
                   const tk = normalizeTicker(lbl);
                   if (!isNaN(lVol) && lVol > 0 && tk.includes('.')) {
                     const cr = iOpenFx > -1 ? (parseFloat(r[iOpenFx]) || 1) : 1;
+                    const lCloseP = iCloseP > -1 ? (parseFloat(r[iCloseP]) || 0) : 0;
+                    const lCloseFx = iCloseFx > -1 ? (parseFloat(r[iCloseFx]) || 0) : 0;
                     lots.push({
                       acc, ticker: tk, vol: lVol, openPrice: lOpen,
-                      openFx: cr, openDate: oDate, closeDate: cDate,
+                      openFx: cr, closePrice: lCloseP || null, closeFx: lCloseFx || null,
+                      openDate: oDate, closeDate: cDate,
                       curr: inferCurrencyFromXtb(tk, acc, cr)
                     });
                   }
@@ -3769,6 +3786,8 @@
                   income += amt;
                   if (ty === 'SEC fee' && amt < 0) secFees += Math.abs(amt);
                   if (ym) incomeMonthly[ym] = (incomeMonthly[ym] || 0) + amt;
+                } else if (amt < 0 && /(currency conversion|przewalut|fx fee|conversion fee)/i.test(`${ty} ${cmt}`)) {
+                  explicitFxFees += Math.abs(amt);
                 } else if (acc === 'IKE' && ty === 'IKE deposit' && amt > 0 && dStr) {
                   const yr = dStr.slice(0, 4);
                   ikeByYear[yr] = (ikeByYear[yr] || 0) + amt;
@@ -3779,7 +3798,7 @@
           }
 
           pendingXtb.accounts[acc] = {
-            pos, hasOpenSheet: !!openS, realized, income, whtPaid, secFees, cashBal, lots, rawOps, divOps,
+            pos, hasOpenSheet: !!openS, realized, income, whtPaid, secFees, explicitFxFees, cashBal, lots, rawOps, divOps,
             flowsMonthly, closedMonthly, incomeMonthly, divMonthly, divPayers, ikeByYear
           };
           const etcEtnCount = pos.filter(x => x.type === 'ETC' || x.type === 'ETN' || x.type === 'ETP').length;
@@ -4164,6 +4183,7 @@
           state.incomeStats = { IKE: 0, PLN: 0, USD: 0, ING: 0 };
           state.whtStats = { IKE: 0, PLN: 0, USD: 0, ING: 0 };
           state.xtbFeeStats = { IKE: 0, PLN: 0, USD: 0, ING: 0 };
+          state.xtbFxFeeStats = { IKE: 0, PLN: 0, USD: 0, ING: 0 };
           state.ingCommissions = 0;
           state.ikeDepositsByYear = { 2025: 0, 2026: 0, 2027: 0 };
           state.xtbCashflows = [];
@@ -4207,6 +4227,8 @@
           if (!state.xtbFeeStats) state.xtbFeeStats = { IKE: 0, PLN: 0, USD: 0, ING: 0 };
           state.whtStats[acc] = Number((d.whtPaid || 0).toFixed(2));
           state.xtbFeeStats[acc] = Number((d.secFees || 0).toFixed(2));
+          if (!state.xtbFxFeeStats) state.xtbFxFeeStats = { IKE: 0, PLN: 0, USD: 0, ING: 0 };
+          state.xtbFxFeeStats[acc] = Number((d.explicitFxFees || 0).toFixed(2));
 
           mergedLots = mergedLots.concat(d.lots || []);
           state.xtbRawOps[acc] = d.rawOps || [];
@@ -4733,6 +4755,7 @@
           state.incomeStats = { IKE: 0, PLN: 0, USD: 0, ING: 0 };
           state.whtStats = { IKE: 0, PLN: 0, USD: 0, ING: 0 };
           state.xtbFeeStats = { IKE: 0, PLN: 0, USD: 0, ING: 0 };
+          state.xtbFxFeeStats = { IKE: 0, PLN: 0, USD: 0, ING: 0 };
           state.ikeDepositsByYear = { 2025: 0, 2026: 0, 2027: 0 };
           state.xtbCashflows = [];
           state.usdExtDeposits = [];
@@ -5060,7 +5083,7 @@
       `).join('');
     }
 
-    function setHeroScope(sc) { heroScope = sc; renderPulpit(); safeIcons(); }
+    function setHeroScope(sc) { heroScope = sc === 'equities' ? 'equities' : 'all'; renderPulpit(); safeIcons(); }
     function setTopMoversMode(m) { topMoversMode = m; renderPulpit(); safeIcons(); }
     function toggleDayBreakdown() {
       dayBreakdownOpen = !dayBreakdownOpen;
@@ -5140,17 +5163,6 @@
         dispProfit = s.eqProfit; dispProfitPct = s.eqProfitPct;
         dispDayPLN = s.eqDayChangePLN; dispDayPct = s.eqDayChangePct;
         dispXirr = s.eqXirr; dispTwr = s.eqTwrLatest;
-      } else if (heroScope === 'bonds') {
-        if (hwLbl) hwLbl.textContent = 'Obligacje skarbowe (OTS–ROD)';
-        document.getElementById('hero-wealth').textContent = fmtPLN(s.bondsVal);
-        if (hwSub) {
-          hwSub.textContent = `Nominał: ${fmtShort(s.bondsNom)} • Odsetki netto: ${fmtPLN(s.bondsNet, true)} • Serii: ${state.bonds.length}`;
-          hwSub.classList.remove('hidden');
-        }
-        if (hpLbl) hpLbl.textContent = 'Odsetki brutto (ROI):';
-        dispProfit = s.bondsGross; dispProfitPct = s.bondsProfitPct;
-        dispDayPLN = s.bondsDayPLN; dispDayPct = s.bondsDayPct;
-        dispXirr = s.bondsXirr; dispTwr = s.bondsTwrLatest;
       } else {
         if (hpLbl) hpLbl.textContent = 'Zysk netto:';
         if (s.hasNetWorthExtras) {
@@ -5178,18 +5190,16 @@
       const hdw = document.getElementById('hero-day-wrap');
       if (hd && hdw) {
         const closedCount = Math.max(0, state.positions.length - s.posActiveDayCount);
-        const dayHint = heroScope === 'bonds'
-          ? 'Dzienne narosłe odsetki obligacji skarbowych (brutto)'
-          : (s.posOpenMarketCount === 0 && state.positions.length > 0
-              ? 'Giełdy nieczynne — brak zmian cen akcji/ETF dziś'
-              : `Aktywne dziś: ${s.posActiveDayCount}/${state.positions.length} pozycji` + (closedCount > 0 ? ` (${closedCount} czeka na otwarcie/zamknięte)` : ''));
+        const dayHint = s.posOpenMarketCount === 0 && state.positions.length > 0
+          ? 'Giełdy nieczynne — brak zmian cen akcji/ETF dziś'
+          : `Aktywne dziś: ${s.posActiveDayCount}/${state.positions.length} pozycji` + (closedCount > 0 ? ` (${closedCount} czeka na otwarcie/zamknięte)` : '');
         hdw.title = dayHint;
 
         if (s.isEmpty) {
           hd.textContent = '0,00 zł (0,00%)';
           hd.className = 'font-bold text-slate-400 tabular-nums';
           hdw.className = 'inline-flex items-center gap-1.5 px-2 py-0.5 rounded-lg bg-white/5 border border-white/10';
-        } else if (heroScope !== 'bonds' && s.posOpenMarketCount > 0 && s.posActiveDayCount === 0 && !s.hasDayData) {
+        } else if (s.posOpenMarketCount > 0 && s.posActiveDayCount === 0 && !s.hasDayData) {
           hd.textContent = 'Odśwież 🔄';
           hd.className = 'font-bold text-slate-400 tabular-nums';
           hdw.className = 'inline-flex items-center gap-1.5 px-2 py-0.5 rounded-lg bg-white/5 border border-white/10 cursor-pointer';
@@ -5299,7 +5309,7 @@
     }
 
     // --- TAB 2: HISTORIA ---
-    function setHistScope(sc) { histScope = sc; renderHistoria(); }
+    function setHistScope(sc) { histScope = sc === 'equities' ? 'equities' : 'all'; renderHistoria(); }
     function setHistSub(s) { histSub = s; renderHistoria(); }
     function setHistRange(r) { histRange = r; renderHistoria(); }
     function setBenchMeasure(m) { benchMeasure = m; renderHistoria(); }
@@ -5333,13 +5343,7 @@
       if (hTb) hTb.classList.toggle('hidden', isDiv);
       if (hRec) hRec.classList.toggle('hidden', isDiv || !hasHist);
       document.getElementById('hist-empty-box').classList.toggle('hidden', hasHist || isDiv);
-      if (!hasHist && !isDiv && state.history.length > 0 && histScope === 'bonds') {
-        const eb = document.getElementById('hist-empty-box');
-        if (eb) eb.innerHTML = `<i data-lucide="shield-check" class="w-8 h-8 text-emerald-500 mx-auto"></i><h3 class="font-bold text-sm">Brak historii obligacji</h3><p class="text-xs text-slate-500 max-w-md mx-auto">Dodaj obligacje skarbowe w zakładce <strong>Aktywa → Obligacje</strong>, aby zobaczyć ich osobną krzywą TWR, ROI i XIRR.</p>`;
-      } else if (!hasHist && !isDiv && state.history.length === 0) {
-        const eb = document.getElementById('hist-empty-box');
-        if (eb) eb.innerHTML = `<i data-lucide="line-chart" class="w-8 h-8 text-blue-500 mx-auto"></i><h3 class="font-bold text-sm">Brak zapisanej historii</h3><p class="text-xs text-slate-500 max-w-md mx-auto">Wgraj raporty <strong>XTB (.xlsx)</strong> lub <strong>ING Makler (.csv)</strong> w Ustawieniach ⚙️, aby automatycznie pobrać archiwalne ceny miesięczne i wyliczyć prawdziwe ATH, TWR i Drawdown.</p>`;
-      }
+
 
       let data = sorted;
       if (histRange === '3M') data = sorted.slice(-4);
@@ -5404,7 +5408,7 @@
         `).join('');
 
         const pSer = rebaseSeries(data, benchMeasure === 'twr' ? 'twrPct' : 'roiPct');
-        const scopeName = histScope === 'equities' ? 'Akcje i ETF' : (histScope === 'bonds' ? 'Obligacje' : 'Twój portfel');
+        const scopeName = histScope === 'equities' ? 'Akcje i ETF' : 'Twój portfel';
         const ds = [{ label: scopeName, data: pSer, borderColor: '#3B82F6', backgroundColor: 'rgba(59,130,246,0.1)', fill: true, tension: 0.25, borderWidth: 3 }];
         const rows = [], pEnd = pSer[pSer.length - 1] || 0;
 
@@ -5431,7 +5435,7 @@
 
       if (histSub === 'value' && hasHist) {
         const vDefs = [
-          { k: 'totalPortfolio', label: histScope === 'equities' ? 'Akcje i ETF (makl.)' : (histScope === 'bonds' ? 'Obligacje' : 'Cały portfel'), color: '#3B82F6', fill: true },
+          { k: 'totalPortfolio', label: histScope === 'equities' ? 'Akcje i ETF (makl.)' : 'Cały portfel', color: '#3B82F6', fill: true },
           { k: 'equitiesTotal', label: 'Akcje i ETF', color: '#10B981' },
           { k: 'capital', label: 'Wpłacony kapitał', color: '#94A3B8', dash: [5, 5] },
           { k: 'bonds', label: 'Obligacje', color: '#14B8A6' },
@@ -5493,7 +5497,7 @@
             </div>`;
         }
         const showSpx = document.getElementById('dd-spx-toggle').checked;
-        const ddLbl = histScope === 'equities' ? 'Akcje i ETF (TWR)' : (histScope === 'bonds' ? 'Obligacje (TWR)' : 'Twój Portfel (TWR)');
+        const ddLbl = histScope === 'equities' ? 'Akcje i ETF (TWR)' : 'Twój Portfel (TWR)';
         const ddDs = [{ label: ddLbl, data: calcDD(data, 'twrPct'), borderColor: '#EF4444', backgroundColor: 'rgba(239,68,68,0.18)', fill: true, tension: 0.25, borderWidth: 2.5 }];
         if (showSpx) ddDs.push({ label: 'S&P 500 (PLN)', data: calcDD(data, 'bSpx'), borderColor: '#F59E0B', borderDash: [4, 4], tension: 0.25, borderWidth: 2 });
         destroyChart('dd');
@@ -6678,10 +6682,161 @@
       }
     }
 
+    function saveFxFeeRate(v) {
+      const n = parseFloat(v);
+      state.fxFeeRatePct = (!isNaN(n) && n >= 0 && n <= 5) ? Number(n.toFixed(2)) : 0.50;
+      saveState();
+      renderHiddenCosts();
+    }
+
+    function calcFxConversionCosts() {
+      const ratePct = (typeof state.fxFeeRatePct === 'number' && !isNaN(state.fxFeeRatePct)) ? state.fxFeeRatePct : 0.50;
+      const rate = ratePct / 100;
+      const usdNow = state.usdPln || 4.1349;
+
+      let buyFxFeePLN = 0, sellFxFeePLN = 0, ewalletFxFeePLN = 0, futureExitFxFeePLN = 0;
+      let buyCount = 0, sellCount = 0, ewalletPairsCount = 0;
+      const byTicker = {};
+      const ewalletDetails = [];
+
+      const addTickerRow = (tk, curr, acc, buyFee, sellFee) => {
+        const key = `${tk}|${acc}`;
+        if (!byTicker[key]) byTicker[key] = { ticker: tk, curr, acc, buyFee: 0, sellFee: 0, ops: 0 };
+        byTicker[key].buyFee += buyFee;
+        byTicker[key].sellFee += sellFee;
+        byTicker[key].ops += 1;
+      };
+
+      // 1. Trade FX conversions (open & closed lots where instrument currency != account currency)
+      const lots = state.xtbLots || [];
+      if (lots.length > 0) {
+        lots.forEach(l => {
+          const acc = String(l.acc || l.account || 'PLN').toUpperCase();
+          if (acc === 'ING') return;
+          const accBase = acc === 'USD' ? 'USD' : 'PLN';
+          const curr = String(l.curr || 'PLN').toUpperCase();
+          if (curr === accBase) return;
+
+          const vol = Number(l.vol) || 0;
+          const openP = Number(l.openPrice) || 0;
+          if (vol <= 0 || openP <= 0) return;
+
+          const openFxToAcc = (Number(l.openFx) > 0) ? Number(l.openFx) : (getFxRate(curr) / (accBase === 'USD' ? usdNow : 1));
+          const accToPlnOpen = accBase === 'USD' ? lookupHistUsdPln(l.openDate).rate : 1;
+          const buyValPLN = vol * openP * openFxToAcc * accToPlnOpen;
+          const bFee = buyValPLN * rate;
+          buyFxFeePLN += bFee;
+          buyCount++;
+
+          let sFee = 0;
+          if (l.closeDate) {
+            const closeP = Number(l.closePrice) > 0 ? Number(l.closePrice) : openP;
+            const closeFxToAcc = Number(l.closeFx) > 0 ? Number(l.closeFx) : openFxToAcc;
+            const accToPlnClose = accBase === 'USD' ? lookupHistUsdPln(l.closeDate).rate : 1;
+            const sellValPLN = vol * closeP * closeFxToAcc * accToPlnClose;
+            sFee = sellValPLN * rate;
+            sellFxFeePLN += sFee;
+            sellCount++;
+          }
+          addTickerRow(normalizeTicker(l.ticker), curr, acc, bFee, sFee);
+        });
+      } else {
+        // Fallback when user added positions manually without XTB lots
+        (state.positions || []).forEach(p => {
+          const acc = String(p.account || 'PLN').toUpperCase();
+          if (acc === 'ING') return;
+          const accBase = acc === 'USD' ? 'USD' : 'PLN';
+          const curr = String(p.curr || 'PLN').toUpperCase();
+          if (curr === accBase) return;
+          const costPLN = calcPos(p).costPLN;
+          if (costPLN <= 0) return;
+          const bFee = costPLN * rate;
+          buyFxFeePLN += bFee;
+          buyCount++;
+          addTickerRow(normalizeTicker(p.ticker), curr, acc, bFee, 0);
+        });
+      }
+
+      // 2. Estimated future exit FX fee on currently open foreign positions on mismatched-currency accounts
+      (state.positions || []).forEach(p => {
+        const acc = String(p.account || 'PLN').toUpperCase();
+        if (acc === 'ING') return;
+        const accBase = acc === 'USD' ? 'USD' : 'PLN';
+        const curr = String(p.curr || 'PLN').toUpperCase();
+        if (curr === accBase) return;
+        const valPLN = calcPos(p).valPLN;
+        if (valPLN > 0) futureExitFxFeePLN += valPLN * rate;
+      });
+
+      // 3. eWallet cross-currency conversions (PLN <-> USD) from state.xtbRawOps
+      const deps = [], wds = [];
+      Object.values(state.xtbRawOps || {}).forEach(arr => {
+        if (!Array.isArray(arr)) return;
+        arr.forEach(op => {
+          const item = { ...op, used: false };
+          if (op.ty === 'Deposit' && op.amt > 0) deps.push(item);
+          else if (op.ty === 'Withdrawal' && op.amt < 0) wds.push(item);
+        });
+      });
+      const WINDOW_MS = 15 * 60 * 1000;
+      wds.forEach(w => {
+        if (w.used || !String(w.cmt || '').toLowerCase().includes('ewallet')) return;
+        let best = null, bestDiff = Infinity;
+        deps.forEach(d => {
+          if (d.used || d.acc === w.acc || d.curr === w.curr) return;
+          if (!String(d.cmt || '').toLowerCase().includes('ewallet')) return;
+          if (!Number.isFinite(d.ms) || !Number.isFinite(w.ms)) return;
+          const diff = Math.abs(d.ms - w.ms);
+          if (diff > WINDOW_MS) return;
+          const impliedFx = (w.curr === 'PLN' && d.curr === 'USD') ? (Math.abs(w.amt) / d.amt) : (d.amt / Math.abs(w.amt));
+          if (impliedFx < 2.5 || impliedFx > 6.0) return;
+          if (diff < bestDiff) { bestDiff = diff; best = d; }
+        });
+        if (best) {
+          w.used = true; best.used = true;
+          const plnAmt = w.curr === 'PLN' ? Math.abs(w.amt) : best.amt;
+          const usdAmt = w.curr === 'USD' ? Math.abs(w.amt) : best.amt;
+          const dt = Number.isFinite(w.ms) ? new Date(w.ms) : null;
+          const isWeekend = dt ? (dt.getUTCDay() === 0 || dt.getUTCDay() === 6) : false;
+          const pairRatePct = isWeekend ? Math.max(ratePct, 0.80) : ratePct;
+          const feePLN = plnAmt * (pairRatePct / 100);
+          ewalletFxFeePLN += feePLN;
+          ewalletPairsCount++;
+          ewalletDetails.push({
+            date: w.d || best.d || '',
+            dir: `${w.curr} → ${best.curr}`,
+            plnAmt, usdAmt,
+            impliedFx: usdAmt > 0 ? plnAmt / usdAmt : 0,
+            pairRatePct, feePLN
+          });
+        }
+      });
+
+      // 4. Any explicit FX fee rows posted in Cash Operations
+      const explicitFxPLN = (state.xtbFxFeeStats?.IKE || 0) + (state.xtbFxFeeStats?.PLN || 0) + ((state.xtbFxFeeStats?.USD || 0) * usdNow);
+
+      const totalPaidFxPLN = buyFxFeePLN + sellFxFeePLN + ewalletFxFeePLN + explicitFxPLN;
+      const tickerRows = Object.values(byTicker)
+        .map(x => ({ ...x, total: x.buyFee + x.sellFee }))
+        .sort((a, b) => b.total - a.total);
+      ewalletDetails.sort((a, b) => b.date.localeCompare(a.date));
+
+      return {
+        ratePct, totalPaidFxPLN, buyFxFeePLN, sellFxFeePLN, ewalletFxFeePLN, explicitFxPLN,
+        futureExitFxFeePLN, buyCount, sellCount, ewalletPairsCount, tickerRows, ewalletDetails
+      };
+    }
+
     function renderHiddenCosts() {
       const kEl = document.getElementById('costs-kpis');
+      const fxEl = document.getElementById('costs-fx-box');
       const lEl = document.getElementById('costs-etf-list');
       if (!kEl || !lEl) return;
+
+      const rateInp = document.getElementById('inp-fx-fee-rate');
+      const fxCost = calcFxConversionCosts();
+      if (rateInp && document.activeElement !== rateInp) rateInp.value = fxCost.ratePct.toFixed(2);
+
       const s = computeSummary();
       const fx = state.usdPln || 4.1349;
       const merged = getMergedPositions();
@@ -6704,16 +6859,16 @@
         <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-[#1E293B]">
           <p class="text-[10px] text-slate-500">TER ETF-ów / rok</p>
           <p class="font-extrabold text-rose-500 mt-0.5">${fmtPLN(annualTerPLN)}</p>
-          <p class="text-[9px] text-slate-400 mt-0.5">${etfRows.length} funduszy ETF/ETC</p>
+          <p class="text-[9px] text-slate-400 mt-0.5">Śr. ${fmtPct(weightedTerPct, false, 2)} (${etfRows.length} ETF/ETC)</p>
         </div>
-        <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-[#1E293B]">
-          <p class="text-[10px] text-slate-500">Średni TER portfela</p>
-          <p class="font-extrabold text-indigo-500 mt-0.5">${fmtPct(weightedTerPct, false, 2)}</p>
-          <p class="text-[9px] text-slate-400 mt-0.5">Ważony częścią akcyjną</p>
+        <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-amber-500/35">
+          <p class="text-[10px] text-slate-500">Przewalutowanie (FX)</p>
+          <p class="font-extrabold text-amber-500 mt-0.5">${fmtPLN(fxCost.totalPaidFxPLN)}</p>
+          <p class="text-[9px] text-slate-400 mt-0.5">Stawka ${fmtPct(fxCost.ratePct, false, 2)} • poniesione</p>
         </div>
         <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-[#1E293B]">
           <p class="text-[10px] text-slate-500">Prowizje (ING / SEC)</p>
-          <p class="font-extrabold text-amber-500 mt-0.5">${fmtPLN(totalCommPLN)}</p>
+          <p class="font-extrabold text-indigo-500 mt-0.5">${fmtPLN(totalCommPLN)}</p>
           <p class="text-[9px] text-slate-400 mt-0.5">Z zaimportowanej historii</p>
         </div>
         <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-[#1E293B]">
@@ -6722,12 +6877,74 @@
           <p class="text-[9px] text-slate-400 mt-0.5">Pobrany od dywidend zagr.</p>
         </div>`;
 
+      if (fxEl) {
+        const hasAnyFx = fxCost.totalPaidFxPLN > 0.005 || fxCost.futureExitFxFeePLN > 0.005;
+        if (!hasAnyFx) {
+          fxEl.innerHTML = `<div class="p-3 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-[#1E293B] text-[11px] text-slate-400">Brak wykrytych kosztów przewalutowania — wszystkie transakcje odbywały się w walucie bazowej konta.</div>`;
+        } else {
+          const topListHtml = fxCost.tickerRows.slice(0, 12).map(r => `
+            <div class="flex items-center justify-between gap-2 py-1.5 border-b border-slate-200/60 dark:border-[#1E293B] last:border-0">
+              <span class="font-semibold truncate">${escapeHtml(r.ticker)} <span class="text-[10px] text-slate-400">(${escapeHtml(r.acc)} • ${escapeHtml(r.curr)} • ${r.ops} trans.)</span></span>
+              <span class="tabular-nums shrink-0 text-[11px]">
+                <span class="text-slate-400">K: ${fmtPLN(r.buyFee)}${r.sellFee > 0.005 ? ` • S: ${fmtPLN(r.sellFee)}` : ''}</span> • <strong class="text-amber-500">${fmtPLN(r.total)}</strong>
+              </span>
+            </div>`).join('');
+
+          const ewHtml = fxCost.ewalletDetails.length ? `
+            <div class="pt-2 mt-1 border-t border-slate-200/70 dark:border-[#1E293B]">
+              <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Wymiany w eWallet (${fxCost.ewalletPairsCount})</p>
+              ${fxCost.ewalletDetails.slice(0, 8).map(e => `
+                <div class="flex items-center justify-between gap-2 py-1 text-[11px] tabular-nums">
+                  <span class="text-slate-500">${escapeHtml(e.date)} • <strong>${escapeHtml(e.dir)}</strong> (${fmtShort(e.plnAmt)} / ${fmtNum(e.usdAmt, 0)} $)</span>
+                  <strong class="text-amber-500 shrink-0">${fmtPLN(e.feePLN)} <span class="text-[9px] text-slate-400 font-normal">(${fmtPct(e.pairRatePct, false, 1)})</span></strong>
+                </div>`).join('')}
+            </div>` : '';
+
+          fxEl.innerHTML = `
+            <div class="rounded-xl p-3 bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-[#1E293B] space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-1.5">
+                <p class="text-[10px] font-bold uppercase tracking-wider text-amber-500">Rozbicie prowizji za przewalutowanie (FX)</p>
+                ${fxCost.futureExitFxFeePLN > 0.005 ? `<span class="text-[10px] text-slate-400 tabular-nums">Przyszła sprzedaż otwartych: ~<strong>${fmtPLN(fxCost.futureExitFxFeePLN)}</strong></span>` : ''}
+              </div>
+              <div class="grid grid-cols-3 gap-2 text-center tabular-nums">
+                <div class="p-2 rounded-lg bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B]">
+                  <p class="text-[10px] text-slate-500">Zakupy zagr.</p>
+                  <p class="font-extrabold text-amber-500 mt-0.5">${fmtPLN(fxCost.buyFxFeePLN)}</p>
+                  <p class="text-[9px] text-slate-400">${fxCost.buyCount} trans.</p>
+                </div>
+                <div class="p-2 rounded-lg bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B]">
+                  <p class="text-[10px] text-slate-500">Sprzedaże zagr.</p>
+                  <p class="font-extrabold text-amber-500 mt-0.5">${fmtPLN(fxCost.sellFxFeePLN)}</p>
+                  <p class="text-[9px] text-slate-400">${fxCost.sellCount} zamkn.</p>
+                </div>
+                <div class="p-2 rounded-lg bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B]">
+                  <p class="text-[10px] text-slate-500">eWallet PLN↔USD</p>
+                  <p class="font-extrabold text-amber-500 mt-0.5">${fmtPLN(fxCost.ewalletFxFeePLN)}</p>
+                  <p class="text-[9px] text-slate-400">${fxCost.ewalletPairsCount} wymian</p>
+                </div>
+              </div>
+              ${(fxCost.tickerRows.length || fxCost.ewalletDetails.length) ? `
+                <details class="pt-1">
+                  <summary class="cursor-pointer text-[11px] font-bold text-blue-500 hover:underline select-none list-none flex items-center justify-between">
+                    <span>Pokaż szczegóły wg spółek i wymian (${fxCost.tickerRows.length + fxCost.ewalletDetails.length})</span>
+                    <i data-lucide="chevron-down" class="w-3.5 h-3.5 transition-transform duration-200 acc-chevron"></i>
+                  </summary>
+                  <div class="mt-2 pt-2 border-t border-slate-200/70 dark:border-[#1E293B]">
+                    ${topListHtml || '<p class="text-[11px] text-slate-400">Brak przewalutowań przy transakcjach giełdowych.</p>'}
+                    ${ewHtml}
+                  </div>
+                </details>` : ''}
+            </div>`;
+        }
+      }
+
       lEl.innerHTML = etfRows.length ? etfRows.map(e => `
         <div class="flex items-center justify-between gap-2 p-2 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-[#1E293B]">
           <span class="font-semibold truncate">${escapeHtml(e.name)} <span class="text-[10px] text-slate-400">${escapeHtml(e.ticker)}</span></span>
           <span class="tabular-nums shrink-0 text-[11px]"><span class="text-slate-400">TER ${fmtPct(e.ter, false, 2)}</span> • <strong class="text-rose-500">~${fmtPLN(e.yrCost)}/rok</strong></span>
         </div>
       `).join('') : `<p class="text-[11px] text-slate-400">Brak ETF-ów w portfelu — roczny koszt TER wynosi 0,00 zł.</p>`;
+      safeIcons();
     }
 
     function setStressPreset(pl, us, fx) {
@@ -6850,7 +7067,7 @@
         <h2>Otwarte pozycje (${merged.length})</h2>
         <table><thead><tr><th>Walor</th><th>Konta</th><th class="num">Ilość</th><th class="num">Wartość</th><th class="num">Wynik</th><th class="num">Udział</th></tr></thead><tbody>${posRows || '<tr><td colspan="6">Brak pozycji</td></tr>'}</tbody></table>
         ${state.bonds.length ? `<h2>Obligacje skarbowe (${state.bonds.length})</h2><table><thead><tr><th>Seria</th><th>Konto</th><th class="num">Sztuk</th><th class="num">Wartość</th><th class="num">Odsetki netto</th><th class="num">Wykup</th></tr></thead><tbody>${bondRows}</tbody></table>` : ''}
-        <p style="margin-top:24px;padding-top:10px;border-top:1px solid #e2e8f0;font-size:10px;color:#64748b">Wygenerowano w MójPortfel v5.1.5 • Autor: Jakub Kasprzak • © 2026</p>
+        <p style="margin-top:24px;padding-top:10px;border-top:1px solid #e2e8f0;font-size:10px;color:#64748b">Wygenerowano w MójPortfel v5.1.6 • Autor: Jakub Kasprzak • © 2026</p>
       </body></html>`;
       win.document.open(); win.document.write(html); win.document.close();
       setTimeout(() => { try { win.focus(); win.print(); } catch (e) {} }, 350);
@@ -7127,7 +7344,7 @@
               </tr>
             </tbody>
           </table>
-          <p class="muted">Wygenerowano z MójPortfel 5.1.5 (Autor: Jakub Kasprzak) dnia ${new Date().toLocaleString('pl-PL')}. Pamiętaj, aby w Części A V (Inne) dopisać również przychód ze stosunku służbowego (PIT-11).</p>
+          <p class="muted">Wygenerowano z MójPortfel 5.1.6 (Autor: Jakub Kasprzak) dnia ${new Date().toLocaleString('pl-PL')}. Pamiętaj, aby w Części A V (Inne) dopisać również przychód ze stosunku służbowego (PIT-11).</p>
         </body></html>`;
 
         // Download as standalone HTML file (works on mobile & desktop without popup blockers)
@@ -8465,7 +8682,7 @@
       const { workerUrl: _wUrl, ...safeExport } = state;
       const blob = new Blob([JSON.stringify(safeExport, null, 2)], { type: 'application/json' });
       const u = URL.createObjectURL(blob), a = document.createElement('a');
-      a.href = u; a.download = `mojportfel_v515_${new Date().toISOString().slice(0, 10)}.json`; a.click(); URL.revokeObjectURL(u);
+      a.href = u; a.download = `mojportfel_v516_${new Date().toISOString().slice(0, 10)}.json`; a.click(); URL.revokeObjectURL(u);
       showToast('Pobrano kopię zapasową .json');
     }
     function importJson(e) {
