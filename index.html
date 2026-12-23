@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- MójPortfel v5.1.3 — Autor: Jakub Kasprzak (© 2026) -->
+<!-- MójPortfel v5.1.5 — Autor: Jakub Kasprzak (© 2026) -->
 <html lang="pl" class="dark">
 <head>
   <meta charset="UTF-8" />
@@ -10,7 +10,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="MójPortfel" />
   <meta name="author" content="Jakub Kasprzak" />
-  <title>MójPortfel 5.1.3 — Fintech Tracker</title>
+  <title>MójPortfel 5.1.5 — Fintech Tracker</title>
 
   <!-- Dynamic PWA Manifest & iOS Touch Icon -->
   <link id="pwa-manifest" rel="manifest" href="" />
@@ -80,7 +80,7 @@
         <div class="flex flex-col min-w-0">
           <div class="flex items-center gap-1 sm:gap-1.5 min-w-0">
             <span onclick="switchTab('pulpit')" class="font-extrabold text-sm sm:text-base tracking-tight cursor-pointer truncate">MójPortfel</span>
-            <span class="px-1.5 py-0.5 rounded-md text-[10px] font-extrabold bg-blue-600 text-white leading-none shrink-0">5.1.3</span>
+            <span class="px-1.5 py-0.5 rounded-md text-[10px] font-extrabold bg-blue-600 text-white leading-none shrink-0">5.1.5</span>
             <button onclick="fetchNbpOnly(true)" id="header-usd-pill" aria-label="Odśwież kurs USD/PLN z NBP" class="px-1.5 sm:px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-blue-600 dark:text-blue-400 border border-slate-200 dark:border-slate-700 tabular-nums whitespace-nowrap shrink-0 hover:border-blue-500 transition" title="Odśwież kurs USD/PLN z NBP">
               USD 4,13 zł
             </button>
@@ -91,13 +91,13 @@
 
       <!-- Right: 3 Clean Icon Buttons (Refresh All, Privacy, Settings) -->
       <div class="flex items-center gap-1.5 shrink-0">
-        <button onclick="refreshAllLive(true)" id="btn-live-refresh" aria-label="Odśwież wszystkie dane (limit 30 s, skrót R)" class="p-2.5 rounded-xl bg-slate-100 dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] hover:border-blue-500/60 text-blue-600 dark:text-blue-400 transition active:scale-95" title="Odśwież wszystko: NBP + Kursy Live + Historia + Newsy + Kalendarz (limit 30 s, skrót R)">
-          <span id="icon-live-refresh" class="inline-flex items-center justify-center"><i data-lucide="refresh-cw" class="w-4 h-4"></i></span>
+        <button onclick="refreshAllLive(true)" id="btn-live-refresh" aria-label="Odśwież wszystkie dane (limit 30 s, skrót R)" class="w-9 h-9 inline-flex items-center justify-center rounded-xl bg-slate-100 dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] hover:border-blue-500/60 text-blue-600 dark:text-blue-400 transition active:scale-95 shrink-0" title="Odśwież wszystko: NBP + Kursy Live + Historia + Newsy + Kalendarz (limit 30 s, skrót R)">
+          <span id="icon-live-refresh" class="inline-flex items-center justify-center w-4 h-4"><i data-lucide="refresh-cw" class="w-4 h-4"></i></span>
         </button>
-        <button onclick="togglePrivacy()" id="btn-privacy-top" aria-label="Tryb prywatny (ukryj kwoty)" class="p-2.5 rounded-xl bg-slate-100 dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] hover:border-blue-500/60 text-slate-600 dark:text-slate-300 transition active:scale-95" title="Tryb prywatny (ukryj kwoty)">
+        <button onclick="togglePrivacy()" id="btn-privacy-top" aria-label="Tryb prywatny (ukryj kwoty)" class="w-9 h-9 inline-flex items-center justify-center rounded-xl bg-slate-100 dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] hover:border-blue-500/60 text-slate-600 dark:text-slate-300 transition active:scale-95 shrink-0" title="Tryb prywatny (ukryj kwoty)">
           <i data-lucide="eye" id="icon-privacy-eye" class="w-4 h-4"></i>
         </button>
-        <button onclick="openSettingsDrawer()" aria-label="Ustawienia i import raportów" class="p-2.5 rounded-xl bg-slate-100 dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] hover:border-blue-500/60 text-slate-700 dark:text-slate-200 transition active:scale-95" title="Ustawienia i import raportów">
+        <button onclick="openSettingsDrawer()" aria-label="Ustawienia i import raportów" class="w-9 h-9 inline-flex items-center justify-center rounded-xl bg-slate-100 dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] hover:border-blue-500/60 text-slate-700 dark:text-slate-200 transition active:scale-95 shrink-0" title="Ustawienia i import raportów">
           <i data-lucide="settings" class="w-4 h-4"></i>
         </button>
       </div>
@@ -109,14 +109,21 @@
 
     <!-- ==================== TAB 1: PULPIT ==================== -->
     <section id="view-pulpit" class="tab-view space-y-4">
+      <!-- Pull-to-Refresh Indicator (mobile touch on Pulpit) -->
+      <div id="ptr-indicator" class="overflow-hidden flex items-center justify-center transition-[height,opacity] duration-150 ease-out" style="height:0px;opacity:0;margin-top:0px;">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] shadow-sm text-[11px] font-bold text-blue-600 dark:text-blue-400">
+          <span id="ptr-icon" class="inline-flex items-center justify-center transition-transform duration-150"><i data-lucide="arrow-down" class="w-3.5 h-3.5"></i></span>
+          <span id="ptr-text">Pociągnij, aby odświeżyć</span>
+        </div>
+      </div>
 
       <!-- Clean Welcome Card (visible when portfolio is empty) -->
       <div id="pulpit-onboarding" class="always-dark rounded-3xl p-5 sm:p-6 bg-gradient-to-br from-blue-950 via-[#111827] to-slate-900 text-white border border-blue-500/30 shadow-xl space-y-4">
         <div>
           <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blue-500/20 text-blue-300 text-[11px] font-bold mb-2">
-            <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Wersja 5.1.3 • 100% prywatna
+            <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Wersja 5.1.5 • 100% prywatna
           </span>
-          <h2 class="text-xl font-extrabold tracking-tight">Witaj w MójPortfel 5.1.3</h2>
+          <h2 class="text-xl font-extrabold tracking-tight">Witaj w MójPortfel 5.1.5</h2>
           <p class="text-xs text-slate-300 mt-1">Twoje dane zapisują się wyłącznie lokalnie. Aplikacja obsługuje import XTB (.xlsx) i ING Makler (.csv), auto-obligacje skarbowe, analizę TUW/Sharpe, PIT-38/TLH, wykresy z transakcjami, skaner fundamentalny, ESPI, alerty cenowe i majątek netto.</p>
         </div>
         <div class="flex flex-wrap gap-2">
@@ -144,14 +151,21 @@
       <!-- Hero Wealth Card -->
       <div class="always-dark rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-[#111827] to-indigo-950 text-white border border-[#1E293B] shadow-xl relative overflow-hidden">
         <div class="absolute -right-10 -top-10 w-44 h-44 bg-blue-500/15 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+          <p id="hero-wealth-label" class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Łączny majątek finansowy</p>
+          <div class="inline-flex p-0.5 rounded-xl bg-white/10 border border-white/10" id="hero-scope-bar">
+            <button type="button" onclick="setHeroScope('all')" data-hs="all" class="px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-bold transition">Całość</button>
+            <button type="button" onclick="setHeroScope('equities')" data-hs="equities" class="px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-bold transition">Akcje i ETF</button>
+            <button type="button" onclick="setHeroScope('bonds')" data-hs="bonds" class="px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-bold transition">Obligacje</button>
+          </div>
+        </div>
         <div class="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <p id="hero-wealth-label" class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Łączny majątek finansowy</p>
-            <h2 id="hero-wealth" class="text-3xl sm:text-4xl font-extrabold tracking-tight tabular-nums mt-1">0,00 zł</h2>
+            <h2 id="hero-wealth" class="text-3xl sm:text-4xl font-extrabold tracking-tight tabular-nums">0,00 zł</h2>
             <p id="hero-nw-sub" class="hidden text-[11px] text-slate-300 mt-1 tabular-nums"></p>
             <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5 mt-2 text-xs">
               <div class="flex items-center gap-1.5">
-                <span class="text-slate-400">Zysk netto:</span>
+                <span id="hero-profit-label" class="text-slate-400">Zysk netto:</span>
                 <span id="hero-profit" class="font-bold text-emerald-400 tabular-nums">+0,00 zł (0,00%)</span>
               </div>
               <button type="button" onclick="toggleDayBreakdown()" id="hero-day-wrap" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg bg-white/5 border border-white/10 hover:border-blue-400/50 transition cursor-pointer" title="Kliknij, aby rozwinąć rozbicie zmiany dziennej (akcje, waluty NBP, obligacje)">
@@ -315,6 +329,13 @@
         <button onclick="setHistSub('value')" data-hsub="value" class="py-2 rounded-xl text-xs font-bold transition">Wartość</button>
         <button onclick="setHistSub('drawdown')" data-hsub="drawdown" class="py-2 rounded-xl text-xs font-bold transition">Drawdown</button>
         <button onclick="setHistSub('dividends')" data-hsub="dividends" class="py-2 rounded-xl text-xs font-bold transition">Dywidendy</button>
+      </div>
+
+      <!-- Asset Class Scope Switcher (Cały portfel | Akcje i ETF | Obligacje) -->
+      <div class="grid grid-cols-3 p-1 rounded-xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B]" id="hist-scope-bar">
+        <button type="button" onclick="setHistScope('all')" data-hsc="all" class="py-1.5 rounded-lg text-[11px] font-bold transition">Cały portfel</button>
+        <button type="button" onclick="setHistScope('equities')" data-hsc="equities" class="py-1.5 rounded-lg text-[11px] font-bold transition">Akcje i ETF</button>
+        <button type="button" onclick="setHistScope('bonds')" data-hsc="bonds" class="py-1.5 rounded-lg text-[11px] font-bold transition">Obligacje</button>
       </div>
 
       <!-- Time Range Pills + Actions -->
@@ -833,7 +854,7 @@
   <div id="settings-drawer" role="dialog" aria-modal="true" onclick="if(event.target===this) closeModal('settings-drawer')" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex justify-end">
     <div class="w-full max-w-lg bg-slate-50 dark:bg-[#0B1120] h-full overflow-y-auto p-4 sm:p-5 safe-top safe-bottom space-y-5 shadow-2xl border-l border-slate-200 dark:border-[#1E293B]">
       <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-[#1E293B]">
-        <h2 class="font-extrabold text-base flex items-center gap-2"><i data-lucide="settings" class="w-4 h-4 text-blue-500"></i> Ustawienia (v5.1.3)</h2>
+        <h2 class="font-extrabold text-base flex items-center gap-2"><i data-lucide="settings" class="w-4 h-4 text-blue-500"></i> Ustawienia (v5.1.5)</h2>
         <button aria-label="Zamknij" onclick="closeModal('settings-drawer')" class="p-2 rounded-xl bg-slate-200/70 dark:bg-slate-800"><i data-lucide="x" class="w-4 h-4"></i></button>
       </div>
 
@@ -986,7 +1007,7 @@
 
       <!-- Author Footer -->
       <div class="pt-1 pb-3 text-center text-[11px] text-slate-500 dark:text-slate-400 space-y-0.5">
-        <p class="font-semibold">MójPortfel v5.1.3 • Autor: <span class="text-slate-700 dark:text-slate-200 font-bold">Jakub Kasprzak</span></p>
+        <p class="font-semibold">MójPortfel v5.1.5 • Autor: <span class="text-slate-700 dark:text-slate-200 font-bold">Jakub Kasprzak</span></p>
         <p class="text-[10px] text-slate-400">© 2026 • Wszystkie dane przechowywane lokalnie w przeglądarce</p>
       </div>
     </div>
@@ -1786,6 +1807,7 @@
     let pieMode = 'stocks';
     let allocViz = 'pie';
     let topMoversMode = 'total';
+    let heroScope = 'all', histScope = 'all';
     let histSub = 'benchmarks', histRange = 'ALL', benchMeasure = 'twr';
     let benchToggles = { bAcwi: true, bSpx: true, bWig: true, b8020: true, bBonds: false, bCpi: true };
     let valToggles = { totalPortfolio: true, capital: true, equitiesTotal: true, bonds: false, profit: false };
@@ -2667,6 +2689,96 @@
       };
     }
 
+    function getScopedHistory(rawHist, scope = 'all', keepAllRows = false) {
+      const sorted = [...(rawHist || [])].sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+      if (!sorted.length) return [];
+
+      let eqTwr = 1.0, bTwr = 1.0;
+      let prevEqVal = 0, prevEqCap = 0, hasEqStarted = false;
+      let prevBVal = 0, prevBCap = 0, hasBStarted = false;
+
+      const enriched = sorted.map((r) => {
+        const endMs = Date.parse((r.date || new Date().toISOString().slice(0, 10)) + 'T00:00:00Z');
+        let bNomCalc = 0, bValCalc = 0;
+        (state.bonds || []).forEach(b => {
+          const c = calcBondValue(b, isNaN(endMs) ? Date.now() : endMs);
+          bNomCalc += c.nom;
+          bValCalc += c.val;
+        });
+
+        const hasStored = typeof r.eqTwrPct === 'number' && typeof r.bondsTwrPct === 'number';
+        const bVal = typeof r.bonds === 'number' && r.bonds > 0 ? r.bonds : Number(bValCalc.toFixed(2));
+        const bCap = typeof r.bondsCap === 'number' ? r.bondsCap : Number(bNomCalc.toFixed(2));
+        const eqVal = typeof r.eqVal === 'number' ? r.eqVal : Math.max(0, Number(((r.totalPortfolio || 0) - bVal).toFixed(2)));
+        const eqCap = typeof r.eqCap === 'number' ? r.eqCap : Math.max(0, Number(((r.capital || 0) - bCap).toFixed(2)));
+
+        const eqProfit = typeof r.eqProfit === 'number' ? r.eqProfit : Number((eqVal - eqCap).toFixed(2));
+        const eqRoiPct = typeof r.eqRoiPct === 'number' ? r.eqRoiPct : Number((eqCap > 0 ? (eqProfit / eqCap) * 100 : 0).toFixed(2));
+        const bondsProfit = typeof r.bondsProfit === 'number' ? r.bondsProfit : Number((bVal - bCap).toFixed(2));
+        const bondsRoiPct = typeof r.bondsRoiPct === 'number' ? r.bondsRoiPct : Number((bCap > 0 ? (bondsProfit / bCap) * 100 : 0).toFixed(2));
+
+        let eqTwrPct = r.eqTwrPct;
+        let bondsTwrPct = r.bondsTwrPct;
+
+        if (!hasStored) {
+          if (eqCap > 0 || eqVal > 0) {
+            if (!hasEqStarted) {
+              eqTwr *= (1 + Math.max(-0.85, Math.min(1.5, eqCap > 0 ? eqProfit / eqCap : 0)));
+              hasEqStarted = true;
+            } else {
+              const cf = eqCap - prevEqCap;
+              const denom = prevEqVal + 0.5 * cf;
+              const pr = denom > 0 ? (eqVal - prevEqVal - cf) / denom : 0;
+              eqTwr *= (1 + Math.max(-0.85, Math.min(1.5, pr)));
+            }
+            prevEqVal = eqVal; prevEqCap = eqCap;
+          }
+          eqTwrPct = Number(((eqTwr - 1) * 100).toFixed(2));
+
+          if (bCap > 0 || bVal > 0) {
+            if (!hasBStarted) {
+              bTwr *= (1 + Math.max(-0.85, Math.min(1.5, bCap > 0 ? bondsProfit / bCap : 0)));
+              hasBStarted = true;
+            } else {
+              const cf = bCap - prevBCap;
+              const denom = prevBVal + 0.5 * cf;
+              const pr = denom > 0 ? (bVal - prevBVal - cf) / denom : 0;
+              bTwr *= (1 + Math.max(-0.85, Math.min(1.5, pr)));
+            }
+            prevBVal = bVal; prevBCap = bCap;
+          }
+          bondsTwrPct = Number(((bTwr - 1) * 100).toFixed(2));
+        }
+
+        return {
+          ...r,
+          eqCap, eqVal, eqProfit, eqRoiPct, eqTwrPct,
+          bondsCap: bCap, bonds: bVal, bondsProfit, bondsRoiPct, bondsTwrPct
+        };
+      });
+
+      if (scope === 'all' || keepAllRows) return enriched;
+      if (scope === 'equities') {
+        const mapped = enriched.map(r => ({
+          ...r,
+          capital: r.eqCap, totalPortfolio: r.eqVal,
+          profit: r.eqProfit, roiPct: r.eqRoiPct, twrPct: r.eqTwrPct
+        }));
+        const firstIdx = mapped.findIndex(r => r.capital > 0 || r.totalPortfolio > 0);
+        return firstIdx > 0 ? mapped.slice(firstIdx) : mapped;
+      }
+      if (scope === 'bonds') {
+        const mapped = enriched.map(r => ({
+          ...r,
+          capital: r.bondsCap, totalPortfolio: r.bonds,
+          profit: r.bondsProfit, roiPct: r.bondsRoiPct, twrPct: r.bondsTwrPct
+        }));
+        const firstIdx = mapped.findIndex(r => r.capital > 0 || r.totalPortfolio > 0);
+        return firstIdx > -1 ? mapped.slice(firstIdx) : [];
+      }
+      return enriched;
+    }
+
     function computeSummary() {
       const fx = state.usdPln;
       let accPos = { IKE: 0, PLN: 0, USD: 0, ING: 0 };
@@ -2724,20 +2836,34 @@
             : (state.totalXtbExternalDeposits || state.positions.reduce((s, p) => s + calcPos(p).costPLN, 0)));
 
       const totalCap = extDeps + bondsNom;
-      const totalProfit = (brokersTotal - extDeps) + bondsGross;
+      const eqProfit = brokersTotal - extDeps;
+      const eqProfitPct = extDeps > 0 ? (eqProfit / extDeps) * 100 : 0;
+      const bondsProfitPct = bondsNom > 0 ? (bondsGross / bondsNom) * 100 : 0;
+      const totalProfit = eqProfit + bondsGross;
       const totalProfitPct = totalCap > 0 ? (totalProfit / totalCap) * 100 : 0;
 
       const realizedPLN = (state.realizedStats.IKE || 0) + (state.realizedStats.PLN || 0) + ((state.realizedStats.USD || 0) * fx) + (state.realizedStats.ING || 0);
       const xtbIncomePLN = (state.incomeStats.IKE || 0) + (state.incomeStats.PLN || 0) + ((state.incomeStats.USD || 0) * fx) + (state.incomeStats.ING || 0);
 
-      let xirr = 0;
+      const todayIso = new Date().toISOString().slice(0, 10);
+      let xirr = 0, eqXirr = 0, bondsXirr = 0;
       const activeFlows = hasPlnExt ? state.xtbCashflows : (state.usdExtDeposits || []).map(x => ({ d: x.d, a: x.a * fx }));
       if (activeFlows.length > 0 || state.bonds.length > 0) {
         const flows = [...activeFlows.map(f => ({ date: f.d, amount: -f.a }))];
-        state.bonds.forEach(b => flows.push({ date: b.buyDate || new Date().toISOString().slice(0, 10), amount: -(b.qty * 100) }));
+        state.bonds.forEach(b => flows.push({ date: b.buyDate || todayIso, amount: -(b.qty * 100) }));
         flows.sort((a, b) => a.date.localeCompare(b.date));
-        flows.push({ date: new Date().toISOString().slice(0, 10), amount: invested });
+        flows.push({ date: todayIso, amount: invested });
         xirr = calcXIRR(flows);
+      }
+      if (activeFlows.length > 0 && brokersTotal > 0) {
+        const eqFlows = activeFlows.map(f => ({ date: f.d, amount: -f.a })).sort((a, b) => a.date.localeCompare(b.date));
+        eqFlows.push({ date: todayIso, amount: brokersTotal });
+        eqXirr = calcXIRR(eqFlows);
+      }
+      if (state.bonds.length > 0 && bondsVal > 0) {
+        const bFlows = state.bonds.map(b => ({ date: b.buyDate || todayIso, amount: -(b.qty * 100) })).sort((a, b) => a.date.localeCompare(b.date));
+        bFlows.push({ date: todayIso, amount: bondsVal });
+        bondsXirr = calcXIRR(bFlows);
       }
 
       const risky = accPos.IKE + accPos.PLN + accPos.USD + accPos.ING;
@@ -2745,7 +2871,11 @@
       const usdCashFxDayPLN = (state.xtbCash.USD || 0) * (fx - getPrevFxRate('USD'));
       const totalFxDayPLN = posFxDayPLN + usdCashFxDayPLN;
       const bondsDayPLN = bondsVal - bondsValPrev;
-      const dayChangePLN = posPriceDayPLN + totalFxDayPLN + bondsDayPLN;
+      const bondsDayPct = bondsValPrev > 0 ? (bondsDayPLN / bondsValPrev) * 100 : 0;
+      const eqDayChangePLN = posPriceDayPLN + totalFxDayPLN;
+      const eqPrevVal = brokersTotal - eqDayChangePLN;
+      const eqDayChangePct = eqPrevVal > 0 ? (eqDayChangePLN / eqPrevVal) * 100 : 0;
+      const dayChangePLN = eqDayChangePLN + bondsDayPLN;
       const prevTotalWealth = totalWealth - dayChangePLN;
       const dayChangePct = prevTotalWealth > 0 ? (dayChangePLN / prevTotalWealth) * 100 : 0;
       const hasDayData = posActiveDayCount > 0 || Math.abs(totalFxDayPLN) > 0.005 || Math.abs(bondsDayPLN) > 0.005;
@@ -2774,18 +2904,24 @@
       });
 
       const isEmpty = state.positions.length === 0 && state.bonds.length === 0 && totalWealth === 0 && !hasNetWorthExtras;
-      const lastH = state.history[state.history.length - 1];
+      const enrichedHist = getScopedHistory(state.history, 'all', true);
+      const lastH = enrichedHist[enrichedHist.length - 1];
 
       const hasING = ingTotal > 0.005 || state.positions.some(p => p.account === 'ING') || (state.xtbRawOps?.ING?.length > 0) || Math.abs(state.realizedStats.ING || 0) > 0.005 || Math.abs(state.incomeStats.ING || 0) > 0.005;
       const hasXTB = xtbTotal > 0.005 || state.positions.some(p => ['IKE', 'PLN', 'USD'].includes(p.account)) || ['IKE', 'PLN', 'USD'].some(a => (state.xtbRawOps?.[a]?.length > 0));
 
       return {
         isEmpty, totalWealth, invested, totalProfit, totalProfitPct, totalCap, extDeps,
+        eqProfit, eqProfitPct, eqXirr, eqDayChangePLN, eqDayChangePct,
+        bondsProfitPct, bondsXirr, bondsDayPct,
         xtbTotal, brokersTotal, ikeTotal, plnTotal, usdTotal, ingTotal, bankTotal, xtbCashTotal,
         hasING, hasXTB,
         bondsVal, bondsNom, bondsGross, bondsNet, realizedPLN, xtbIncomePLN, unrealized, xirr,
         dayChangePLN, dayChangePct, hasDayData, posActiveDayCount, posOpenMarketCount, posDayPnlPLN, posPriceDayPLN, totalFxDayPLN, usdCashFxDayPLN, bondsDayPLN,
-        twrLatest: lastH ? (lastH.twrPct || 0) : 0, byClass, byCurr, risky, safe,
+        twrLatest: lastH ? (lastH.twrPct || 0) : 0,
+        eqTwrLatest: lastH ? (lastH.eqTwrPct ?? lastH.twrPct ?? 0) : 0,
+        bondsTwrLatest: lastH ? (lastH.bondsTwrPct ?? bondsProfitPct) : bondsProfitPct,
+        byClass, byCurr, risky, safe,
         riskyPct: totalWealth > 0 ? (risky / totalWealth) * 100 : 0,
         safePct: totalWealth > 0 ? (safe / totalWealth) * 100 : 0,
         extraAssetsVal, lokatyVal, liabilitiesTotal, hasNetWorthExtras, netWorth,
@@ -3841,7 +3977,8 @@
       state.benchCache = dynBench;
 
       const hist = [];
-      let cumCap = 0, cumReal = 0, cumDiv = 0, cumTwr = 1.0, outlierCount = 0;
+      let cumCap = 0, cumReal = 0, cumDiv = 0, cumTwr = 1.0, cumEqTwr = 1.0, cumBondsTwr = 1.0, outlierCount = 0;
+      let eqStarted = false, bStarted = false, prevEqVal = 0, prevEqCap = 0, prevBVal = 0, prevBCap = 0;
 
       months.forEach((ym, idx) => {
         const isLast = idx === months.length - 1;
@@ -3946,14 +4083,53 @@
           cumTwr *= (1 + Math.max(-0.85, Math.min(1.5, periodR)));
         }
 
+        const bValOut = isLast ? s.bondsVal : bVal;
+        const bCapOut = isLast ? s.bondsNom : bNom;
+        const eqCapOut = isLast ? s.extDeps : cumCap;
+        const eqValOut = isLast ? s.brokersTotal : Math.max(0, val - bValOut);
+        const eqProfOut = eqValOut - eqCapOut;
+        const eqRoiOut = eqCapOut > 0 ? (eqProfOut / eqCapOut) * 100 : 0;
+        const bProfOut = bValOut - bCapOut;
+        const bRoiOut = bCapOut > 0 ? (bProfOut / bCapOut) * 100 : 0;
+
+        if (eqCapOut > 0 || eqValOut > 0) {
+          if (!eqStarted) {
+            cumEqTwr *= (1 + Math.max(-0.85, Math.min(1.5, eqCapOut > 0 ? eqProfOut / eqCapOut : 0)));
+            eqStarted = true;
+          } else {
+            const cf = eqCapOut - prevEqCap;
+            const denom = prevEqVal + 0.5 * cf;
+            const pr = denom > 0 ? (eqValOut - prevEqVal - cf) / denom : 0;
+            cumEqTwr *= (1 + Math.max(-0.85, Math.min(1.5, pr)));
+          }
+          prevEqVal = eqValOut; prevEqCap = eqCapOut;
+        }
+        if (bCapOut > 0 || bValOut > 0) {
+          if (!bStarted) {
+            cumBondsTwr *= (1 + Math.max(-0.85, Math.min(1.5, bCapOut > 0 ? bProfOut / bCapOut : 0)));
+            bStarted = true;
+          } else {
+            const cf = bCapOut - prevBCap;
+            const denom = prevBVal + 0.5 * cf;
+            const pr = denom > 0 ? (bValOut - prevBVal - cf) / denom : 0;
+            cumBondsTwr *= (1 + Math.max(-0.85, Math.min(1.5, pr)));
+          }
+          prevBVal = bValOut; prevBCap = bCapOut;
+        }
+
         const ref = dynBench[ym] || getBenchmarkForYm(ym);
         hist.push({
           date: endOfMonthDate, label: ym,
           capital: Number(cap.toFixed(2)), totalPortfolio: Number(val.toFixed(2)),
           equitiesTotal: Number((isLast ? s.risky : (monthEquitiesPln || val - bVal)).toFixed(2)),
-          bonds: Number((isLast ? s.bondsVal : bVal).toFixed(2)),
+          bonds: Number(bValOut.toFixed(2)),
           profit: Number(prof.toFixed(2)), roiPct: Number(roi.toFixed(2)),
           twrPct: Number(((cumTwr - 1) * 100).toFixed(2)),
+          eqCap: Number(eqCapOut.toFixed(2)), eqVal: Number(eqValOut.toFixed(2)),
+          eqProfit: Number(eqProfOut.toFixed(2)), eqRoiPct: Number(eqRoiOut.toFixed(2)),
+          eqTwrPct: Number(((cumEqTwr - 1) * 100).toFixed(2)),
+          bondsCap: Number(bCapOut.toFixed(2)), bondsProfit: Number(bProfOut.toFixed(2)),
+          bondsRoiPct: Number(bRoiOut.toFixed(2)), bondsTwrPct: Number(((cumBondsTwr - 1) * 100).toFixed(2)),
           ...ref
         });
       });
@@ -4884,6 +5060,7 @@
       `).join('');
     }
 
+    function setHeroScope(sc) { heroScope = sc; renderPulpit(); safeIcons(); }
     function setTopMoversMode(m) { topMoversMode = m; renderPulpit(); safeIcons(); }
     function toggleDayBreakdown() {
       dayBreakdownOpen = !dayBreakdownOpen;
@@ -4941,48 +5118,85 @@
         }
       }
 
+      document.querySelectorAll('#hero-scope-bar button').forEach(b => {
+        b.className = `px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-bold transition ${b.dataset.hs === heroScope ? 'bg-blue-600 text-white shadow-sm' : 'text-slate-300 hover:text-white'}`;
+      });
+
       const hwLbl = document.getElementById('hero-wealth-label');
       const hwSub = document.getElementById('hero-nw-sub');
-      if (s.hasNetWorthExtras) {
-        if (hwLbl) hwLbl.textContent = 'Majątek netto (Net Worth)';
-        document.getElementById('hero-wealth').textContent = fmtPLN(s.netWorth);
+      const hpLbl = document.getElementById('hero-profit-label');
+      let dispProfit = s.totalProfit, dispProfitPct = s.totalProfitPct;
+      let dispDayPLN = s.dayChangePLN, dispDayPct = s.dayChangePct;
+      let dispXirr = s.xirr, dispTwr = s.twrLatest;
+
+      if (heroScope === 'equities') {
+        if (hwLbl) hwLbl.textContent = 'Akcje i ETF (portfel maklerski)';
+        document.getElementById('hero-wealth').textContent = fmtPLN(s.brokersTotal);
         if (hwSub) {
-          const parts = [`Portfel fin.: ${fmtShort(s.totalWealth)}`];
-          if (s.extraAssetsVal > 0.005) parts.push(`Pozagiełd.: +${fmtShort(s.extraAssetsVal)}`);
-          if (s.liabilitiesTotal > 0.005) parts.push(`Zobow.: -${fmtShort(s.liabilitiesTotal)}`);
-          hwSub.textContent = parts.join(' • ');
+          hwSub.textContent = `Akcje i ETF: ${fmtShort(s.risky)} • Gotówka makl.: ${fmtShort(s.xtbCashTotal)} • Wpłaty: ${fmtShort(s.extDeps)}`;
           hwSub.classList.remove('hidden');
         }
+        if (hpLbl) hpLbl.textContent = 'Zysk netto (ROI):';
+        dispProfit = s.eqProfit; dispProfitPct = s.eqProfitPct;
+        dispDayPLN = s.eqDayChangePLN; dispDayPct = s.eqDayChangePct;
+        dispXirr = s.eqXirr; dispTwr = s.eqTwrLatest;
+      } else if (heroScope === 'bonds') {
+        if (hwLbl) hwLbl.textContent = 'Obligacje skarbowe (OTS–ROD)';
+        document.getElementById('hero-wealth').textContent = fmtPLN(s.bondsVal);
+        if (hwSub) {
+          hwSub.textContent = `Nominał: ${fmtShort(s.bondsNom)} • Odsetki netto: ${fmtPLN(s.bondsNet, true)} • Serii: ${state.bonds.length}`;
+          hwSub.classList.remove('hidden');
+        }
+        if (hpLbl) hpLbl.textContent = 'Odsetki brutto (ROI):';
+        dispProfit = s.bondsGross; dispProfitPct = s.bondsProfitPct;
+        dispDayPLN = s.bondsDayPLN; dispDayPct = s.bondsDayPct;
+        dispXirr = s.bondsXirr; dispTwr = s.bondsTwrLatest;
       } else {
-        if (hwLbl) hwLbl.textContent = 'Łączny majątek finansowy';
-        document.getElementById('hero-wealth').textContent = fmtPLN(s.totalWealth);
-        if (hwSub) hwSub.classList.add('hidden');
+        if (hpLbl) hpLbl.textContent = 'Zysk netto:';
+        if (s.hasNetWorthExtras) {
+          if (hwLbl) hwLbl.textContent = 'Majątek netto (Net Worth)';
+          document.getElementById('hero-wealth').textContent = fmtPLN(s.netWorth);
+          if (hwSub) {
+            const parts = [`Portfel fin.: ${fmtShort(s.totalWealth)}`];
+            if (s.extraAssetsVal > 0.005) parts.push(`Pozagiełd.: +${fmtShort(s.extraAssetsVal)}`);
+            if (s.liabilitiesTotal > 0.005) parts.push(`Zobow.: -${fmtShort(s.liabilitiesTotal)}`);
+            hwSub.textContent = parts.join(' • ');
+            hwSub.classList.remove('hidden');
+          }
+        } else {
+          if (hwLbl) hwLbl.textContent = 'Łączny majątek finansowy';
+          document.getElementById('hero-wealth').textContent = fmtPLN(s.totalWealth);
+          if (hwSub) hwSub.classList.add('hidden');
+        }
       }
+
       const hp = document.getElementById('hero-profit');
-      hp.textContent = `${fmtPLN(s.totalProfit, true)} (${fmtPct(s.totalProfitPct, true)})`;
-      hp.className = `font-bold tabular-nums ${s.totalProfit >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
+      hp.textContent = `${fmtPLN(dispProfit, true)} (${fmtPct(dispProfitPct, true)})`;
+      hp.className = `font-bold tabular-nums ${dispProfit >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
 
       const hd = document.getElementById('hero-day-change');
       const hdw = document.getElementById('hero-day-wrap');
       if (hd && hdw) {
         const closedCount = Math.max(0, state.positions.length - s.posActiveDayCount);
-        const dayHint = s.posOpenMarketCount === 0 && state.positions.length > 0
-          ? 'Giełdy nieczynne — brak zmian cen akcji/ETF dziś'
-          : `Aktywne dziś: ${s.posActiveDayCount}/${state.positions.length} pozycji` + (closedCount > 0 ? ` (${closedCount} czeka na otwarcie/zamknięte)` : '');
+        const dayHint = heroScope === 'bonds'
+          ? 'Dzienne narosłe odsetki obligacji skarbowych (brutto)'
+          : (s.posOpenMarketCount === 0 && state.positions.length > 0
+              ? 'Giełdy nieczynne — brak zmian cen akcji/ETF dziś'
+              : `Aktywne dziś: ${s.posActiveDayCount}/${state.positions.length} pozycji` + (closedCount > 0 ? ` (${closedCount} czeka na otwarcie/zamknięte)` : ''));
         hdw.title = dayHint;
 
         if (s.isEmpty) {
           hd.textContent = '0,00 zł (0,00%)';
           hd.className = 'font-bold text-slate-400 tabular-nums';
           hdw.className = 'inline-flex items-center gap-1.5 px-2 py-0.5 rounded-lg bg-white/5 border border-white/10';
-        } else if (s.posOpenMarketCount > 0 && s.posActiveDayCount === 0 && !s.hasDayData) {
+        } else if (heroScope !== 'bonds' && s.posOpenMarketCount > 0 && s.posActiveDayCount === 0 && !s.hasDayData) {
           hd.textContent = 'Odśwież 🔄';
           hd.className = 'font-bold text-slate-400 tabular-nums';
           hdw.className = 'inline-flex items-center gap-1.5 px-2 py-0.5 rounded-lg bg-white/5 border border-white/10 cursor-pointer';
         } else {
-          const isUp = s.dayChangePLN > 0.005;
-          const isDown = s.dayChangePLN < -0.005;
-          hd.textContent = `${fmtPLN(s.dayChangePLN, true)} (${fmtPct(s.dayChangePct, true)})`;
+          const isUp = dispDayPLN > 0.005;
+          const isDown = dispDayPLN < -0.005;
+          hd.textContent = `${fmtPLN(dispDayPLN, true)} (${fmtPct(dispDayPct, true)})`;
           hd.className = `font-bold tabular-nums ${isUp ? 'text-emerald-400' : (isDown ? 'text-rose-400' : 'text-slate-300')}`;
           hdw.className = `inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg border transition cursor-pointer ${isUp ? 'bg-emerald-500/15 border-emerald-500/30' : (isDown ? 'bg-rose-500/15 border-rose-500/30' : 'bg-white/5 border-white/10')}`;
         }
@@ -5009,8 +5223,8 @@
         else { msEl.innerHTML = ''; msEl.classList.add('hidden'); }
       }
 
-      document.getElementById('hero-xirr').innerHTML = `<i data-lucide="zap" class="w-3.5 h-3.5"></i> XIRR ${fmtPct(s.xirr, true)} r/r`;
-      document.getElementById('hero-twr').textContent = `TWR ${fmtPct(s.twrLatest, true)}`;
+      document.getElementById('hero-xirr').innerHTML = `<i data-lucide="zap" class="w-3.5 h-3.5"></i> XIRR ${fmtPct(dispXirr, true)} r/r`;
+      document.getElementById('hero-twr').textContent = `TWR ${fmtPct(dispTwr, true)}`;
       document.getElementById('bar-risky-pct').textContent = fmtPct(s.riskyPct, false, 1);
       document.getElementById('bar-safe-pct').textContent = fmtPct(s.safePct, false, 1);
       document.getElementById('bar-risky-fill').style.width = s.riskyPct + '%';
@@ -5085,6 +5299,7 @@
     }
 
     // --- TAB 2: HISTORIA ---
+    function setHistScope(sc) { histScope = sc; renderHistoria(); }
     function setHistSub(s) { histSub = s; renderHistoria(); }
     function setHistRange(r) { histRange = r; renderHistoria(); }
     function setBenchMeasure(m) { benchMeasure = m; renderHistoria(); }
@@ -5104,17 +5319,27 @@
 
     function renderHistoria() {
       document.querySelectorAll('#hist-subnav button').forEach(b => b.className = `py-2 px-1 rounded-xl text-[11px] sm:text-xs font-bold transition truncate ${b.dataset.hsub === histSub ? 'bg-white dark:bg-blue-600 text-blue-600 dark:text-white shadow-sm' : 'text-slate-500'}`);
+      document.querySelectorAll('#hist-scope-bar button').forEach(b => b.className = `py-1.5 rounded-lg text-[11px] font-bold transition ${b.dataset.hsc === histScope ? 'bg-blue-600 text-white shadow-sm' : 'text-slate-500 hover:text-slate-700 dark:hover:text-slate-200'}`);
       document.querySelectorAll('#hist-range-bar button').forEach(b => b.className = `px-2.5 py-1 rounded-lg text-xs font-bold transition ${b.dataset.hr === histRange ? 'bg-blue-600 text-white' : 'text-slate-500'}`);
       ['benchmarks', 'value', 'drawdown', 'dividends'].forEach(k => document.getElementById('hsec-' + k).classList.toggle('hidden', histSub !== k));
 
       const isDiv = histSub === 'dividends';
-      const sorted = [...state.history].sort((a, b) => a.date.localeCompare(b.date));
+      const hScopeBar = document.getElementById('hist-scope-bar');
+      if (hScopeBar) hScopeBar.classList.toggle('hidden', isDiv || !state.history.length);
+      const sorted = getScopedHistory(state.history, histScope);
       const hasHist = sorted.length > 0;
       const hTb = document.getElementById('hist-toolbar');
       const hRec = document.getElementById('hist-records-grid');
       if (hTb) hTb.classList.toggle('hidden', isDiv);
       if (hRec) hRec.classList.toggle('hidden', isDiv || !hasHist);
       document.getElementById('hist-empty-box').classList.toggle('hidden', hasHist || isDiv);
+      if (!hasHist && !isDiv && state.history.length > 0 && histScope === 'bonds') {
+        const eb = document.getElementById('hist-empty-box');
+        if (eb) eb.innerHTML = `<i data-lucide="shield-check" class="w-8 h-8 text-emerald-500 mx-auto"></i><h3 class="font-bold text-sm">Brak historii obligacji</h3><p class="text-xs text-slate-500 max-w-md mx-auto">Dodaj obligacje skarbowe w zakładce <strong>Aktywa → Obligacje</strong>, aby zobaczyć ich osobną krzywą TWR, ROI i XIRR.</p>`;
+      } else if (!hasHist && !isDiv && state.history.length === 0) {
+        const eb = document.getElementById('hist-empty-box');
+        if (eb) eb.innerHTML = `<i data-lucide="line-chart" class="w-8 h-8 text-blue-500 mx-auto"></i><h3 class="font-bold text-sm">Brak zapisanej historii</h3><p class="text-xs text-slate-500 max-w-md mx-auto">Wgraj raporty <strong>XTB (.xlsx)</strong> lub <strong>ING Makler (.csv)</strong> w Ustawieniach ⚙️, aby automatycznie pobrać archiwalne ceny miesięczne i wyliczyć prawdziwe ATH, TWR i Drawdown.</p>`;
+      }
 
       let data = sorted;
       if (histRange === '3M') data = sorted.slice(-4);
@@ -5179,7 +5404,8 @@
         `).join('');
 
         const pSer = rebaseSeries(data, benchMeasure === 'twr' ? 'twrPct' : 'roiPct');
-        const ds = [{ label: 'Twój portfel', data: pSer, borderColor: '#3B82F6', backgroundColor: 'rgba(59,130,246,0.1)', fill: true, tension: 0.25, borderWidth: 3 }];
+        const scopeName = histScope === 'equities' ? 'Akcje i ETF' : (histScope === 'bonds' ? 'Obligacje' : 'Twój portfel');
+        const ds = [{ label: scopeName, data: pSer, borderColor: '#3B82F6', backgroundColor: 'rgba(59,130,246,0.1)', fill: true, tension: 0.25, borderWidth: 3 }];
         const rows = [], pEnd = pSer[pSer.length - 1] || 0;
 
         bDefs.forEach(b => {
@@ -5205,7 +5431,7 @@
 
       if (histSub === 'value' && hasHist) {
         const vDefs = [
-          { k: 'totalPortfolio', label: 'Cały portfel', color: '#3B82F6', fill: true },
+          { k: 'totalPortfolio', label: histScope === 'equities' ? 'Akcje i ETF (makl.)' : (histScope === 'bonds' ? 'Obligacje' : 'Cały portfel'), color: '#3B82F6', fill: true },
           { k: 'equitiesTotal', label: 'Akcje i ETF', color: '#10B981' },
           { k: 'capital', label: 'Wpłacony kapitał', color: '#94A3B8', dash: [5, 5] },
           { k: 'bonds', label: 'Obligacje', color: '#14B8A6' },
@@ -5267,7 +5493,8 @@
             </div>`;
         }
         const showSpx = document.getElementById('dd-spx-toggle').checked;
-        const ddDs = [{ label: 'Twój Portfel (TWR)', data: calcDD(data, 'twrPct'), borderColor: '#EF4444', backgroundColor: 'rgba(239,68,68,0.18)', fill: true, tension: 0.25, borderWidth: 2.5 }];
+        const ddLbl = histScope === 'equities' ? 'Akcje i ETF (TWR)' : (histScope === 'bonds' ? 'Obligacje (TWR)' : 'Twój Portfel (TWR)');
+        const ddDs = [{ label: ddLbl, data: calcDD(data, 'twrPct'), borderColor: '#EF4444', backgroundColor: 'rgba(239,68,68,0.18)', fill: true, tension: 0.25, borderWidth: 2.5 }];
         if (showSpx) ddDs.push({ label: 'S&P 500 (PLN)', data: calcDD(data, 'bSpx'), borderColor: '#F59E0B', borderDash: [4, 4], tension: 0.25, borderWidth: 2 });
         destroyChart('dd');
         if (typeof Chart !== 'undefined') {
@@ -6623,7 +6850,7 @@
         <h2>Otwarte pozycje (${merged.length})</h2>
         <table><thead><tr><th>Walor</th><th>Konta</th><th class="num">Ilość</th><th class="num">Wartość</th><th class="num">Wynik</th><th class="num">Udział</th></tr></thead><tbody>${posRows || '<tr><td colspan="6">Brak pozycji</td></tr>'}</tbody></table>
         ${state.bonds.length ? `<h2>Obligacje skarbowe (${state.bonds.length})</h2><table><thead><tr><th>Seria</th><th>Konto</th><th class="num">Sztuk</th><th class="num">Wartość</th><th class="num">Odsetki netto</th><th class="num">Wykup</th></tr></thead><tbody>${bondRows}</tbody></table>` : ''}
-        <p style="margin-top:24px;padding-top:10px;border-top:1px solid #e2e8f0;font-size:10px;color:#64748b">Wygenerowano w MójPortfel v5.1.3 • Autor: Jakub Kasprzak • © 2026</p>
+        <p style="margin-top:24px;padding-top:10px;border-top:1px solid #e2e8f0;font-size:10px;color:#64748b">Wygenerowano w MójPortfel v5.1.5 • Autor: Jakub Kasprzak • © 2026</p>
       </body></html>`;
       win.document.open(); win.document.write(html); win.document.close();
       setTimeout(() => { try { win.focus(); win.print(); } catch (e) {} }, 350);
@@ -6900,7 +7127,7 @@
               </tr>
             </tbody>
           </table>
-          <p class="muted">Wygenerowano z MójPortfel 5.1.3 (Autor: Jakub Kasprzak) dnia ${new Date().toLocaleString('pl-PL')}. Pamiętaj, aby w Części A V (Inne) dopisać również przychód ze stosunku służbowego (PIT-11).</p>
+          <p class="muted">Wygenerowano z MójPortfel 5.1.5 (Autor: Jakub Kasprzak) dnia ${new Date().toLocaleString('pl-PL')}. Pamiętaj, aby w Części A V (Inne) dopisać również przychód ze stosunku służbowego (PIT-11).</p>
         </body></html>`;
 
         // Download as standalone HTML file (works on mobile & desktop without popup blockers)
@@ -8238,7 +8465,7 @@
       const { workerUrl: _wUrl, ...safeExport } = state;
       const blob = new Blob([JSON.stringify(safeExport, null, 2)], { type: 'application/json' });
       const u = URL.createObjectURL(blob), a = document.createElement('a');
-      a.href = u; a.download = `mojportfel_v513_${new Date().toISOString().slice(0, 10)}.json`; a.click(); URL.revokeObjectURL(u);
+      a.href = u; a.download = `mojportfel_v515_${new Date().toISOString().slice(0, 10)}.json`; a.click(); URL.revokeObjectURL(u);
       showToast('Pobrano kopię zapasową .json');
     }
     function importJson(e) {
@@ -8282,6 +8509,72 @@
         ensureBackGuard();
       } catch (e) {}
       window.addEventListener('popstate', handleSystemBack);
+
+      // Pull-to-Refresh on Pulpit (mobile touch gesture)
+      (function initPulpitPullToRefresh() {
+        const THRESHOLD = 58;
+        const MAX_PULL = 84;
+        let startY = 0, pullDist = 0, tracking = false;
+        const ind = () => document.getElementById('ptr-indicator');
+        const txt = () => document.getElementById('ptr-text');
+        const ico = () => document.getElementById('ptr-icon');
+
+        const resetPtr = () => {
+          const el = ind();
+          if (el) { el.style.height = '0px'; el.style.opacity = '0'; }
+          const ic = ico();
+          if (ic) { ic.style.transform = ''; ic.classList.remove('animate-spin'); }
+          pullDist = 0; tracking = false;
+        };
+
+        document.addEventListener('touchstart', (e) => {
+          if (activeTab !== 'pulpit' || _isRefreshingLive) return;
+          if (!e.touches || e.touches.length !== 1) return;
+          if ((window.scrollY || document.documentElement.scrollTop || 0) > 2) return;
+          const anyModal = ALL_MODAL_IDS.some(id => {
+            const m = document.getElementById(id);
+            return m && !m.classList.contains('hidden');
+          });
+          if (anyModal) return;
+          const tag = (e.target && e.target.tagName || '').toUpperCase();
+          if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+          startY = e.touches[0].clientY;
+          pullDist = 0;
+          tracking = true;
+        }, { passive: true });
+
+        document.addEventListener('touchmove', (e) => {
+          if (!tracking || activeTab !== 'pulpit') return;
+          if ((window.scrollY || document.documentElement.scrollTop || 0) > 2) { resetPtr(); return; }
+          const dy = e.touches[0].clientY - startY;
+          if (dy <= 6) {
+            if (pullDist > 0) resetPtr();
+            return;
+          }
+          pullDist = Math.min(MAX_PULL, dy * 0.55);
+          const el = ind(), tEl = txt(), ic = ico();
+          if (el) {
+            el.style.height = Math.round(pullDist) + 'px';
+            el.style.opacity = String(Math.min(1, pullDist / THRESHOLD));
+          }
+          if (tEl) tEl.textContent = pullDist >= THRESHOLD ? 'Puść, aby odświeżyć' : 'Pociągnij, aby odświeżyć';
+          if (ic) ic.style.transform = pullDist >= THRESHOLD ? 'rotate(180deg)' : 'rotate(0deg)';
+        }, { passive: true });
+
+        document.addEventListener('touchend', async () => {
+          if (!tracking) return;
+          const triggered = pullDist >= THRESHOLD;
+          tracking = false;
+          if (!triggered) { resetPtr(); return; }
+          const el = ind(), tEl = txt(), ic = ico();
+          if (el) { el.style.height = '44px'; el.style.opacity = '1'; }
+          if (tEl) tEl.textContent = 'Odświeżam dane...';
+          if (ic) { ic.style.transform = ''; ic.classList.add('animate-spin'); }
+          try { await refreshAllLive(true); } finally { setTimeout(resetPtr, 250); }
+        }, { passive: true });
+
+        document.addEventListener('touchcancel', resetPtr, { passive: true });
+      })();
 
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
