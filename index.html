@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- MójPortfel v5.1.6 — Autor: Jakub Kasprzak (© 2026) -->
+<!-- MójPortfel v5.1.7 — Autor: Jakub Kasprzak (© 2026) -->
 <html lang="pl" class="dark">
 <head>
   <meta charset="UTF-8" />
@@ -10,7 +10,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="MójPortfel" />
   <meta name="author" content="Jakub Kasprzak" />
-  <title>MójPortfel 5.1.6 — Fintech Tracker</title>
+  <title>MójPortfel 5.1.7 — Fintech Tracker</title>
 
   <!-- Dynamic PWA Manifest & iOS Touch Icon -->
   <link id="pwa-manifest" rel="manifest" href="" />
@@ -80,7 +80,7 @@
         <div class="flex flex-col min-w-0">
           <div class="flex items-center gap-1 sm:gap-1.5 min-w-0">
             <span onclick="switchTab('pulpit')" class="font-extrabold text-sm sm:text-base tracking-tight cursor-pointer truncate">MójPortfel</span>
-            <span class="px-1.5 py-0.5 rounded-md text-[10px] font-extrabold bg-blue-600 text-white leading-none shrink-0">5.1.6</span>
+            <span class="px-1.5 py-0.5 rounded-md text-[10px] font-extrabold bg-blue-600 text-white leading-none shrink-0">5.1.7</span>
             <button onclick="fetchNbpOnly(true)" id="header-usd-pill" aria-label="Odśwież kurs USD/PLN z NBP" class="px-1.5 sm:px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-blue-600 dark:text-blue-400 border border-slate-200 dark:border-slate-700 tabular-nums whitespace-nowrap shrink-0 hover:border-blue-500 transition" title="Odśwież kurs USD/PLN z NBP">
               USD 4,13 zł
             </button>
@@ -121,9 +121,9 @@
       <div id="pulpit-onboarding" class="always-dark rounded-3xl p-5 sm:p-6 bg-gradient-to-br from-blue-950 via-[#111827] to-slate-900 text-white border border-blue-500/30 shadow-xl space-y-4">
         <div>
           <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blue-500/20 text-blue-300 text-[11px] font-bold mb-2">
-            <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Wersja 5.1.6 • 100% prywatna
+            <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Wersja 5.1.7 • 100% prywatna
           </span>
-          <h2 class="text-xl font-extrabold tracking-tight">Witaj w MójPortfel 5.1.6</h2>
+          <h2 class="text-xl font-extrabold tracking-tight">Witaj w MójPortfel 5.1.7</h2>
           <p class="text-xs text-slate-300 mt-1">Twoje dane zapisują się wyłącznie lokalnie. Aplikacja obsługuje import XTB (.xlsx) i ING Makler (.csv), auto-obligacje skarbowe, analizę TUW/Sharpe, PIT-38/TLH, wykresy z transakcjami, skaner fundamentalny, ESPI, alerty cenowe i majątek netto.</p>
         </div>
         <div class="flex flex-wrap gap-2">
@@ -863,7 +863,7 @@
   <div id="settings-drawer" role="dialog" aria-modal="true" onclick="if(event.target===this) closeModal('settings-drawer')" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex justify-end">
     <div class="w-full max-w-lg bg-slate-50 dark:bg-[#0B1120] h-full overflow-y-auto p-4 sm:p-5 safe-top safe-bottom space-y-5 shadow-2xl border-l border-slate-200 dark:border-[#1E293B]">
       <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-[#1E293B]">
-        <h2 class="font-extrabold text-base flex items-center gap-2"><i data-lucide="settings" class="w-4 h-4 text-blue-500"></i> Ustawienia (v5.1.6)</h2>
+        <h2 class="font-extrabold text-base flex items-center gap-2"><i data-lucide="settings" class="w-4 h-4 text-blue-500"></i> Ustawienia (v5.1.7)</h2>
         <button aria-label="Zamknij" onclick="closeModal('settings-drawer')" class="p-2 rounded-xl bg-slate-200/70 dark:bg-slate-800"><i data-lucide="x" class="w-4 h-4"></i></button>
       </div>
 
@@ -1016,7 +1016,7 @@
 
       <!-- Author Footer -->
       <div class="pt-1 pb-3 text-center text-[11px] text-slate-500 dark:text-slate-400 space-y-0.5">
-        <p class="font-semibold">MójPortfel v5.1.6 • Autor: <span class="text-slate-700 dark:text-slate-200 font-bold">Jakub Kasprzak</span></p>
+        <p class="font-semibold">MójPortfel v5.1.7 • Autor: <span class="text-slate-700 dark:text-slate-200 font-bold">Jakub Kasprzak</span></p>
         <p class="text-[10px] text-slate-400">© 2026 • Wszystkie dane przechowywane lokalnie w przeglądarce</p>
       </div>
     </div>
@@ -1967,6 +1967,82 @@
       if (['EUR', 'CHF', 'DKK', 'SEK', 'NOK'].includes(c)) return { tz: 'Europe/Berlin', openMin: 9 * 60, name: 'EU' };
       return { tz: 'America/New_York', openMin: 9 * 60 + 30, name: 'USA' };
     }
+    function getEasterYmd(year) {
+      const a = year % 19, b = Math.floor(year / 100), c = year % 100;
+      const d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25);
+      const g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30;
+      const i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7;
+      const m = Math.floor((a + 11 * h + 22 * l) / 451);
+      const month = Math.floor((h + l - 7 * m + 114) / 31);
+      const day = ((h + l - 7 * m + 114) % 31) + 1;
+      return `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+    }
+    function addDaysYmd(ymd, delta) {
+      const ms = Date.parse(ymd + 'T00:00:00Z');
+      return new Date(ms + delta * 86400000).toISOString().slice(0, 10);
+    }
+    function nthWeekdayYmd(year, month, weekday, nth) {
+      const first = new Date(Date.UTC(year, month - 1, 1));
+      const diff = (weekday - first.getUTCDay() + 7) % 7;
+      return new Date(Date.UTC(year, month - 1, 1 + diff + (nth - 1) * 7)).toISOString().slice(0, 10);
+    }
+    function lastWeekdayYmd(year, month, weekday) {
+      const last = new Date(Date.UTC(year, month, 0));
+      const diff = (last.getUTCDay() - weekday + 7) % 7;
+      return new Date(Date.UTC(year, month, -diff)).toISOString().slice(0, 10);
+    }
+    function observedUsHoliday(year, month, day) {
+      const d = new Date(Date.UTC(year, month - 1, day));
+      const wd = d.getUTCDay();
+      if (wd === 6) return new Date(Date.UTC(year, month - 1, day - 1)).toISOString().slice(0, 10);
+      if (wd === 0) return new Date(Date.UTC(year, month - 1, day + 1)).toISOString().slice(0, 10);
+      return d.toISOString().slice(0, 10);
+    }
+    function getExchangeDayCalendar(exName, ymd) {
+      const year = parseInt(String(ymd || '').slice(0, 4), 10) || new Date().getUTCFullYear();
+      const mmdd = String(ymd || '').slice(5, 10);
+      const easter = getEasterYmd(year);
+      const goodFri = addDaysYmd(easter, -2);
+      const easterMon = addDaysYmd(easter, 1);
+
+      if (exName === 'GPW') {
+        const corpusChristi = addDaysYmd(easter, 60);
+        const fixed = { '01-01': 'Nowy Rok', '01-06': 'Trzech Króli', '05-01': 'Święto Pracy', '05-03': '3 Maja', '08-15': '15 Sierpnia', '11-01': 'Wszystkich Świętych', '11-11': 'Niepodległości', '12-24': 'Wigilia', '12-25': 'Boże Narodzenie', '12-26': 'Boże Narodzenie', '12-31': 'Sylwester' };
+        if (fixed[mmdd]) return { closed: true, reason: fixed[mmdd] };
+        if (ymd === goodFri) return { closed: true, reason: 'Wielki Piątek' };
+        if (ymd === easterMon) return { closed: true, reason: 'Wielkanoc' };
+        if (ymd === corpusChristi) return { closed: true, reason: 'Boże Ciało' };
+        return { closed: false, earlyCloseMin: null };
+      }
+      if (exName === 'USA') {
+        const thanksgiving = nthWeekdayYmd(year, 11, 4, 4);
+        const holidays = new Set([
+          observedUsHoliday(year, 1, 1), nthWeekdayYmd(year, 1, 1, 3), nthWeekdayYmd(year, 2, 1, 3),
+          goodFri, lastWeekdayYmd(year, 5, 1), observedUsHoliday(year, 6, 19),
+          observedUsHoliday(year, 7, 4), nthWeekdayYmd(year, 9, 1, 1), thanksgiving,
+          observedUsHoliday(year, 12, 25)
+        ]);
+        if (holidays.has(ymd)) return { closed: true, reason: 'święto USA' };
+        const blackFri = addDaysYmd(thanksgiving, 1);
+        if (mmdd === '12-24' || ymd === blackFri || mmdd === '07-03') return { closed: false, earlyCloseMin: 13 * 60 };
+        return { closed: false, earlyCloseMin: null };
+      }
+      if (exName === 'LSE') {
+        const holidays = new Set([
+          observedUsHoliday(year, 1, 1), goodFri, easterMon,
+          nthWeekdayYmd(year, 5, 1, 1), lastWeekdayYmd(year, 5, 1), lastWeekdayYmd(year, 8, 1),
+          observedUsHoliday(year, 12, 25), observedUsHoliday(year, 12, 26)
+        ]);
+        if (holidays.has(ymd)) return { closed: true, reason: 'święto UK' };
+        if (mmdd === '12-24' || mmdd === '12-31') return { closed: false, earlyCloseMin: 12 * 60 + 30 };
+        return { closed: false, earlyCloseMin: null };
+      }
+      // EU / OMX
+      if (['01-01', '05-01', '12-24', '12-25', '12-26', '12-31'].includes(mmdd) || ymd === goodFri || ymd === easterMon) {
+        return { closed: true, reason: 'święto EU' };
+      }
+      return { closed: false, earlyCloseMin: null };
+    }
     function hasMarketOpenedToday(ticker, curr, now = new Date()) {
       const localNow = getZonedDateInfo(now);
       if (localNow.isWeekend) return false;
@@ -1974,6 +2050,8 @@
       const exNow = getZonedDateInfo(now, sched.tz);
       if (exNow.isWeekend) return false;
       if (exNow.ymd !== localNow.ymd) return false;
+      const cal = getExchangeDayCalendar(sched.name, exNow.ymd);
+      if (cal.closed) return false;
       return exNow.mins >= sched.openMin;
     }
     function isPositionActiveToday(p, now = new Date()) {
@@ -5095,7 +5173,9 @@
     function buildMarketStatusBadges(now = new Date()) {
       if (!state.positions.length) return '';
       const localNow = getZonedDateInfo(now);
-      if (localNow.isWeekend) return '<span>⚪ Weekend — giełdy nieczynne</span>';
+      if (localNow.isWeekend) {
+        return `<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-lg bg-white/5 border border-white/10 text-slate-400 font-semibold"><span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>Weekend — giełdy zamknięte</span>`;
+      }
       const seen = new Map();
       state.positions.forEach(p => {
         const sc = getExchangeSchedule(p.ticker, p.curr);
@@ -5103,19 +5183,30 @@
       });
       const closeMap = { GPW: 17 * 60, USA: 16 * 60, LSE: 16 * 60 + 30, EU: 17 * 60 + 30, OMX: 18 * 60 + 30 };
       const openPlStr = { GPW: '09:00', USA: '15:30', LSE: '09:00', EU: '09:00', OMX: '09:00' };
+      const pill = (dotCls, boxCls, text) => `<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-lg border font-semibold ${boxCls}"><span class="w-1.5 h-1.5 rounded-full shrink-0 ${dotCls}"></span>${text}</span>`;
       const pills = [];
       seen.forEach((sc, name) => {
         const ex = getZonedDateInfo(now, sc.tz);
-        const closeMin = closeMap[name] || 17 * 60;
-        if (ex.isWeekend || ex.ymd !== localNow.ymd || ex.mins < sc.openMin) {
-          pills.push(`<span>🕒 ${name}: czeka (od ${openPlStr[name] || '09:00'})</span>`);
+        const cal = getExchangeDayCalendar(name, ex.ymd);
+        if (ex.isWeekend) {
+          pills.push(pill('bg-slate-400', 'bg-white/5 border-white/10 text-slate-400', `${name}: zamknięty`));
+          return;
+        }
+        if (cal.closed) {
+          pills.push(pill('bg-slate-400', 'bg-white/5 border-white/10 text-slate-400', `${name}: zamknięty (${cal.reason})`));
+          return;
+        }
+        const closeMin = cal.earlyCloseMin || closeMap[name] || 17 * 60;
+        if (ex.ymd !== localNow.ymd || ex.mins < sc.openMin) {
+          pills.push(pill('bg-amber-400', 'bg-amber-500/15 border-amber-500/30 text-amber-300', `${name}: przed otwarciem (${openPlStr[name] || '09:00'})`));
         } else if (ex.mins <= closeMin) {
-          pills.push(`<span class="text-emerald-400">🟢 ${name}: sesja trwa</span>`);
+          const shortTag = cal.earlyCloseMin ? ' • skrócona' : '';
+          pills.push(pill('bg-emerald-400 animate-pulse', 'bg-emerald-500/15 border-emerald-500/30 text-emerald-300', `${name}: sesja trwa${shortTag}`));
         } else {
-          pills.push(`<span>⚪ ${name}: po sesji</span>`);
+          pills.push(pill('bg-slate-400', 'bg-white/5 border-white/10 text-slate-400', `${name}: zamknięty`));
         }
       });
-      return pills.join('<span class="text-slate-600">•</span>');
+      return pills.join('');
     }
 
     function renderPulpit() {
@@ -7067,7 +7158,7 @@
         <h2>Otwarte pozycje (${merged.length})</h2>
         <table><thead><tr><th>Walor</th><th>Konta</th><th class="num">Ilość</th><th class="num">Wartość</th><th class="num">Wynik</th><th class="num">Udział</th></tr></thead><tbody>${posRows || '<tr><td colspan="6">Brak pozycji</td></tr>'}</tbody></table>
         ${state.bonds.length ? `<h2>Obligacje skarbowe (${state.bonds.length})</h2><table><thead><tr><th>Seria</th><th>Konto</th><th class="num">Sztuk</th><th class="num">Wartość</th><th class="num">Odsetki netto</th><th class="num">Wykup</th></tr></thead><tbody>${bondRows}</tbody></table>` : ''}
-        <p style="margin-top:24px;padding-top:10px;border-top:1px solid #e2e8f0;font-size:10px;color:#64748b">Wygenerowano w MójPortfel v5.1.6 • Autor: Jakub Kasprzak • © 2026</p>
+        <p style="margin-top:24px;padding-top:10px;border-top:1px solid #e2e8f0;font-size:10px;color:#64748b">Wygenerowano w MójPortfel v5.1.7 • Autor: Jakub Kasprzak • © 2026</p>
       </body></html>`;
       win.document.open(); win.document.write(html); win.document.close();
       setTimeout(() => { try { win.focus(); win.print(); } catch (e) {} }, 350);
@@ -7344,7 +7435,7 @@
               </tr>
             </tbody>
           </table>
-          <p class="muted">Wygenerowano z MójPortfel 5.1.6 (Autor: Jakub Kasprzak) dnia ${new Date().toLocaleString('pl-PL')}. Pamiętaj, aby w Części A V (Inne) dopisać również przychód ze stosunku służbowego (PIT-11).</p>
+          <p class="muted">Wygenerowano z MójPortfel 5.1.7 (Autor: Jakub Kasprzak) dnia ${new Date().toLocaleString('pl-PL')}. Pamiętaj, aby w Części A V (Inne) dopisać również przychód ze stosunku służbowego (PIT-11).</p>
         </body></html>`;
 
         // Download as standalone HTML file (works on mobile & desktop without popup blockers)
@@ -8682,7 +8773,7 @@
       const { workerUrl: _wUrl, ...safeExport } = state;
       const blob = new Blob([JSON.stringify(safeExport, null, 2)], { type: 'application/json' });
       const u = URL.createObjectURL(blob), a = document.createElement('a');
-      a.href = u; a.download = `mojportfel_v516_${new Date().toISOString().slice(0, 10)}.json`; a.click(); URL.revokeObjectURL(u);
+      a.href = u; a.download = `mojportfel_v517_${new Date().toISOString().slice(0, 10)}.json`; a.click(); URL.revokeObjectURL(u);
       showToast('Pobrano kopię zapasową .json');
     }
     function importJson(e) {
