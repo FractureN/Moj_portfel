@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- MójPortfel v5.1.7 — Autor: Jakub Kasprzak (© 2026) -->
+<!-- MójPortfel v5.1.8 — Autor: Jakub Kasprzak (© 2026) -->
 <html lang="pl" class="dark">
 <head>
   <meta charset="UTF-8" />
@@ -10,7 +10,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="MójPortfel" />
   <meta name="author" content="Jakub Kasprzak" />
-  <title>MójPortfel 5.1.7 — Fintech Tracker</title>
+  <title>MójPortfel 5.1.8 — Fintech Tracker</title>
 
   <!-- Dynamic PWA Manifest & iOS Touch Icon -->
   <link id="pwa-manifest" rel="manifest" href="" />
@@ -40,7 +40,7 @@
   </script>
 
   <!-- Lucide Icons, Chart.js 4.4.3 (SheetJS lazy-loaded on XTB import) -->
-  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
 
   <style>
@@ -56,7 +56,7 @@
     @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
     input[type="range"] { accent-color: #3B82F6; }
     details[open] > summary .acc-chevron { transform: rotate(180deg); }
-    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visible, summary:focus-visible {
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visible, summary:focus-visible, [role="button"]:focus-visible {
       outline: 2px solid #3B82F6;
       outline-offset: 2px;
     }
@@ -65,22 +65,31 @@
     html:not(.dark) .text-emerald-500:not(.always-dark):not(.always-dark *) { color: #059669; }
     html:not(.dark) .text-amber-500:not(.always-dark):not(.always-dark *) { color: #D97706; }
     html:not(.dark) .text-indigo-400:not(.always-dark):not(.always-dark *) { color: #4F46E5; }
+    /* High-contrast secondary text in Dark Mode (WCAG AA >= 4.5:1) */
+    html.dark .text-slate-500 { color: #94A3B8; }
+    /* Respect user reduced-motion preference */
+    @media (prefers-reduced-motion: reduce) {
+      .tab-view, .animate-pulse { animation: none !important; }
+      html { scroll-behavior: auto !important; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; }
+    }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-[#0B1120] dark:text-slate-100 min-h-screen main-pad-bottom transition-colors duration-200">
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[70] focus:px-3 focus:py-2 focus:rounded-xl focus:bg-blue-600 focus:text-white focus:text-xs focus:font-bold focus:shadow-lg">Przejdź do treści</a>
 
   <!-- ================= STICKY TOP HEADER ================= -->
   <header class="sticky top-0 z-40 safe-top backdrop-blur-xl bg-white/90 dark:bg-[#0B1120]/90 border-b border-slate-200/80 dark:border-[#1E293B]/80">
     <div class="max-w-4xl mx-auto px-3.5 sm:px-4 h-14 flex items-center justify-between gap-2">
       <!-- Left: Logo + Version Badge + USD/PLN Pill -->
       <div class="flex items-center gap-2 sm:gap-2.5 min-w-0">
-        <div onclick="switchTab('pulpit')" class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-blue-500/20 cursor-pointer shrink-0">
+        <button type="button" onclick="switchTab('pulpit')" aria-label="MójPortfel — przejdź do Pulpitu" class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-blue-500/20 cursor-pointer shrink-0">
           <i data-lucide="trending-up" class="w-5 h-5 text-white"></i>
-        </div>
+        </button>
         <div class="flex flex-col min-w-0">
           <div class="flex items-center gap-1 sm:gap-1.5 min-w-0">
-            <span onclick="switchTab('pulpit')" class="font-extrabold text-sm sm:text-base tracking-tight cursor-pointer truncate">MójPortfel</span>
-            <span class="px-1.5 py-0.5 rounded-md text-[10px] font-extrabold bg-blue-600 text-white leading-none shrink-0">5.1.7</span>
+            <h1 class="font-extrabold text-sm sm:text-base tracking-tight truncate"><button type="button" onclick="switchTab('pulpit')" class="cursor-pointer hover:text-blue-500 transition text-left">MójPortfel</button></h1>
+            <span class="px-1.5 py-0.5 rounded-md text-[10px] font-extrabold bg-blue-600 text-white leading-none shrink-0">5.1.8</span>
             <button onclick="fetchNbpOnly(true)" id="header-usd-pill" aria-label="Odśwież kurs USD/PLN z NBP" class="px-1.5 sm:px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-blue-600 dark:text-blue-400 border border-slate-200 dark:border-slate-700 tabular-nums whitespace-nowrap shrink-0 hover:border-blue-500 transition" title="Odśwież kurs USD/PLN z NBP">
               USD 4,13 zł
             </button>
@@ -94,7 +103,7 @@
         <button onclick="refreshAllLive(true)" id="btn-live-refresh" aria-label="Odśwież wszystkie dane (limit 30 s, skrót R)" class="w-9 h-9 inline-flex items-center justify-center rounded-xl bg-slate-100 dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] hover:border-blue-500/60 text-blue-600 dark:text-blue-400 transition active:scale-95 shrink-0" title="Odśwież wszystko: NBP + Kursy Live + Historia + Newsy + Kalendarz (limit 30 s, skrót R)">
           <span id="icon-live-refresh" class="inline-flex items-center justify-center w-4 h-4"><i data-lucide="refresh-cw" class="w-4 h-4"></i></span>
         </button>
-        <button onclick="togglePrivacy()" id="btn-privacy-top" aria-label="Tryb prywatny (ukryj kwoty)" class="w-9 h-9 inline-flex items-center justify-center rounded-xl bg-slate-100 dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] hover:border-blue-500/60 text-slate-600 dark:text-slate-300 transition active:scale-95 shrink-0" title="Tryb prywatny (ukryj kwoty)">
+        <button onclick="togglePrivacy()" id="btn-privacy-top" aria-pressed="false" aria-label="Tryb prywatny (ukryj kwoty)" class="w-9 h-9 inline-flex items-center justify-center rounded-xl bg-slate-100 dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] hover:border-blue-500/60 text-slate-600 dark:text-slate-300 transition active:scale-95 shrink-0" title="Tryb prywatny (ukryj kwoty)">
           <i data-lucide="eye" id="icon-privacy-eye" class="w-4 h-4"></i>
         </button>
         <button onclick="openSettingsDrawer()" aria-label="Ustawienia i import raportów" class="w-9 h-9 inline-flex items-center justify-center rounded-xl bg-slate-100 dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] hover:border-blue-500/60 text-slate-700 dark:text-slate-200 transition active:scale-95 shrink-0" title="Ustawienia i import raportów">
@@ -105,10 +114,11 @@
   </header>
 
   <!-- ================= MAIN CONTENT ================= -->
-  <main class="max-w-4xl mx-auto px-3.5 sm:px-4 pt-4 space-y-5">
+  <main id="main-content" class="max-w-4xl mx-auto px-3.5 sm:px-4 pt-4 space-y-5">
 
     <!-- ==================== TAB 1: PULPIT ==================== -->
     <section id="view-pulpit" class="tab-view space-y-4">
+      <h2 class="sr-only">Pulpit — podsumowanie portfela</h2>
       <!-- Pull-to-Refresh Indicator (mobile touch on Pulpit) -->
       <div id="ptr-indicator" class="overflow-hidden flex items-center justify-center transition-[height,opacity] duration-150 ease-out" style="height:0px;opacity:0;margin-top:0px;">
         <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] shadow-sm text-[11px] font-bold text-blue-600 dark:text-blue-400">
@@ -121,9 +131,9 @@
       <div id="pulpit-onboarding" class="always-dark rounded-3xl p-5 sm:p-6 bg-gradient-to-br from-blue-950 via-[#111827] to-slate-900 text-white border border-blue-500/30 shadow-xl space-y-4">
         <div>
           <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blue-500/20 text-blue-300 text-[11px] font-bold mb-2">
-            <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Wersja 5.1.7 • 100% prywatna
+            <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Wersja 5.1.8 • 100% prywatna
           </span>
-          <h2 class="text-xl font-extrabold tracking-tight">Witaj w MójPortfel 5.1.7</h2>
+          <h2 class="text-xl font-extrabold tracking-tight">Witaj w MójPortfel 5.1.8</h2>
           <p class="text-xs text-slate-300 mt-1">Twoje dane zapisują się wyłącznie lokalnie. Aplikacja obsługuje import XTB (.xlsx) i ING Makler (.csv), auto-obligacje skarbowe, analizę TUW/Sharpe, PIT-38/TLH, wykresy z transakcjami, skaner fundamentalny, ESPI, alerty cenowe i majątek netto.</p>
         </div>
         <div class="flex flex-wrap gap-2">
@@ -148,33 +158,42 @@
         <div id="pulpit-alerts-list" class="space-y-1.5 text-xs"></div>
       </div>
 
+      <!-- High-Impact News Alerts Banner (unread high-impact news from last 72h) -->
+      <div id="pulpit-news-alerts-box" class="hidden rounded-2xl p-3.5 bg-violet-500/10 border border-violet-500/35 space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-extrabold text-violet-500 dark:text-violet-300 flex items-center gap-1.5"><i data-lucide="zap" class="w-4 h-4"></i> Alerty wysokiego wpływu (Newsy AI)</span>
+          <button type="button" onclick="openHighImpactNews()" class="text-[11px] font-bold text-violet-500 dark:text-violet-300 hover:underline">Zobacz wszystkie →</button>
+        </div>
+        <div id="pulpit-news-alerts-list" class="space-y-1.5 text-xs"></div>
+      </div>
+
       <!-- Hero Wealth Card -->
       <div class="always-dark rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-[#111827] to-indigo-950 text-white border border-[#1E293B] shadow-xl relative overflow-hidden">
         <div class="absolute -right-10 -top-10 w-44 h-44 bg-blue-500/15 rounded-full blur-3xl pointer-events-none"></div>
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+        <div class="flex flex-col items-start gap-2 mb-2.5">
           <p id="hero-wealth-label" class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Łączny majątek finansowy</p>
           <div class="inline-flex p-0.5 rounded-xl bg-white/10 border border-white/10" id="hero-scope-bar">
-            <button type="button" onclick="setHeroScope('all')" data-hs="all" class="px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-bold transition">Cały portfel</button>
-            <button type="button" onclick="setHeroScope('equities')" data-hs="equities" class="px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-bold transition">Akcje i ETF</button>
+            <button type="button" onclick="setHeroScope('all')" data-hs="all" class="px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-bold transition whitespace-nowrap">Cały portfel</button>
+            <button type="button" onclick="setHeroScope('equities')" data-hs="equities" class="px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-bold transition whitespace-nowrap">Akcje i ETF</button>
           </div>
         </div>
-        <div class="flex flex-wrap items-start justify-between gap-3">
-          <div>
-            <h2 id="hero-wealth" class="text-3xl sm:text-4xl font-extrabold tracking-tight tabular-nums">0,00 zł</h2>
+        <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2.5">
+          <div class="min-w-0">
+            <p id="hero-wealth" class="text-3xl sm:text-4xl font-extrabold tracking-tight tabular-nums">0,00 zł</p>
             <p id="hero-nw-sub" class="hidden text-[11px] text-slate-300 mt-1 tabular-nums"></p>
-            <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5 mt-2 text-xs">
+            <div class="flex flex-col items-start gap-1.5 mt-2 text-xs">
               <div class="flex items-center gap-1.5">
                 <span id="hero-profit-label" class="text-slate-400">Zysk netto:</span>
                 <span id="hero-profit" class="font-bold text-emerald-400 tabular-nums">+0,00 zł (0,00%)</span>
               </div>
-              <button type="button" onclick="toggleDayBreakdown()" id="hero-day-wrap" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg bg-white/5 border border-white/10 hover:border-blue-400/50 transition cursor-pointer" title="Kliknij, aby rozwinąć rozbicie zmiany dziennej (akcje, waluty NBP, obligacje)">
+              <button type="button" onclick="toggleDayBreakdown()" id="hero-day-wrap" aria-expanded="false" aria-controls="hero-day-breakdown" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg bg-white/5 border border-white/10 hover:border-blue-400/50 transition cursor-pointer" title="Kliknij, aby rozwinąć rozbicie zmiany dziennej (akcje, waluty NBP, obligacje)">
                 <span class="text-[11px] text-slate-400 font-semibold">Dziś (1D):</span>
                 <span id="hero-day-change" class="font-bold text-slate-300 tabular-nums">0,00 zł (0,00%)</span>
                 <span id="hero-day-caret" class="text-[10px] text-slate-400">▾</span>
               </button>
             </div>
           </div>
-          <div class="flex flex-col items-end gap-1.5">
+          <div class="flex flex-col items-start sm:items-end gap-1.5 shrink-0">
             <span id="hero-xirr" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 tabular-nums">
               <i data-lucide="zap" class="w-3.5 h-3.5"></i> XIRR 0,00% r/r
             </span>
@@ -280,7 +299,7 @@
         <div id="alloc-wrap" class="hidden grid grid-cols-1 sm:grid-cols-12 gap-5 items-center">
           <div class="sm:col-span-5 flex justify-center">
             <div class="w-48 h-48 relative">
-              <canvas id="chart-alloc"></canvas>
+              <canvas id="chart-alloc" role="img" aria-label="Wykres kołowy struktury majątku"></canvas>
             </div>
           </div>
           <div id="alloc-legend" class="sm:col-span-7 space-y-2 text-xs"></div>
@@ -322,8 +341,9 @@
 
     <!-- ==================== TAB 2: HISTORIA ==================== -->
     <section id="view-historia" class="tab-view hidden space-y-4">
+      <h2 class="sr-only">Historia i wyniki portfela</h2>
       <!-- 4 Sub-tabs -->
-      <div class="grid grid-cols-4 p-1 rounded-2xl bg-slate-200/70 dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B]" id="hist-subnav">
+      <div class="grid grid-cols-4 p-1 rounded-2xl bg-slate-200/70 dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B]" id="hist-subnav" role="tablist" aria-label="Sekcje historii">
         <button onclick="setHistSub('benchmarks')" data-hsub="benchmarks" class="py-2 rounded-xl text-xs font-bold transition">Benchmarki</button>
         <button onclick="setHistSub('value')" data-hsub="value" class="py-2 rounded-xl text-xs font-bold transition">Wartość</button>
         <button onclick="setHistSub('drawdown')" data-hsub="drawdown" class="py-2 rounded-xl text-xs font-bold transition">Drawdown</button>
@@ -331,9 +351,9 @@
       </div>
 
       <!-- Asset Class Scope Switcher (Cały portfel | Akcje i ETF) -->
-      <div class="grid grid-cols-2 p-1 rounded-xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B]" id="hist-scope-bar">
-        <button type="button" onclick="setHistScope('all')" data-hsc="all" class="py-1.5 rounded-lg text-[11px] font-bold transition">Cały portfel</button>
-        <button type="button" onclick="setHistScope('equities')" data-hsc="equities" class="py-1.5 rounded-lg text-[11px] font-bold transition">Akcje i ETF</button>
+      <div class="grid grid-cols-2 p-1 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B]" id="hist-scope-bar">
+        <button type="button" onclick="setHistScope('all')" data-hsc="all" class="py-1.5 rounded-xl text-[11px] font-bold transition">Cały portfel</button>
+        <button type="button" onclick="setHistScope('equities')" data-hsc="equities" class="py-1.5 rounded-xl text-[11px] font-bold transition">Akcje i ETF</button>
       </div>
 
       <!-- Time Range Pills + Actions -->
@@ -374,7 +394,7 @@
             </div>
           </div>
           <div class="flex flex-wrap gap-1.5" id="bench-chips"></div>
-          <div class="h-64 sm:h-72 w-full relative"><canvas id="chart-bench"></canvas></div>
+          <div class="h-64 sm:h-72 w-full relative"><canvas id="chart-bench" role="img" aria-label="Wykres porównania stopy zwrotu portfela z benchmarkami"></canvas></div>
         </div>
 
         <!-- Tabela Przewagi (Alpha) -->
@@ -414,7 +434,7 @@
       <div id="hsec-value" class="hidden space-y-4">
         <div class="rounded-2xl p-4 bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] shadow-sm space-y-3">
           <div class="flex flex-wrap gap-1.5" id="val-chips"></div>
-          <div class="h-64 sm:h-72 w-full relative"><canvas id="chart-value"></canvas></div>
+          <div class="h-64 sm:h-72 w-full relative"><canvas id="chart-value" role="img" aria-label="Wykres wartości portfela i wpłaconego kapitału w czasie"></canvas></div>
         </div>
         <!-- Profit Attribution: Kurs vs Waluta (FX) vs Dywidendy -->
         <div class="rounded-2xl p-4 bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] shadow-sm space-y-3">
@@ -430,7 +450,7 @@
 
         <div class="rounded-2xl p-4 bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] shadow-sm space-y-3">
           <h3 class="font-bold text-xs uppercase tracking-wider text-slate-500">Miesięczne wpłaty netto (PLN)</h3>
-          <div class="h-52 w-full relative"><canvas id="chart-deposits"></canvas></div>
+          <div class="h-52 w-full relative"><canvas id="chart-deposits" role="img" aria-label="Wykres miesięcznych wpłat netto w PLN"></canvas></div>
         </div>
       </div>
 
@@ -440,12 +460,12 @@
         <div class="rounded-2xl p-4 bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] shadow-sm space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <p class="text-xs font-bold text-slate-500">Głębokość obsunięcia od szczytu (Drawdown %)</p>
-            <label class="inline-flex items-center gap-1.5 text-xs font-semibold cursor-pointer">
+            <label for="dd-spx-toggle" class="inline-flex items-center gap-1.5 text-xs font-semibold cursor-pointer">
               <input type="checkbox" id="dd-spx-toggle" checked onchange="renderHistoria()" class="w-3.5 h-3.5 accent-amber-500 rounded" />
               <span class="text-amber-500">Porównaj z S&amp;P 500</span>
             </label>
           </div>
-          <div class="h-64 sm:h-72 w-full relative"><canvas id="chart-drawdown"></canvas></div>
+          <div class="h-64 sm:h-72 w-full relative"><canvas id="chart-drawdown" role="img" aria-label="Wykres obsunięcia kapitału od szczytu (Drawdown)"></canvas></div>
         </div>
       </div>
 
@@ -454,7 +474,7 @@
         <div class="grid grid-cols-3 gap-2.5" id="div-kpis"></div>
         <div class="rounded-2xl p-4 bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] shadow-sm space-y-3">
           <h3 class="font-bold text-xs uppercase tracking-wider text-slate-500">Dywidendy netto miesięcznie (PLN)</h3>
-          <div class="h-56 w-full relative"><canvas id="chart-dividends"></canvas></div>
+          <div class="h-56 w-full relative"><canvas id="chart-dividends" role="img" aria-label="Wykres miesięcznych dywidend netto w PLN"></canvas></div>
         </div>
         <div class="rounded-2xl p-4 bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] shadow-sm space-y-2.5">
           <h3 class="font-bold text-xs uppercase tracking-wider text-slate-500">Top 10 płatników dywidend</h3>
@@ -471,7 +491,7 @@
               <button type="button" onclick="setDivCalMode('forecast')" data-dcm="forecast" class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition">Prognoza / Plan</button>
             </div>
             <div id="div-cal-forecast-actions" class="hidden flex items-center gap-1.5">
-              <button type="button" onclick="fetchAllCorporateEvents(true)" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-indigo-600/15 hover:bg-indigo-600/25 text-indigo-500 border border-indigo-500/30 text-[11px] font-bold transition" title="Pobierz rynkowe stopy dywidend i daty Ex-Div / Earnings"><i data-lucide="refresh-cw" class="w-3 h-3"></i> Odśwież dane</button>
+              <button type="button" onclick="fetchAllCorporateEvents(true)" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-blue-600/15 hover:bg-blue-600/25 text-blue-500 border border-blue-500/30 text-[11px] font-bold transition" title="Pobierz rynkowe stopy dywidend i daty Ex-Div / Earnings"><i data-lucide="refresh-cw" class="w-3 h-3"></i> Odśwież dane</button>
               <button type="button" onclick="openDivPlanModal()" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold transition"><i data-lucide="plus" class="w-3 h-3"></i> Zaplanuj</button>
             </div>
           </div>
@@ -485,7 +505,7 @@
         <div class="rounded-2xl p-4 bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] shadow-sm space-y-2.5">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <h3 class="font-bold text-xs uppercase tracking-wider text-indigo-500 flex items-center gap-1.5"><i data-lucide="calendar-days" class="w-3.5 h-3.5"></i> Kalendarz spółek: Wyniki (Earnings) i Ex-Dividend</h3>
-            <button onclick="fetchAllCorporateEvents(true)" id="btn-fetch-events" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-indigo-600/15 hover:bg-indigo-600/25 text-indigo-500 border border-indigo-500/30 text-[11px] font-bold transition"><i data-lucide="refresh-cw" class="w-3 h-3"></i> Pobierz daty</button>
+            <button onclick="fetchAllCorporateEvents(true)" id="btn-fetch-events" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-blue-600/15 hover:bg-blue-600/25 text-blue-500 border border-blue-500/30 text-[11px] font-bold transition"><i data-lucide="refresh-cw" class="w-3 h-3"></i> Pobierz daty</button>
           </div>
           <p class="text-[10px] text-slate-400">Najbliższe terminy raportów kwartalnych i dni ustalenia prawa do dywidendy.</p>
           <div id="corp-events-list" class="space-y-2 text-xs"></div>
@@ -495,7 +515,8 @@
 
     <!-- ==================== TAB 3: AKTYWA ==================== -->
     <section id="view-aktywa" class="tab-view hidden space-y-4">
-      <div class="grid grid-cols-3 p-1 rounded-2xl bg-slate-200/70 dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B]" id="akt-subnav">
+      <h2 class="sr-only">Aktywa, obligacje i obserwowane</h2>
+      <div class="grid grid-cols-3 p-1 rounded-2xl bg-slate-200/70 dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B]" id="akt-subnav" role="tablist" aria-label="Sekcje aktywów">
         <button onclick="setAktSub('stocks')" data-asub="stocks" class="py-2 rounded-xl text-xs font-bold transition">Akcje i ETF</button>
         <button onclick="setAktSub('bonds')" data-asub="bonds" class="py-2 rounded-xl text-xs font-bold transition">Obligacje i Majątek</button>
         <button onclick="setAktSub('watch')" data-asub="watch" class="py-2 rounded-xl text-xs font-bold transition">Obserwowane</button>
@@ -509,7 +530,7 @@
             <button onclick="setAssetView('accounts')" id="btn-av-accounts" class="px-3 py-1 rounded-lg text-xs font-bold">Wg kont</button>
           </div>
           <div class="flex items-center gap-2">
-            <select id="asset-sort" onchange="renderStocks()" class="px-2.5 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] outline-none focus:border-blue-500">
+            <select id="asset-sort" aria-label="Sortuj pozycje" onchange="renderStocks()" class="px-2.5 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] outline-none focus:border-blue-500">
               <option value="val_desc">Wartość ↓</option>
               <option value="pnl_pct_desc">Zysk % ↓</option>
               <option value="pnl_pct_asc">Zysk % ↑</option>
@@ -521,7 +542,7 @@
               <option value="day_pln_asc">Zmiana 1D PLN ↑</option>
               <option value="name_asc">Nazwa A–Z</option>
             </select>
-            <button onclick="openScannerModal()" class="inline-flex items-center gap-1 px-2.5 py-2 rounded-xl bg-indigo-600/15 hover:bg-indigo-600/25 text-indigo-500 border border-indigo-500/30 text-xs font-bold transition shrink-0" title="Skaner wskaźników fundamentalnych (C/Z, C/WK, Dywidenda, Rekomendacje)">
+            <button onclick="openScannerModal()" class="inline-flex items-center gap-1 px-2.5 py-2 rounded-xl bg-blue-600/15 hover:bg-blue-600/25 text-blue-500 border border-blue-500/30 text-xs font-bold transition shrink-0" title="Skaner wskaźników fundamentalnych (C/Z, C/WK, Dywidenda, Rekomendacje)">
               <i data-lucide="radar" class="w-3.5 h-3.5"></i> Skaner
             </button>
             <button onclick="openAssetModal()" class="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition shrink-0">
@@ -533,7 +554,7 @@
         <div class="flex flex-col sm:flex-row gap-2">
           <div class="relative flex-1">
             <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
-            <input type="text" id="asset-search" oninput="debouncedRenderStocks()" placeholder="Szukaj spółki lub tickera..." class="w-full pl-9 pr-3 py-2 rounded-xl text-xs bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] focus:border-blue-500 outline-none" />
+            <input type="text" id="asset-search" aria-label="Szukaj spółki lub tickera" oninput="debouncedRenderStocks()" placeholder="Szukaj spółki lub tickera..." class="w-full pl-9 pr-3 py-2 rounded-xl text-xs bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] focus:border-blue-500 outline-none" />
           </div>
           <div class="flex items-center gap-1.5 overflow-x-auto hide-scrollbar pb-0.5" id="asset-filter-bar"></div>
         </div>
@@ -562,23 +583,23 @@
           <div class="p-4 pt-2 border-t border-slate-100 dark:border-[#1E293B] space-y-3.5">
             <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs">
               <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-[#1E293B]">
-                <label class="text-slate-500 font-semibold">Bank zwykły (PLN)</label>
+                <label for="inp-cash-bank" class="text-slate-500 font-semibold">Bank zwykły (PLN)</label>
                 <input type="number" step="100" id="inp-cash-bank" onchange="saveCashInputs()" class="w-full mt-1 px-2.5 py-1.5 rounded-lg bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-700 font-bold tabular-nums outline-none" />
               </div>
               <div id="wrap-cash-xtb-ike" class="p-2.5 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-[#1E293B]">
-                <label class="text-emerald-500 font-semibold">Wolne XTB IKE (zł)</label>
+                <label for="inp-cash-xtb-ike" class="text-emerald-500 font-semibold">Wolne XTB IKE (zł)</label>
                 <input type="number" step="10" id="inp-cash-xtb-ike" onchange="saveCashInputs()" class="w-full mt-1 px-2.5 py-1.5 rounded-lg bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-700 font-bold tabular-nums outline-none" />
               </div>
               <div id="wrap-cash-xtb-pln" class="p-2.5 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-[#1E293B]">
-                <label class="text-slate-500 font-semibold">Wolne XTB PLN (zł)</label>
+                <label for="inp-cash-xtb-pln" class="text-slate-500 font-semibold">Wolne XTB PLN (zł)</label>
                 <input type="number" step="10" id="inp-cash-xtb-pln" onchange="saveCashInputs()" class="w-full mt-1 px-2.5 py-1.5 rounded-lg bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-700 font-bold tabular-nums outline-none" />
               </div>
               <div id="wrap-cash-xtb-usd" class="p-2.5 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-[#1E293B]">
-                <label class="text-blue-500 font-semibold">Wolne XTB USD ($)</label>
+                <label for="inp-cash-xtb-usd" class="text-blue-500 font-semibold">Wolne XTB USD ($)</label>
                 <input type="number" step="10" id="inp-cash-xtb-usd" onchange="saveCashInputs()" class="w-full mt-1 px-2.5 py-1.5 rounded-lg bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-700 font-bold tabular-nums outline-none" />
               </div>
               <div id="wrap-cash-ing" class="hidden p-2.5 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-orange-500/30">
-                <label class="text-orange-500 font-semibold">Wolne ING Makler (zł)</label>
+                <label for="inp-cash-ing" class="text-orange-500 font-semibold">Wolne ING Makler (zł)</label>
                 <input type="number" step="10" id="inp-cash-ing" onchange="saveCashInputs()" class="w-full mt-1 px-2.5 py-1.5 rounded-lg bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-700 font-bold tabular-nums outline-none" />
               </div>
             </div>
@@ -587,7 +608,7 @@
                 <span class="text-slate-500">Poduszka bezpieczeństwa: <strong id="em-target-lbl" class="text-slate-700 dark:text-slate-200 tabular-nums">10 000 zł</strong></span>
                 <span id="em-surplus-lbl" class="font-bold text-emerald-500 tabular-nums">Nadwyżka: 0 zł</span>
               </div>
-              <input type="range" id="em-slider" min="0" max="50000" step="1000" value="10000" oninput="updateEmergency(this.value)" class="w-full" />
+              <input type="range" id="em-slider" aria-label="Docelowa poduszka bezpieczeństwa w PLN" min="0" max="50000" step="1000" value="10000" oninput="updateEmergency(this.value)" class="w-full" />
             </div>
           </div>
         </details>
@@ -621,7 +642,7 @@
             <div class="flex flex-wrap items-center justify-between gap-2">
               <p class="text-[11px] text-slate-500">Pełny majątek netto (Net Worth) bez zniekształcania stopy zwrotu XIRR/TWR portfela giełdowego</p>
               <div class="flex items-center gap-1.5">
-                <button onclick="openNwModal('asset')" class="px-2.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition">+ Lokata / Majątek</button>
+                <button onclick="openNwModal('asset')" class="px-2.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition">+ Lokata / Majątek</button>
                 <button onclick="openNwModal('liability')" class="px-2.5 py-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-500 border border-rose-500/30 text-xs font-bold transition">+ Zobowiązanie</button>
               </div>
             </div>
@@ -659,7 +680,7 @@
       </div>
 
       <!-- 3 Sub-tabs matching Historia & Aktywa -->
-      <div class="grid grid-cols-3 p-1 rounded-2xl bg-slate-200/70 dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B]" id="plan-subnav">
+      <div class="grid grid-cols-3 p-1 rounded-2xl bg-slate-200/70 dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B]" id="plan-subnav" role="tablist" aria-label="Sekcje planów i podatków">
         <button onclick="setPlanSub('pit')" data-psub="pit" class="py-2 rounded-xl text-xs font-bold transition">Podatki (PIT-38)</button>
         <button onclick="setPlanSub('costs')" data-psub="costs" class="py-2 rounded-xl text-xs font-bold transition">Koszty (TER)</button>
         <button onclick="setPlanSub('stress')" data-psub="stress" class="py-2 rounded-xl text-xs font-bold transition">Stress Test</button>
@@ -672,7 +693,7 @@
             <h3 class="font-bold text-sm flex items-center gap-1.5"><i data-lucide="receipt" class="w-4 h-4 text-amber-500"></i> Kalkulator PIT-38 i Optymalizator Podatkowy (TLH)</h3>
             <p class="text-[11px] text-slate-500">Konta opodatkowane (PLN, USD, ING) — z automatycznym pominięciem IKE (0%)</p>
           </div>
-          <select id="pit-year-sel" onchange="renderPit38()" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-700 outline-none">
+          <select id="pit-year-sel" aria-label="Wybierz rok podatkowy PIT-38" onchange="renderPit38()" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-700 outline-none">
             <option value="2025">Rok 2025</option>
             <option value="2026" selected>Rok 2026</option>
             <option value="2027">Rok 2027</option>
@@ -689,7 +710,7 @@
             <h3 class="font-bold text-sm flex items-center gap-1.5"><i data-lucide="coins" class="w-4 h-4 text-rose-500"></i> Koszty ukryte portfela (TER, przewalutowanie, prowizje i WHT)</h3>
             <p class="text-[11px] text-slate-500">Roczny koszt ETF-ów (TER), prowizje za przewalutowanie walut, prowizje maklerskie i podatek WHT</p>
           </div>
-          <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-[#1E293B] text-[11px] font-semibold text-slate-500">
+          <label for="inp-fx-fee-rate" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-[#1E293B] text-[11px] font-semibold text-slate-500">
             <span>Stawka FX:</span>
             <input type="number" id="inp-fx-fee-rate" step="0.05" min="0" max="3" value="0.50" onchange="saveFxFeeRate(this.value)" class="w-12 text-right font-extrabold text-amber-500 bg-transparent outline-none tabular-nums" />
             <span>%</span>
@@ -720,15 +741,15 @@
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
           <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-[#0B1120]">
             <div class="flex justify-between mb-1"><span>Zmiana GPW (PL)</span><strong id="st-pl-lbl" class="text-rose-500 tabular-nums">-20%</strong></div>
-            <input type="range" id="st-pl" min="-60" max="40" step="5" value="-20" oninput="renderStressTest()" class="w-full" />
+            <input type="range" id="st-pl" aria-label="Symulacja zmiany GPW w procentach" min="-60" max="40" step="5" value="-20" oninput="renderStressTest()" class="w-full" />
           </div>
           <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-[#0B1120]">
             <div class="flex justify-between mb-1"><span>Zmiana USA / Global</span><strong id="st-us-lbl" class="text-rose-500 tabular-nums">-25%</strong></div>
-            <input type="range" id="st-us" min="-60" max="40" step="5" value="-25" oninput="renderStressTest()" class="w-full" />
+            <input type="range" id="st-us" aria-label="Symulacja zmiany rynku USA i Global w procentach" min="-60" max="40" step="5" value="-25" oninput="renderStressTest()" class="w-full" />
           </div>
           <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-[#0B1120]">
             <div class="flex justify-between mb-1"><span>Kurs USD/PLN</span><strong id="st-fx-lbl" class="text-blue-500 tabular-nums">4,13 zł</strong></div>
-            <input type="range" id="st-fx" min="3.20" max="5.20" step="0.05" value="4.15" oninput="renderStressTest()" class="w-full" />
+            <input type="range" id="st-fx" aria-label="Symulacja kursu USD/PLN" min="3.20" max="5.20" step="0.05" value="4.15" oninput="renderStressTest()" class="w-full" />
           </div>
         </div>
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 text-center text-xs tabular-nums" id="stress-kpis"></div>
@@ -747,13 +768,13 @@
           <button onclick="fetchLiveNews(true)" id="btn-fetch-news" class="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-sm transition">
             <span id="icon-news-spin" class="inline-flex items-center justify-center"><i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i></span> Pobierz
           </button>
-          <button onclick="batchEvaluateNewsAI()" id="btn-batch-ai" class="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition" title="Wyślij nieocenione newsy w jednym zapytaniu do Gemini (ocena 1-10 + tłumaczenie PL)">
+          <button onclick="batchEvaluateNewsAI()" id="btn-batch-ai" class="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-bold shadow-sm transition" title="Wyślij nieocenione newsy w jednym zapytaniu do Gemini (ocena 1-10 + tłumaczenie PL)">
             <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Oceń AI
           </button>
-          <button onclick="openDailyBriefModal()" class="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-bold shadow-sm transition" title="Podsumowanie dnia przez Gemini">
-            <i data-lucide="file-text" class="w-3.5 h-3.5"></i> Brief
+          <button onclick="openDailyBriefModal('daily')" class="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-violet-600/15 hover:bg-violet-600/25 text-violet-600 dark:text-violet-300 border border-violet-500/30 text-xs font-bold transition" title="Brief dnia i Weekly Digest (7 dni) przez Gemini">
+            <i data-lucide="file-text" class="w-3.5 h-3.5"></i> Brief / Digest
           </button>
-          <button onclick="openCustomNewsModal()" class="inline-flex items-center gap-1 px-2.5 py-2 rounded-xl bg-slate-200/80 dark:bg-[#111827] border border-slate-300 dark:border-[#1E293B] hover:border-violet-500 text-xs font-bold transition" title="Wklej własny news lub komunikat ESPI do oceny AI">
+          <button onclick="openCustomNewsModal()" class="inline-flex items-center gap-1 px-2.5 py-2 rounded-xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] hover:border-violet-500 text-xs font-bold transition" title="Wklej własny news lub komunikat ESPI do oceny AI">
             <i data-lucide="plus" class="w-3.5 h-3.5"></i> Własny
           </button>
         </div>
@@ -779,8 +800,24 @@
         <p id="baro-updated" class="text-[10px] text-slate-400 mt-1.5">Ostatnia aktualizacja: brak — kliknij „Pobierz” lub 🔄 w nagłówku.</p>
       </div>
 
+      <!-- Radar Wysokiego Wpływu (7 dni) -->
+      <div id="news-high-impact-box" class="hidden rounded-2xl p-3.5 bg-white dark:bg-[#111827] border border-rose-500/35 shadow-sm space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5 min-w-0">
+            <i data-lucide="zap" class="w-4 h-4 text-rose-500 shrink-0"></i>
+            <h3 class="text-xs font-extrabold text-rose-500 truncate">Alerty wysokiego wpływu (7 dni)</h3>
+            <span id="news-hi-count" class="px-1.5 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-500/15 text-rose-500 tabular-nums">0</span>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" onclick="setNewsFilter(newsFilter === 'HIGH' ? 'ALL' : 'HIGH')" id="btn-hi-filter" class="px-2 py-1 rounded-lg text-[10px] font-bold bg-rose-500/10 hover:bg-rose-500/20 text-rose-500 transition">Filtruj</button>
+            <button type="button" onclick="openDailyBriefModal('weekly')" class="px-2 py-1 rounded-lg text-[10px] font-bold bg-violet-500/10 hover:bg-violet-500/20 text-violet-500 transition">Weekly Digest</button>
+          </div>
+        </div>
+        <div id="news-high-impact-list" class="space-y-1.5 text-xs"></div>
+      </div>
+
       <!-- Source Switcher -->
-      <div class="grid grid-cols-4 p-1 rounded-2xl bg-slate-200/70 dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B]" id="news-scope-bar">
+      <div class="grid grid-cols-4 p-1 rounded-2xl bg-slate-200/70 dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B]" id="news-scope-bar" role="tablist" aria-label="Zakres newsów">
         <button onclick="setNewsScope('ALL')" data-ns="ALL" class="py-1.5 rounded-xl text-xs font-bold transition">Wszystkie</button>
         <button onclick="setNewsScope('PORTFOLIO')" data-ns="PORTFOLIO" class="py-1.5 rounded-xl text-xs font-bold transition">Portfel</button>
         <button onclick="setNewsScope('WATCHLIST')" data-ns="WATCHLIST" class="py-1.5 rounded-xl text-xs font-bold transition">Obserwowane</button>
@@ -791,17 +828,18 @@
       <div class="flex flex-col sm:flex-row gap-2">
         <div class="relative flex-1">
           <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
-          <input type="text" id="news-search" oninput="debouncedRenderNewsy()" placeholder="Szukaj w nagłówkach, spółkach lub źródłach..." class="w-full pl-9 pr-3 py-2 rounded-xl text-xs bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] focus:border-violet-500 outline-none" />
+          <input type="text" id="news-search" aria-label="Szukaj w newsach" oninput="debouncedRenderNewsy()" placeholder="Szukaj w nagłówkach, spółkach lub źródłach..." class="w-full pl-9 pr-3 py-2 rounded-xl text-xs bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] focus:border-violet-500 outline-none" />
         </div>
         <div class="flex gap-2">
-          <select id="news-sort" onchange="setNewsSort(this.value)" class="flex-1 sm:flex-none px-2.5 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] outline-none focus:border-violet-500">
+          <select id="news-sort" aria-label="Sortuj newsy" onchange="setNewsSort(this.value)" class="flex-1 sm:flex-none px-2.5 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] outline-none focus:border-violet-500">
             <option value="date_desc">Najnowsze (data ↓)</option>
             <option value="date_asc">Najstarsze (data ↑)</option>
             <option value="risk_desc">Ryzyko (AI 1→10)</option>
             <option value="pos_desc">Pozytywne (AI 10→1)</option>
-            <option value="weight_desc">Wpływ (waga %)</option>
+            <option value="impact_desc">Wysoki wpływ (AI × waga)</option>
+            <option value="weight_desc">Waga w portfelu (%)</option>
           </select>
-          <button type="button" onclick="toggleNewsFiltersDrawer()" id="btn-news-filters-toggle" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] hover:border-violet-500 whitespace-nowrap transition">
+          <button type="button" onclick="toggleNewsFiltersDrawer()" id="btn-news-filters-toggle" aria-expanded="false" aria-controls="news-adv-filters" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] hover:border-violet-500 whitespace-nowrap transition">
             <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i> Filtry
           </button>
         </div>
@@ -835,7 +873,7 @@
   </main>
 
   <!-- ================= BOTTOM NAVIGATION (5 TABS) ================= -->
-  <nav class="fixed bottom-0 left-0 right-0 z-40 safe-bottom bg-white/95 dark:bg-[#0B1120]/95 backdrop-blur-xl border-t border-slate-200 dark:border-[#1E293B]">
+  <nav aria-label="Nawigacja główna" class="fixed bottom-0 left-0 right-0 z-40 safe-bottom bg-white/95 dark:bg-[#0B1120]/95 backdrop-blur-xl border-t border-slate-200 dark:border-[#1E293B]">
     <div class="max-w-4xl mx-auto grid grid-cols-5 h-16 px-1">
       <button onclick="switchTab('pulpit')" data-nav="pulpit" class="bnav flex flex-col items-center justify-center gap-1 text-[10px] font-semibold">
         <i data-lucide="home" class="w-5 h-5"></i><span>Pulpit</span>
@@ -860,10 +898,10 @@
   </nav>
 
   <!-- ================= SETTINGS DRAWER (⚙️) ================= -->
-  <div id="settings-drawer" role="dialog" aria-modal="true" onclick="if(event.target===this) closeModal('settings-drawer')" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex justify-end">
+  <div id="settings-drawer" role="dialog" aria-modal="true" aria-labelledby="settings-title" onclick="if(event.target===this) closeModal('settings-drawer')" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex justify-end">
     <div class="w-full max-w-lg bg-slate-50 dark:bg-[#0B1120] h-full overflow-y-auto p-4 sm:p-5 safe-top safe-bottom space-y-5 shadow-2xl border-l border-slate-200 dark:border-[#1E293B]">
       <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-[#1E293B]">
-        <h2 class="font-extrabold text-base flex items-center gap-2"><i data-lucide="settings" class="w-4 h-4 text-blue-500"></i> Ustawienia (v5.1.7)</h2>
+        <h2 id="settings-title" class="font-extrabold text-base flex items-center gap-2"><i data-lucide="settings" class="w-4 h-4 text-blue-500"></i> Ustawienia (v5.1.8)</h2>
         <button aria-label="Zamknij" onclick="closeModal('settings-drawer')" class="p-2 rounded-xl bg-slate-200/70 dark:bg-slate-800"><i data-lucide="x" class="w-4 h-4"></i></button>
       </div>
 
@@ -887,7 +925,7 @@
           </label>
           <div id="xtb-preview" class="hidden rounded-xl p-3 bg-blue-500/10 border border-blue-500/30 space-y-2.5 text-xs">
             <div id="xtb-preview-body" class="space-y-1"></div>
-            <label class="flex items-center gap-2 pt-1 text-[11px] text-slate-600 dark:text-slate-300 cursor-pointer select-none">
+            <label for="xtb-replace-all" class="flex items-center gap-2 pt-1 text-[11px] text-slate-600 dark:text-slate-300 cursor-pointer select-none">
               <input type="checkbox" id="xtb-replace-all" class="w-3.5 h-3.5 accent-blue-600 rounded" />
               <span>Zastąp cały obecny portfel (wyczyść poprzednie konta i historię przed importem)</span>
             </label>
@@ -909,7 +947,7 @@
           </label>
           <div id="ing-preview" class="hidden rounded-xl p-3 bg-orange-500/10 border border-orange-500/30 space-y-2.5 text-xs">
             <div id="ing-preview-body" class="space-y-1"></div>
-            <label class="flex items-center gap-2 pt-1 text-[11px] text-slate-600 dark:text-slate-300 cursor-pointer select-none">
+            <label for="ing-replace-all" class="flex items-center gap-2 pt-1 text-[11px] text-slate-600 dark:text-slate-300 cursor-pointer select-none">
               <input type="checkbox" id="ing-replace-all" class="w-3.5 h-3.5 accent-orange-500 rounded" />
               <span>Zastąp cały obecny portfel (wyczyść XTB i inne konta przed importem ING)</span>
             </label>
@@ -939,11 +977,19 @@
       <div class="rounded-2xl p-4 bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] space-y-3 text-xs">
         <h3 class="font-bold uppercase tracking-wider text-emerald-500">2. Połączenie i Gemini API</h3>
         <div>
-          <label class="text-slate-500">Klucz Gemini API (opcjonalnie, dla głębokich analiz AI):</label>
+          <label for="set-gemini-key" class="text-slate-500">Klucz Gemini API (opcjonalnie, dla głębokich analiz AI):</label>
           <input type="password" id="set-gemini-key" placeholder="AIzaSy... (zapisywany tylko lokalnie)" class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-700 outline-none focus:border-violet-500 font-mono text-[11px]" />
         </div>
+        <div>
+          <label for="set-gemini-model" class="text-slate-500">Model Gemini AI (z automatycznym fallbackiem):</label>
+          <select id="set-gemini-model" class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-700 outline-none focus:border-violet-500 text-[11px] font-semibold">
+            <option value="gemini-3-flash-preview">Gemini 3 Flash Preview (domyślny)</option>
+            <option value="gemini-2.5-flash">Gemini 2.5 Flash (stabilny)</option>
+            <option value="gemini-2.5-flash-lite">Gemini 2.5 Flash-Lite (szybki / oszczędny)</option>
+          </select>
+        </div>
         <div class="grid grid-cols-2 gap-2">
-          <button onclick="saveApiSettings()" class="py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold transition">Zapisz klucz AI</button>
+          <button onclick="saveApiSettings()" class="py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold transition">Zapisz ustawienia AI</button>
           <button onclick="testWorkerConnection()" id="btn-test-worker" class="py-2 rounded-xl bg-emerald-600/15 hover:bg-emerald-600/25 text-emerald-500 border border-emerald-500/30 font-bold transition">Testuj połączenie</button>
         </div>
         <div id="worker-test-result" class="hidden p-2.5 rounded-xl bg-slate-100 dark:bg-[#0B1120] text-[11px] font-mono"></div>
@@ -961,7 +1007,7 @@
             <span class="font-semibold">Alert koncentracji spółki:</span>
             <strong id="set-limit-lbl" class="text-amber-500 tabular-nums">15%</strong>
           </div>
-          <input type="range" id="set-global-limit" min="5" max="30" step="1" value="15" oninput="saveGlobalLimit(this.value)" class="w-full" />
+          <input type="range" id="set-global-limit" aria-label="Próg alertu koncentracji pojedynczej spółki w procentach" min="5" max="30" step="1" value="15" oninput="saveGlobalLimit(this.value)" class="w-full" />
         </div>
       </div>
 
@@ -970,8 +1016,8 @@
         <h3 class="font-bold uppercase tracking-wider text-slate-500">4. Kopia zapasowa (JSON) i Reset</h3>
         <div class="grid grid-cols-2 gap-2">
           <button onclick="exportJson()" class="py-2.5 rounded-xl bg-slate-100 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-700 font-semibold">Eksportuj .json</button>
-          <label class="py-2.5 rounded-xl bg-slate-100 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-700 font-semibold text-center cursor-pointer">
-            Wgraj .json<input type="file" accept=".json" class="hidden" onchange="importJson(event)" />
+          <label for="import-json-inp" class="py-2.5 rounded-xl bg-slate-100 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-700 font-semibold text-center cursor-pointer">
+            Wgraj .json<input type="file" id="import-json-inp" accept=".json" class="hidden" onchange="importJson(event)" />
           </label>
         </div>
         <button onclick="openResetModal()" class="w-full py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-500 font-bold transition">Wyczyść wszystkie dane</button>
@@ -981,13 +1027,13 @@
         <div class="flex items-center justify-between gap-2">
           <h3 class="font-bold uppercase tracking-wider text-blue-500">5. Oświadczenie majątkowe</h3>
           <div class="flex items-center gap-1.5">
-            <select id="set-stmt-year" onchange="updateStmtBtnLabel()" class="px-2 py-1 rounded-lg bg-slate-100 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-700 font-bold text-[11px] outline-none">
+            <select id="set-stmt-year" aria-label="Rok oświadczenia majątkowego" onchange="updateStmtBtnLabel()" class="px-2 py-1 rounded-lg bg-slate-100 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-700 font-bold text-[11px] outline-none">
               <option value="2024">2024</option>
               <option value="2025">2025</option>
               <option value="2026" selected>2026</option>
               <option value="2027">2027</option>
             </select>
-            <select id="set-stmt-own" onchange="saveStmtOwn(this.value)" class="px-2 py-1 rounded-lg bg-slate-100 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-700 font-semibold text-[11px] outline-none">
+            <select id="set-stmt-own" aria-label="Rodzaj wspólności majątkowej" onchange="saveStmtOwn(this.value)" class="px-2 py-1 rounded-lg bg-slate-100 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-700 font-semibold text-[11px] outline-none">
               <option value="osobisty">Osobisty</option>
               <option value="wspolnosc">Wspólność</option>
             </select>
@@ -1016,7 +1062,7 @@
 
       <!-- Author Footer -->
       <div class="pt-1 pb-3 text-center text-[11px] text-slate-500 dark:text-slate-400 space-y-0.5">
-        <p class="font-semibold">MójPortfel v5.1.7 • Autor: <span class="text-slate-700 dark:text-slate-200 font-bold">Jakub Kasprzak</span></p>
+        <p class="font-semibold">MójPortfel v5.1.8 • Autor: <span class="text-slate-700 dark:text-slate-200 font-bold">Jakub Kasprzak</span></p>
         <p class="text-[10px] text-slate-400">© 2026 • Wszystkie dane przechowywane lokalnie w przeglądarce</p>
       </div>
     </div>
@@ -1024,41 +1070,57 @@
 
   <!-- ================= MODALS ================= -->
   <!-- Custom News Analyzer Modal -->
-  <div id="custom-news-modal" role="dialog" aria-modal="true" onclick="if(event.target===this) closeModal('custom-news-modal')" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="custom-news-modal" role="dialog" aria-modal="true" aria-labelledby="nm-title" onclick="if(event.target===this) closeModal('custom-news-modal')" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="w-full max-w-md rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] p-5 space-y-3 shadow-2xl max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between">
-        <h3 class="font-bold text-base text-violet-500 flex items-center gap-2"><i data-lucide="plus-circle" class="w-4 h-4"></i> Własny news lub ESPI do oceny AI</h3>
+        <h3 id="nm-title" class="font-bold text-base text-violet-500 flex items-center gap-2"><i data-lucide="plus-circle" class="w-4 h-4"></i> Własny news lub ESPI do oceny AI</h3>
         <button aria-label="Zamknij" onclick="closeModal('custom-news-modal')" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <div class="space-y-2.5 text-xs">
         <div>
-          <label class="text-slate-500">Ticker spółki lub MAKRO</label>
+          <label for="nm-ticker" class="text-slate-500">Ticker spółki lub MAKRO</label>
           <input type="text" id="nm-ticker" list="portfolio-tickers-list" placeholder="np. XTB.PL lub MAKRO" class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-700 uppercase font-semibold outline-none" />
           <datalist id="portfolio-tickers-list"></datalist>
         </div>
         <div>
-          <label class="text-slate-500">Nagłówek lub treść komunikatu</label>
-          <textarea id="nm-text" rows="3" placeholder="Wklej nagłówek lub treść artykułu / raportu ESPI..." class="w-full mt-1 p-2.5 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-700 outline-none focus:border-violet-500"></textarea>
+          <label for="nm-text" class="text-slate-500">Nagłówek lub treść komunikatu</label>
+          <textarea id="nm-text" rows="4" oninput="autoToggleEspiMode()" placeholder="Wklej nagłówek, artykuł lub cały komunikat ESPI z GPW..." class="w-full mt-1 p-2.5 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-700 outline-none focus:border-violet-500"></textarea>
         </div>
+        <label for="nm-espi-mode" class="flex items-center gap-2 p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/25 text-[11px] text-slate-700 dark:text-slate-200 cursor-pointer select-none">
+          <input type="checkbox" id="nm-espi-mode" class="w-3.5 h-3.5 accent-amber-500 rounded shrink-0" />
+          <span><strong>Tryb ESPI TL;DR (GPW)</strong> — rozłóż komunikat na fakty, kluczowe liczby i ocenę wpływu</span>
+        </label>
         <button onclick="analyzeCustomNewsAI()" id="btn-nm-submit" class="w-full py-2.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white font-bold transition">✨ Oceń wpływ przez AI i dodaj</button>
       </div>
     </div>
   </div>
 
-  <!-- Daily AI Briefing Modal -->
-  <div id="brief-modal" role="dialog" aria-modal="true" onclick="if(event.target===this) closeModal('brief-modal')" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-md rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] p-5 space-y-3.5 shadow-2xl max-h-[85vh] overflow-y-auto">
-      <div class="flex items-center justify-between">
-        <h3 class="font-bold text-base text-violet-500 flex items-center gap-2"><i data-lucide="sparkles" class="w-4 h-4"></i> Podsumowanie dnia AI</h3>
+  <!-- Daily Brief & Weekly Digest AI Modal -->
+  <div id="brief-modal" role="dialog" aria-modal="true" aria-labelledby="brief-title" onclick="if(event.target===this) closeModal('brief-modal')" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-lg rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] p-5 space-y-3.5 shadow-2xl max-h-[88vh] overflow-y-auto">
+      <div class="flex items-center justify-between gap-2">
+        <h3 id="brief-title" class="font-bold text-base text-violet-500 flex items-center gap-2"><i data-lucide="sparkles" class="w-4 h-4"></i> Brief AI &amp; Weekly Digest</h3>
         <button aria-label="Zamknij" onclick="closeModal('brief-modal')" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
-      <div id="brief-modal-body" class="text-xs text-slate-700 dark:text-slate-200 whitespace-pre-line leading-relaxed"></div>
-      <button onclick="closeModal('brief-modal')" class="w-full py-2.5 rounded-xl bg-violet-600 text-white text-xs font-bold">Zamknij</button>
+      <div class="grid grid-cols-2 p-1 rounded-xl bg-slate-100 dark:bg-[#0B1120] border border-slate-200 dark:border-[#1E293B]" id="brief-mode-bar" role="tablist" aria-label="Tryb podsumowania AI">
+        <button type="button" onclick="setBriefMode('daily')" data-bm="daily" class="py-1.5 rounded-lg text-xs font-bold transition">Brief dnia</button>
+        <button type="button" onclick="setBriefMode('weekly')" data-bm="weekly" class="py-1.5 rounded-lg text-xs font-bold transition">Weekly Digest (7 dni)</button>
+      </div>
+      <div id="brief-stats-strip" class="hidden grid grid-cols-3 gap-2 text-xs tabular-nums"></div>
+      <div id="brief-meta-row" class="hidden flex items-center justify-between gap-2 text-[10px] text-slate-400">
+        <span id="brief-meta-lbl"></span>
+        <div class="flex items-center gap-1.5">
+          <button type="button" onclick="copyBriefText()" class="px-2 py-1 rounded-lg bg-slate-100 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 font-semibold hover:border-violet-500 transition">Kopiuj</button>
+          <button type="button" onclick="generateBriefContent(true)" id="btn-brief-regen" class="px-2 py-1 rounded-lg bg-violet-600/15 text-violet-500 border border-violet-500/30 font-bold hover:bg-violet-600/25 transition">Odśwież AI</button>
+        </div>
+      </div>
+      <div id="brief-modal-body" class="text-xs text-slate-700 dark:text-slate-200 whitespace-pre-line leading-relaxed p-3 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-[#1E293B]"></div>
+      <button onclick="closeModal('brief-modal')" class="w-full py-2.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-bold transition">Zamknij</button>
     </div>
   </div>
 
   <!-- Asset Edit & Thesis Modal -->
-  <div id="asset-modal" role="dialog" aria-modal="true" onclick="if(event.target===this) closeModal('asset-modal')" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="asset-modal" role="dialog" aria-modal="true" aria-labelledby="am-title" onclick="if(event.target===this) closeModal('asset-modal')" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="w-full max-w-md rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] p-5 space-y-3 shadow-2xl max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between gap-2">
         <h3 id="am-title" class="font-bold text-base truncate">Edytuj pozycję</h3>
@@ -1071,53 +1133,53 @@
       <div id="am-multi-acc" class="hidden p-2 rounded-xl bg-blue-500/10 border border-blue-500/25 flex items-center gap-1.5 flex-wrap text-[11px]"></div>
       <div class="grid grid-cols-2 gap-2.5 text-xs">
         <div>
-          <label class="text-slate-500">Konto</label>
+          <label for="am-acc" class="text-slate-500">Konto</label>
           <select id="am-acc" class="w-full mt-1 px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-700">
             <option value="IKE">IKE (0% Belki)</option><option value="PLN">PLN</option><option value="USD">USD</option><option value="ING">ING Makler</option>
           </select>
         </div>
         <div>
-          <label class="text-slate-500">Ticker</label>
+          <label for="am-ticker" class="text-slate-500">Ticker</label>
           <input type="text" id="am-ticker" placeholder="XTB.PL" class="w-full mt-1 px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-700 uppercase" />
         </div>
         <div class="col-span-2">
-          <label class="text-slate-500">Nazwa</label>
+          <label for="am-name" class="text-slate-500">Nazwa</label>
           <input type="text" id="am-name" placeholder="np. XTB S.A." class="w-full mt-1 px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-700" />
         </div>
         <div>
-          <label class="text-slate-500">Kategoria</label>
+          <label for="am-type" class="text-slate-500">Kategoria</label>
           <select id="am-type" class="w-full mt-1 px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-700">
             <option value="STOCK">STOCK</option><option value="ETF">ETF</option><option value="ETC">ETC</option><option value="ETN">ETN</option><option value="ETP">ETP</option>
           </select>
         </div>
         <div>
-          <label class="text-slate-500">Waluta</label>
+          <label for="am-curr" class="text-slate-500">Waluta</label>
           <select id="am-curr" class="w-full mt-1 px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-700">
             <option value="PLN">PLN</option><option value="USD">USD</option><option value="EUR">EUR</option><option value="GBP">GBP</option><option value="DKK">DKK</option>
           </select>
         </div>
         <div>
-          <label class="text-slate-500">Ilość</label>
+          <label for="am-vol" class="text-slate-500">Ilość</label>
           <input type="number" step="any" id="am-vol" class="w-full mt-1 px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-700 tabular-nums" />
         </div>
         <div>
-          <label class="text-slate-500">Kurs bieżący</label>
+          <label for="am-price" class="text-slate-500">Kurs bieżący</label>
           <input type="number" step="any" id="am-price" class="w-full mt-1 px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-700 tabular-nums" />
         </div>
         <div class="col-span-2">
-          <label class="text-slate-500">Średnia cena zakupu</label>
+          <label for="am-avg" class="text-slate-500">Średnia cena zakupu</label>
           <input type="number" step="any" id="am-avg" class="w-full mt-1 px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-700 tabular-nums" />
         </div>
         <div>
-          <label class="text-emerald-500 font-semibold">🎯 Alert: dokup poniżej</label>
+          <label for="am-alert-buy" class="text-emerald-500 font-semibold">🎯 Alert: dokup poniżej</label>
           <input type="number" step="any" id="am-alert-buy" placeholder="opcjonalnie" class="w-full mt-1 px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-700 tabular-nums outline-none focus:border-emerald-500" />
         </div>
         <div>
-          <label class="text-amber-500 font-semibold">🔔 Alert: sprzedaj powyżej</label>
+          <label for="am-alert-sell" class="text-amber-500 font-semibold">🔔 Alert: sprzedaj powyżej</label>
           <input type="number" step="any" id="am-alert-sell" placeholder="opcjonalnie" class="w-full mt-1 px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-700 tabular-nums outline-none focus:border-amber-500" />
         </div>
         <div class="col-span-2">
-          <label class="text-slate-500">Sektor (opcjonalnie — auto dla znanych spółek)</label>
+          <label for="am-sector" class="text-slate-500">Sektor (opcjonalnie — auto dla znanych spółek)</label>
           <select id="am-sector" class="w-full mt-1 px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-700">
             <option value="">Auto (rozpoznaj po tickerze)</option>
             <option value="Technologia / IT">Technologia / IT</option>
@@ -1133,7 +1195,7 @@
           </select>
         </div>
         <div class="col-span-2">
-          <label class="text-slate-500 font-semibold">📝 Dziennik tezy inwestycyjnej</label>
+          <label for="am-thesis" class="text-slate-500 font-semibold">📝 Dziennik tezy inwestycyjnej</label>
           <textarea id="am-thesis" rows="3" placeholder="Dlaczego kupiłem / kiedy sprzedam?" class="w-full mt-1 p-2.5 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-700 outline-none focus:border-blue-500"></textarea>
         </div>
       </div>
@@ -1145,7 +1207,7 @@
   </div>
 
   <!-- Bond Modal -->
-  <div id="bond-modal" role="dialog" aria-modal="true" onclick="if(event.target===this) closeModal('bond-modal')" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="bond-modal" role="dialog" aria-modal="true" aria-labelledby="bm-title" onclick="if(event.target===this) closeModal('bond-modal')" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="w-full max-w-md rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] p-5 space-y-3 shadow-2xl max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between">
         <h3 id="bm-title" class="font-bold text-base">Obligacje skarbowe</h3>
@@ -1155,18 +1217,18 @@
       <div id="bm-fetch-status" class="hidden p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-[11px] text-emerald-500 font-semibold"></div>
       <div class="grid grid-cols-2 gap-2.5 text-xs">
         <div class="col-span-2">
-          <label class="text-slate-500">Seria obligacji (wpisz kod, np. TOS0528, EDO0535, ROD1238)</label>
+          <label for="bm-series" class="text-slate-500">Seria obligacji (wpisz kod, np. TOS0528, EDO0535, ROD1238)</label>
           <div class="flex gap-1.5 mt-1">
             <input type="text" id="bm-series" oninput="onBondSeriesInput()" placeholder="np. TOS0528" class="flex-1 px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-700 uppercase font-bold outline-none focus:border-emerald-500" />
             <button type="button" onclick="fetchBondSeriesInfo(true)" id="btn-bm-lookup" class="px-3 py-2 rounded-xl bg-emerald-600/15 hover:bg-emerald-600/25 text-emerald-500 border border-emerald-500/30 font-bold transition whitespace-nowrap">🔍 Pobierz</button>
           </div>
         </div>
-        <div><label class="text-slate-500">Typ</label><select id="bm-type" onchange="syncBondModalFields()" class="w-full mt-1 px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-700"><option value="OTS">OTS (3M stałe)</option><option value="ROR">ROR (1R NBP)</option><option value="DOR">DOR (2L NBP)</option><option value="TOS">TOS (3L stałe)</option><option value="COI">COI (4L CPI)</option><option value="ROS">ROS (6L CPI)</option><option value="EDO">EDO (10L CPI)</option><option value="ROD">ROD (12L CPI)</option></select></div>
-        <div><label class="text-slate-500">Konto</label><select id="bm-acc" class="w-full mt-1 px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-700"><option value="PKO">Zwykłe (19% Belki)</option><option value="IKE_PKO">IKE-Obligacje — 0% Belki</option></select></div>
-        <div><label class="text-slate-500">Sztuk (100 zł/szt)</label><input type="number" id="bm-qty" class="w-full mt-1 px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-700 tabular-nums" /></div>
-        <div><label class="text-slate-500">Data zakupu</label><input type="date" id="bm-buydate" class="w-full mt-1 px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-700" /></div>
-        <div><label class="text-slate-500">Oprocentowanie 1. okr. (%)</label><input type="number" step="0.05" id="bm-rate" class="w-full mt-1 px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-700 tabular-nums" /></div>
-        <div id="bm-margin-wrap"><label id="bm-margin-lbl" class="text-slate-500">Marża kolejne okr. (%)</label><input type="number" step="0.05" id="bm-margin" class="w-full mt-1 px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-700 tabular-nums" /></div>
+        <div><label for="bm-type" class="text-slate-500">Typ</label><select id="bm-type" onchange="syncBondModalFields()" class="w-full mt-1 px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-700"><option value="OTS">OTS (3M stałe)</option><option value="ROR">ROR (1R NBP)</option><option value="DOR">DOR (2L NBP)</option><option value="TOS">TOS (3L stałe)</option><option value="COI">COI (4L CPI)</option><option value="ROS">ROS (6L CPI)</option><option value="EDO">EDO (10L CPI)</option><option value="ROD">ROD (12L CPI)</option></select></div>
+        <div><label for="bm-acc" class="text-slate-500">Konto</label><select id="bm-acc" class="w-full mt-1 px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-700"><option value="PKO">Zwykłe (19% Belki)</option><option value="IKE_PKO">IKE-Obligacje — 0% Belki</option></select></div>
+        <div><label for="bm-qty" class="text-slate-500">Sztuk (100 zł/szt)</label><input type="number" id="bm-qty" class="w-full mt-1 px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-700 tabular-nums" /></div>
+        <div><label for="bm-buydate" class="text-slate-500">Data zakupu</label><input type="date" id="bm-buydate" class="w-full mt-1 px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-700" /></div>
+        <div><label for="bm-rate" class="text-slate-500">Oprocentowanie 1. okr. (%)</label><input type="number" step="0.05" id="bm-rate" class="w-full mt-1 px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-700 tabular-nums" /></div>
+        <div id="bm-margin-wrap"><label for="bm-margin" id="bm-margin-lbl" class="text-slate-500">Marża kolejne okr. (%)</label><input type="number" step="0.05" id="bm-margin" class="w-full mt-1 px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-700 tabular-nums" /></div>
       </div>
       <div class="flex gap-2 pt-1">
         <button onclick="saveBond()" class="flex-1 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold">Zapisz</button>
@@ -1176,24 +1238,24 @@
   </div>
 
   <!-- Manual History Modal -->
-  <div id="hist-modal" role="dialog" aria-modal="true" onclick="if(event.target===this) closeModal('hist-modal')" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="hist-modal" role="dialog" aria-modal="true" aria-labelledby="hm-title" onclick="if(event.target===this) closeModal('hist-modal')" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="w-full max-w-sm rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] p-5 space-y-3 shadow-2xl max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between">
-        <h3 class="font-bold text-base">Dodaj wpis historyczny</h3>
+        <h3 id="hm-title" class="font-bold text-base">Dodaj wpis historyczny</h3>
         <button aria-label="Zamknij" onclick="closeModal('hist-modal')" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <div class="space-y-2.5 text-xs">
-        <div><label class="text-slate-500">Data</label><input type="date" id="hm-date" class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-700" /></div>
-        <div><label class="text-slate-500">Wpłacony kapitał (PLN)</label><input type="number" step="0.01" id="hm-cap" class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-700 tabular-nums" /></div>
-        <div><label class="text-slate-500">Wartość portfela (PLN)</label><input type="number" step="0.01" id="hm-val" class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-700 tabular-nums" /></div>
+        <div><label for="hm-date" class="text-slate-500">Data</label><input type="date" id="hm-date" class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-700" /></div>
+        <div><label for="hm-cap" class="text-slate-500">Wpłacony kapitał (PLN)</label><input type="number" step="0.01" id="hm-cap" class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-700 tabular-nums" /></div>
+        <div><label for="hm-val" class="text-slate-500">Wartość portfela (PLN)</label><input type="number" step="0.01" id="hm-val" class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-700 tabular-nums" /></div>
       </div>
-      <button onclick="saveManualHistEntry()" class="w-full py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-bold">Dodaj do historii</button>
+      <button onclick="saveManualHistEntry()" class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition">Dodaj do historii</button>
     </div>
   </div>
 
 
   <!-- Stock Detail Modal (3 Sub-tabs: Wykres i DCA | Fundamenty | ESPI i Teza) -->
-  <div id="stock-detail-modal" role="dialog" aria-modal="true" onclick="if(event.target===this) closeModal('stock-detail-modal')" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4">
+  <div id="stock-detail-modal" role="dialog" aria-modal="true" aria-labelledby="sd-name" onclick="if(event.target===this) closeModal('stock-detail-modal')" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4">
     <div class="w-full max-w-2xl rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] p-4 sm:p-5 space-y-3.5 shadow-2xl max-h-[92vh] overflow-y-auto">
       <div class="flex items-start justify-between gap-2">
         <div class="min-w-0">
@@ -1213,7 +1275,7 @@
       </div>
 
       <!-- 3 Modal Sub-tabs -->
-      <div class="grid grid-cols-3 p-1 rounded-xl bg-slate-100 dark:bg-[#0B1120] border border-slate-200 dark:border-[#1E293B]" id="sd-subnav">
+      <div class="grid grid-cols-3 p-1 rounded-xl bg-slate-100 dark:bg-[#0B1120] border border-slate-200 dark:border-[#1E293B]" id="sd-subnav" role="tablist" aria-label="Szczegóły spółki">
         <button type="button" onclick="setStockDetailTab('chart')" data-sdt="chart" class="py-1.5 rounded-lg text-xs font-bold transition">Wykres i DCA</button>
         <button type="button" onclick="setStockDetailTab('fund')" data-sdt="fund" class="py-1.5 rounded-lg text-xs font-bold transition">Fundamenty</button>
         <button type="button" onclick="setStockDetailTab('espi')" data-sdt="espi" class="py-1.5 rounded-lg text-xs font-bold transition">ESPI i Teza</button>
@@ -1238,7 +1300,7 @@
           </div>
           <div class="h-56 sm:h-64 w-full relative">
             <div id="sd-chart-loading" class="hidden absolute inset-0 flex items-center justify-center text-xs text-slate-400">Ładuję wykres kursu...</div>
-            <canvas id="chart-stock-detail"></canvas>
+            <canvas id="chart-stock-detail" role="img" aria-label="Wykres kursu akcji z zaznaczonymi transakcjami"></canvas>
           </div>
           <p id="sd-trades-note" class="text-[10px] text-slate-400 tabular-nums"></p>
         </div>
@@ -1252,11 +1314,11 @@
           </div>
           <div class="grid grid-cols-2 gap-2 text-xs">
             <div>
-              <label class="text-[10px] text-slate-500">Kwota dokupienia (PLN)</label>
+              <label for="sd-dca-amt" class="text-[10px] text-slate-500">Kwota dokupienia (PLN)</label>
               <input type="number" step="100" id="sd-dca-amt" value="2000" oninput="renderStockDcaCalc()" class="w-full mt-0.5 px-2.5 py-1.5 rounded-xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-700 font-bold tabular-nums outline-none" />
             </div>
             <div>
-              <label class="text-[10px] text-slate-500" id="sd-dca-px-lbl">Cena zakupu</label>
+              <label for="sd-dca-px" class="text-[10px] text-slate-500" id="sd-dca-px-lbl">Cena zakupu</label>
               <input type="number" step="any" id="sd-dca-px" oninput="renderStockDcaCalc()" class="w-full mt-0.5 px-2.5 py-1.5 rounded-xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-700 font-bold tabular-nums outline-none" />
             </div>
           </div>
@@ -1286,8 +1348,12 @@
         <div class="space-y-2">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <h4 class="font-bold text-xs uppercase tracking-wider text-amber-500 flex items-center gap-1.5"><i data-lucide="file-text" class="w-3.5 h-3.5"></i> Komunikaty ESPI, Insiderzy i Krótka sprzedaż</h4>
-            <div id="sd-ext-links" class="flex flex-wrap gap-1.5 text-[10px]"></div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" onclick="summarizeStockEspiBatch()" id="btn-sd-espi-tldr" class="hidden inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-violet-600/15 hover:bg-violet-600/25 text-violet-500 border border-violet-500/30 text-[10px] font-bold transition"><i data-lucide="sparkles" class="w-3 h-3"></i> ESPI TL;DR</button>
+              <div id="sd-ext-links" class="flex flex-wrap gap-1.5 text-[10px]"></div>
+            </div>
           </div>
+          <div id="sd-espi-tldr-box" class="hidden p-3 rounded-xl bg-violet-500/10 border border-violet-500/25 text-xs text-slate-700 dark:text-slate-200 whitespace-pre-line leading-relaxed"></div>
           <div id="sd-espi-list" class="space-y-2 text-xs"></div>
         </div>
       </div>
@@ -1295,15 +1361,15 @@
   </div>
 
   <!-- Portfolio Fundamental Scanner Modal -->
-  <div id="scanner-modal" role="dialog" aria-modal="true" onclick="if(event.target===this) closeModal('scanner-modal')" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4">
+  <div id="scanner-modal" role="dialog" aria-modal="true" aria-labelledby="scanner-title" onclick="if(event.target===this) closeModal('scanner-modal')" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4">
     <div class="w-full max-w-3xl rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] p-4 sm:p-5 space-y-3.5 shadow-2xl max-h-[90vh] overflow-y-auto">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h3 class="font-extrabold text-base flex items-center gap-2"><i data-lucide="radar" class="w-4 h-4 text-indigo-500"></i> Skaner Fundamentalny Portfela</h3>
+          <h3 id="scanner-title" class="font-extrabold text-base flex items-center gap-2"><i data-lucide="radar" class="w-4 h-4 text-indigo-500"></i> Skaner Fundamentalny Portfela</h3>
           <p class="text-[11px] text-slate-500">C/Z, C/WK, stopa dywidendy, marża netto i konsensus cen docelowych</p>
         </div>
         <div class="flex items-center gap-1.5">
-          <button onclick="runPortfolioScanner(true)" id="btn-run-scanner" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition">Odśwież dane</button>
+          <button onclick="runPortfolioScanner(true)" id="btn-run-scanner" class="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition">Odśwież dane</button>
           <button aria-label="Zamknij" onclick="closeModal('scanner-modal')" class="p-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-400"><i data-lucide="x" class="w-5 h-5"></i></button>
         </div>
       </div>
@@ -1329,7 +1395,7 @@
   </div>
 
   <!-- Net Worth Asset / Liability Modal -->
-  <div id="nw-modal" role="dialog" aria-modal="true" onclick="if(event.target===this) closeModal('nw-modal')" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="nw-modal" role="dialog" aria-modal="true" aria-labelledby="nwm-title" onclick="if(event.target===this) closeModal('nw-modal')" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="w-full max-w-md rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] p-5 space-y-3 shadow-2xl max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between">
         <h3 id="nwm-title" class="font-bold text-base">Dodaj aktywo / zobowiązanie</h3>
@@ -1339,32 +1405,32 @@
       <input type="hidden" id="nwm-kind" />
       <div class="grid grid-cols-2 gap-2.5 text-xs">
         <div class="col-span-2">
-          <label class="text-slate-500">Nazwa</label>
+          <label for="nwm-name" class="text-slate-500">Nazwa</label>
           <input type="text" id="nwm-name" placeholder="np. Lokata VeloBank 6M / Kredyt hipoteczny" class="w-full mt-1 px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-700" />
         </div>
         <div>
-          <label class="text-slate-500">Kategoria</label>
+          <label for="nwm-cat" class="text-slate-500">Kategoria</label>
           <select id="nwm-cat" onchange="syncNwModalFields()" class="w-full mt-1 px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-700"></select>
         </div>
         <div>
-          <label id="nwm-val-lbl" class="text-slate-500">Kwota / Wartość (PLN)</label>
+          <label for="nwm-val" id="nwm-val-lbl" class="text-slate-500">Kwota / Wartość (PLN)</label>
           <input type="number" step="any" id="nwm-val" class="w-full mt-1 px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-700 tabular-nums" />
         </div>
         <div id="nwm-rate-wrap">
-          <label class="text-slate-500">Oprocentowanie (%)</label>
+          <label for="nwm-rate" class="text-slate-500">Oprocentowanie (%)</label>
           <input type="number" step="0.05" id="nwm-rate" placeholder="np. 5.50" class="w-full mt-1 px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-700 tabular-nums" />
         </div>
         <div id="nwm-date-wrap">
-          <label id="nwm-date-lbl" class="text-slate-500">Data startu</label>
+          <label for="nwm-date" id="nwm-date-lbl" class="text-slate-500">Data startu</label>
           <input type="date" id="nwm-date" class="w-full mt-1 px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-700" />
         </div>
         <div id="nwm-end-wrap" class="col-span-2 hidden">
-          <label class="text-slate-500">Data zapadalności lokaty (opcjonalnie)</label>
+          <label for="nwm-enddate" class="text-slate-500">Data zapadalności lokaty (opcjonalnie)</label>
           <input type="date" id="nwm-enddate" class="w-full mt-1 px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-700" />
         </div>
       </div>
       <div class="flex gap-2 pt-1">
-        <button onclick="saveNwItem()" class="flex-1 py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-bold">Zapisz</button>
+        <button onclick="saveNwItem()" class="flex-1 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition">Zapisz</button>
         <button id="nwm-del" onclick="deleteNwItem()" class="px-4 py-2.5 rounded-xl bg-rose-500/15 text-rose-500 text-xs font-bold">Usuń</button>
       </div>
     </div>
@@ -1372,7 +1438,7 @@
 
 
   <!-- Watchlist Modal -->
-  <div id="watch-modal" role="dialog" aria-modal="true" onclick="if(event.target===this) closeModal('watch-modal')" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="watch-modal" role="dialog" aria-modal="true" aria-labelledby="wm-title" onclick="if(event.target===this) closeModal('watch-modal')" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="w-full max-w-md rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] p-5 space-y-3 shadow-2xl max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between">
         <h3 id="wm-title" class="font-bold text-base">Obserwuj spółkę / ETF</h3>
@@ -1381,29 +1447,29 @@
       <input type="hidden" id="wm-id" />
       <div class="grid grid-cols-2 gap-2.5 text-xs">
         <div>
-          <label class="text-slate-500">Ticker (np. CDR.PL, MSFT.US)</label>
+          <label for="wm-ticker" class="text-slate-500">Ticker (np. CDR.PL, MSFT.US)</label>
           <input type="text" id="wm-ticker" placeholder="CDR.PL" class="w-full mt-1 px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-700 uppercase font-bold" />
         </div>
         <div>
-          <label class="text-slate-500">Waluta</label>
+          <label for="wm-curr" class="text-slate-500">Waluta</label>
           <select id="wm-curr" class="w-full mt-1 px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-700">
             <option value="PLN">PLN</option><option value="USD">USD</option><option value="EUR">EUR</option><option value="GBP">GBP</option><option value="DKK">DKK</option>
           </select>
         </div>
         <div class="col-span-2">
-          <label class="text-slate-500">Nazwa</label>
+          <label for="wm-name" class="text-slate-500">Nazwa</label>
           <input type="text" id="wm-name" placeholder="np. CD Projekt S.A." class="w-full mt-1 px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-700" />
         </div>
         <div>
-          <label class="text-emerald-500 font-semibold">🎯 Alert wejścia: kup poniżej</label>
+          <label for="wm-target" class="text-emerald-500 font-semibold">🎯 Alert wejścia: kup poniżej</label>
           <input type="number" step="any" id="wm-target" placeholder="opcjonalnie" class="w-full mt-1 px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-700 tabular-nums" />
         </div>
         <div>
-          <label class="text-slate-500">Kurs (pobierze się auto)</label>
+          <label for="wm-price" class="text-slate-500">Kurs (pobierze się auto)</label>
           <input type="number" step="any" id="wm-price" placeholder="pobierze się automatycznie" class="w-full mt-1 px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-700 tabular-nums" />
         </div>
         <div class="col-span-2">
-          <label class="text-slate-500">Notatka / plan wejścia</label>
+          <label for="wm-note" class="text-slate-500">Notatka / plan wejścia</label>
           <input type="text" id="wm-note" placeholder="np. Czekam na korektę po wynikach Q3" class="w-full mt-1 px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-700" />
         </div>
       </div>
@@ -1415,7 +1481,7 @@
   </div>
 
   <!-- Planned Dividend Modal -->
-  <div id="div-plan-modal" role="dialog" aria-modal="true" onclick="if(event.target===this) closeModal('div-plan-modal')" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="div-plan-modal" role="dialog" aria-modal="true" aria-labelledby="dpm-title" onclick="if(event.target===this) closeModal('div-plan-modal')" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="w-full max-w-md rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] p-5 space-y-3 shadow-2xl max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between">
         <h3 id="dpm-title" class="font-bold text-base text-emerald-500">Zaplanuj dywidendę</h3>
@@ -1424,21 +1490,21 @@
       <input type="hidden" id="dpm-id" />
       <div class="grid grid-cols-2 gap-2.5 text-xs">
         <div class="col-span-2">
-          <label class="text-slate-500">Spółka z portfela (lub ticker)</label>
+          <label for="dpm-ticker-sel" class="text-slate-500">Spółka z portfela (lub ticker)</label>
           <select id="dpm-ticker-sel" onchange="onDivPlanTickerChange()" class="w-full mt-1 px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-700 font-bold outline-none"></select>
         </div>
         <div>
-          <label class="text-slate-500">Dywidenda brutto / 1 akcję</label>
+          <label for="dpm-dps" class="text-slate-500">Dywidenda brutto / 1 akcję</label>
           <input type="number" step="0.01" id="dpm-dps" oninput="updateDivPlanPreview()" placeholder="np. 5.45" class="w-full mt-1 px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-700 tabular-nums font-bold outline-none focus:border-emerald-500" />
         </div>
         <div>
-          <label class="text-slate-500">Waluta</label>
+          <label for="dpm-curr" class="text-slate-500">Waluta</label>
           <select id="dpm-curr" onchange="updateDivPlanPreview()" class="w-full mt-1 px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-700 outline-none">
             <option value="PLN">PLN</option><option value="USD">USD</option><option value="EUR">EUR</option><option value="GBP">GBP</option><option value="DKK">DKK</option>
           </select>
         </div>
         <div>
-          <label class="text-slate-500">Miesiąc wypłaty</label>
+          <label for="dpm-month" class="text-slate-500">Miesiąc wypłaty</label>
           <select id="dpm-month" onchange="updateDivPlanPreview()" class="w-full mt-1 px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-700 outline-none">
             <option value="1">Styczeń</option><option value="2">Luty</option><option value="3">Marzec</option>
             <option value="4">Kwiecień</option><option value="5">Maj</option><option value="6">Czerwiec</option>
@@ -1447,7 +1513,7 @@
           </select>
         </div>
         <div>
-          <label class="text-slate-500">Częstotliwość</label>
+          <label for="dpm-freq" class="text-slate-500">Częstotliwość</label>
           <select id="dpm-freq" onchange="updateDivPlanPreview()" class="w-full mt-1 px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-700 outline-none">
             <option value="1">1× w roku (roczna)</option>
             <option value="2">2× w roku (półroczna)</option>
@@ -1456,14 +1522,14 @@
           </select>
         </div>
         <div class="col-span-2">
-          <label class="text-slate-500">Status prognozy</label>
+          <label for="dpm-status" class="text-slate-500">Status prognozy</label>
           <select id="dpm-status" class="w-full mt-1 px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-700 outline-none">
             <option value="PLANNED">Planowana / Szacowana</option>
             <option value="APPROVED">Uchwalona / Rekomendacja zarządu</option>
           </select>
         </div>
         <div class="col-span-2">
-          <label class="text-slate-500">Notatka (opcjonalnie)</label>
+          <label for="dpm-note" class="text-slate-500">Notatka (opcjonalnie)</label>
           <input type="text" id="dpm-note" placeholder="np. Rekomendacja zarządu za 2026 r." class="w-full mt-1 px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-700 outline-none" />
         </div>
       </div>
@@ -1476,9 +1542,9 @@
   </div>
 
   <!-- Reset Modal -->
-  <div id="reset-modal" role="dialog" aria-modal="true" onclick="if(event.target===this) closeModal('reset-modal')" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="reset-modal" role="dialog" aria-modal="true" aria-labelledby="reset-title" onclick="if(event.target===this) closeModal('reset-modal')" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="w-full max-w-sm rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] p-5 space-y-4 shadow-2xl">
-      <h3 class="font-bold text-base text-rose-500">Wyczyścić wszystkie dane?</h3>
+      <h3 id="reset-title" class="font-bold text-base text-rose-500">Wyczyścić wszystkie dane?</h3>
       <p class="text-xs text-slate-500">Wszystkie pozycje, obligacje, obserwowane, lokaty, zobowiązania, historia i newsy zostaną usunięte. Twój klucz Gemini API pozostanie zapisany.</p>
       <div class="flex gap-2">
         <button onclick="closeModal('reset-modal')" class="flex-1 py-2 rounded-xl bg-slate-100 dark:bg-[#0B1120] text-xs font-semibold">Anuluj</button>
@@ -1488,7 +1554,7 @@
   </div>
 
   <!-- Toast -->
-  <div id="toast" class="fixed top-16 left-4 right-4 sm:left-auto sm:right-4 z-[60] hidden sm:max-w-xs mx-auto sm:mx-0 px-4 py-3 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-semibold shadow-2xl border border-slate-700 dark:border-slate-200 text-center sm:text-left"></div>
+  <div id="toast" role="status" aria-live="polite" aria-atomic="true" class="fixed top-16 left-4 right-4 sm:left-auto sm:right-4 z-[60] hidden sm:max-w-xs mx-auto sm:mx-0 px-4 py-3 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-semibold shadow-2xl border border-slate-700 dark:border-slate-200 text-center sm:text-left"></div>
 
   <!-- ================= APPLICATION LOGIC ================= -->
   <script>
@@ -1631,6 +1697,7 @@
         globalMaxWeight: 15,
         workerUrl: DEFAULT_WORKER_URL,
         geminiKey: '',
+        geminiModel: 'gemini-3-flash-preview',
         emergencyTarget: 10000,
         xtbCash: { IKE: 0, PLN: 0, USD: 0, ING: 0 },
         bankCash: 0,
@@ -1649,6 +1716,8 @@
         extraAssets: [],
         liabilities: [],
         fundamentalsCache: {},
+        espiTldrCache: {},
+        lastWeeklyDigest: null,
         stmtOwnership: 'osobisty',
         xtbCashflows: [],
         usdExtDeposits: [],
@@ -1681,7 +1750,7 @@
       const base = createEmptyState();
       const merged = { ...base, ...(parsed && typeof parsed === 'object' ? parsed : {}) };
       merged.workerUrl = DEFAULT_WORKER_URL;
-      const objKeys = ['closedByMonthByAcc', 'divMonthlyByAcc', 'divPayersByAcc', 'accFlowsByMonth', 'accIncByMonth', 'histFxUsd', 'xtbRawOps', 'xtbAccFlows', 'xtbClosedByAccMonth', 'xtbIncByAccMonth', 'xtbDivByAcc', 'prevFx', 'benchCache', 'fundamentalsCache'];
+      const objKeys = ['closedByMonthByAcc', 'divMonthlyByAcc', 'divPayersByAcc', 'accFlowsByMonth', 'accIncByMonth', 'histFxUsd', 'xtbRawOps', 'xtbAccFlows', 'xtbClosedByAccMonth', 'xtbIncByAccMonth', 'xtbDivByAcc', 'prevFx', 'benchCache', 'fundamentalsCache', 'espiTldrCache'];
       objKeys.forEach(k => { if (!merged[k] || typeof merged[k] !== 'object' || Array.isArray(merged[k])) merged[k] = {}; });
       const acc4Keys = ['xtbCash', 'realizedStats', 'incomeStats', 'whtStats', 'xtbFeeStats', 'xtbFxFeeStats'];
       acc4Keys.forEach(k => { merged[k] = { IKE: 0, PLN: 0, USD: 0, ING: 0, ...(merged[k] && typeof merged[k] === 'object' ? merged[k] : {}) }; });
@@ -4952,6 +5021,8 @@
         b.classList.toggle('font-bold', act);
         b.classList.toggle('text-slate-500', !act);
         b.classList.toggle('dark:text-slate-400', !act);
+        if (act) b.setAttribute('aria-current', 'page');
+        else b.removeAttribute('aria-current');
       });
       renderCurrentTab();
       try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {}
@@ -4961,6 +5032,7 @@
       document.getElementById('header-usd-pill').textContent = `USD ${fmtNum(state.usdPln, 2)} zł`;
       document.getElementById('header-sync-lbl').textContent = state.lastSyncText;
       document.getElementById('icon-privacy-eye').setAttribute('data-lucide', state.privacy ? 'eye-off' : 'eye');
+      const privBtn = document.getElementById('btn-privacy-top'); if (privBtn) privBtn.setAttribute('aria-pressed', state.privacy ? 'true' : 'false');
       if (activeTab === 'pulpit') renderPulpit();
       if (activeTab === 'historia') renderHistoria();
       if (activeTab === 'aktywa') renderAktywa();
@@ -5055,7 +5127,9 @@
       if (!showBrokersTab && pieMode === 'brokers') pieMode = 'stocks';
 
       document.querySelectorAll('#alloc-viz-bar button').forEach(b => {
-        b.className = `px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${b.dataset.av === allocViz ? 'bg-blue-600 text-white shadow-sm' : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'}`;
+        const act = b.dataset.av === allocViz;
+        b.setAttribute('aria-pressed', act ? 'true' : 'false');
+        b.className = `px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${act ? 'bg-blue-600 text-white shadow-sm' : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'}`;
       });
       const isTree = allocViz !== 'pie';
       const pmBar = document.getElementById('pie-mode-bar');
@@ -5063,7 +5137,9 @@
 
       document.querySelectorAll('#pie-mode-bar button').forEach(b => {
         const isHidden = b.id === 'btn-pm-brokers' && !showBrokersTab;
-        b.className = `${isHidden ? 'hidden ' : ''}px-2.5 py-1 rounded-lg text-[11px] font-bold transition whitespace-nowrap ${b.dataset.pm === pieMode ? 'bg-blue-600 text-white shadow-sm' : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'}`;
+        const act = b.dataset.pm === pieMode;
+        b.setAttribute('aria-pressed', act ? 'true' : 'false');
+        b.className = `${isHidden ? 'hidden ' : ''}px-2.5 py-1 rounded-lg text-[11px] font-bold transition whitespace-nowrap ${act ? 'bg-blue-600 text-white shadow-sm' : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'}`;
       });
 
       const tmWrap = document.getElementById('treemap-wrap');
@@ -5169,6 +5245,8 @@
       const caret = document.getElementById('hero-day-caret');
       if (box) box.classList.toggle('hidden', !dayBreakdownOpen);
       if (caret) caret.textContent = dayBreakdownOpen ? '▴' : '▾';
+      const wrap = document.getElementById('hero-day-wrap');
+      if (wrap) wrap.setAttribute('aria-expanded', dayBreakdownOpen ? 'true' : 'false');
     }
     function buildMarketStatusBadges(now = new Date()) {
       if (!state.positions.length) return '';
@@ -5222,18 +5300,50 @@
           alBox.classList.remove('hidden');
           document.getElementById('pulpit-alerts-count').textContent = trigAlerts.length;
           document.getElementById('pulpit-alerts-list').innerHTML = trigAlerts.map(a => `
-            <div onclick="openStockDetailModal('${escapeHtml(a.ticker)}')" class="flex items-center justify-between gap-2 p-2 rounded-xl bg-white/70 dark:bg-[#111827] border border-amber-500/25 cursor-pointer hover:border-amber-500 transition">
+            <button type="button" onclick="openStockDetailModal('${escapeHtml(a.ticker)}')" class="w-full text-left flex items-center justify-between gap-2 p-2 rounded-xl bg-white/70 dark:bg-[#111827] border border-amber-500/25 cursor-pointer hover:border-amber-500 transition">
               <span class="font-bold truncate">${a.kind === 'WATCH' ? '👀' : (a.kind === 'BUY' ? '🎯' : '🔔')} ${escapeHtml(a.name)} <span class="text-[10px] text-slate-400">${escapeHtml(a.ticker)}${a.kind === 'WATCH' ? ' • Obserwowane' : ''}</span></span>
               <span class="font-extrabold tabular-nums shrink-0 ${(a.kind === 'BUY' || a.kind === 'WATCH') ? 'text-emerald-500' : 'text-amber-500'}">${fmtNum(a.px, 2)} ${a.sym} (${(a.kind === 'BUY' || a.kind === 'WATCH') ? '≤' : '≥'} ${fmtNum(a.target, 2)})</span>
-            </div>
+            </button>
           `).join('');
         } else {
           alBox.classList.add('hidden');
         }
       }
 
+      // Render High-Impact News Alerts banner (unread high-impact news from last 72h)
+      const nAlBox = document.getElementById('pulpit-news-alerts-box');
+      if (nAlBox) {
+        const pMap = {};
+        merged.forEach(p => {
+          pMap[(p.ticker || '').toUpperCase()] = { weight: s.totalWealth > 0 ? (p.valPLN / s.totalWealth) * 100 : 0, name: p.name };
+        });
+        const hiUnread = (state.news || [])
+          .filter(n => !n.read && isHighImpactNews(n, pMap, 3))
+          .sort((a, b) => calcNewsImpactScore(b, pMap) - calcNewsImpactScore(a, pMap))
+          .slice(0, 2);
+        if (hiUnread.length > 0) {
+          nAlBox.classList.remove('hidden');
+          document.getElementById('pulpit-news-alerts-list').innerHTML = hiUnread.map(n => {
+            const isNeg = n.sentiment === 'NEG' || (Number(n.score) || 5) <= 3;
+            const w = pMap[(n.ticker || '').toUpperCase()]?.weight || 0;
+            return `
+              <button type="button" onclick="openHighImpactNews('${escapeHtml(n.id)}')" class="w-full text-left flex items-center justify-between gap-2 p-2 rounded-xl bg-white/80 dark:bg-[#111827] border ${isNeg ? 'border-rose-500/35' : 'border-emerald-500/35'} hover:border-violet-500 transition cursor-pointer">
+                <span class="min-w-0 truncate font-semibold">
+                  <span class="px-1.5 py-0.5 rounded text-[9px] font-extrabold mr-1 ${isNeg ? 'bg-rose-500/15 text-rose-500' : 'bg-emerald-500/15 text-emerald-500'}">${escapeHtml(n.ticker)}${w >= 1 ? ` ${fmtPct(w, false, 0)}` : ''}</span>
+                  ${escapeHtml(n.titlePl || n.title)}
+                </span>
+                <span class="font-extrabold tabular-nums shrink-0 ${isNeg ? 'text-rose-500' : 'text-emerald-500'}">${Number(n.score) || 5}/10</span>
+              </button>`;
+          }).join('');
+        } else {
+          nAlBox.classList.add('hidden');
+        }
+      }
+
       document.querySelectorAll('#hero-scope-bar button').forEach(b => {
-        b.className = `px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-bold transition ${b.dataset.hs === heroScope ? 'bg-blue-600 text-white shadow-sm' : 'text-slate-300 hover:text-white'}`;
+        const act = b.dataset.hs === heroScope;
+        b.setAttribute('aria-pressed', act ? 'true' : 'false');
+        b.className = `px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-bold transition whitespace-nowrap ${act ? 'bg-blue-600 text-white shadow-sm' : 'text-slate-300 hover:text-white'}`;
       });
 
       const hwLbl = document.getElementById('hero-wealth-label');
@@ -5366,7 +5476,7 @@
         const lgCols = allAccs.length <= 2 ? 'lg:grid-cols-2' : (allAccs.length === 3 ? 'lg:grid-cols-3' : (allAccs.length === 4 ? 'lg:grid-cols-4' : (allAccs.length === 5 ? 'lg:grid-cols-5' : 'lg:grid-cols-6')));
         accGridEl.className = `grid grid-cols-2 sm:grid-cols-3 ${lgCols} gap-2.5`;
         accGridEl.innerHTML = allAccs.map(a => `
-          <div class="rounded-xl p-2.5 bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B]">
+          <div class="rounded-2xl p-3 bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] shadow-sm">
             <p class="text-[10px] font-bold uppercase ${a.c}">${a.n}</p>
             <p class="text-xs sm:text-sm font-extrabold tabular-nums mt-0.5">${fmtShort(a.v)}</p>
           </div>
@@ -5374,7 +5484,9 @@
       }
 
       document.querySelectorAll('#movers-mode-bar button').forEach(b => {
-        b.className = `px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${b.dataset.mm === topMoversMode ? 'bg-blue-600 text-white shadow-sm' : 'text-slate-500'}`;
+        const act = b.dataset.mm === topMoversMode;
+        b.setAttribute('aria-pressed', act ? 'true' : 'false');
+        b.className = `px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${act ? 'bg-blue-600 text-white shadow-sm' : 'text-slate-500'}`;
       });
       const isDayMode = topMoversMode === 'day';
       const isContribMode = topMoversMode === 'contrib';
@@ -5392,10 +5504,10 @@
       const emptyDayMsg = s.posOpenMarketCount === 0 ? 'Giełdy nieczynne — brak zmian 1D.' : 'Brak zmian dla otwartych rynków.';
       const fmtMoverVal = (x) => (isDayMode || isContribMode) ? `${fmtShort(x[plnField], true)} (${fmtPct(x[pctField], true, 1)})` : fmtPct(x[pctField], true, 1);
       document.getElementById('top-gainers').innerHTML = gainers.length ? gainers.map(g => `
-        <div onclick="openStockDetailModal('${escapeHtml(g.ticker)}')" class="flex justify-between items-center gap-2 cursor-pointer hover:text-blue-500 transition"><span class="font-semibold truncate">${escapeHtml(g.name)} <span class="text-[10px] text-slate-400">${escapeHtml(g.ticker)}</span></span><span class="font-bold text-emerald-500 tabular-nums shrink-0">${fmtMoverVal(g)}</span></div>
+        <button type="button" onclick="openStockDetailModal('${escapeHtml(g.ticker)}')" class="w-full text-left flex justify-between items-center gap-2 cursor-pointer hover:text-blue-500 transition"><span class="font-semibold truncate">${escapeHtml(g.name)} <span class="text-[10px] text-slate-400">${escapeHtml(g.ticker)}</span></span><span class="font-bold text-emerald-500 tabular-nums shrink-0">${fmtMoverVal(g)}</span></button>
       `).join('') : `<p class="text-slate-400">${isDayMode ? emptyDayMsg : 'Brak pozycji na plusie.'}</p>`;
       document.getElementById('top-losers').innerHTML = losers.length ? losers.map(l => `
-        <div onclick="openStockDetailModal('${escapeHtml(l.ticker)}')" class="flex justify-between items-center gap-2 cursor-pointer hover:text-blue-500 transition"><span class="font-semibold truncate">${escapeHtml(l.name)} <span class="text-[10px] text-slate-400">${escapeHtml(l.ticker)}</span></span><span class="font-bold text-rose-500 tabular-nums shrink-0">${fmtMoverVal(l)}</span></div>
+        <button type="button" onclick="openStockDetailModal('${escapeHtml(l.ticker)}')" class="w-full text-left flex justify-between items-center gap-2 cursor-pointer hover:text-blue-500 transition"><span class="font-semibold truncate">${escapeHtml(l.name)} <span class="text-[10px] text-slate-400">${escapeHtml(l.ticker)}</span></span><span class="font-bold text-rose-500 tabular-nums shrink-0">${fmtMoverVal(l)}</span></button>
       `).join('') : `<p class="text-slate-400">${isDayMode ? emptyDayMsg : 'Brak pozycji na minusie.'}</p>`;
     }
 
@@ -5419,9 +5531,9 @@
     }
 
     function renderHistoria() {
-      document.querySelectorAll('#hist-subnav button').forEach(b => b.className = `py-2 px-1 rounded-xl text-[11px] sm:text-xs font-bold transition truncate ${b.dataset.hsub === histSub ? 'bg-white dark:bg-blue-600 text-blue-600 dark:text-white shadow-sm' : 'text-slate-500'}`);
-      document.querySelectorAll('#hist-scope-bar button').forEach(b => b.className = `py-1.5 rounded-lg text-[11px] font-bold transition ${b.dataset.hsc === histScope ? 'bg-blue-600 text-white shadow-sm' : 'text-slate-500 hover:text-slate-700 dark:hover:text-slate-200'}`);
-      document.querySelectorAll('#hist-range-bar button').forEach(b => b.className = `px-2.5 py-1 rounded-lg text-xs font-bold transition ${b.dataset.hr === histRange ? 'bg-blue-600 text-white' : 'text-slate-500'}`);
+      document.querySelectorAll('#hist-subnav button').forEach(b => { const act = b.dataset.hsub === histSub; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', act ? 'true' : 'false'); b.className = `py-2 px-1 rounded-xl text-[11px] sm:text-xs font-bold transition truncate ${act ? 'bg-white dark:bg-blue-600 text-blue-600 dark:text-white shadow-sm' : 'text-slate-500'}`; });
+      document.querySelectorAll('#hist-scope-bar button').forEach(b => { const act = b.dataset.hsc === histScope; b.setAttribute('aria-pressed', act ? 'true' : 'false'); b.className = `py-1.5 rounded-xl text-[11px] font-bold transition ${act ? 'bg-blue-600 text-white shadow-sm' : 'text-slate-500 hover:text-slate-700 dark:hover:text-slate-200'}`; });
+      document.querySelectorAll('#hist-range-bar button').forEach(b => { const act = b.dataset.hr === histRange; b.setAttribute('aria-pressed', act ? 'true' : 'false'); b.className = `px-2.5 py-1 rounded-lg text-xs font-bold transition ${act ? 'bg-blue-600 text-white' : 'text-slate-500'}`; });
       ['benchmarks', 'value', 'drawdown', 'dividends'].forEach(k => document.getElementById('hsec-' + k).classList.toggle('hidden', histSub !== k));
 
       const isDiv = histSub === 'dividends';
@@ -5684,7 +5796,9 @@
 
       const mode = state.divCalMode === 'forecast' ? 'forecast' : 'history';
       document.querySelectorAll('#div-cal-mode-bar button').forEach(b => {
-        b.className = `px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${b.dataset.dcm === mode ? 'bg-emerald-600 text-white shadow-sm' : 'text-slate-500 hover:text-slate-700 dark:hover:text-slate-200'}`;
+        const act = b.dataset.dcm === mode;
+        b.setAttribute('aria-pressed', act ? 'true' : 'false');
+        b.className = `px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${act ? 'bg-emerald-600 text-white shadow-sm' : 'text-slate-500 hover:text-slate-700 dark:hover:text-slate-200'}`;
       });
       if (actionsEl) actionsEl.classList.toggle('hidden', mode !== 'forecast');
 
@@ -6083,12 +6197,12 @@
       if (a.foreignList.length > 0) {
         lEl.innerHTML = `<p class="text-[10px] font-bold uppercase tracking-wider text-slate-400 pt-1">Największy wpływ walut (pozycje zagraniczne)</p>` +
           a.foreignList.slice(0, 6).map(x => `
-            <div onclick="openStockDetailModal('${escapeHtml(x.ticker)}')" class="flex items-center justify-between gap-2 p-2 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-[#1E293B] cursor-pointer hover:border-blue-500/50 transition">
+            <button type="button" onclick="openStockDetailModal('${escapeHtml(x.ticker)}')" class="w-full text-left flex items-center justify-between gap-2 p-2 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-[#1E293B] cursor-pointer hover:border-blue-500/50 transition">
               <span class="font-semibold truncate">${escapeHtml(x.name)} <span class="text-[10px] text-slate-400">${escapeHtml(x.ticker)} (${escapeHtml(x.curr)})</span></span>
               <span class="tabular-nums shrink-0 text-[11px]">
                 Kurs: <strong class="${clr(x.pricePLN)}">${fmtShort(x.pricePLN, true)}</strong> • FX: <strong class="${clr(x.fxPLN)}">${fmtShort(x.fxPLN, true)}</strong>
               </span>
-            </div>
+            </button>
           `).join('');
       } else {
         lEl.innerHTML = `<p class="text-[11px] text-slate-400">Brak pozycji w walutach obcych — 100% wyniku cenowego pochodzi z PLN.</p>`;
@@ -6120,16 +6234,16 @@
         const days = Math.max(0, Math.ceil((Date.parse(ev.date + 'T00:00:00Z') - Date.now()) / 86400000));
         const isEarn = ev.kind === 'EARNINGS';
         return `
-          <div onclick="openStockDetailModal('${escapeHtml(ev.ticker)}')" class="p-2.5 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-[#1E293B] hover:border-indigo-500/50 cursor-pointer flex items-center justify-between gap-2">
-            <div class="min-w-0 flex items-center gap-2">
+          <button type="button" onclick="openStockDetailModal('${escapeHtml(ev.ticker)}')" class="w-full text-left p-2.5 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-[#1E293B] hover:border-indigo-500/50 cursor-pointer flex items-center justify-between gap-2">
+            <span class="min-w-0 flex items-center gap-2">
               <span class="px-1.5 py-0.5 rounded text-[9px] font-extrabold shrink-0 ${isEarn ? 'bg-indigo-500/15 text-indigo-400' : 'bg-emerald-500/15 text-emerald-500'}">${isEarn ? 'WYNIKI' : 'EX-DIV'}</span>
               <span class="font-bold truncate">${escapeHtml(ev.name)} <span class="text-[10px] text-slate-400">${escapeHtml(ev.ticker)}</span></span>
-            </div>
-            <div class="text-right tabular-nums shrink-0">
+            </span>
+            <span class="text-right tabular-nums shrink-0">
               <span class="font-bold">${escapeHtml(ev.date)}</span>
               <span class="text-[10px] text-slate-400 ml-1">(${days === 0 ? 'dziś' : `za ${days}d`})</span>
-            </div>
-          </div>`;
+            </span>
+          </button>`;
       }).join('');
     }
 
@@ -6186,7 +6300,7 @@
     function setAssetView(v) { assetView = v; renderStocks(); }
     function setAssetFilter(f) { assetFilter = f; renderStocks(); }
     function renderAktywa() {
-      document.querySelectorAll('#akt-subnav button').forEach(b => b.className = `py-2 rounded-xl text-xs font-bold transition ${b.dataset.asub === aktSub ? 'bg-white dark:bg-blue-600 text-blue-600 dark:text-white shadow-sm' : 'text-slate-500'}`);
+      document.querySelectorAll('#akt-subnav button').forEach(b => { const act = b.dataset.asub === aktSub; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', act ? 'true' : 'false'); b.className = `py-2 rounded-xl text-xs font-bold transition ${act ? 'bg-white dark:bg-blue-600 text-blue-600 dark:text-white shadow-sm' : 'text-slate-500'}`; });
       document.getElementById('asec-stocks').classList.toggle('hidden', aktSub !== 'stocks');
       document.getElementById('asec-bonds').classList.toggle('hidden', aktSub !== 'bonds');
       document.getElementById('asec-watch').classList.toggle('hidden', aktSub !== 'watch');
@@ -6209,7 +6323,7 @@
         const distPct = (target > 0 && px > 0) ? ((target / px - 1) * 100) : null;
         const f = state.fundamentalsCache?.[w.ticker.toUpperCase()] || {};
         return `
-          <div onclick="openStockDetailModal('${escapeHtml(w.ticker)}')" class="rounded-2xl p-3.5 bg-white dark:bg-[#111827] border ${hit ? 'border-emerald-500/70' : 'border-slate-200 dark:border-[#1E293B]'} hover:border-blue-500/60 cursor-pointer shadow-sm space-y-2">
+          <div role="button" tabindex="0" onclick="openStockDetailModal('${escapeHtml(w.ticker)}')" class="rounded-2xl p-3.5 bg-white dark:bg-[#111827] border ${hit ? 'border-emerald-500/70' : 'border-slate-200 dark:border-[#1E293B]'} hover:border-blue-500/60 cursor-pointer shadow-sm space-y-2">
             <div class="flex justify-between items-start gap-2">
               <div class="min-w-0">
                 <div class="flex items-center gap-1.5 flex-wrap">
@@ -6367,7 +6481,7 @@
         const borderCls = buyTrig ? 'border-emerald-500/70' : (sellTrig ? 'border-amber-500/70' : (over ? 'border-amber-500/50' : 'border-slate-200 dark:border-[#1E293B]'));
         const safeTick = escapeHtml(it.ticker);
         return `
-          <div onclick="openStockDetailModal('${safeTick}')" class="rounded-2xl p-3.5 bg-white dark:bg-[#111827] border ${borderCls} hover:border-blue-500/60 cursor-pointer shadow-sm">
+          <div role="button" tabindex="0" onclick="openStockDetailModal('${safeTick}')" class="rounded-2xl p-3.5 bg-white dark:bg-[#111827] border ${borderCls} hover:border-blue-500/60 cursor-pointer shadow-sm">
             <div class="flex justify-between items-start gap-2">
               <div class="min-w-0">
                 <div class="flex items-center gap-1 flex-wrap">
@@ -6463,18 +6577,18 @@
           ? `${fmtNum(b.rate, 2)}% stałe`
           : `${c.currentPeriodLabel}: ${fmtNum(c.currentRate, 2)}% (${c.indexMode}+${fmtNum(c.margin, 2)}%)`;
         return `
-          <div onclick="openBondModal('${escapeHtml(b.id)}')" class="rounded-2xl p-3.5 bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] hover:border-emerald-500/60 cursor-pointer flex justify-between items-center gap-2">
-            <div class="min-w-0">
-              <div class="flex items-center gap-1.5 flex-wrap">
+          <button type="button" onclick="openBondModal('${escapeHtml(b.id)}')" class="w-full text-left rounded-2xl p-3.5 bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] hover:border-emerald-500/60 cursor-pointer flex justify-between items-center gap-2">
+            <span class="min-w-0 block">
+              <span class="flex items-center gap-1.5 flex-wrap">
                 <span class="font-bold text-sm">${escapeHtml(b.series)}</span>
                 <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-500/15 text-emerald-500">${escapeHtml(b.type)}</span>
                 <span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${c.isTaxFree ? 'bg-blue-500/15 text-blue-500' : 'bg-slate-100 dark:bg-slate-800 text-slate-500'}">${c.isTaxFree ? 'IKE (0%)' : 'Zwykłe'}</span>
-              </div>
-              <p class="text-[11px] text-slate-500 mt-0.5">${b.qty} szt. (${fmtShort(c.nom)}) • ${rateInfo}</p>
-              <p class="text-[10px] text-slate-400 mt-0.5">Zakup: ${escapeHtml(b.buyDate)} • Wykup: ${escapeHtml(c.maturityDate)} • Dziś na rękę: <strong class="text-slate-600 dark:text-slate-300 tabular-nums">${fmtShort(c.earlyRedeemNet)}</strong></p>
-            </div>
-            <div class="text-right tabular-nums shrink-0"><p class="font-bold text-sm">${fmtPLN(c.val)}</p><p class="text-xs font-semibold text-emerald-500">${fmtPLN(c.net, true)} netto</p></div>
-          </div>`;
+              </span>
+              <span class="block text-[11px] text-slate-500 mt-0.5">${b.qty} szt. (${fmtShort(c.nom)}) • ${rateInfo}</span>
+              <span class="block text-[10px] text-slate-400 mt-0.5">Zakup: ${escapeHtml(b.buyDate)} • Wykup: ${escapeHtml(c.maturityDate)} • Dziś na rękę: <strong class="text-slate-600 dark:text-slate-300 tabular-nums">${fmtShort(c.earlyRedeemNet)}</strong></span>
+            </span>
+            <span class="text-right tabular-nums shrink-0 block"><span class="block font-bold text-sm">${fmtPLN(c.val)}</span><span class="block text-xs font-semibold text-emerald-500">${fmtPLN(c.net, true)} netto</span></span>
+          </button>`;
       }).join('') : `<div class="md:col-span-2 p-6 text-center rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] text-xs text-slate-400">Brak obligacji skarbowych. Kliknij <strong>+ Dodaj serię</strong>.</div>`;
 
       // Bonds Maturity & Rollover Calendar
@@ -6548,22 +6662,22 @@
             ? `${fmtNum(a.rate || 0, 2)}% • ${escapeHtml(a.date || '')}${a.endDate ? ` → ${escapeHtml(a.endDate)}` : ''} • +${fmtPLN(c.net)} netto`
             : (catLabels[a.category] || a.category);
           return `
-            <div onclick="openNwModal('asset', '${escapeHtml(a.id)}')" class="p-3 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-[#1E293B] hover:border-indigo-500/60 cursor-pointer flex justify-between items-center gap-2">
-              <div class="min-w-0">
-                <div class="flex items-center gap-1.5"><span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-indigo-500/15 text-indigo-400">${escapeHtml(catLabels[a.category] || 'Majątek')}</span><span class="font-bold text-xs truncate">${escapeHtml(a.name)}</span></div>
-                <p class="text-[10px] text-slate-400 mt-0.5 truncate">${sub}</p>
-              </div>
+            <button type="button" onclick="openNwModal('asset', '${escapeHtml(a.id)}')" class="w-full text-left p-3 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-[#1E293B] hover:border-indigo-500/60 cursor-pointer flex justify-between items-center gap-2">
+              <span class="min-w-0 block">
+                <span class="flex items-center gap-1.5"><span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-indigo-500/15 text-indigo-400">${escapeHtml(catLabels[a.category] || 'Majątek')}</span><span class="font-bold text-xs truncate">${escapeHtml(a.name)}</span></span>
+                <span class="block text-[10px] text-slate-400 mt-0.5 truncate">${sub}</span>
+              </span>
               <span class="font-extrabold text-xs text-emerald-500 tabular-nums shrink-0">+${fmtShort(c.val)}</span>
-            </div>`;
+            </button>`;
         }),
         ...liabs.map(l => `
-          <div onclick="openNwModal('liability', '${escapeHtml(l.id)}')" class="p-3 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-rose-500/25 hover:border-rose-500/60 cursor-pointer flex justify-between items-center gap-2">
-            <div class="min-w-0">
-              <div class="flex items-center gap-1.5"><span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-rose-500/15 text-rose-500">${escapeHtml(catLabels[l.category] || 'Zobowiązanie')}</span><span class="font-bold text-xs truncate">${escapeHtml(l.name)}</span></div>
-              <p class="text-[10px] text-slate-400 mt-0.5">${l.rate ? `Oprocentowanie: ${fmtNum(l.rate, 2)}%` : 'Saldo zadłużenia'}</p>
-            </div>
+          <button type="button" onclick="openNwModal('liability', '${escapeHtml(l.id)}')" class="w-full text-left p-3 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-rose-500/25 hover:border-rose-500/60 cursor-pointer flex justify-between items-center gap-2">
+            <span class="min-w-0 block">
+              <span class="flex items-center gap-1.5"><span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-rose-500/15 text-rose-500">${escapeHtml(catLabels[l.category] || 'Zobowiązanie')}</span><span class="font-bold text-xs truncate">${escapeHtml(l.name)}</span></span>
+              <span class="block text-[10px] text-slate-400 mt-0.5">${l.rate ? `Oprocentowanie: ${fmtNum(l.rate, 2)}%` : 'Saldo zadłużenia'}</span>
+            </span>
             <span class="font-extrabold text-xs text-rose-500 tabular-nums shrink-0">-${fmtShort(l.value)}</span>
-          </div>`)
+          </button>`)
       ];
 
       list.innerHTML = cards.length ? cards.join('') : `<p class="md:col-span-2 text-center text-xs text-slate-400 py-2">Brak dodanych lokat, majątku pozagiełdowego lub zobowiązań. Pulpit pokazuje czysty portfel finansowy.</p>`;
@@ -6657,7 +6771,10 @@
     function setPlanSub(sub) { planSub = sub; renderPlan(); }
     function renderPlan() {
       document.querySelectorAll('#plan-subnav button').forEach(b => {
-        b.className = `py-2 rounded-xl text-xs font-bold transition ${b.dataset.psub === planSub ? 'bg-white dark:bg-blue-600 text-blue-600 dark:text-white shadow-sm' : 'text-slate-500'}`;
+        const act = b.dataset.psub === planSub;
+        b.setAttribute('role', 'tab');
+        b.setAttribute('aria-selected', act ? 'true' : 'false');
+        b.className = `py-2 rounded-xl text-xs font-bold transition ${act ? 'bg-white dark:bg-blue-600 text-blue-600 dark:text-white shadow-sm' : 'text-slate-500'}`;
       });
       ['pit', 'costs', 'stress'].forEach(k => {
         const el = document.getElementById('psec-' + k);
@@ -7158,7 +7275,7 @@
         <h2>Otwarte pozycje (${merged.length})</h2>
         <table><thead><tr><th>Walor</th><th>Konta</th><th class="num">Ilość</th><th class="num">Wartość</th><th class="num">Wynik</th><th class="num">Udział</th></tr></thead><tbody>${posRows || '<tr><td colspan="6">Brak pozycji</td></tr>'}</tbody></table>
         ${state.bonds.length ? `<h2>Obligacje skarbowe (${state.bonds.length})</h2><table><thead><tr><th>Seria</th><th>Konto</th><th class="num">Sztuk</th><th class="num">Wartość</th><th class="num">Odsetki netto</th><th class="num">Wykup</th></tr></thead><tbody>${bondRows}</tbody></table>` : ''}
-        <p style="margin-top:24px;padding-top:10px;border-top:1px solid #e2e8f0;font-size:10px;color:#64748b">Wygenerowano w MójPortfel v5.1.7 • Autor: Jakub Kasprzak • © 2026</p>
+        <p style="margin-top:24px;padding-top:10px;border-top:1px solid #e2e8f0;font-size:10px;color:#64748b">Wygenerowano w MójPortfel v5.1.8 • Autor: Jakub Kasprzak • © 2026</p>
       </body></html>`;
       win.document.open(); win.document.write(html); win.document.close();
       setTimeout(() => { try { win.focus(); win.print(); } catch (e) {} }, 350);
@@ -7435,7 +7552,7 @@
               </tr>
             </tbody>
           </table>
-          <p class="muted">Wygenerowano z MójPortfel 5.1.7 (Autor: Jakub Kasprzak) dnia ${new Date().toLocaleString('pl-PL')}. Pamiętaj, aby w Części A V (Inne) dopisać również przychód ze stosunku służbowego (PIT-11).</p>
+          <p class="muted">Wygenerowano z MójPortfel 5.1.8 (Autor: Jakub Kasprzak) dnia ${new Date().toLocaleString('pl-PL')}. Pamiętaj, aby w Części A V (Inne) dopisać również przychód ze stosunku służbowego (PIT-11).</p>
         </body></html>`;
 
         // Download as standalone HTML file (works on mobile & desktop without popup blockers)
@@ -7469,6 +7586,7 @@
       const btn = document.getElementById('btn-news-filters-toggle');
       if (!btn) return;
       const activeCnt = (newsTimeRange !== 'ALL' ? 1 : 0) + (newsOnlyUnread ? 1 : 0) + (newsOnlySaved ? 1 : 0) + (newsFilter !== 'ALL' ? 1 : 0);
+      btn.setAttribute('aria-expanded', newsFiltersOpen ? 'true' : 'false');
       btn.innerHTML = `<i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i> Filtry${activeCnt ? ` (${activeCnt})` : ''}`;
       btn.className = `inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold border whitespace-nowrap transition ${
         (newsFiltersOpen || activeCnt > 0) ? 'bg-violet-600 text-white border-transparent' : 'bg-white dark:bg-[#111827] text-slate-600 dark:text-slate-300 border-slate-200 dark:border-[#1E293B] hover:border-violet-500'
@@ -7518,6 +7636,63 @@
       if (dStr === yestYmd) return hasExactTime ? `Wczoraj ${hhmm}` : 'Wczoraj';
       const [y, m, d] = dStr.split('-');
       return hasExactTime ? `${d}.${m} ${hhmm}` : `${d}.${m}.${y}`;
+    }
+
+    function calcNewsImpactScore(n, posMap) {
+      const sc = Math.max(1, Math.min(10, Number(n.score) || 5));
+      const tk = String(n.ticker || 'MAKRO').toUpperCase();
+      const w = posMap?.[tk]?.weight || 0;
+      const polarity = Math.abs(sc - 5.5);
+      const weightBoost = tk === 'MAKRO' ? 1.15 : (w > 0 ? Math.min(2.5, 1 + w / 8) : 0.55);
+      const recencyBoost = (Date.now() - getNewsTs(n)) <= 48 * 3600000 ? 1.15 : 1.0;
+      return polarity * weightBoost * recencyBoost;
+    }
+
+    function isHighImpactNews(n, posMap, maxAgeDays = 7) {
+      if (!n) return false;
+      const ageMs = Date.now() - getNewsTs(n);
+      if (maxAgeDays > 0 && ageMs > maxAgeDays * 86400000) return false;
+      const sc = Math.max(1, Math.min(10, Number(n.score) || 5));
+      const tk = String(n.ticker || 'MAKRO').toUpperCase();
+      const w = posMap?.[tk]?.weight || 0;
+      if (tk === 'MAKRO') return sc <= 2 || sc >= 9;
+      if (w >= 2) return sc <= 3 || sc >= 8;
+      if (w > 0) return sc <= 2 || sc >= 9;
+      return false;
+    }
+
+    function openHighImpactNews(targetId = '') {
+      newsScope = 'ALL';
+      newsFilter = 'HIGH';
+      newsTimeRange = '7D';
+      newsOnlyUnread = false;
+      newsOnlySaved = false;
+      switchTab('newsy');
+      if (targetId) {
+        setTimeout(() => {
+          const el = document.querySelector(`article[data-nid="${CSS.escape(targetId)}"]`);
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 120);
+      }
+    }
+
+    function jumpToNewsCard(id) {
+      const el = document.querySelector(`article[data-nid="${CSS.escape(id)}"]`);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        el.classList.add('ring-2', 'ring-violet-500');
+        setTimeout(() => el.classList.remove('ring-2', 'ring-violet-500'), 1600);
+      } else {
+        newsScope = 'ALL';
+        newsFilter = 'HIGH';
+        newsOnlyUnread = false;
+        newsOnlySaved = false;
+        renderNewsy();
+        setTimeout(() => {
+          const el2 = document.querySelector(`article[data-nid="${CSS.escape(id)}"]`);
+          if (el2) el2.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 80);
+      }
     }
 
     function getNewsScopeOf(n, posSet, watchSet) {
@@ -7670,6 +7845,7 @@
         if (!el) return;
         el.classList.toggle('ring-2', newsFilter === key);
         el.classList.toggle(activeRing, newsFilter === key);
+        el.setAttribute('aria-pressed', newsFilter === key ? 'true' : 'false');
       };
       setBaroBtn('baro-btn-pos', 'POS', 'ring-emerald-400');
       setBaroBtn('baro-btn-neu', 'NEU', 'ring-slate-300');
@@ -7681,21 +7857,64 @@
         ? `Aktualizacja: ${state.newsUpdatedAt} • ${total} newsów (${unreadCnt} nieprzeczytanych${unscoredCnt ? ` • ${unscoredCnt} do oceny AI` : ''})`
         : 'Kliknij „Pobierz newsy” lub 🔄 w nagłówku, aby pobrać artykuły dla portfela, obserwowanych i makro.';
 
+      // 1b. High-Impact Alerts Radar (last 7 days)
+      const hiAlerts = state.news
+        .filter(n => isHighImpactNews(n, posMap, 7))
+        .sort((a, b) => calcNewsImpactScore(b, posMap) - calcNewsImpactScore(a, posMap));
+      const hiBox = document.getElementById('news-high-impact-box');
+      if (hiBox) {
+        if (hiAlerts.length > 0) {
+          hiBox.classList.remove('hidden');
+          const hiCntEl = document.getElementById('news-hi-count');
+          if (hiCntEl) hiCntEl.textContent = String(hiAlerts.length);
+          const hiBtn = document.getElementById('btn-hi-filter');
+          if (hiBtn) {
+            const act = newsFilter === 'HIGH';
+            hiBtn.textContent = act ? 'Pokaż wszystkie' : 'Filtruj';
+            hiBtn.className = `px-2 py-1 rounded-lg text-[10px] font-bold transition ${act ? 'bg-rose-600 text-white' : 'bg-rose-500/10 hover:bg-rose-500/20 text-rose-500'}`;
+          }
+          document.getElementById('news-high-impact-list').innerHTML = hiAlerts.slice(0, 3).map(n => {
+            const sc = Math.max(1, Math.min(10, Number(n.score) || 5));
+            const isNeg = sc <= 3 || n.sentiment === 'NEG';
+            const tkU = (n.ticker || 'MAKRO').toUpperCase();
+            const w = posMap[tkU]?.weight || 0;
+            return `
+              <button type="button" onclick="jumpToNewsCard('${escapeHtml(n.id)}')" class="w-full text-left flex items-center justify-between gap-2 p-2 rounded-xl bg-slate-50 dark:bg-[#0B1120] border ${isNeg ? 'border-rose-500/30' : 'border-emerald-500/30'} hover:border-violet-500 transition cursor-pointer">
+                <div class="min-w-0 flex items-center gap-1.5">
+                  <span class="px-1.5 py-0.5 rounded text-[9px] font-extrabold shrink-0 ${isNeg ? 'bg-rose-500/15 text-rose-500' : 'bg-emerald-500/15 text-emerald-500'}">${isNeg ? 'RYZYKO' : 'SZANSA'}</span>
+                  <span class="font-extrabold text-[11px] text-blue-500 shrink-0">${escapeHtml(tkU)}${w >= 1 ? ` (${fmtPct(w, false, 0)})` : ''}</span>
+                  <span class="truncate text-slate-700 dark:text-slate-200 font-medium">${escapeHtml(n.titlePl || n.title)}</span>
+                </div>
+                <span class="text-[11px] font-extrabold tabular-nums shrink-0 ${isNeg ? 'text-rose-500' : 'text-emerald-500'}">${sc}/10</span>
+              </button>`;
+          }).join('');
+        } else {
+          hiBox.classList.add('hidden');
+        }
+      }
+
       // 2. Scope bar, Time bar, Unread/Saved buttons, Sort dropdown
       document.querySelectorAll('#news-scope-bar button').forEach(b => {
-        b.className = `py-1.5 px-1 rounded-xl text-[11px] sm:text-xs font-bold transition truncate ${b.dataset.ns === newsScope ? 'bg-white dark:bg-violet-600 text-violet-600 dark:text-white shadow-sm' : 'text-slate-500'}`;
+        const act = b.dataset.ns === newsScope;
+        b.setAttribute('role', 'tab');
+        b.setAttribute('aria-selected', act ? 'true' : 'false');
+        b.className = `py-1.5 px-1 rounded-xl text-[11px] sm:text-xs font-bold transition truncate ${act ? 'bg-white dark:bg-violet-600 text-violet-600 dark:text-white shadow-sm' : 'text-slate-500'}`;
       });
       document.querySelectorAll('#news-time-bar button').forEach(b => {
-        b.className = `px-2 py-1 rounded-lg text-[11px] font-bold transition ${b.dataset.nt === newsTimeRange ? 'bg-violet-600 text-white' : 'text-slate-500'}`;
+        const act = b.dataset.nt === newsTimeRange;
+        b.setAttribute('aria-pressed', act ? 'true' : 'false');
+        b.className = `px-2 py-1 rounded-lg text-[11px] font-bold transition ${act ? 'bg-violet-600 text-white' : 'text-slate-500'}`;
       });
       const urBtn = document.getElementById('btn-news-unread');
       if (urBtn) {
+        urBtn.setAttribute('aria-pressed', newsOnlyUnread ? 'true' : 'false');
         urBtn.className = `px-2.5 py-1 rounded-xl text-[11px] font-bold border transition ${newsOnlyUnread ? 'bg-blue-600 text-white border-transparent' : 'bg-white dark:bg-[#111827] text-slate-500 border-slate-200 dark:border-[#1E293B]'}`;
         urBtn.textContent = `Nieprzeczytane${unreadCnt ? ` (${unreadCnt})` : ''}`;
       }
       const svBtn = document.getElementById('btn-news-saved');
       const savedCnt = state.news.filter(n => n.saved).length;
       if (svBtn) {
+        svBtn.setAttribute('aria-pressed', newsOnlySaved ? 'true' : 'false');
         svBtn.className = `px-2.5 py-1 rounded-xl text-[11px] font-bold border transition ${newsOnlySaved ? 'bg-amber-500 text-white border-transparent' : 'bg-white dark:bg-[#111827] text-slate-500 border-slate-200 dark:border-[#1E293B]'}`;
         svBtn.textContent = `⭐ Zapisane${savedCnt ? ` (${savedCnt})` : ''}`;
       }
@@ -7710,6 +7929,7 @@
       document.getElementById('portfolio-tickers-list').innerHTML = uniq.map(t => `<option value="${escapeHtml(t)}">`).join('');
       const basePills = [
         { k: 'ALL', l: 'Wszystkie' },
+        { k: 'HIGH', l: `⚡ Wysoki wpływ${hiAlerts.length ? ` (${hiAlerts.length})` : ''}` },
         { k: 'NEG', l: '🔥 Ryzyko' },
         { k: 'POS', l: '🟢 Pozytywne' },
         { k: 'NEU', l: '⚪ Neutralne' },
@@ -7731,10 +7951,11 @@
         if (newsScope !== 'ALL' && sc !== newsScope) return false;
         if (newsOnlyUnread && n.read) return false;
         if (newsOnlySaved && !n.saved) return false;
+        if (newsFilter === 'HIGH' && !isHighImpactNews(n, posMap, 7)) return false;
         if (newsFilter === 'POS' && n.sentiment !== 'POS') return false;
         if (newsFilter === 'NEG' && n.sentiment !== 'NEG') return false;
         if (newsFilter === 'NEU' && n.sentiment !== 'NEU') return false;
-        if (!['ALL', 'POS', 'NEG', 'NEU'].includes(newsFilter) && (n.ticker || '').toUpperCase() !== newsFilter) return false;
+        if (!['ALL', 'HIGH', 'POS', 'NEG', 'NEU'].includes(newsFilter) && (n.ticker || '').toUpperCase() !== newsFilter) return false;
 
         if (newsTimeRange !== 'ALL') {
           const ts = getNewsTs(n);
@@ -7755,6 +7976,9 @@
         if (newsSort === 'date_asc') return getNewsTs(a) - getNewsTs(b);
         if (newsSort === 'risk_desc') return (Number(a.score) || 5) - (Number(b.score) || 5) || (getNewsTs(b) - getNewsTs(a));
         if (newsSort === 'pos_desc') return (Number(b.score) || 5) - (Number(a.score) || 5) || (getNewsTs(b) - getNewsTs(a));
+        if (newsSort === 'impact_desc') {
+          return (calcNewsImpactScore(b, posMap) - calcNewsImpactScore(a, posMap)) || (getNewsTs(b) - getNewsTs(a));
+        }
         if (newsSort === 'weight_desc') {
           const wa = posMap[(a.ticker || '').toUpperCase()]?.weight || 0;
           const wb = posMap[(b.ticker || '').toUpperCase()]?.weight || 0;
@@ -7819,6 +8043,8 @@
                 ${tickerEl}
                 ${cleanName}
                 ${ctxBadge}
+                ${isHighImpactNews(n, posMap, 7) ? `<span class="px-1.5 py-0.5 rounded-md text-[9px] font-extrabold bg-rose-500/15 text-rose-500 shrink-0" title="Alert wysokiego wpływu">⚡</span>` : ''}
+                ${n.isEspi ? `<span class="px-1.5 py-0.5 rounded-md text-[9px] font-extrabold bg-amber-500/15 text-amber-500 shrink-0">ESPI</span>` : ''}
               </div>
               <span class="px-2 py-0.5 rounded-lg text-[11px] font-extrabold border tabular-nums shrink-0 ${scColor}" title="${sentLbl}">${n.aiScored ? 'AI ' : ''}${sc}/10 • ${sentLbl}</span>
             </div>
@@ -7854,28 +8080,38 @@
       _lastGeminiErr = '';
       const apiKey = (state.geminiKey || '').trim();
       if (!apiKey) { _lastGeminiErr = 'Brak klucza Gemini API'; return null; }
-      const url = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent';
+      const primaryModel = (state.geminiModel || 'gemini-3-flash-preview').trim();
+      const modelsToTry = primaryModel === 'gemini-2.5-flash' ? [primaryModel] : [primaryModel, 'gemini-2.5-flash'];
       const payload = { contents: [{ parts: [{ text: prompt }] }], systemInstruction: { parts: [{ text: 'Jesteś zwięzłym, profesjonalnym analitykiem giełdowym GPW i USA. Odpowiadaj po polsku.' }] } };
       if (schema) payload.generationConfig = { responseMimeType: 'application/json', responseSchema: schema };
-      const delays = [1000, 2000];
-      for (let i = 0; i <= delays.length; i++) {
-        try {
-          const r = await fetchWithTimeout(url, { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey }, body: JSON.stringify(payload) }, 25000);
-          if (r.ok) {
-            const j = await r.json();
-            const t = j?.candidates?.[0]?.content?.parts?.[0]?.text;
-            if (t) return t;
-            _lastGeminiErr = 'Pusta odpowiedź modelu';
-          } else {
-            _lastGeminiErr = r.status === 400 || r.status === 403 ? `Nieprawidłowy klucz API (HTTP ${r.status})` : (r.status === 429 ? 'Przekroczono limit zapytań Gemini (HTTP 429)' : `Błąd Gemini HTTP ${r.status}`);
+
+      for (let mIdx = 0; mIdx < modelsToTry.length; mIdx++) {
+        const model = modelsToTry[mIdx];
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+        const delays = mIdx === 0 ? [1000, 2000] : [1000];
+        let shouldFallback = false;
+        for (let i = 0; i <= delays.length; i++) {
+          try {
+            const r = await fetchWithTimeout(url, { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey }, body: JSON.stringify(payload) }, 25000);
+            if (r.ok) {
+              const j = await r.json();
+              const t = j?.candidates?.[0]?.content?.parts?.[0]?.text;
+              if (t) return t;
+              _lastGeminiErr = 'Pusta odpowiedź modelu';
+            } else {
+              _lastGeminiErr = r.status === 400 || r.status === 403 ? `Nieprawidłowy klucz API (HTTP ${r.status})` : (r.status === 429 ? 'Przekroczono limit zapytań Gemini (HTTP 429)' : `Błąd Gemini HTTP ${r.status} (${model})`);
+              logDebug('gemini', _lastGeminiErr);
+              if (r.status === 403) return null;
+              if (r.status === 404 || r.status === 503 || r.status === 400) { shouldFallback = true; break; }
+            }
+          } catch (e) {
+            _lastGeminiErr = e?.name === 'AbortError' ? 'Przekroczono czas oczekiwania (25s)' : (e?.message || 'Błąd sieci');
             logDebug('gemini', _lastGeminiErr);
-            if (r.status === 400 || r.status === 403) break;
           }
-        } catch (e) {
-          _lastGeminiErr = e?.name === 'AbortError' ? 'Przekroczono czas oczekiwania (25s)' : (e?.message || 'Błąd sieci');
-          logDebug('gemini', _lastGeminiErr);
+          if (i < delays.length) await new Promise(res => setTimeout(res, delays[i]));
         }
-        if (i < delays.length) await new Promise(res => setTimeout(res, delays[i]));
+        if (!shouldFallback) break;
+        if (mIdx + 1 < modelsToTry.length) logDebug('gemini', `Fallback na ${modelsToTry[mIdx + 1]}`);
       }
       return null;
     }
@@ -7961,44 +8197,231 @@
       saveState(); updateNewsNavBadge(); renderNewsy();
     }
 
-    async function openDailyBriefModal() {
+    let briefMode = 'daily';
+
+    function openDailyBriefModal(mode = 'daily') {
       if (!state.news.length) return showToast('Najpierw pobierz świeże newsy.');
+      briefMode = mode === 'weekly' ? 'weekly' : 'daily';
       openModal('brief-modal');
+      syncBriefModeTabs();
+      generateBriefContent(false);
+    }
+
+    function setBriefMode(mode) {
+      briefMode = mode === 'weekly' ? 'weekly' : 'daily';
+      syncBriefModeTabs();
+      generateBriefContent(false);
+    }
+
+    function syncBriefModeTabs() {
+      document.querySelectorAll('#brief-mode-bar button').forEach(b => {
+        const act = b.dataset.bm === briefMode;
+        b.setAttribute('role', 'tab');
+        b.setAttribute('aria-selected', act ? 'true' : 'false');
+        b.className = `py-1.5 rounded-lg text-xs font-bold transition ${act ? 'bg-violet-600 text-white shadow-sm' : 'text-slate-500 hover:text-slate-700 dark:hover:text-slate-200'}`;
+      });
+    }
+
+    async function copyBriefText() {
+      const txt = document.getElementById('brief-modal-body')?.textContent || '';
+      if (!txt) return;
+      try {
+        await navigator.clipboard.writeText(txt);
+        showToast('Skopiowano podsumowanie do schowka!');
+      } catch (e) { showToast('Nie udało się skopiować tekstu.'); }
+    }
+
+    async function generateBriefContent(forceRegen = false) {
       const body = document.getElementById('brief-modal-body');
-      body.textContent = 'Syntetyzuję najważniejsze wydarzenia dla Twojego portfela...';
+      const strip = document.getElementById('brief-stats-strip');
+      const metaRow = document.getElementById('brief-meta-row');
+      const metaLbl = document.getElementById('brief-meta-lbl');
+      const regenBtn = document.getElementById('btn-brief-regen');
+      if (!body) return;
+
+      const s = computeSummary();
+      const mergedPos = getMergedPositions();
+      const posMap = {};
+      mergedPos.forEach(p => {
+        posMap[(p.ticker || '').toUpperCase()] = { weight: s.totalWealth > 0 ? (p.valPLN / s.totalWealth) * 100 : 0, name: p.name };
+      });
       const sortedRecent = [...state.news].sort((a, b) => getNewsTs(b) - getNewsTs(a));
-      const headlines = sortedRecent.slice(0, 15).map(n => `[${n.ticker}] ${n.titlePl || n.title}`).join('\n');
-      const res = await callGeminiAPI(`Oto najnowsze nagłówki ze spółek w portfelu i makro:\n${headlines}\nNapisz dokładnie 3 zwięzłe punkty po polsku podsumowujące najważniejsze szanse, ryzyka i na co zwrócić uwagę.`);
-      const posC = state.news.filter(n => n.sentiment === 'POS').length;
-      const negC = state.news.filter(n => n.sentiment === 'NEG').length;
-      body.textContent = res ? res.trim() : `• Bilans dnia: ${posC} sygnałów pozytywnych i ${negC} ryzyk w ${state.news.length} wiadomościach.\n• Najnowszy temat: ${sortedRecent[0].ticker} — ${sortedRecent[0].titlePl || sortedRecent[0].title}.\n• Wskazówka: Dodaj darmowy klucz Gemini API w Ustawieniach ⚙️, aby otrzymywać pełne raporty i tłumaczenia generowane przez model AI.`;
+
+      if (briefMode === 'daily') {
+        if (strip) strip.classList.add('hidden');
+        if (metaRow) metaRow.classList.remove('hidden');
+        if (metaLbl) metaLbl.textContent = 'Zakres: ostatnie 15 nagłówków';
+        if (regenBtn) regenBtn.disabled = true;
+        body.textContent = 'Syntetyzuję najważniejsze wydarzenia dnia dla Twojego portfela...';
+        const headlines = sortedRecent.slice(0, 15).map(n => `[${n.ticker}${posMap[(n.ticker || '').toUpperCase()]?.weight >= 1 ? ` ${fmtPct(posMap[(n.ticker || '').toUpperCase()].weight, false, 0)}` : ''}] (${n.score}/10) ${n.titlePl || n.title}`).join('\n');
+        const res = await callGeminiAPI(`Oto najnowsze nagłówki ze spółek w portfelu i makro:\n${headlines}\nNapisz dokładnie 3 zwięzłe punkty po polsku podsumowujące najważniejsze szanse, ryzyka i na co zwrócić uwagę.`);
+        const posC = state.news.filter(n => n.sentiment === 'POS').length;
+        const negC = state.news.filter(n => n.sentiment === 'NEG').length;
+        body.textContent = res ? res.trim() : `• Bilans dnia: ${posC} sygnałów pozytywnych i ${negC} ryzyk w ${state.news.length} wiadomościach.\n• Najnowszy temat: ${sortedRecent[0].ticker} — ${sortedRecent[0].titlePl || sortedRecent[0].title}.\n• Wskazówka: Dodaj darmowy klucz Gemini API w Ustawieniach ⚙️, aby otrzymywać pełne raporty generowane przez AI.`;
+        if (regenBtn) regenBtn.disabled = false;
+        return;
+      }
+
+      // WEEKLY DIGEST (7 days)
+      const weekMs = 7 * 86400000;
+      const nowMs = Date.now();
+      const weekNews = sortedRecent.filter(n => (nowMs - getNewsTs(n)) <= weekMs);
+      const pool = weekNews.length ? weekNews : sortedRecent.slice(0, 25);
+      const posC = pool.filter(n => n.sentiment === 'POS').length;
+      const negC = pool.filter(n => n.sentiment === 'NEG').length;
+      const neuC = pool.length - posC - negC;
+      const hiList = pool.filter(n => isHighImpactNews(n, posMap, 7)).sort((a, b) => calcNewsImpactScore(b, posMap) - calcNewsImpactScore(a, posMap));
+
+      let wSum = 0, wScore = 0;
+      const tickerCounts = {};
+      pool.forEach(n => {
+        const tk = (n.ticker || 'MAKRO').toUpperCase();
+        tickerCounts[tk] = (tickerCounts[tk] || 0) + 1;
+        const w = posMap[tk]?.weight || 0;
+        if (w > 0) { wSum += w; wScore += w * (Number(n.score) || 5); }
+      });
+      const avgSent = wSum > 0 ? (wScore / wSum) : (pool.length ? pool.reduce((sum, n) => sum + (Number(n.score) || 5), 0) / pool.length : 5);
+      const topTalked = Object.entries(tickerCounts).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([tk, cnt]) => `${tk} (${cnt})`).join(', ');
+
+      if (strip) {
+        strip.classList.remove('hidden');
+        strip.innerHTML = `
+          <div class="p-2 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-[#1E293B]">
+            <p class="text-[10px] text-slate-500">Newsy (7 dni)</p>
+            <p class="font-extrabold text-sm mt-0.5">${pool.length} <span class="text-[10px] font-semibold text-emerald-500">🟢${posC}</span> <span class="text-[10px] font-semibold text-rose-500">🔥${negC}</span></p>
+          </div>
+          <div class="p-2 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-[#1E293B]">
+            <p class="text-[10px] text-slate-500">Barometr 7D</p>
+            <p class="font-extrabold text-sm mt-0.5 ${avgSent >= 6.5 ? 'text-emerald-500' : (avgSent <= 4 ? 'text-rose-500' : 'text-blue-500')}">${avgSent.toFixed(1)} / 10</p>
+          </div>
+          <div class="p-2 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-[#1E293B]">
+            <p class="text-[10px] text-slate-500">Wysoki wpływ</p>
+            <p class="font-extrabold text-sm mt-0.5 ${hiList.length ? 'text-rose-500' : 'text-slate-400'}">⚡ ${hiList.length}</p>
+          </div>`;
+      }
+      if (metaRow) metaRow.classList.remove('hidden');
+
+      const todayStr = new Date().toISOString().slice(0, 10);
+      const cached = state.lastWeeklyDigest;
+      if (!forceRegen && cached && cached.date === todayStr && cached.text && cached.count === pool.length) {
+        if (metaLbl) metaLbl.textContent = `Zapisany Weekly Digest (${cached.time || todayStr})`;
+        body.textContent = cached.text;
+        return;
+      }
+
+      if (regenBtn) regenBtn.disabled = true;
+      if (metaLbl) metaLbl.textContent = 'Generuję Weekly Digest (7 dni)...';
+      body.textContent = 'Przygotowuję tygodniowy przegląd portfela, alertów wysokiego wpływu i kalendarza...';
+
+      // Upcoming 14-day corporate events (Earnings / Ex-Div) for context
+      const next14 = new Date(nowMs + 14 * 86400000).toISOString().slice(0, 10);
+      const upcomingEvents = [];
+      mergedPos.forEach(p => {
+        const f = state.fundamentalsCache?.[(p.ticker || '').toUpperCase()];
+        if (!f) return;
+        if (f.earningsDate && f.earningsDate >= todayStr && f.earningsDate <= next14) upcomingEvents.push(`${p.ticker} WYNIKI ${f.earningsDate}`);
+        if (f.exDivDate && f.exDivDate >= todayStr && f.exDivDate <= next14) upcomingEvents.push(`${p.ticker} EX-DIV ${f.exDivDate}`);
+      });
+
+      const digestLines = pool.slice(0, 30).map(n => {
+        const tk = (n.ticker || 'MAKRO').toUpperCase();
+        const w = posMap[tk]?.weight || 0;
+        const hi = isHighImpactNews(n, posMap, 7) ? ' [WYSOKI WPŁYW]' : '';
+        return `[${n.date} | ${tk}${w >= 1 ? ` waga ${fmtPct(w, false, 1)}` : ''} | ${n.score}/10]${hi} ${n.titlePl || n.title}`;
+      }).join('\n');
+
+      const prompt = `Przygotuj zwięzły, konkretny WEEKLY DIGEST (raport tygodniowy) dla inwestora na podstawie wiadomości z ostatnich 7 dni (bilans: ${posC} pozytywnych, ${neuC} neutralnych, ${negC} ryzyk, średnia ważona portfelem ${avgSent.toFixed(1)}/10).
+Nadchodzące wydarzenia w portfelu (14 dni): ${upcomingEvents.length ? upcomingEvents.join(', ') : 'brak zapisanych dat'}.
+
+Wiadomości tygodnia:
+${digestLines}
+
+Sformatuj odpowiedź po polsku w dokładnie 4 krótkich sekcjach (bez markdownowych gwiazdek **):
+1. GŁÓWNE WYDARZENIA TYGODNIA (2-3 konkrety)
+2. TOP SZANSE I RYZYKA W PORTFELU (uwzględnij wagi spółek)
+3. TŁO MAKRO (GPW / USA)
+4. NA CO PATRZEĆ W KOLEJNYM TYGODNIU`;
+
+      const res = await callGeminiAPI(prompt);
+      const fallbackText = [
+        `WEEKLY DIGEST (7 DNI) • ${todayStr}`,
+        `• Bilans tygodnia: ${pool.length} wiadomości (🟢 ${posC} / ⚪ ${neuC} / 🔥 ${negC}), średni sentyment ważony: ${avgSent.toFixed(1)}/10.`,
+        `• Najgłośniejsze spółki: ${topTalked || 'brak danych'}.`,
+        hiList.length ? `• Alerty wysokiego wpływu (${hiList.length}):\n` + hiList.slice(0, 4).map(n => `  - [${n.ticker} ${n.score}/10] ${n.titlePl || n.title}`).join('\n') : '• Brak alertów wysokiego wpływu w ostatnich 7 dniach.',
+        upcomingEvents.length ? `• Kalendarz (14 dni): ${upcomingEvents.join(', ')}.` : '',
+        '• Dodaj klucz Gemini API w Ustawieniach ⚙️, aby wygenerować pełną syntezę AI.'
+      ].filter(Boolean).join('\n\n');
+
+      const finalText = res ? res.trim() : fallbackText;
+      body.textContent = finalText;
+      const nowTime = new Date().toLocaleTimeString('pl-PL', { hour: '2-digit', minute: '2-digit' });
+      if (metaLbl) metaLbl.textContent = res ? `Wygenerowano AI (${nowTime})` : `Podsumowanie lokalne (${nowTime})`;
+      if (res) {
+        state.lastWeeklyDigest = { date: todayStr, time: nowTime, count: pool.length, text: finalText };
+        saveState();
+      }
+      if (regenBtn) regenBtn.disabled = false;
+    }
+
+    function autoToggleEspiMode() {
+      const tk = (document.getElementById('nm-ticker')?.value || '').trim().toUpperCase();
+      const txt = (document.getElementById('nm-text')?.value || '').toLowerCase();
+      const cb = document.getElementById('nm-espi-mode');
+      if (!cb) return;
+      if (tk.endsWith('.PL') || /\b(espi|ebi|raport bieżący|raport biezacy|zarząd spółki|uchwała wz|dywidend)\b/i.test(txt)) {
+        cb.checked = true;
+      }
     }
 
     async function analyzeCustomNewsAI() {
       const ticker = (document.getElementById('nm-ticker').value || 'MAKRO').trim().toUpperCase();
       const txt = (document.getElementById('nm-text').value || '').trim();
-      if (!txt) return showToast('Wklej treść newsa');
+      const isEspiMode = !!document.getElementById('nm-espi-mode')?.checked;
+      if (!txt) return showToast('Wklej treść newsa lub komunikatu ESPI');
       const btn = document.getElementById('btn-nm-submit');
-      btn.disabled = true; btn.textContent = 'AI ocenia...';
+      btn.disabled = true; btn.textContent = isEspiMode ? 'AI robi ESPI TL;DR...' : 'AI ocenia...';
 
       const nowTs = Date.now();
       const nowIso = new Date(nowTs).toISOString();
-      const schema = { type: 'OBJECT', properties: { title: { type: 'STRING' }, summary: { type: 'STRING' }, score: { type: 'INTEGER' }, sentiment: { type: 'STRING', enum: ['POS', 'NEU', 'NEG'] } }, required: ['title', 'summary', 'score', 'sentiment'] };
-      const res = await callGeminiAPI(`Oceń news dla ${ticker}: "${txt}". Zwróć krótki tytuł, 2-zdaniowe podsumowanie wpływu, ocenę 1-10 i sentyment.`, schema);
+      const schema = isEspiMode
+        ? { type: 'OBJECT', properties: { title: { type: 'STRING' }, summary: { type: 'STRING' }, tldr: { type: 'STRING' }, score: { type: 'INTEGER' }, sentiment: { type: 'STRING', enum: ['POS', 'NEU', 'NEG'] } }, required: ['title', 'summary', 'tldr', 'score', 'sentiment'] }
+        : { type: 'OBJECT', properties: { title: { type: 'STRING' }, summary: { type: 'STRING' }, score: { type: 'INTEGER' }, sentiment: { type: 'STRING', enum: ['POS', 'NEU', 'NEG'] } }, required: ['title', 'summary', 'score', 'sentiment'] };
+
+      const prompt = isEspiMode
+        ? `Jesteś analitykiem GPW. Zrób konkretne ESPI TL;DR komunikatu dla spółki ${ticker}:\n"${txt}"\nZwróć:\n- title: krótki nagłówek po polsku (max 80 znaków)\n- summary: 1-zdaniowe sedno wpływu na kurs\n- tldr: 3 krótkie punkty rozdzielone nową linią (• Co się stało: ...\n• Kluczowe liczby/terminy: ...\n• Wpływ na kurs i ryzyko: ...)\n- score: ocena 1-10\n- sentiment: POS, NEU lub NEG.`
+        : `Oceń news dla ${ticker}: "${txt}". Zwróć krótki tytuł, 2-zdaniowe podsumowanie wpływu, ocenę 1-10 i sentyment.`;
+
+      const res = await callGeminiAPI(prompt, schema);
 
       let item;
       try {
-        item = { id: 'c_' + nowTs, ticker, name: ticker === 'MAKRO' ? 'Makro i Rynek' : ticker.split('.')[0], scope: ticker === 'MAKRO' ? 'MACRO' : 'PORTFOLIO', source: 'Własny', date: nowIso.slice(0, 10), pubIso: nowIso, pubTs: nowTs, link: '', titlePl: '', aiScored: true, read: false, saved: false, ...JSON.parse(res), deepDive: null };
+        const parsed = JSON.parse(res);
+        item = {
+          id: 'c_' + nowTs, ticker, name: ticker === 'MAKRO' ? 'Makro i Rynek' : ticker.split('.')[0],
+          scope: ticker === 'MAKRO' ? 'MACRO' : 'PORTFOLIO', source: isEspiMode ? 'ESPI GPW' : 'Własny',
+          isEspi: isEspiMode,
+          date: nowIso.slice(0, 10), pubIso: nowIso, pubTs: nowTs, link: '', titlePl: '', aiScored: true,
+          read: false, saved: false,
+          title: parsed.title, summary: parsed.summary, score: parsed.score, sentiment: parsed.sentiment,
+          deepDive: isEspiMode && parsed.tldr ? `ESPI TL;DR:\n${parsed.tldr}` : null
+        };
       } catch (e) {
         const ev = localSentimentScore(txt);
-        item = { id: 'c_' + nowTs, ticker, name: ticker === 'MAKRO' ? 'Makro i Rynek' : ticker.split('.')[0], scope: ticker === 'MAKRO' ? 'MACRO' : 'PORTFOLIO', source: 'Własny', date: nowIso.slice(0, 10), pubIso: nowIso, pubTs: nowTs, link: '', title: txt.slice(0, 85), titlePl: '', summary: 'Oceniono lokalnie (dodaj klucz Gemini API w Ustawieniach ⚙️ dla pełnej analizy AI).', score: ev.score, sentiment: ev.sentiment, aiScored: false, read: false, saved: false, deepDive: null };
+        item = {
+          id: 'c_' + nowTs, ticker, name: ticker === 'MAKRO' ? 'Makro i Rynek' : ticker.split('.')[0],
+          scope: ticker === 'MAKRO' ? 'MACRO' : 'PORTFOLIO', source: isEspiMode ? 'ESPI GPW' : 'Własny',
+          isEspi: isEspiMode,
+          date: nowIso.slice(0, 10), pubIso: nowIso, pubTs: nowTs, link: '', title: txt.slice(0, 85), titlePl: '',
+          summary: 'Oceniono lokalnie (dodaj klucz Gemini API w Ustawieniach ⚙️ dla pełnego ESPI TL;DR).',
+          score: ev.score, sentiment: ev.sentiment, aiScored: false, read: false, saved: false, deepDive: null
+        };
       }
 
       state.news.unshift(item); saveState(); updateNewsNavBadge();
       document.getElementById('nm-text').value = '';
       btn.disabled = false; btn.textContent = '✨ Oceń wpływ przez AI i dodaj';
       closeModal('custom-news-modal');
-      renderNewsy(); showToast('Dodano oceniony news!');
+      renderNewsy(); showToast(isEspiMode ? 'Dodano komunikat z ESPI TL;DR!' : 'Dodano oceniony news!');
     }
 
     // --- SETTINGS & MODALS CRUD ---
@@ -8019,7 +8442,7 @@
       }
     }
     function clearDebugLogs() { _debugLogs.length = 0; renderDiagnostics(); showToast('Wyczyszczono logi diagnostyczne'); }
-    function clearFundamentalsCache() { state.fundamentalsCache = {}; saveState(); renderDiagnostics(); showToast('Wyczyszczono cache fundamentów'); }
+    function clearFundamentalsCache() { state.fundamentalsCache = {}; state.espiTldrCache = {}; state.lastWeeklyDigest = null; saveState(); renderDiagnostics(); showToast('Wyczyszczono cache fundamentów i AI'); }
     function syncSettingsInputs() {
       const d = state.theme === 'dark';
       document.getElementById('btn-th-dark').className = `py-2.5 rounded-xl border-2 font-bold ${d ? 'border-blue-500 bg-blue-500/10' : 'border-slate-200 dark:border-[#1E293B]'}`;
@@ -8037,12 +8460,16 @@
       if (sOwn) sOwn.value = state.stmtOwnership === 'wspolnosc' ? 'wspolnosc' : 'osobisty';
       updateStmtBtnLabel();
       document.getElementById('set-gemini-key').value = state.geminiKey || '';
+      const gmSel = document.getElementById('set-gemini-model');
+      if (gmSel) gmSel.value = state.geminiModel || 'gemini-3-flash-preview';
     }
     function saveGlobalLimit(v) { state.globalMaxWeight = parseInt(v, 10) || 15; document.getElementById('set-limit-lbl').textContent = state.globalMaxWeight + '%'; saveState(); renderCurrentTab(); }
     function saveApiSettings() {
       state.workerUrl = DEFAULT_WORKER_URL;
       state.geminiKey = (document.getElementById('set-gemini-key').value || '').trim();
-      saveState(); showToast('Zapisano klucz Gemini API!');
+      const gmSel = document.getElementById('set-gemini-model');
+      if (gmSel && gmSel.value) state.geminiModel = gmSel.value;
+      saveState(); showToast(`Zapisano ustawienia AI (${state.geminiModel})!`);
     }
 
     const ALL_MODAL_IDS = ['settings-drawer', 'brief-modal', 'custom-news-modal', 'asset-modal', 'bond-modal', 'hist-modal', 'reset-modal', 'stock-detail-modal', 'scanner-modal', 'nw-modal', 'watch-modal', 'div-plan-modal'];
@@ -8150,7 +8577,10 @@
     function setStockDetailTab(tab) {
       sdTab = tab;
       document.querySelectorAll('#sd-subnav button').forEach(b => {
-        b.className = `py-1.5 rounded-lg text-xs font-bold transition ${b.dataset.sdt === sdTab ? 'bg-white dark:bg-blue-600 text-blue-600 dark:text-white shadow-sm' : 'text-slate-500'}`;
+        const act = b.dataset.sdt === sdTab;
+        b.setAttribute('role', 'tab');
+        b.setAttribute('aria-selected', act ? 'true' : 'false');
+        b.className = `py-1.5 rounded-lg text-xs font-bold transition ${act ? 'bg-white dark:bg-blue-600 text-blue-600 dark:text-white shadow-sm' : 'text-slate-500'}`;
       });
       ['chart', 'fund', 'espi'].forEach(k => {
         const el = document.getElementById('sd-panel-' + k);
@@ -8520,9 +8950,125 @@
       }
     }
 
+    let _activeEspiItems = [];
+
+    function getEspiCacheKey(tk, title) {
+      return `${String(tk || '').toUpperCase()}|${String(title || '').trim().toLowerCase().slice(0, 90)}`;
+    }
+
+    function renderStockEspiItems(tk) {
+      const box = document.getElementById('sd-espi-list');
+      const batchBtn = document.getElementById('btn-sd-espi-tldr');
+      const batchBox = document.getElementById('sd-espi-tldr-box');
+      if (!box) return;
+      if (batchBtn) batchBtn.classList.toggle('hidden', _activeEspiItems.length === 0);
+
+      const batchKey = `BATCH|${String(tk || '').toUpperCase()}|${(_activeEspiItems[0]?.title || '').slice(0, 50)}`;
+      const cachedBatch = state.espiTldrCache?.[batchKey];
+      if (batchBox) {
+        if (cachedBatch) {
+          batchBox.textContent = cachedBatch;
+          batchBox.classList.remove('hidden');
+        } else {
+          batchBox.classList.add('hidden');
+          batchBox.textContent = '';
+        }
+      }
+
+      if (!_activeEspiItems.length) {
+        box.innerHTML = `<p class="text-slate-400 text-[11px] py-1">Brak najnowszych wpisów ESPI/insiderów — skorzystaj z szybkich linków powyżej.</p>`;
+        return;
+      }
+
+      box.innerHTML = _activeEspiItems.map((it, idx) => {
+        const safeL = safeHttpUrl(it.link);
+        const tagClr = it.tag === 'ESPI' ? 'bg-blue-500/15 text-blue-500' : (it.tag === 'INSIDER' ? 'bg-violet-500/15 text-violet-400' : (it.tag === 'SHORT' ? 'bg-rose-500/15 text-rose-500' : 'bg-amber-500/15 text-amber-500'));
+        const cKey = getEspiCacheKey(tk, it.title);
+        const cachedTldr = state.espiTldrCache?.[cKey];
+        return `
+          <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-[#1E293B] space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <span class="px-1.5 py-0.5 rounded text-[9px] font-extrabold ${tagClr}">${escapeHtml(it.tag || 'ESPI')}</span>
+                <span class="text-[10px] text-slate-400">${escapeHtml(it.source)} • ${escapeHtml(it.date)}</span>
+              </div>
+              <button type="button" onclick="generateEspiItemTldr(${idx})" id="btn-espi-tldr-${idx}" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[10px] font-bold transition ${cachedTldr ? 'bg-violet-500/15 text-violet-400' : 'bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-700 text-violet-500 hover:border-violet-500'}">
+                ✨ ${cachedTldr ? 'Odśwież TL;DR' : 'TL;DR'}
+              </button>
+            </div>
+            ${safeL
+              ? `<a href="${escapeHtml(safeL)}" target="_blank" rel="noopener noreferrer" class="font-semibold hover:text-blue-500 leading-snug block">${escapeHtml(it.title)} ↗</a>`
+              : `<p class="font-semibold leading-snug">${escapeHtml(it.title)}</p>`}
+            ${cachedTldr ? `<div class="p-2.5 rounded-lg bg-violet-500/10 border border-violet-500/25 text-[11px] text-slate-700 dark:text-slate-200 whitespace-pre-line leading-relaxed">${escapeHtml(cachedTldr)}</div>` : ''}
+          </div>`;
+      }).join('');
+      safeIcons();
+    }
+
+    async function generateEspiItemTldr(idx) {
+      const it = _activeEspiItems[idx];
+      const tk = activeDetailTicker;
+      if (!it || !tk) return;
+      const btn = document.getElementById(`btn-espi-tldr-${idx}`);
+      if (btn) { btn.disabled = true; btn.textContent = 'AI...'; }
+
+      const isPl = tk.endsWith('.PL');
+      const prompt = `Jesteś analitykiem ${isPl ? 'GPW (specjalista od komunikatów ESPI/EBI)' : 'giełdowym'}. Zrób maksymalnie konkretne TL;DR dla inwestora na podstawie wpisu [${it.tag || 'ESPI'}] dla spółki ${tk} (${it.date}):
+"${it.title}"
+Odpowiedz po polsku w dokładnie 3 krótkich linijkach (bez gwiazdek **):
+• Co się stało: (1 proste zdanie bez żargonu)
+• Kluczowy kontekst / liczby: (dywidenda, wyniki, emisja, insider lub na co uważać)
+• Wpływ na kurs: (Pozytywny / Neutralny / Ryzyko + ocena X/10)`;
+
+      const res = await callGeminiAPI(prompt);
+      const ev = localSentimentScore(it.title);
+      const outText = res ? res.trim() : `• Typ komunikatu: ${it.tag || 'ESPI'} (${it.date}) — ocena wstępna ${ev.score}/10 (${ev.sentiment === 'POS' ? 'Pozytywny' : (ev.sentiment === 'NEG' ? 'Ryzyko' : 'Neutralny')}).\n• Wskazówka: Dodaj darmowy klucz Gemini API w Ustawieniach ⚙️, aby otrzymać pełne streszczenie ESPI TL;DR.`;
+      if (!state.espiTldrCache) state.espiTldrCache = {};
+      state.espiTldrCache[getEspiCacheKey(tk, it.title)] = outText;
+      saveState();
+      if (activeDetailTicker === tk) renderStockEspiItems(tk);
+    }
+
+    async function summarizeStockEspiBatch() {
+      const tk = activeDetailTicker;
+      if (!tk || !_activeEspiItems.length) return;
+      const btn = document.getElementById('btn-sd-espi-tldr');
+      const box = document.getElementById('sd-espi-tldr-box');
+      if (btn) { btn.disabled = true; btn.textContent = 'AI analizuje...'; }
+      if (box) { box.textContent = 'Przygotowuję zbiorcze ESPI TL;DR...'; box.classList.remove('hidden'); }
+
+      const lines = _activeEspiItems.map(it => `[${it.date} | ${it.tag || 'ESPI'}] ${it.title}`).join('\n');
+      const prompt = `Jesteś analitykiem ${tk.endsWith('.PL') ? 'GPW' : 'giełdowym'}. Streść poniższe ostatnie komunikaty ESPI / korporacyjne dla spółki ${tk} w formie zwięzłego ESPI TL;DR (max 4 krótkie punkty po polsku, bez gwiazdek **):
+${lines}
+
+Podaj:
+1) Najważniejsze wydarzenie / sygnał,
+2) Sygnały od insiderów / dywidendy / rekomendacje (jeśli występują),
+3) Ogólny wydźwięk dla kursu (Pozytywny / Neutralny / Ryzyko + ocena X/10).`;
+
+      const res = await callGeminiAPI(prompt);
+      const outText = res
+        ? `ESPI TL;DR (${tk}):\n${res.trim()}`
+        : `ESPI TL;DR (${tk}): Pobrano ${_activeEspiItems.length} wpisów (${_activeEspiItems.map(x => x.tag).filter((v, i, a) => a.indexOf(v) === i).join(', ')}). Najnowszy (${_activeEspiItems[0].date}): ${_activeEspiItems[0].title}.\nDodaj klucz Gemini API w Ustawieniach ⚙️, aby wygenerować pełne streszczenie AI.`;
+
+      const batchKey = `BATCH|${String(tk).toUpperCase()}|${(_activeEspiItems[0]?.title || '').slice(0, 50)}`;
+      if (!state.espiTldrCache) state.espiTldrCache = {};
+      state.espiTldrCache[batchKey] = outText;
+      saveState();
+      if (activeDetailTicker === tk) {
+        if (box) { box.textContent = outText; box.classList.remove('hidden'); }
+        if (btn) { btn.disabled = false; btn.innerHTML = '<i data-lucide="sparkles" class="w-3 h-3"></i> ESPI TL;DR'; safeIcons(); }
+      }
+    }
+
     async function loadStockEspiFeed(tk, compName = '') {
       const box = document.getElementById('sd-espi-list');
+      const batchBtn = document.getElementById('btn-sd-espi-tldr');
+      const batchBox = document.getElementById('sd-espi-tldr-box');
       if (!box) return;
+      _activeEspiItems = [];
+      if (batchBtn) batchBtn.classList.add('hidden');
+      if (batchBox) { batchBox.classList.add('hidden'); batchBox.textContent = ''; }
       box.innerHTML = `<p class="text-slate-400 py-2">Szukam komunikatów ESPI, transakcji insiderów i krótkiej sprzedaży...</p>`;
       try {
         const cleanUrl = (state.workerUrl || DEFAULT_WORKER_URL).trim().replace(/\/+$/, '');
@@ -8533,28 +9079,14 @@
         if (r.ok) {
           const j = await r.json();
           if (activeDetailTicker !== tk) return;
-          const items = j?.items || [];
-          if (items.length > 0) {
-            box.innerHTML = items.map(it => {
-              const safeL = safeHttpUrl(it.link);
-              const tagClr = it.tag === 'ESPI' ? 'bg-blue-500/15 text-blue-500' : (it.tag === 'INSIDER' ? 'bg-violet-500/15 text-violet-400' : (it.tag === 'SHORT' ? 'bg-rose-500/15 text-rose-500' : 'bg-amber-500/15 text-amber-500'));
-              return `
-                <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-[#1E293B]">
-                  <div class="flex items-center justify-between gap-2 mb-1">
-                    <span class="px-1.5 py-0.5 rounded text-[9px] font-extrabold ${tagClr}">${escapeHtml(it.tag || 'ESPI')}</span>
-                    <span class="text-[10px] text-slate-400">${escapeHtml(it.source)} • ${escapeHtml(it.date)}</span>
-                  </div>
-                  ${safeL
-                    ? `<a href="${escapeHtml(safeL)}" target="_blank" rel="noopener noreferrer" class="font-semibold hover:text-blue-500 leading-snug block">${escapeHtml(it.title)} ↗</a>`
-                    : `<p class="font-semibold leading-snug">${escapeHtml(it.title)}</p>`}
-                </div>`;
-            }).join('');
-            return;
-          }
+          _activeEspiItems = j?.items || [];
+          renderStockEspiItems(tk);
+          return;
         }
       } catch (e) { logDebug('espi', e?.message || tk); }
       if (activeDetailTicker !== tk) return;
-      box.innerHTML = `<p class="text-slate-400 text-[11px] py-1">Brak najnowszych wpisów ESPI/insiderów — skorzystaj z szybkich linków powyżej.</p>`;
+      _activeEspiItems = [];
+      renderStockEspiItems(tk);
     }
 
     function openScannerModal() {
@@ -8573,7 +9105,7 @@
         const f = state.fundamentalsCache?.[m.ticker.toUpperCase()] || {};
         const upside = (f.target && m.currentPrice > 0) ? ((f.target / m.currentPrice - 1) * 100) : null;
         return `
-          <tr onclick="closeModal('scanner-modal'); openStockDetailModal('${escapeHtml(m.ticker)}')" class="hover:bg-slate-50 dark:hover:bg-slate-800/50 cursor-pointer">
+          <tr role="button" tabindex="0" onclick="closeModal('scanner-modal'); openStockDetailModal('${escapeHtml(m.ticker)}')" class="hover:bg-slate-50 dark:hover:bg-slate-800/50 cursor-pointer">
             <td class="px-3 py-2 font-bold">${escapeHtml(m.name)} <span class="text-[10px] text-slate-400">${escapeHtml(m.ticker)}</span></td>
             <td class="px-2.5 py-2 text-right font-semibold">${fmtNum(m.currentPrice, 2)}</td>
             <td class="px-2.5 py-2 text-right">${f.pe != null ? fmtNum(f.pe, 1) : '—'}</td>
@@ -8885,6 +9417,11 @@
       })();
 
       document.addEventListener('keydown', (e) => {
+        if ((e.key === 'Enter' || e.key === ' ') && e.target && e.target.getAttribute && e.target.getAttribute('role') === 'button' && e.target.tabIndex >= 0) {
+          e.preventDefault();
+          e.target.click();
+          return;
+        }
         if (e.key === 'Escape') {
           _openModalStack = _openModalStack.filter(id => {
             const el = document.getElementById(id);
